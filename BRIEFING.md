@@ -18,7 +18,7 @@ simulator: design".
 - **No score.** The learner's own prediction comes back next to what happened.
 - **Story slots stay empty** until people who do the job fill them.
 - **Official address: practice-desk.hintwise.org** (the owner, 28 December 2026).
-  Listing it on hintwise.org is not decided.
+  With the shared footer and visit counter, open to search engines.
 
 The owner has not confirmed one by one: the audience, scripted first, teaching when
 not to use AI, and the name Practice Desk.

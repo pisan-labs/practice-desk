@@ -76,7 +76,7 @@ export function mountApp(root: HTMLElement): void {
         h('li', {}, h('strong', {}, 'Guessed: '), 'how long each job takes by hand. No working coordinator has checked this yet. Public accounts by office workers back up the phone calls and the double bookings, but not the minutes.'),
         h('li', {}, h('strong', {}, 'This center\'s own: '), 'the refund rule. Centers differ, and many give nothing once a course has started.'),
         h('li', {}, h('strong', {}, 'Empty: '), 'the story slots. They are waiting for people who do this job.'),
-        h('li', {}, h('strong', {}, 'Not judged: '), 'anything you type. It stays in this browser and nothing reads it.')),
+        h('li', {}, h('strong', {}, 'Not judged: '), 'anything you type. It stays in this browser and nothing reads it. Visits are counted, without cookies.')),
       button('Close', () => { about = false; draw(false); }, 'plain'));
   }
   function viewer(): HTMLElement | null {

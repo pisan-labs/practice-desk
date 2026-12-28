@@ -21,8 +21,9 @@ runs on Netlify alone, with neither Render nor Supabase.
 - **Address:** set with "Attach custom domain" in claude-built-apps.
 - **Deploys:** a push to `main` deploys, unless only documents or tests changed.
   Each one costs credits, so keep deploy previews and branch deploys off.
-- **Search engines** are asked to stay away (`X-Robots-Tag` in `netlify.toml`)
-  until the owner says otherwise.
+- **Visits** are counted without cookies by the shared `hw-events.js`. Register the
+  address once: Supabase admin in claude-built-apps, `analytics-register
+  practice-desk https://practice-desk.hintwise.org`.
 
 ## What is real and what is a guess
 
@@ -54,7 +55,7 @@ Node 22.18 or later.
 
     npm ci
     npm run dev         # local server
-    npm run check       # lint, 47 tests, types and the build: before every commit
+    npm run check       # lint, 49 tests, types and the build: before every commit
     npm run single      # writes dist/practice-desk.html, one file that opens from disk
 
 `src/core/` is the scenario and its rules, with no page code: `content.ts` (jobs
@@ -71,7 +72,7 @@ newer one broke the first Netlify build of another app.
 
 ## Tested
 
-- 47 automated tests, including 1,000 random afternoons that all end by 4:00 with
+- 49 automated tests, including 1,000 random afternoons that all end by 4:00 with
   a complete week.
 - Headless Chromium, from the single file: one full play with a replay at
   1280 by 800 (light) and 390 by 844 (dark, touch), and 60 rounds of random

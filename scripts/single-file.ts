@@ -5,6 +5,8 @@ const dist = new URL('../dist/', import.meta.url);
 const file = (name: string): string => readFileSync(new URL(name, dist), 'utf8');
 let html = file('index.html');
 html = html.replace(/<link rel="stylesheet"[^>]*href="\.\/([^"]+)"[^>]*>/, (_, f: string) => `<style>${file(f)}</style>`);
+// The copy that opens from disk counts no visits.
+html = html.replace(/\s*<script defer[^>]*hw-events\.js"[^>]*><\/script>/, '');
 let script = '';
 html = html.replace(/<script type="module"[^>]*src="\.\/([^"]+)"[^>]*><\/script>/, (_, f: string) => {
   script = file(f).replace(/\n?\/\/# sourceMappingURL=.*\s*$/, '').replace(/<\/script/gi, '<\\/script');
