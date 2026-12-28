@@ -1,0 +1,23 @@
+import { JOB_IDS, type FileId, type JobId, type Tray } from '../src/core/content';
+import * as S from '../src/core/state';
+
+export function begin(trays: Partial<Record<JobId, Tray>> = {}, fallback: Tray = 'together'): S.State {
+  let s = { ...S.newState(), phase: 'sort' as S.Phase };
+  for (const id of JOB_IDS) s = S.setTray(s, id, trays[id] ?? fallback);
+  return S.finishSort(s);
+}
+/** Takes a job from the desk to a draft with the given files and request. */
+export function draft(s: S.State, id: JobId, files: FileId[], ask?: string): S.State {
+  s = S.setMode(S.startJob(back(s), id), id, 'ai');
+  for (const f of s.jobs[id].attached) s = S.toggleFile(s, id, f);
+  for (const f of files) s = S.toggleFile(s, id, f);
+  if (ask) s = S.setAsk(s, id, ask);
+  return S.ask(s, id);
+}
+export const out = (s: S.State, id: JobId, option: string, predict = 'Nothing'): S.State => {
+  const next = S.send(S.setPredict(s, id, predict), id, option);
+  if (next.jobs[id].out !== option) throw new Error(`${option} did not go out for ${id}: ${S.options(s, id).map((o) => o.id).join(', ')}`);
+  return next;
+};
+export const byHand = (s: S.State, id: JobId): S.State => S.setMode(S.startJob(back(s), id), id, 'hand');
+export const back = (s: S.State): S.State => ({ ...s, phase: 'desk', current: null });

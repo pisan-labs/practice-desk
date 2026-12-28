@@ -1,0 +1,36 @@
+/** The small part of Markdown the recorded replies use, as plain data. */
+export type Span = { t: 'text' | 'strong'; v: string } | { t: 'br' };
+export type Block =
+  | { t: 'h'; level: number; spans: Span[] }
+  | { t: 'p'; spans: Span[] }
+  | { t: 'ul' | 'ol'; items: Span[][] }
+  | { t: 'quote'; blocks: Block[] }
+  | { t: 'table'; head: Span[][]; rows: Span[][][] }
+  | { t: 'hr' };
+
+export function spans(text: string): Span[] {
+  return text.split(/(\*\*[^*]+\*\*|<br>)/).filter(Boolean).map((v) => (v === '<br>' ? { t: 'br' } : v.startsWith('**') ? { t: 'strong', v: v.slice(2, -2) } : { t: 'text', v }));
+}
+
+const cells = (line: string): Span[][] => line.trim().replace(/^\||\|$/g, '').split('|').map((c) => spans(c.trim()));
+
+export function parse(md: string): Block[] {
+  const lines = md.split('\n');
+  const out: Block[] = [];
+  const take = (re: RegExp, i: number): number => { while (i < lines.length && re.test(lines[i])) i++; return i; };
+  for (let i = 0; i < lines.length; ) {
+    const line = lines[i];
+    if (!line.trim()) { i++; continue; }
+    if (/^---+$/.test(line)) { out.push({ t: 'hr' }); i++; continue; }
+    const h = line.match(/^(#{1,4}) (.*)/);
+    if (h) { out.push({ t: 'h', level: h[1].length, spans: spans(h[2]) }); i++; continue; }
+    if (/^>/.test(line)) { const j = take(/^>/, i); out.push({ t: 'quote', blocks: parse(lines.slice(i, j).map((l) => l.replace(/^> ?/, '')).join('\n')) }); i = j; continue; }
+    if (/^\|/.test(line)) { const j = take(/^\|/, i); out.push({ t: 'table', head: cells(line), rows: lines.slice(i + 2, j).map(cells) }); i = j; continue; }
+    if (/^- /.test(line)) { const j = take(/^- /, i); out.push({ t: 'ul', items: lines.slice(i, j).map((l) => spans(l.slice(2))) }); i = j; continue; }
+    if (/^\d+\. /.test(line)) { const j = take(/^\d+\. /, i); out.push({ t: 'ol', items: lines.slice(i, j).map((l) => spans(l.replace(/^\d+\. /, ''))) }); i = j; continue; }
+    const j = Math.max(i + 1, take(/^(?!>|\||- |\d+\. |#|---)\S/, i));
+    out.push({ t: 'p', spans: lines.slice(i, j).flatMap((l, n): Span[] => (n ? [{ t: 'br' }, ...spans(l)] : spans(l))) });
+    i = j;
+  }
+  return out;
+}

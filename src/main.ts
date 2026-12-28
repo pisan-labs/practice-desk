@@ -1,0 +1,6 @@
+// The light and dark mode switch, defined before the header is drawn.
+import './lib/hw-theme.js';
+import './ui/styles.css';
+import { mountApp } from './ui/app';
+
+mountApp(document.getElementById('app') as HTMLElement);
