@@ -17,11 +17,11 @@ simulator: design".
   the same lesson and there is no key, server or cost per use.
 - **No score.** The learner's own prediction comes back next to what happened.
 - **Story slots stay empty** until people who do the job fill them.
-- **On its own Netlify address for testing** (the owner, 28 December 2026: "I want
-  to test a working version online"). A HintWise address and listing are not decided.
+- **Official address: practice-desk.hintwise.org** (the owner, 28 December 2026).
+  Listing it on hintwise.org is not decided.
 
 The owner has not confirmed one by one: the audience, scripted first, teaching when
-not to use AI, HintWise as the place, and the name Practice Desk.
+not to use AI, and the name Practice Desk.
 
 ## Non-goals
 

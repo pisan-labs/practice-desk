@@ -28,3 +28,10 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# One address for the app: the host's own name for the site moves to it.
+[[redirects]]
+  from = "https://practice-jobs-with-ai.netlify.app/*"
+  to = "https://practice-desk.hintwise.org/:splat"
+  status = 301
+  force = true

@@ -4,32 +4,25 @@ One Friday afternoon at somebody else's front desk, with six jobs and an AI
 assistant. You decide what to hand over, what to check and what to do yourself.
 Then the next week happens, and it depends on what you did.
 
-A first playable version of the office coordinator scenario in the design
-document "AI at work simulator: design", built 26 December 2026. Not online yet.
+Live at https://practice-desk.hintwise.org. This is a first playable version of
+the office coordinator scenario in the design document "AI at work simulator:
+design", built 26 December 2026.
 
-It makes no network requests once loaded, and what you type stays in your
-browser. Your place is kept if you reload. "Start over" clears it.
+What you type stays in your browser. Your place is kept if you reload. "Start
+over" clears it.
 
-## Put it online
+## Online
 
 It is a static page: no server, database, keys or environment variables, so it
-needs Netlify and neither Render nor Supabase. `netlify.toml` holds every
-setting, and the import screen should fill itself in.
+runs on Netlify alone, with neither Render nor Supabase.
 
-1. In Netlify: Add new project, Import an existing project, GitHub,
-   `pisan-labs/practice-desk`, branch `main`, Deploy.
-2. If Netlify says that a private repository in an organization needs a paid
-   plan, make the repository public first (GitHub, Settings, General, Danger
-   Zone).
-3. Turn off deploy previews and branch deploys, which cost credits, and turn on
-   web analytics (Netlify's own server logs; no script is added to the page).
-
-After that, a push to `main` deploys, unless only documents or tests changed.
-Search engines are asked to stay away while this is a test version
-(`X-Robots-Tag` in `netlify.toml`).
-
-If it becomes a HintWise app, it still needs the shared footer and visit
-counter, an address under hintwise.org, the search line removed, and the listings.
+- **Site:** `practice-jobs-with-ai` in Netlify, which builds `main` with the
+  settings in `netlify.toml`. Its own `netlify.app` address moves to the official one.
+- **Address:** set with "Attach custom domain" in claude-built-apps.
+- **Deploys:** a push to `main` deploys, unless only documents or tests changed.
+  Each one costs credits, so keep deploy previews and branch deploys off.
+- **Search engines** are asked to stay away (`X-Robots-Tag` in `netlify.toml`)
+  until the owner says otherwise.
 
 ## What is real and what is a guess
 
