@@ -3,16 +3,19 @@
 ## What it is
 
 A simulation for people who can't see how AI would fit their job. The learner
-runs one Friday afternoon at a community center's front desk, decides which of
-six jobs to hand to an AI assistant, and then lives through the week that
-follows. The owner's idea; the design is in the Claude Doc "AI at work
-simulator: design".
+takes one afternoon at one of three desks (office coordinator, accounts payable
+clerk, HR assistant), decides which jobs to hand to an AI assistant, and then lives
+through the days that follow. The owner's idea; the design is in the Claude Doc "AI
+at work simulator: design".
 
 ## Decisions
 
-- **One job first,** the office coordinator, then finance or HR data entry (the
-  owner's choice for the second, 26 December 2026). The second is not scripted
-  and waits for what the owner thinks after playing the first.
+- **Three desks.** The coordinator first, then finance and HR, the owner's choice for
+  a wider audience (26 and 29 December 2026). Each teaches something else: give it
+  what it needs; a right answer can still pay a bill twice; some things stay out of
+  it, and some decisions are not its to make.
+- **No planted errors.** The replies are what the model really wrote. Where it was
+  simply right, the scenario says so.
 - **Scripted, not live.** Real replies recorded ahead of time, so everyone gets
   the same lesson and there is no key, server or cost per use.
 - **No score.** The learner's own prediction comes back next to what happened.

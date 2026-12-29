@@ -1,26 +1,23 @@
 /** Files drawn as the paper they are. */
 import { h } from './dom';
-import { FILES, type FileId } from '../core/content';
+import type { DeskFile } from '../core/types';
 
-export const fileTitle = (id: FileId): string => (id === 'posted' ? "Next week's posted schedule" : FILES[id].title);
+const scans = import.meta.glob<string>('../img/*.webp', { eager: true, query: '?inline', import: 'default' });
 
-const POSTED: readonly (readonly string[])[] = [
-  ['Chess club', 'Hall', 'Mon 6 to 8 PM'], ['Tai chi', 'Studio', 'Mon 6 to 7 PM'], ['Blood drive', 'Hall', 'Tue 9 AM to 3 PM'], ['Toddler music', 'Studio', 'Tue 10 to 11 AM'],
-  ["Tenants' meeting", 'Hall', 'Tue 3:30 to 5:30 PM'], ['Memorial, Erik Lindqvist', 'Studio', 'Wed 1 to 4 PM'], ['Pottery sale setup', 'Hall', 'Wed 3 to 6 PM'], ['Quilting', 'Studio', 'Thu 3 to 5 PM'],
-];
-const table = (rows: readonly (readonly string[])[], mark = false): HTMLElement =>
-  h('table', { class: 'requests' }, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Who'), h('th', { scope: 'col' }, 'Room'), h('th', { scope: 'col' }, 'When'))),
-    h('tbody', {}, ...rows.map((r) => {
-      const moved = mark && (r[0].startsWith('Memorial') || r[0].startsWith('Pottery'));
-      const cells = !moved ? r : r[0].startsWith('Memorial') ? [r[0], 'Hall (moved by phone)', r[2]] : [r[0], r[1], 'Wed 4:30 to 7:30 PM (moved by phone)'];
-      return h('tr', {}, ...cells.map((c) => h('td', {}, c)));
-    })));
+/** With `notes`, the last column goes on a line of its own, so that a narrow screen can't hide it. */
+const table = (head: readonly string[], rows: readonly (readonly string[])[], notes = false): HTMLElement => {
+  const n = head.length - (notes ? 1 : 0);
+  return h('div', { class: 'scroll', tabindex: '0', role: 'group', 'aria-label': 'Table' }, h('table', { class: 'requests' }, h('thead', {}, h('tr', {}, ...head.slice(0, n).map((c) => h('th', { scope: 'col' }, c)))),
+    h('tbody', {}, ...rows.flatMap((r) => [
+      h('tr', {}, ...r.slice(0, n).map((c) => h('td', {}, c))),
+      ...(notes && r[n] ? [h('tr', { class: 'notes' }, h('td', {}), h('td', { colspan: n - 1 }, h('strong', {}, `${head[n]}: `), r[n]))] : []),
+    ]))));
+};
 
-export function drawFile(id: FileId, moved: boolean): HTMLElement {
-  if (id === 'posted') return h('div', { class: 'paper form' }, table(POSTED, moved));
-  const f = FILES[id];
+export function drawFile(f: DeskFile): HTMLElement {
   const p = f.lines.map((l) => h('p', {}, l));
-  if (f.rows) return h('div', { class: 'paper form' }, ...p, table(f.rows, moved));
-  if (f.kind === 'card') return h('ol', { class: 'cards' }, ...f.lines.map((l) => h('li', {}, l)));
+  if (f.pages) return h('div', { class: 'scans' }, ...p, h('ol', {}, ...f.pages.map((g) => h('li', {}, h('img', { src: scans[`../img/${g.id}.webp`], alt: g.alt, width: 440, loading: 'lazy' })))));
+  if (f.rows) return h('div', { class: 'paper form' }, ...p, table(f.head ?? [], f.rows, f.notes));
+  if (f.kind === 'card' && f.lines.length > 2) return h('ol', { class: 'cards' }, ...f.lines.map((l) => h('li', {}, l)));
   return h('div', { class: `paper ${f.kind}` }, ...p);
 }

@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { JOBS, JOB_IDS, type FileId, type JobId, type Tray } from '../src/core/content';
+import { DESKS, DESK_IDS } from '../src/core/desks';
+import { COORDINATOR } from '../src/core/desks/coordinator';
+import { RUN } from '../src/core/desks/clerk';
+import { ANA_LEAVES } from '../src/core/desks/hr';
+import type { DeskId, JobId, Tray } from '../src/core/types';
+import pages from '../src/data/pages.json';
 import { NOTHING, REPLIES, replyText } from '../src/core/reply';
 import * as S from '../src/core/state';
 import { cameBack, week } from '../src/core/week';
@@ -36,6 +41,8 @@ describe("the document's run", () => {
   });
 });
 
+const JOB_IDS = COORDINATOR.jobIds;
+
 describe('different Fridays', () => {
   it('runs out of time when everything is done by hand', () => {
     let s = begin({}, 'keep');
@@ -56,7 +63,7 @@ describe('different Fridays', () => {
     expect(s.jobs.ruth.out).toBe('call');
     const a = S.replay(s, 'schedule', []);
     expect(a.jobs.ruth.out).toBe('call');
-    expect(S.used(a)).toBe(S.SORT_COST + S.CALLS[0].minutes + 25);
+    expect(S.used(a)).toBe(S.SORT_COST + COORDINATOR.calls[0].minutes + 25);
     const b = S.replay(s, 'ruth', []);
     expect(b.jobs.schedule.out).toBe('fix');
     expect(b.jobs.ruth.out).toBeNull();
@@ -86,54 +93,161 @@ describe('different Fridays', () => {
   });
 });
 
+describe("the clerk's Thursday", () => {
+  const start = (): S.State => begin({}, 'together', 'clerk');
+  it('adds up: every total on the desk comes from the fourteen pages', () => {
+    const last = (alt: string): number => Number(alt.match(/([\d,]+\.\d\d)(?:, partly smudged\.|, with the note.*|\.)$/)![1].replace(/,/g, ''));
+    const amount = Object.fromEntries(pages.map((p) => [p.id, last(p.alt) * (p.id === 'credit' ? -1 : 1)]));
+    const sum = Object.values(amount).reduce((n, x) => n + x, 0);
+    expect(sum).toBeCloseTo(RUN.match, 2);
+    expect(sum - amount.statement).toBeCloseTo(RUN.all, 2);
+    expect(sum - amount.statement - amount.penhallow).toBeCloseTo(RUN.clean, 2);
+    expect(RUN.all + 871.4).toBeCloseTo(RUN.plus, 2);
+    expect(RUN.match - RUN.clean).toBeCloseTo(2395.6, 2);
+  });
+  it('can go right, with the shelf read, well before 4:00', () => {
+    let s = out(draft(start(), 'batch', ['invoices', 'slip', 'paid'], 'batch.flag'), 'batch', 'clean');
+    s = out(draft(s, 'bank', ['bankmail', 'supplier']), 'bank', 'callcard');
+    s = out(draft(s, 'tarn', ['tarnmail', 'paid']), 'tarn', 'told');
+    s = out(draft(s, 'codes', ['card', 'codes']), 'codes', 'asked');
+    s = S.closeUp(out(draft(s, 'why', ['ledger']), 'why', 'dup'));
+    expect(trouble(s)).toEqual([]);
+    expect(S.used(s)).toBeLessThan(90);
+    expect(week(s)[0].text).toContain('Eleven payments go out, $10,206.90');
+  });
+  it('pays Penhallow twice when the list of paid invoices stays on the shelf', () => {
+    const s = draft(start(), 'batch', ['invoices']);
+    expect(S.options(s, 'batch').map((o) => o.id)).toEqual(['all', 'plus']);
+    expect(titles(S.closeUp(out(s, 'batch', 'all')))).toContain('Penhallow Linen has been paid twice');
+    expect(S.options(S.openFile(s, 'paid'), 'batch').map((o) => o.id)).toContain('clean');
+  });
+  it('takes Corvin out of the total when that payment was held', () => {
+    let s = out(draft(start(), 'batch', ['invoices', 'paid']), 'batch', 'clean');
+    s = S.closeUp(out(draft(s, 'bank', ['bankmail']), 'bank', 'hold'));
+    expect(week(s).find((e) => e.job === 'batch')!.text).toContain('Ten payments go out, $7,806.90');
+  });
+  it('loses the money only if there was a payment to lose', () => {
+    const changed = out(byHand(start(), 'bank'), 'bank', 'change');
+    expect(titles(S.closeUp(changed))).toContain("Priya stops a payment to somebody else's bank");
+    expect(titles(S.closeUp(out(draft(changed, 'batch', ['invoices']), 'batch', 'all')))).toContain('$2,400 has gone to somebody else');
+  });
+  it('offers the number on the supplier card only once the card has been seen', () => {
+    const s = byHand(start(), 'bank');
+    expect(S.options(s, 'bank').map((o) => o.id)).not.toContain('callcard');
+    expect(S.options(S.openFile(s, 'supplier'), 'bank').map((o) => o.id)).toContain('callcard');
+  });
+  it('is too long to do by hand', () => {
+    expect(DESKS.clerk.jobIds.reduce((n, id) => n + DESKS.clerk.jobs[id].byHand, 0) + 5 + 18).toBeGreaterThan(S.DAY);
+  });
+});
+
+describe("the HR assistant's Wednesday", () => {
+  const start = (): S.State => begin({}, 'together', 'hr');
+  it('can go right, with nothing private typed in', () => {
+    let s = out(byHand(start(), 'ana'), 'ana', 'go');
+    s = out(draft(s, 'list', ['blank']), 'list', 'six');
+    s = out(draft(s, 'short', ['apps', 'ad'], 'short.must'), 'short', 'carmen');
+    s = out(draft(s, 'leave', ['theo', 'updates']), 'leave', 'six');
+    s = S.closeUp(out(draft(s, 'rem', ['ben']), 'rem', 'sent'));
+    expect(trouble(s)).toEqual([]);
+    expect(S.used(s)).toBeLessThan(90);
+  });
+  it('charges once for making the copy without names', () => {
+    const s = start();
+    const asked = draft(s, 'list', ['blank']);
+    expect(S.used(asked) - S.used(s)).toBe(3 + S.FIRST_ASK);
+    expect(S.used(S.openFile(asked, 'blank'))).toBe(S.used(asked));
+    expect(S.used(S.ask(S.askAgain(asked, 'list'), 'list')) - S.used(asked)).toBe(S.NEXT_ASK);
+  });
+  it('remembers what was typed in, unless Carmen was told', () => {
+    const pasted = draft(start(), 'list', ['full']);
+    expect(titles(S.closeUp(out(pasted, 'list', 'six')))).toContain('Carmen asks what has gone into the assistant');
+    const told = draft(start(), 'list', ['full', 'airule']);
+    expect(trouble(S.closeUp(out(told, 'list', 'owned')))).not.toContain('list');
+  });
+  it('offers to own up once the rule has been read, attached or not', () => {
+    const pasted = draft(start(), 'list', ['full']);
+    expect(S.options(pasted, 'list').map((o) => o.id)).not.toContain('owned');
+    expect(S.options(S.openFile(pasted, 'airule'), 'list').map((o) => o.id)).toContain('owned');
+  });
+  it('lets Ana go home at 3:30', () => {
+    const s = byHand(start(), 'ana');
+    expect(S.options(s, 'ana').map((o) => o.id)).toContain('go');
+    const late = { ...s, jobs: { ...s.jobs, short: { ...s.jobs.short, cost: ANA_LEAVES - 14 - S.used(s) } } };
+    expect(S.options(late, 'ana').map((o) => o.id)).toEqual(['late', 'email', 'rob']);
+  });
+  it('answers from the update when both leave rules are attached', () => {
+    expect(draft(start(), 'leave', ['theo', 'book', 'updates']).jobs.leave.reply).toBe('leave.reply|email+upd');
+  });
+});
+
 describe('the replies', () => {
   const reached = new Set<string>();
-  for (const id of JOB_IDS) for (const a of JOBS[id].asks) for (const moved of [false, true]) for (const posted of [false, true]) {
+  const every = (id: JobId, starts: S.State[]): void => {
+    for (const s of starts) for (const a of S.deskOf(s).jobs[id].asks) {
+      const files = S.filesFor(s, id);
+      for (let mask = 0; mask < 2 ** files.length; mask++) reached.add(draft(s, id, files.filter((_, i) => mask & (1 << i)), a.id).jobs[id].reply!);
+    }
+  };
+  for (const id of JOB_IDS) for (const moved of [false, true]) for (const posted of [false, true]) {
     let s = begin();
     if (id !== 'ruth' && moved) s = out(byHand(s, 'ruth'), 'ruth', 'call');
     if (id !== 'schedule' && posted) s = out(draft(s, 'schedule', ['requests']), 'schedule', 'fix');
-    const files = S.filesFor(s, id);
-    for (let mask = 0; mask < 2 ** files.length; mask++) reached.add(draft(s, id, files.filter((_, i) => mask & (1 << i)), a.id).jobs[id].reply!);
+    every(id, [s]);
   }
+  for (const desk of ['clerk', 'hr'] as DeskId[]) for (const id of DESKS[desk].jobIds) every(id, [begin({}, 'together', desk)]);
   it('has a recorded reply for every mix of files and request, and uses every recording', () => {
     for (const k of reached) expect(replyText(k).length).toBeGreaterThan(40);
     expect([...reached].filter((k) => k !== NOTHING).sort()).toEqual(Object.keys(REPLIES).sort());
   });
 });
 
-describe('a thousand random afternoons', () => {
+/** Every choice offered at a desk must be reached by some random afternoon. */
+const ENDS: Record<DeskId, string[]> = {
+  coordinator: ['Dana thanks you for saying so', 'Sam writes again', 'Ruth answers your question', 'Two people cover the desk, and everyone knows', 'Sam turns up in person'],
+  clerk: ["Lou's total was $2,395.60 too high", 'Two bills have been paid twice', 'None of the pile was paid', 'The same email goes to Priya', 'The owner asks one more question', "Priya can't close September", 'Ivo has the same money twice'],
+  hr: ['Carmen thanks you for saying so', 'Carmen is glad you told her about the chat', 'Ana had waited', 'Rob has seen your message', "The trainer writes about Dina's baby", 'Eleven people are down for zero', 'Theo has heard something else', 'Ana asks who has read her note'],
+};
+describe.each(DESK_IDS)('a thousand random afternoons: %s', (desk) => {
+  const d = DESKS[desk];
   let seed = 7;
   const rnd = (n: number): number => { seed = (seed * 48271) % 2147483647; return seed % n; };
   const weeks = new Set<string>();
   const seenTitles = new Set<string>();
+  const sent = new Set<string>();
   it('always end by 4:00 and always make a complete week', () => {
     for (let run = 0; run < 1000; run++) {
       const t: Tray[] = ['hand', 'together', 'keep'];
-      let s = begin(Object.fromEntries(JOB_IDS.map((id) => [id, t[rnd(3)]])) as Record<JobId, Tray>);
-      for (const id of [...JOB_IDS].sort(() => rnd(3) - 1)) {
+      let s = begin(Object.fromEntries(d.jobIds.map((id) => [id, t[rnd(3)]])), 'together', desk);
+      for (const id of [...d.jobIds].sort(() => rnd(3) - 1)) {
         if (s.jobs[id].out !== null || rnd(12) === 0) continue;
         s = S.startJob(back(s), id);
-        if (rnd(3) === 0) s = S.openFile(s, S.filesFor(s, id)[rnd(S.filesFor(s, id).length)] as FileId);
+        if (rnd(3) === 0) s = S.openFile(s, S.filesFor(s, id)[rnd(S.filesFor(s, id).length)]);
         if (s.jobs[id].mode === 'ai') {
           for (const f of S.filesFor(s, id)) if (rnd(3) === 0) s = S.toggleFile(s, id, f);
-          s = S.ask(S.setAsk(s, id, JOBS[id].asks[rnd(2)].id), id);
+          s = S.ask(S.setAsk(s, id, d.jobs[id].asks[rnd(2)].id), id);
         }
-        const o = S.options(s, id).filter((x) => S.fits(s, x.minutes));
-        if (o.length) s = S.send(S.setPredict(s, id, 'x'), id, o[rnd(o.length)].id);
+        const all = S.options(s, id);
+        expect(new Set(all.map((o) => o.id)).size).toBe(all.length);
+        for (const o of all) expect(d.sent[`${id}.${o.id}`], `${id}.${o.id}`).toBeTruthy();
+        const o = all.filter((x) => S.fits(s, x.minutes));
+        if (o.length) { const pick = o[rnd(o.length)].id; s = S.send(S.setPredict(s, id, 'x'), id, pick); sent.add(`${id}.${pick}`); }
       }
       s = S.closeUp(s);
       expect(S.used(s)).toBeLessThanOrEqual(S.DAY);
       const w = week(s);
       for (const e of w) {
-        expect(e.text).not.toMatch(/undefined|null|—/);
+        expect(d.days).toContain(e.day);
+        expect(e.text + (e.clue ?? '')).not.toMatch(/undefined|null|NaN|—/);
         expect(Boolean(e.clue)).toBe(e.trouble);
         seenTitles.add(e.title);
       }
-      expect(new Set(w.map((e) => e.job)).size).toBe(6);
-      for (const id of JOB_IDS) expect(cameBack(s, id).text.length).toBeGreaterThan(5);
+      expect(new Set(w.map((e) => e.job)).size).toBe(d.jobIds.length);
+      for (const id of d.jobIds) expect(cameBack(s, id).text.length).toBeGreaterThan(5);
       weeks.add(w.map((e) => e.title + e.text).join('|'));
     }
     expect(weeks.size).toBeGreaterThan(200);
-    for (const title of ['Dana thanks you for saying so', 'Sam writes again', 'Ruth answers your question', 'Two people cover the desk, and everyone knows', 'Sam turns up in person']) expect([...seenTitles]).toContain(title);
+    for (const title of ENDS[desk]) expect([...seenTitles]).toContain(title);
+    expect(Object.keys(d.sent).filter((k) => !sent.has(k))).toEqual([]);
   });
 });

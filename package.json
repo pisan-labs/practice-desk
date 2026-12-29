@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "A simulated Friday at a front desk. Decide what to hand to an AI assistant, then live with the week that follows. Entirely client-side.",
+  "description": "A simulated afternoon at an office desk: coordinator, accounts payable clerk or HR assistant. Decide what to hand to an AI assistant, then live with the days that follow. Entirely client-side.",
   "license": "MIT",
   "engines": {
     "node": ">=22.18"

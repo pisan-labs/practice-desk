@@ -1,9 +1,10 @@
-import { JOB_IDS, type FileId, type JobId, type Tray } from '../src/core/content';
+import { DESKS } from '../src/core/desks';
+import type { DeskId, FileId, JobId, Tray } from '../src/core/types';
 import * as S from '../src/core/state';
 
-export function begin(trays: Partial<Record<JobId, Tray>> = {}, fallback: Tray = 'together'): S.State {
-  let s = { ...S.newState(), phase: 'sort' as S.Phase };
-  for (const id of JOB_IDS) s = S.setTray(s, id, trays[id] ?? fallback);
+export function begin(trays: Partial<Record<JobId, Tray>> = {}, fallback: Tray = 'together', desk: DeskId = 'coordinator'): S.State {
+  let s = { ...S.newState(desk), phase: 'sort' as S.Phase };
+  for (const id of DESKS[desk].jobIds) s = S.setTray(s, id, trays[id] ?? fallback);
   return S.finishSort(s);
 }
 /** Takes a job from the desk to a draft with the given files and request. */
