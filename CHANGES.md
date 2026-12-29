@@ -8,3 +8,4 @@
 2026-12-28 [code] Made a full HintWise app: shared footer and visit counter, robots.txt and sitemap, open to search engines.
 2026-12-29 [scope] The owner asks for "a couple more professions": an accounts payable clerk and an HR assistant, the two they had named on 26 December.
 2026-12-29 [code] Both desks playable: five jobs each, 46 recorded replies, fourteen drawn scans. The engine now takes any desk; the coordinator's Friday plays as before and saved afternoons still open.
+2026-12-29 [decision] The owner says "Put new jobs online": the clerk and HR desks go to practice-desk.hintwise.org. Still not in the hintwise.org app list.
