@@ -241,11 +241,10 @@ footer .link { font-size: 15px; }
 }
 
 /* The clerk's pile: fourteen scans, one under the other, numbered like the replies number them. */
-.scans ol { list-style: none; counter-reset: page; margin: 0; padding: 0 8px 0 0; max-height: 72vh; overflow-y: auto; }
+.scans ol { list-style: none; counter-reset: page; margin: 0; padding: 0; }
 .scans li { counter-increment: page; margin: 0 0 14px; }
 .scans li::before { content: 'Page ' counter(page) ' of 14'; display: block; font-size: 15px; color: var(--muted); margin-bottom: 4px; }
 .scans img { display: block; width: 100%; max-width: 440px; height: auto; border: 1px solid var(--line); }
-@media (max-width: 899px) { .scans ol { max-height: none; } }
 .requests tr:has(+ .notes) td { border-bottom: 0; }
 .requests .notes td { padding-top: 0; }
 .paper.form .requests { font-size: 14px; }

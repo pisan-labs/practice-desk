@@ -10,7 +10,7 @@ function block(b: Block): HTMLElement {
     case 'hr': return h('hr');
     case 'quote': return h('blockquote', {}, ...b.blocks.map(block));
     case 'table':
-      return h('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Weekly grid' },
+      return h('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Table' },
         h('table', {}, h('thead', {}, h('tr', {}, ...b.head.map((c) => h('th', { scope: 'col' }, ...inline(c))))),
           h('tbody', {}, ...b.rows.map((r) => h('tr', {}, ...r.map((c, i) => (i ? h('td', {}, ...inline(c)) : h('th', { scope: 'row' }, ...inline(c)))))))));
     default: return h(b.t, {}, ...b.items.map((i) => h('li', {}, ...inline(i))));
