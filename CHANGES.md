@@ -17,3 +17,4 @@
 2026-12-31 [code] New opening at all six desks, trays named Paulie / Paulie and me / Me, plain verdicts with a reason on every result, a running time total, and check answers to tap.
 2026-12-31 [code] Fixed: a task done again counted as the last of the day, so the right answer could still come too late. It now starts the afternoon.
 2026-12-31 [code] Four new recorded replies: the Spanish message with the staff list attached now gets an answer that names Marisol.
+2026-12-31 [decision] The owner says "Put it online" to the version with Paulie. Still not in the hintwise.org app list.
