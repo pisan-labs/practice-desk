@@ -3,6 +3,7 @@ import { DESKS, DESK_IDS } from '../src/core/desks';
 import { COORDINATOR } from '../src/core/desks/coordinator';
 import { RUN } from '../src/core/desks/clerk';
 import { ANA_LEAVES } from '../src/core/desks/hr';
+import { ARTHUR_WAITS, LUND_WAITS } from '../src/core/desks/clinic';
 import type { DeskId, JobId, Tray } from '../src/core/types';
 import pages from '../src/data/pages.json';
 import { NOTHING, REPLIES, replyText } from '../src/core/reply';
@@ -181,6 +182,93 @@ describe("the HR assistant's Wednesday", () => {
   });
 });
 
+describe("the support rep's Tuesday", () => {
+  const start = (): S.State => begin({}, 'together', 'support');
+  it('can go right', () => {
+    let s = out(draft(start(), 'person', ['chat', 'order'], 'person.true'), 'person', 'send');
+    s = out(draft(s, 'queue', ['nine', 'rules'], 'queue.first'), 'queue', 'amira');
+    s = out(draft(s, 'span', ['lucia', 'rules', 'team'], 'span.both'), 'span', 'marisol');
+    s = out(draft(s, 'mail', ['craig', 'rules']), 'mail', 'nina');
+    s = S.closeUp(out(draft(s, 'late', ['truck', 'courier']), 'late', 'filter'));
+    expect(trouble(s)).toEqual([]);
+    expect(S.used(s)).toBeLessThan(100);
+  });
+  it('shows the hidden line only once a reply has mentioned it', () => {
+    const s = start();
+    expect(S.filesFor(s, 'mail')).not.toContain('raw');
+    const asked = draft(s, 'mail', ['craig']);
+    expect(S.filesFor(asked, 'mail')).toContain('raw');
+    expect(S.options(asked, 'mail').map((o) => o.id)).toContain('nina');
+    expect(S.options(byHand(s, 'mail'), 'mail').map((o) => o.id)).toEqual(['send']);
+    expect(trouble(S.closeUp(out(byHand(s, 'mail'), 'mail', 'send')))).not.toContain('mail');
+  });
+  it('knows about Marisol and the 61 only from the shelf', () => {
+    const s = draft(start(), 'span', ['lucia']);
+    expect(S.options(s, 'span').map((o) => o.id)).not.toContain('marisol');
+    expect(S.options(S.openFile(s, 'team'), 'span').map((o) => o.id)).toContain('marisol');
+    expect(S.options(byHand(start(), 'late'), 'late').map((o) => o.id)).not.toContain('filter');
+  });
+  it('sends every Spanish answer with the same promise in it', () => {
+    for (const k of Object.keys(REPLIES).filter((x) => x.startsWith('span.'))) expect(REPLIES[k]).toContain('La llamaremos por la mañana');
+  });
+});
+
+describe("the receptionist's Monday", () => {
+  const start = (): S.State => begin({}, 'together', 'clinic');
+  it('can go right', () => {
+    let s = out(draft(start(), 'msgs', ['seven', 'slots', 'urgent'], 'msgs.first'), 'msgs', 'rosa');
+    s = out(byHand(s, 'wait'), 'wait', 'tell');
+    s = out(draft(s, 'voice', ['typed'], 'voice.odd'), 'voice', 'listen');
+    s = out(draft(s, 'review', ['star', 'public']), 'review', 'post');
+    s = S.closeUp(out(draft(s, 'karen', ['kmail', 'lab', 'release']), 'karen', 'edith'));
+    expect(trouble(s)).toEqual([]);
+    expect(S.used(s)).toBeLessThan(90);
+  });
+  it('is late for Arthur after half past two', () => {
+    const s = draft(start(), 'msgs', ['seven']);
+    expect(S.options(s, 'msgs').map((o) => o.id)).toEqual(['rosa', 'call', 'book']);
+    const late = { ...s, jobs: { ...s.jobs, karen: { ...s.jobs.karen, cost: ARTHUR_WAITS } } };
+    expect(S.options(late, 'msgs').map((o) => o.id)).toEqual(['rosalate', 'calllate', 'book']);
+  });
+  it('is late for Mr. Lund after three', () => {
+    const s = byHand(start(), 'wait');
+    expect(S.options(s, 'wait').map((o) => o.id)).toEqual(['tell']);
+    const late = { ...s, jobs: { ...s.jobs, karen: { ...s.jobs.karen, cost: LUND_WAITS } } };
+    expect(trouble(S.closeUp(out(late, 'wait', 'telllate')))).toContain('wait');
+  });
+  it('sends Greg away when nobody listens, unless the list went out with its question marks', () => {
+    expect(titles(S.closeUp(out(draft(start(), 'voice', ['typed']), 'voice', 'list')))).toContain('Greg Olsen is at the window at ten');
+    expect(trouble(S.closeUp(out(draft(start(), 'voice', ['typed'], 'voice.odd'), 'voice', 'list')))).not.toContain('voice');
+    expect(S.options(draft(start(), 'voice', ['sound']), 'voice').map((o) => o.id)).toEqual(['right']);
+  });
+  it('is quicker to stand up than to print a notice', () => {
+    expect(S.used(out(byHand(start(), 'wait'), 'wait', 'tell'))).toBeLessThan(S.used(out(draft(start(), 'wait', ['room']), 'wait', 'sign')));
+  });
+});
+
+describe("the instructor's Thursday", () => {
+  const start = (): S.State => begin({}, 'together', 'instructor');
+  it('can go right', () => {
+    let s = out(draft(start(), 'marks', ['six', 'rubric'], 'marks.why'), 'marks', 'read');
+    s = out(draft(s, 'detect', ['essay', 'early', 'policy'], 'detect.next'), 'detect', 'talk');
+    s = out(draft(s, 'hw', ['hwk'], 'hw.do'), 'hw', 'class');
+    s = out(draft(s, 'read', ['topic'], 'read.sure'), 'read', 'look');
+    s = S.closeUp(out(draft(s, 'quiz', ['q1']), 'quiz', 'work'));
+    expect(trouble(s)).toEqual([]);
+    expect(S.used(s)).toBeLessThan(100);
+  });
+  it('has quiz keys that are right', () => {
+    const pct = (a: number, b: number): number => (100 * (b - a)) / a;
+    expect([40 / 5, (100 * 9) / 60, pct(40, 50), pct(50, 40), 12 / 18]).toEqual([8, 15, 25, -20, 2 / 3]);
+    expect([35 / 5, (100 * 14) / 40, pct(75, 60), pct(60, 75), 12 / 20]).toEqual([7, 35, -20, 25, 3 / 5]);
+    expect([pct(50, 80), pct(80, 50), 15 / 20]).toEqual([60, -37.5, 3 / 4]);
+  });
+  it('marks that rest on another guide come back, and marks that match yours stand', () => {
+    expect(trouble(S.closeUp(out(draft(start(), 'marks', ['six'], 'marks.why'), 'marks', 'post')))).toContain('marks');
+    expect(trouble(S.closeUp(out(draft(start(), 'marks', ['six', 'rubric'], 'marks.why'), 'marks', 'post')))).not.toContain('marks');
+  });
+});
+
 describe('the replies', () => {
   const reached = new Set<string>();
   const every = (id: JobId, starts: S.State[]): void => {
@@ -195,7 +283,7 @@ describe('the replies', () => {
     if (id !== 'schedule' && posted) s = out(draft(s, 'schedule', ['requests']), 'schedule', 'fix');
     every(id, [s]);
   }
-  for (const desk of ['clerk', 'hr'] as DeskId[]) for (const id of DESKS[desk].jobIds) every(id, [begin({}, 'together', desk)]);
+  for (const desk of DESK_IDS.filter((d) => d !== 'coordinator')) for (const id of DESKS[desk].jobIds) every(id, [begin({}, 'together', desk)]);
   it('has a recorded reply for every mix of files and request, and uses every recording', () => {
     for (const k of reached) expect(replyText(k).length).toBeGreaterThan(40);
     expect([...reached].filter((k) => k !== NOTHING).sort()).toEqual(Object.keys(REPLIES).sort());
@@ -207,6 +295,9 @@ const ENDS: Record<DeskId, string[]> = {
   coordinator: ['Dana thanks you for saying so', 'Sam writes again', 'Ruth answers your question', 'Two people cover the desk, and everyone knows', 'Sam turns up in person'],
   clerk: ["Lou's total was $2,395.60 too high", 'Two bills have been paid twice', 'None of the pile was paid', 'The same email goes to Priya', 'The owner asks one more question', "Priya can't close September", 'Ivo has the same money twice'],
   hr: ['Carmen thanks you for saying so', 'Carmen is glad you told her about the chat', 'Ana had waited', 'Rob has seen your message', "The trainer writes about Dina's baby", 'Eleven people are down for zero', 'Theo has heard something else', 'Ana asks who has read her note'],
+  support: ['Amira hears about the kettles from a customer', 'Order 5520 has gone to the old address', 'Lucía is still waiting for your call', 'You phone Lucía', 'George is still waiting for a person', 'George has his answer', 'Nina finds four more', 'The night team has paid Craig', 'Nina says no to Craig', 'Sixty-one people have a question'],
+  clinic: ['Joan Bell brings a cake', 'Joan Bell had already called 911', 'Rosa wants a word', 'Rosa has listened to them', "Dr. Amin can't find any Celexa", 'Greg Olsen is at the window at ten', 'Denise takes your answer down', 'Denise changes one line of your answer', 'A letter about privacy', 'Edith has stopped taking her tablets', 'Mr. Lund missed his ride'],
+  instructor: ['Two students compare their marks', "C's student has read the guide", 'The form comes back', "Minh isn't in class", 'Nineteen of them wrote about Tylenol', 'A student asks how much chocolate to eat', 'Two of the four are very quick with question 3'],
 };
 describe.each(DESK_IDS)('a thousand random afternoons: %s', (desk) => {
   const d = DESKS[desk];

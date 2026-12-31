@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "A simulated afternoon at an office desk: coordinator, accounts payable clerk or HR assistant. Decide what to hand to an AI assistant, then live with the days that follow. Entirely client-side.",
+  "description": "A simulated afternoon at somebody else's desk: office coordinator, accounts payable clerk, HR assistant, customer support rep, medical receptionist or college instructor. Decide what to hand to an AI assistant, then live with the days that follow. Entirely client-side.",
   "license": "MIT",
   "engines": {
     "node": ">=22.18"

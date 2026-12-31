@@ -1,7 +1,7 @@
 import { h } from './dom';
 import { parse, type Block, type Span } from '../core/md';
 
-const inline = (list: Span[]): (Node | string)[] => list.map((s) => (s.t === 'br' ? h('br') : s.t === 'strong' ? h('strong', {}, s.v) : s.v));
+const inline = (list: Span[]): (Node | string)[] => list.map((s) => (s.t === 'br' ? h('br') : s.t === 'text' ? s.v : h(s.t, {}, s.v)));
 
 function block(b: Block): HTMLElement {
   switch (b.t) {

@@ -3,17 +3,21 @@
 ## What it is
 
 A simulation for people who can't see how AI would fit their job. The learner
-takes one afternoon at one of three desks (office coordinator, accounts payable
-clerk, HR assistant), decides which jobs to hand to an AI assistant, and then lives
+takes one afternoon at one of six desks (office coordinator, accounts payable
+clerk, HR assistant, customer support rep, medical office receptionist, college
+instructor), decides which jobs to hand to an AI assistant, and then lives
 through the days that follow. The owner's idea; the design is in the Claude Doc "AI
 at work simulator: design".
 
 ## Decisions
 
-- **Three desks.** The coordinator first, then finance and HR, the owner's choice for
-  a wider audience (26 and 29 December 2026). Each teaches something else: give it
+- **Six desks.** The coordinator first, then finance and HR, the owner's choice for
+  a wider audience (26 and 29 December 2026). On 31 December the owner asked for three
+  more; support, medical office and instructor were our picks. Each teaches something else: give it
   what it needs; a right answer can still pay a bill twice; some things stay out of
-  it, and some decisions are not its to make.
+  it, and some decisions are not its to make; look across the messages, not only at
+  each one; what the assistant is given may already be wrong; no tool can say who
+  wrote something.
 - **No planted errors.** The replies are what the model really wrote. Where it was
   simply right, the scenario says so.
 - **Scripted, not live.** Real replies recorded ahead of time, so everyone gets

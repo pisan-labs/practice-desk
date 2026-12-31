@@ -105,6 +105,7 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 .plain .mins, .option .mins { color: var(--muted); }
 
 .professions { display: grid; gap: 12px; margin-top: 22px; }
+@media (min-width: 900px) { .professions { width: min(1080px, calc(100vw - 64px)); grid-template-columns: repeat(3, 1fr); } .profession { align-content: start; } }
 .profession { display: grid; gap: 6px; padding: 18px 20px; border-radius: 8px; background: var(--paper); border: 1.5px solid var(--accent); }
 .profession strong { font-size: 20px; }
 .profession.later { background: none; border: 1.5px dashed var(--line); color: var(--muted); }

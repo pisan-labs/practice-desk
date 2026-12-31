@@ -9,3 +9,5 @@
 2026-12-29 [scope] The owner asks for "a couple more professions": an accounts payable clerk and an HR assistant, the two they had named on 26 December.
 2026-12-29 [code] Both desks playable: five jobs each, 46 recorded replies, fourteen drawn scans. The engine now takes any desk; the coordinator's Friday plays as before and saved afternoons still open.
 2026-12-29 [decision] The owner says "Put new jobs online": the clerk and HR desks go to practice-desk.hintwise.org. Still not in the hintwise.org app list.
+2026-12-31 [scope] The owner asks "Add 3 more professions to desk". Our picks: customer support rep, medical office receptionist, college instructor. They can still swap them.
+2026-12-31 [code] Three more desks playable: five jobs each, 68 recorded replies. Replies can show italics and longer numbered lists; the start page puts the six desks in a grid. Not online yet.

@@ -1,7 +1,7 @@
 /** What a desk is made of. Each profession fills this in; the engine and the page know nothing else about it. */
 import type { State } from './state';
 
-export type DeskId = 'coordinator' | 'clerk' | 'hr';
+export type DeskId = 'coordinator' | 'clerk' | 'hr' | 'support' | 'clinic' | 'instructor';
 export type JobId = string;
 export type FileId = string;
 export type Tray = 'hand' | 'together' | 'keep';

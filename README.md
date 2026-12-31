@@ -4,7 +4,7 @@ One afternoon at somebody else's desk, with a pile of work and an AI assistant.
 You decide what to hand over, what to check and what to do yourself. Then you see
 what happens in the days after, and it depends on what you did.
 
-Three desks:
+Six desks:
 
 - **Office coordinator:** six jobs at a community center. It can only use what you
   give it, and you have to know what to give.
@@ -12,6 +12,15 @@ Three desks:
   fourteen scans without a mistake. It can't know what was already paid.
 - **HR assistant:** five jobs, one of them a note under the door. What must not be
   typed in, which rule is current, and who decides.
+- **Customer support rep:** five jobs in a shared inbox. A pattern across nine polite
+  messages, a reply in a language you can't read, "am I talking to a person?", and
+  one message to 340 people.
+- **Medical office receptionist:** five jobs at the front desk. Something urgent in a
+  polite message, words the phone misheard, what may be said in public, and who else
+  needs the news.
+- **College instructor:** five jobs before class. Marks need your guide and your
+  reading, no tool can say who wrote a paper, and it pays to try your own homework on
+  the assistant first.
 
 Live at https://practice-desk.hintwise.org. The reasoning is in the design document
 "AI at work simulator: design".
@@ -37,14 +46,17 @@ runs on Netlify alone, with neither Render nor Supabase.
 
 - **Recorded:** the assistant's replies. Each is word for word what a current
   Claude model wrote, one try for each combination of request and files that
-  matters: 29 on 26 December 2026 (coordinator) and 46 on 29 December 2026 (clerk
-  and HR). `recordings/` holds each prompt with its reply, and a test compares them
+  matters: 29 on 26 December 2026 (coordinator), 46 on 29 December (clerk and HR) and
+  68 on 31 December (support, medical office and instructor). `recordings/` holds each prompt with its reply, and a test compares them
   with what the page shows. The model reworded two of the HR replies
   (`list.who|full`, `short.top|apps`) before it finished, to take out pronouns it had
   guessed from names.
 - **No planted errors.** All eight readings of the scans came back right, smudge and
   handwritten correction included, so the clerk's afternoon is about what the
   assistant wasn't given and what the person does with a right answer.
+- **Put there on purpose:** two words that the phone misheard in the voicemail list
+  (medical office), and a hidden white line in a customer's email that speaks to the
+  assistant (support). Both are in what the assistant was given, not in its replies.
 - **Edited after recording:** "my son" was added to Sam's email, because one reply
   assumed it. Two Marl Hill lines were added to the clerk's list of paid bills, to
   match the produce account. The staff list has a new title.
@@ -65,9 +77,17 @@ runs on Netlify alone, with neither Render nor Supabase.
   totals, the same invoice under a slightly different number, not paying from
   statements, and calling a known number before changing bank details. HR: training
   records, first sorting of applications, outdated handbooks, and complaints handled
-  promptly by the right person.
-- **Only true here:** the refund rule, the leave policy, the account codes and the
-  rules about AI.
+  promptly by the right person. Support: reporting a product hazard without waiting
+  for proof, hidden instructions in emails, and laws on saying that a customer is
+  talking to an AI. Medical office: receptionists spotting urgent messages, mix-ups
+  between Celebrex and Celexa, a dentist fined over review replies, what family may
+  be told, and transcription that invents words. Instructor: AI detectors wrong about
+  people writing in a second language, a university switching its detector off, AI
+  marking short answers more kindly than people do, and trying an assignment in an AI
+  tool first.
+- **Real:** the articles in the instructor's reading lists were looked up and exist.
+- **Only true here:** the refund rule, the leave policy, the account codes, the
+  kettle, the marking guide, the college's honesty rule and the rules about AI.
 - **Empty on purpose:** the story slots. They wait for people who do the job.
 
 The learner types one line before each thing goes out ("what could be wrong with
@@ -79,7 +99,7 @@ Node 22.18 or later.
 
     npm ci
     npm run dev         # local server
-    npm run check       # lint, 113 tests, types and the build: before every commit
+    npm run check       # lint, 197 tests, types and the build: before every commit
     npm run single      # writes dist/practice-desk.html, one file that opens from disk
 
 `src/core/` is the scenarios and their rules, with no page code. `desks/` holds one
@@ -99,13 +119,14 @@ newer one broke the first Netlify build of another app.
 
 ## Tested
 
-- 113 automated tests, including 1,000 random afternoons at each desk that all end by
+- 197 automated tests, including 1,000 random afternoons at each desk that all end by
   4:00 with a complete set of days after, and that between them reach every choice.
 - Headless Chromium, with the live site's headers: each desk played through at 1280 by
   800 (light) and 390 by 844 (dark, touch), all handed over and all by hand at the
-  newer two, and about 7,000 random presses across the three (13,600 earlier on the
-  first). No script errors, no dead ends, nothing wider than the screen.
-- The scenarios for the clerk and HR were read once more for contradictions, by a
-  model and not by a person. Twenty faults were found and fixed.
+  newer five, and about 12,000 random presses across the six (20,600 earlier on the
+  first three). No script errors, no dead ends, nothing wider than the screen.
+- The five newer scenarios were read once more for contradictions, by a model and not
+  by a person. The faults it found (20 in the first two, about 25 in the last three)
+  were fixed.
 
 Not tested: Safari, Firefox, a real phone, a screen reader, or a person playing it.
