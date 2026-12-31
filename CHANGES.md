@@ -12,3 +12,4 @@
 2026-12-31 [scope] The owner asks "Add 3 more professions to desk". Our picks: customer support rep, medical office receptionist, college instructor. They can still swap them.
 2026-12-31 [code] Three more desks playable: five jobs each, 68 recorded replies. Replies can show italics and longer numbered lists; the start page puts the six desks in a grid. Not online yet.
 2026-12-31 [decision] The owner says "Yes" to putting the three new desks on practice-desk.hintwise.org. Still not in the hintwise.org app list.
+2026-12-31 [code] The days after skip a day on which nothing happens. Seen on the live site as an empty heading.

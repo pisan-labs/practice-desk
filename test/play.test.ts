@@ -8,7 +8,7 @@ import type { DeskId, JobId, Tray } from '../src/core/types';
 import pages from '../src/data/pages.json';
 import { NOTHING, REPLIES, replyText } from '../src/core/reply';
 import * as S from '../src/core/state';
-import { cameBack, week } from '../src/core/week';
+import { busyDays, cameBack, week } from '../src/core/week';
 import { back, begin, byHand, draft, out } from './play';
 
 const titles = (s: S.State): string[] => week(s).map((e) => e.title);
@@ -334,6 +334,7 @@ describe.each(DESK_IDS)('a thousand random afternoons: %s', (desk) => {
         seenTitles.add(e.title);
       }
       expect(new Set(w.map((e) => e.job)).size).toBe(d.jobIds.length);
+      expect(busyDays(s)).toEqual(d.days.filter((x) => w.some((e) => e.day === x)));
       for (const id of d.jobIds) expect(cameBack(s, id).text.length).toBeGreaterThan(5);
       weeks.add(w.map((e) => e.title + e.text).join('|'));
     }

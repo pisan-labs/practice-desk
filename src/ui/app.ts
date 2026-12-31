@@ -5,7 +5,7 @@ import { DESKS, DESK_IDS } from '../core/desks';
 import { TRAYS, type Desk, type DeskId, type FileId, type JobId, type Tray, type WeekEvent } from '../core/types';
 import { NOTHING, replyText } from '../core/reply';
 import * as S from '../core/state';
-import { cameBack, signature, week } from '../core/week';
+import { busyDays, cameBack, signature, week } from '../core/week';
 import { ownRequest } from '../core/own';
 import { load, save, wipe } from '../core/store';
 
@@ -256,11 +256,13 @@ export function mountApp(root: HTMLElement): void {
   function weekView(): HTMLElement {
     const events = week(s);
     const quoted = new Set<JobId>();
-    const last = s.step >= d.days.length - 1;
+    const days = busyDays(s);
+    const step = Math.min(s.step, days.length - 1);
+    const last = step === days.length - 1;
     return h('main', { class: 'page week' },
-      title(s.step === 0 ? d.after : `${d.after}, ${d.days[s.step]}`),
-      ...d.days.slice(0, s.step + 1).map((d) => h('section', { class: 'day' }, h('h2', {}, d), ...events.filter((e) => e.day === d).map((e) => eventCard(e, quoted)))),
-      h('div', { class: 'row' }, last ? button(`Look back at ${d.day}`, () => go({ ...s, phase: 'review' }), 'go') : button(`Go to ${d.days[s.step + 1]}`, () => { s = { ...s, step: s.step + 1 }; save(s); draw(false); const days = root.querySelectorAll<HTMLElement>('.day h2'); const d = days[days.length - 1]; d.tabIndex = -1; d.focus({ preventScroll: true }); d.scrollIntoView({ block: 'start' }); }, 'go'),
+      title(step === 0 ? d.after : `${d.after}, ${days[step]}`),
+      ...days.slice(0, step + 1).map((d) => h('section', { class: 'day' }, h('h2', {}, d), ...events.filter((e) => e.day === d).map((e) => eventCard(e, quoted)))),
+      h('div', { class: 'row' }, last ? button(`Look back at ${d.day}`, () => go({ ...s, phase: 'review' }), 'go') : button(`Go to ${days[step + 1]}`, () => { s = { ...s, step: step + 1 }; save(s); draw(false); const shown = root.querySelectorAll<HTMLElement>('.day h2'); const d = shown[shown.length - 1]; d.tabIndex = -1; d.focus({ preventScroll: true }); d.scrollIntoView({ block: 'start' }); }, 'go'),
       !last && s.replays > 0 && button(`Skip to ${d.day}'s list`, () => go({ ...s, phase: 'review', step: d.days.length - 1 }), 'link')));
   }
 

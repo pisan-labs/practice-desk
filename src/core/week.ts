@@ -15,6 +15,13 @@ export function week(s: State): WeekEvent[] {
   return events.sort((a, b) => d.days.indexOf(a.day) - d.days.indexOf(b.day));
 }
 
+/** The days on which something happens. A day with nothing on it is not shown. */
+export function busyDays(s: State): readonly string[] {
+  const { days } = deskOf(s);
+  const on = new Set(week(s).map((e) => e.day));
+  return on.size ? days.filter((x) => on.has(x)) : days.slice(0, 1);
+}
+
 /** One line per job for the last table. */
 export function cameBack(s: State, id: JobId): { text: string; trouble: boolean } {
   const mine = week(s).filter((e) => e.job === id);
