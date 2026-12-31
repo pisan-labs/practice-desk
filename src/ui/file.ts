@@ -18,6 +18,10 @@ export function drawFile(f: DeskFile): HTMLElement {
   const p = f.lines.map((l) => h('p', {}, l));
   if (f.pages) return h('div', { class: 'scans' }, ...p, h('ol', {}, ...f.pages.map((g) => h('li', {}, h('img', { src: scans[`../img/${g.id}.webp`], alt: g.alt, width: 440, loading: 'lazy' })))));
   if (f.rows) return h('div', { class: 'paper form' }, ...p, table(f.head ?? [], f.rows, f.notes));
-  if (f.kind === 'card' && f.lines.length > 2) return h('ol', { class: 'cards' }, ...f.lines.map((l) => h('li', {}, l)));
+  if (f.kind === 'card' && f.lines.length > 2) {
+    // A question on top belongs to all the cards, so it isn't one of them.
+    const top = f.lines[0].startsWith('The question:');
+    return h('div', {}, top && p[0], h('ol', { class: 'cards' }, ...f.lines.slice(top ? 1 : 0).map((l) => h('li', {}, l))));
+  }
   return h('div', { class: `paper ${f.kind}` }, ...p);
 }

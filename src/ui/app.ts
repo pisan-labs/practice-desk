@@ -17,12 +17,14 @@ export function mountApp(root: HTMLElement): void {
   let about: 'real' | 'paulie' | null = null;
   let sure = false;
   let leaving = false;
+  /** The afternoon before a task was taken back, for somebody who changes their mind. */
+  let undo: S.State | null = null;
   /** The desk this afternoon is played at. */
   let d: Desk = S.deskOf(s);
 
   const go = (next: S.State, focus = true): void => {
     const moved = next.phase !== s.phase || next.step !== s.step || next.current !== s.current;
-    if (moved) { file = null; choosing = false; sure = false; leaving = false; }
+    if (moved) { file = null; about = null; choosing = false; sure = false; leaving = false; }
     s = next;
     d = S.deskOf(s);
     save(s);
@@ -78,7 +80,7 @@ export function mountApp(root: HTMLElement): void {
     draw(false);
     const el = root.querySelector<HTMLElement>('.about h2');
     el?.focus({ preventScroll: true });
-    el?.scrollIntoView?.({ block: 'start' });
+    el?.closest('.about')?.scrollIntoView({ block: 'start' });
   }
   const bullets = (lines: readonly string[]): HTMLElement => h('ul', {}, ...lines.map((l) => h('li', {}, ...rich(l))));
   /** What the assistant can and can't do. Shown before the first task, and again from the foot of every page. */
@@ -191,7 +193,7 @@ export function mountApp(root: HTMLElement): void {
       todo.length > 0 && !stuck && h('ul', { class: 'jobs' }, ...todo.map((id) => {
         const tight = !S.fits(s, S.quickest(s, id));
         return h('li', {}, h('button', { type: 'button', class: 'job-row', disabled: tight, onclick: () => go(S.startJob(s, id)) },
-          h('strong', {}, d.jobs[id].title), h('span', {}, `${TRAYS[s.jobs[id].tray!].label}${s.jobs[id].reply ? ', draft waiting' : `, ${s.jobs[id].tray === 'keep' ? 'up to' : 'from'} ${S.guess(s, id, s.jobs[id].tray!)} min`}${tight ? '. No time left for this one' : ''}`)));
+          h('strong', {}, d.jobs[id].title), h('span', {}, `${TRAYS[s.jobs[id].tray!].label}${s.jobs[id].reply ? ', draft waiting' : s.jobs[id].tray === 'keep' ? `, about ${d.jobs[id].byHand} min` : ''}${tight ? '. No time left for this one' : ''}`)));
       })),
       stuck && h('p', {}, `It's nearly 4:00 and ${todo.length === 1 ? 'one task is' : `${todo.length} tasks are`} not done: ${todo.map((id) => d.jobs[id].title).join('; ')}.`),
       done.length > 0 && h('section', { class: 'done' }, h('h2', {}, 'Done'), h('ul', {}, ...done.map((id) => h('li', {}, h('strong', {}, d.jobs[id].title), h('span', {}, sentLabel(id)))))),
@@ -214,6 +216,7 @@ export function mountApp(root: HTMLElement): void {
     const files = S.filesFor(s, id);
     const body: Child[] = [
       s.replaying ? h('p', { class: 'tag' }, `Again, as your first task on ${d.day}. Everything else stays as you left it.`) : button('Back to the desk', () => go({ ...s, phase: 'desk', current: null }), 'link'),
+      s.replaying && undo && button('Leave it as it was', () => go(undo!), 'link'),
       title(J.title), h('p', { class: 'lead' }, J.brief),
     ];
     const stuck = j.mode === 'hand' && S.options(s, id).every((o) => !S.fits(s, o.minutes));
@@ -245,7 +248,7 @@ export function mountApp(root: HTMLElement): void {
     }
     return [
       h('fieldset', {}, h('legend', {}, 'What does Paulie get to see?'),
-        !j.attached.length && h('p', { class: 'quiet' }, 'Nothing is ticked yet, so Paulie would only get your question.'), d.shelf.includes('airule') && h('p', { class: 'quiet' }, ...rich(d.sees!)),
+        h('p', { class: 'quiet' }, j.attached.length ? 'Paulie sees only what you tick.' : 'Nothing ticked: Paulie gets only your question.'), d.shelf.includes('airule') && h('p', { class: 'quiet' }, ...rich(d.sees!)),
         ...files.map((f) => h('div', { class: 'pick' }, h('label', {}, h('input', { type: 'checkbox', checked: j.attached.includes(f), onchange: () => { choosing = true; go(S.toggleFile(s, id, f)); refocus(`[data-pick="${f}"]`); }, 'data-pick': f }), h('span', {}, fileTitle(f), Boolean(d.files[f].prep) && !s.opened.includes(f) && h('span', { class: 'quiet' }, `, ${minutes(d.files[f].prep!)} ${d.files[f].prepWord ?? 'to make'}`))), button(d.files[f].prepWord === 'to hear' ? 'Listen' : 'Read', () => view(f), 'link', { 'aria-label': `${d.files[f].prepWord === 'to hear' ? 'Listen to' : 'Read'} ${fileTitle(f)}` })))),
       h('fieldset', {}, h('legend', {}, 'What do you ask?'),
         ...(d.jobIds.indexOf(id) % 2 ? [...d.jobs[id].asks].reverse() : d.jobs[id].asks).map((a) => h('label', { class: 'pick' }, h('input', { type: 'radio', name: 'ask', checked: j.ask === a.id, onchange: () => { choosing = true; go(S.setAsk(s, id, a.id)); refocus(`[data-ask="${a.id}"]`); }, 'data-ask': a.id }), h('span', {}, a.text)))),
@@ -276,7 +279,7 @@ export function mountApp(root: HTMLElement): void {
         h('div', { class: 'files guesses' }, ...(hand ? ['A rule I should look up', 'A person I should ask', 'Nothing comes to mind'] : ['A fact is wrong', 'Something is missing', 'A rule I should look up', 'Looks fine to me']).map((g) => button(g, () => { input.value = g; s = S.setPredict(s, id, g); save(s); gate(); }, 'file'))),
         input,
         h('p', { class: 'quiet' }, 'Tap one or write your own. It doesn\'t change the result, and you\'ll see it again next to it.')),
-      h('div', { class: 'options' }, h('h2', {}, hand ? 'What do you do?' : 'What do you do with it?'), S.canUnlock(s, id) && h('p', { class: 'quiet' }, 'There may be more choices. Check the folder and the shelf.'), hint, ...buttons),
+      h('div', { class: 'options' }, h('h2', {}, hand ? 'What do you do?' : 'What do you do with it?'), S.canUnlock(s, id) && h('p', { class: 'quiet' }, 'There may be more choices. Look at the other files.'), hint, ...buttons),
     ];
   }
 
@@ -339,7 +342,7 @@ export function mountApp(root: HTMLElement): void {
             h('dt', {}, 'Your check'), h('dd', {}, j.predict.trim() || '(none)'),
             h('dt', {}, 'What you did'), h('dd', {}, sentLabel(id)),
             h('dt', {}, 'Result'), h('dd', { class: 'came' }, tag(c.verdict), ' ', c.text)),
-          button('Do this one again', () => { go(S.replay(s, id, signature(s))); }, 'plain'));
+          button('Do this one again', () => { undo = s; go(S.replay(s, id, signature(s))); }, 'plain'));
       })),
       h('p', {}, ...rich(S.remaining(s).length ? `You closed up at ${S.clock(S.used(s))} with tasks left over.` : spare >= 20 && count('good') < d.jobIds.length ? `**You were done at ${S.clock(S.used(s))}, with ${spare} minutes to spare.** That was time to read and check more.` : `You were done at ${S.clock(S.used(s))}.`)),
       button('Now try it on your own work', () => go({ ...s, phase: 'own' }), 'go'));

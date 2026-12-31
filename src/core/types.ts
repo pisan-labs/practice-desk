@@ -108,7 +108,7 @@ export interface Desk {
 }
 
 export const TRAYS: Record<Tray, { label: string; note: string }> = {
-  hand: { label: 'Paulie', note: 'Paulie gets the main file and writes a draft. You check it. From 5 min.' },
-  together: { label: 'Paulie and me', note: 'You choose what Paulie sees and what you ask. Then you check. From 10 min.' },
+  hand: { label: 'Paulie', note: 'Paulie gets the main file and writes a draft. You check it. The quickest.' },
+  together: { label: 'Paulie and me', note: 'You choose what Paulie sees and what you ask. Then you check. A little longer.' },
   keep: { label: 'Me', note: 'You do it yourself. It takes the full time.' },
 };

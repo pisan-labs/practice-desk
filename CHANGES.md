@@ -18,3 +18,5 @@
 2026-12-31 [code] Fixed: a task done again counted as the last of the day, so the right answer could still come too late. It now starts the afternoon.
 2026-12-31 [code] Four new recorded replies: the Spanish message with the staff list attached now gets an answer that names Marisol.
 2026-12-31 [decision] The owner says "Put it online" to the version with Paulie. Still not in the hintwise.org app list.
+2026-12-31 [code] About 20 small faults from playing all six desks on the live site: result texts that leaned on their heading, a deadline two minutes early, a cut-off table, a way back from doing a task again.
+2026-12-31 [code] Two new recorded replies for Theo's leave: with only the policy updates attached, Paulie quoted a handbook page it hadn't been given.

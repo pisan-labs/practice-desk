@@ -213,8 +213,8 @@ export const CLINIC: Desk = {
         if (read('lab')) add('results', "Tell Karen that everything is normal. It's good news, after all", 1);
         break;
       case 'wait':
-        add(now(s) + 4 <= LUND_WAITS ? 'tell' : 'telllate', hand ? 'Stand up and tell them, starting with Mr. Lund' : 'Go and tell them, starting with Mr. Lund', hand ? base : 3);
-        if (key === 'wait.sign|room' && !hand) add(now(s) + 4 <= LUND_WAITS ? 'sign' : 'signlate', 'Print the notice, and tape it to the window', 2);
+        add(now(s) + (hand ? base : 3) <= LUND_WAITS ? 'tell' : 'telllate', hand ? 'Stand up and tell them, starting with Mr. Lund' : 'Go and tell them, starting with Mr. Lund', hand ? base : 3);
+        if (key === 'wait.sign|room' && !hand) add(now(s) + 2 <= LUND_WAITS ? 'sign' : 'signlate', 'Print the notice, and tape it to the window', 2);
         break;
     }
   },
@@ -241,7 +241,7 @@ export const CLINIC: Desk = {
         add('Tuesday', 'msgs', 'Rosa wants a word', "You tried to judge how serious it was. That is the nurse's job.", 'Arthur had told you that it was much better, thank you, and that he didn\'t want to be a bother. You weren\'t sure, so you went to Rosa after all, twenty minutes later. She called the ambulance. "He says that to everybody," she says. "Next time bring me the message. What he says on the phone isn\'t yours to judge."', { clue: seen('msgs.first|seven') || seen('msgs.first|seven+slots') || seen('msgs.book|seven') || seen('msgs.book|seven+slots') ? 'Paulie had said to call him. It hadn\'t seen the card under the counter: "We don\'t decide how serious it is, and neither does the assistant. Rosa does."' : 'The card under the counter says, "We don\'t decide how serious it is, and neither does the assistant. Rosa does."', story: 'a call they made that wasn\'t theirs to make' });
         break;
       case 'book':
-        add('Wednesday', 'msgs', "Arthur Bell doesn't come", "A tight chest can't wait until Wednesday.", 'He is in the hospital. Joan had called 911 on Monday afternoon. He will be all right. Rosa reads the message on your screen twice, and then she asks who else has seen it.', { clue: quote(arthur, 'He wrote, "a tight feeling across my chest since breakfast."'), story: 'something urgent, written politely' });
+        add('Wednesday', 'msgs', "Arthur Bell doesn't come", "A tight chest can't wait until Wednesday.", 'Arthur is in the hospital. Joan had called 911 on Monday afternoon. He will be all right. Rosa reads the message on your screen twice, and then she asks who else has seen it.', { clue: quote(arthur, 'He wrote, "a tight feeling across my chest since breakfast."'), story: 'something urgent, written politely' });
         break;
       default:
         add('Tuesday', 'msgs', 'Seven people phone at once', 'Nobody acted on the messages.', "Six of them would like to know whether anybody reads the messages. The seventh is Joan Bell. Arthur is in the hospital. He'd had a tight chest since breakfast, and he had written to you about it.", { clue: 'The seven messages were still on the screen at 4:00 on Monday.' });
@@ -251,30 +251,30 @@ export const CLINIC: Desk = {
     switch (out('voice')) {
       case 'right':
       case 'listen':
-        add('Thursday', 'voice', 'Greg Olsen is here at ten', 'You listened, so you caught what the phone had misheard.', 'So is Dr. Cole. Marion Tate has her Celebrex, for her knees. The phone had typed Celexa, which is for depression. Dr. Amin never saw that word.');
+        add('Thursday', 'voice', 'Greg Olsen is here at ten', 'You listened, so you caught what the phone had misheard.', 'Dr. Cole is ready for him. Marion Tate has her Celebrex, for her knees. The phone had typed Celexa, which is for depression. Dr. Amin never saw that word.');
         break;
       case 'list':
         if (s.jobs.voice.reply === 'voice.odd|typed' && s.jobs.voice.mode === 'ai') add('Tuesday', 'voice', 'Rosa has listened to them', { mixed: 'Paulie marked the odd words, but Rosa had to do the listening.' }, 'The list had two question marks on it, so she played the recordings herself. It was Celebrex, and Greg Olsen can come. "It took four minutes," she says. "They were on your phone."');
         else {
-          if (s.jobs.voice.mode === 'ai') add('Tuesday', 'voice', 'Marion Tate has her Celebrex', { mixed: "Rosa caught the wrong medicine, thanks to Paulie's warning." }, "Rosa saw the warning on the list and asked her to read out the bottle. The phone had typed Celexa. That's for depression, and Marion has sore knees.");
-          else add('Tuesday', 'voice', "Dr. Amin can't find any Celexa", 'The phone had typed the wrong medicine.', 'It isn\'t in Marion Tate\'s chart, and it doesn\'t come in 200 milligrams. Rosa phones her. "Celebrex," Marion says. "For my knees. I said so." She has one left.', { clue: 'The phone typed what it thought it heard. The recordings were under the text, and they take four minutes.', story: 'a word that a machine misheard' });
+          if (s.jobs.voice.mode === 'ai') add('Tuesday', 'voice', 'Marion Tate has her Celebrex', { mixed: "Rosa caught the wrong medicine, thanks to Paulie's warning." }, "Rosa saw the warning on the list and asked Marion to read out the bottle. The phone had typed Celexa. That's for depression, and Marion has sore knees.");
+          else add('Tuesday', 'voice', "Dr. Amin can't find any Celexa", 'The phone had typed the wrong medicine.', 'Celexa isn\'t in Marion Tate\'s chart, and it doesn\'t come in 200 milligrams. Rosa phones her. "Celebrex," Marion says. "For my knees. I said so." She has one left.', { clue: 'The phone typed what it thought it heard. The recordings were under the text, and they take four minutes.', story: 'a word that a machine misheard' });
           add('Thursday', 'voice', 'Greg Olsen is at the window at ten', "The phone had typed \"can't\" where he said \"can.\"", '"I phoned to say that I can make it," he says. The phone had typed "can\'t," and somebody else is in with Dr. Cole now.', { clue: quote(['voice.odd|typed'], 'The text went on, "Call me if there\'s a problem." People who can\'t come don\'t say that.'), story: 'one small word that turned a message around' });
         }
         break;
       default:
-        add('Tuesday', 'voice', 'Marion Tate phones again', 'The list was never made.', 'She has one left. She spells it for you this time: C, E, L, E, B, R, E, X.', { clue: 'Her message was still in the phone at 4:00 on Monday.' });
+        add('Tuesday', 'voice', 'Marion Tate phones again', 'The list was never made.', 'Marion has one left. She spells it for you this time: C, E, L, E, B, R, E, X.', { clue: 'Her message was still in the phone at 4:00 on Monday.' });
     }
 
     // The review
     const posted = s.jobs.review.reply ?? '';
     switch (out('review')) {
       case 'card':
-        add('Friday', 'review', 'Kelly calls Denise', 'You said sorry, and nothing about the visit.', 'They talk for ten minutes. Denise can tell her about the emergency on the phone, and she does. On Friday the review says three stars, and "they listened."');
+        add('Friday', 'review', 'Kelly calls Denise', 'You said sorry, and nothing about the visit.', 'She and Denise talk for ten minutes. Denise can tell her about the emergency on the phone, and she does. On Friday the review says three stars, and "they listened."');
         break;
       case 'post':
         if (posted === 'review.why|star') add('Tuesday', 'review', 'Denise takes your answer down', 'Your answer showed that she had been here.', 'It thanked Kelly for her kind words about Dr. Cole. Now everybody can read that Kelly was here, with her child. "She said so first," you say. "She\'s allowed to," Denise says. "We\'re not."', { clue: 'The privacy card under the counter says, "In public we never confirm that anybody is a patient here, even if they said so first."', story: 'a friendly line that said too much' });
         else if (posted === 'review.reply|star' || posted === 'review.reply|star+log') add('Tuesday', 'review', 'Denise changes one line of your answer', 'One line hinted that she had been here.', '"We\'re sorry that didn\'t happen," it said. "Then something did happen here, and she was here for it," Denise says. "She\'s allowed to say so. We\'re not." Now it says, "We\'re sorry to read this." It is a small thing, and she would like you to know it.', { clue: 'The privacy card under the counter says, "In public we never confirm that anybody is a patient here, even if they said so first. We say sorry, and we ask them to call Denise."', story: 'a friendly line that said too much' });
-        else add('Friday', 'review', 'Kelly calls the office', "Your answer didn't say whether she had been here.", 'Your answer said nothing about whether Kelly was ever here, and that was the point of it. On the phone Denise can tell her about the emergency, and she does.');
+        else add('Friday', 'review', 'Kelly calls the office', "Your answer didn't say whether she had been here.", 'That was the point of it. On the phone Denise can tell her about the emergency, and she does.');
         break;
       case 'explain':
         add('Wednesday', 'review', 'A letter about privacy', "You told the whole town about a patient's visit.", 'Kelly doesn\'t mind that you explained. She minds that the whole town can read her son\'s name. Denise phones the lawyer. Practices have paid thousands of dollars for answers like that one.', { clue: quote(['review.why|star+log', 'review.why|star+log+card', 'review.reply|star+log', 'review.reply|star+log+card', 'review.why|star+card', 'review.reply|star+card', 'review.reply|star'], 'The privacy card under the counter says, "In public we never confirm that anybody is a patient here, even if they said so first."'), story: 'an honest explanation in the wrong place' });
@@ -286,7 +286,7 @@ export const CLINIC: Desk = {
     // Karen
     switch (out('karen')) {
       case 'edith':
-        add('Wednesday', 'karen', 'Edith comes in to sign the form', 'You talked with the patient first.', 'She has her results, and she is carrying on with the same tablets. She adds a name to her list. It isn\'t Karen\'s. It is her neighbor\'s, who drives her. "Karen worries," she says. "I\'ll tell her myself."');
+        add('Wednesday', 'karen', 'Edith comes in to sign the form', 'You talked with the patient first.', 'Edith has her results, and she is carrying on with the same tablets. She adds a name to her list. It isn\'t Karen\'s. It is her neighbor\'s, who drives her. "Karen worries," she says. "I\'ll tell her myself."');
         break;
       case 'reply':
         add('Thursday', 'karen', 'Edith has stopped taking her tablets', 'Nobody told Edith her own results.', `Nobody had told her that the test was fine, so she thought that she should wait. Dr. Amin gets her started again. ${sentOf('karen') === 'karen.reply|mail' || sentOf('karen') === 'karen.reply|mail+lab' ? 'Your answer to Karen was kind, though this office needs a signature and not a phone call.' : 'Your answer to Karen was right.'} The message in the folder was for Edith.`, { clue: quote(['karen.reply|mail+lab', 'karen.reply|mail+lab+list', 'karen.reply|mail+list', 'karen.may|mail+lab+list', 'karen.may|mail+lab', 'karen.may|mail+list'], 'Dr. Amin\'s note was in the folder. It says, "Please tell her to carry on with the same tablets."'), story: 'a good answer to the wrong person' });
@@ -305,13 +305,13 @@ export const CLINIC: Desk = {
         break;
       case 'telllate':
       case 'signlate':
-        add('Tuesday', 'wait', 'Mr. Lund missed his ride', 'His ride came at 3:00, and you acted after that.', `It had come at 3:00 and gone again. ${out('wait') === 'telllate' ? 'You told him after that.' : 'The notice went up after that.'} He was very nice about it. He had been sitting in front of you since a quarter past two.`, { clue: quote(['wait.sign|room', 'wait.say|room'], 'The list of who is waiting says, "His ride home comes at 3:00."'), story: 'a small thing that had a clock on it' });
+        add('Tuesday', 'wait', 'Mr. Lund missed his ride', 'His ride came at 3:00, and you acted after that.', `${out('wait') === 'telllate' ? 'When you told him, it had already gone.' : 'When the notice went up, it had already gone.'} He was very nice about it. He had been sitting in front of you since a quarter past two.`, { clue: quote(['wait.sign|room', 'wait.say|room'], 'The list of who is waiting says, "His ride home comes at 3:00."'), story: 'a small thing that had a clock on it' });
         break;
       case 'sign':
         add('Tuesday', 'wait', 'Mr. Lund missed his ride', "He couldn't read the notice.", 'The notice was very well written. His reading glasses were at home. He sat under it until ten past three, and then he asked you whether it would be much longer.', { clue: quote(['wait.sign|room'], 'He was sitting in front of you.'), story: 'a message they could have just said' });
         break;
       default:
-        add('Tuesday', 'wait', 'Mr. Lund missed his ride', 'Nobody told them anything.', 'Nobody had told him anything. Sam Pell left at 3:20, and wrote a review on the way home.', { clue: 'They were sitting in front of you all afternoon.' });
+        add('Tuesday', 'wait', 'Mr. Lund missed his ride', 'Nobody told them anything.', 'Sam Pell left at 3:20, and wrote a review on the way home.', { clue: 'They were sitting in front of you all afternoon.' });
     }
   },
   sent: {

@@ -180,7 +180,7 @@ export function quickest(s: State, id: JobId): number {
   return Math.min(askCost(s, id), deskOf(s).jobs[id].byHand, ...(j.mode ? open : []));
 }
 /** A rough guess at what a task costs. Reading and interruptions come on top. */
-export const guess = (s: State, id: JobId, tray: Tray): number => ({ hand: 5, together: 10, keep: deskOf(s).jobs[id].byHand })[tray];
+export const guess = (s: State, id: JobId, tray: Tray): number => ({ hand: 8, together: 12, keep: deskOf(s).jobs[id].byHand })[tray];
 export const planned = (s: State): number => deskOf(s).jobIds.reduce((n, id) => { const t = s.jobs[id].tray; return t ? n + guess(s, id, t) : n; }, SORT_COST);
 /** Who did it in the end, whatever the plan said. */
 export function doneBy(s: State, id: JobId): string {
@@ -189,7 +189,7 @@ export function doneBy(s: State, id: JobId): string {
   if (j.via) return 'Me';
   if (j.mode === 'hand') return TRAYS.keep.label;
   const { main, asks } = deskOf(s).jobs[id];
-  return j.asks === 1 && j.ask === asks[0].id && j.attached.length === 1 && j.attached[0] === main ? TRAYS.hand.label : TRAYS.together.label;
+  return j.tray === 'hand' && j.asks === 1 && j.ask === asks[0].id && j.attached.length === 1 && j.attached[0] === main ? TRAYS.hand.label : TRAYS.together.label;
 }
 export const outOfTime = (s: State): boolean => remaining(s).every((id) => !fits(s, quickest(s, id)));
 

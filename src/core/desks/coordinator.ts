@@ -248,13 +248,13 @@ export const COORDINATOR: Desk = {
       break;
     }
     case 'ruth':
-      if (hand) add('note', 'Write a card and post it', base);
+      if (hand) add('note', 'Write a note and post it', base);
       else if (key === 'ruth.warm|dana+req+map') {
         add('hall', 'Get the potters to start at 4:30, then send the note offering the Hall', 10);
         add('note', 'Leave out the paragraph about the Hall and send the rest', 1);
       } else if (key === 'ruth.warm|dana+sched+map') add('asked', 'Send it, with the question about the stairs', 0);
       else if (key!.startsWith('ruth.warm')) add('note', 'Send the note', 0);
-      else add('note', 'Leave the questions and send a card', 5);
+      else add('note', 'Leave the questions and send a note', 5);
       add('call', key?.startsWith('ruth.ask') ? 'Phone Ruth with these questions' : 'Phone Ruth', PHONE_RUTH);
       break;
     case 'jo':
@@ -332,13 +332,13 @@ export const COORDINATOR: Desk = {
 
   switch (out('cards')) {
     case 'members':
-      add('Thursday', 'cards', 'The board talks about closing mornings', "Only evening visitors had been asked, and the board didn't know.", 'They read that members want later hours. Someone proposes closing the front desk in the mornings to pay for it. A woman at the back stands up. "I\'m here every morning. Nobody asked us."', { clue: s.opened.includes('envelope') || s.jobs.cards.attached.includes('envelope') ? 'You had the envelope: "Handed out at the front desk, Tue and Thu evenings." The board never saw that line.' : 'The envelope in the folder says, "Handed out at the front desk, Tue and Thu evenings."', story: 'a report that was correct and still misled people' });
+      add('Thursday', 'cards', 'The board talks about closing mornings', "Only evening visitors had been asked, and the board didn't know.", 'The board reads that members want later hours. Someone proposes closing the front desk in the mornings to pay for it. A woman at the back stands up. "I\'m here every morning. Nobody asked us."', { clue: s.opened.includes('envelope') || s.jobs.cards.attached.includes('envelope') ? 'You had the envelope: "Handed out at the front desk, Tue and Thu evenings." The board never saw that line.' : 'The envelope in the folder says, "Handed out at the front desk, Tue and Thu evenings."', story: 'a report that was correct and still misled people' });
       break;
     case 'limits':
       add('Thursday', 'cards', 'The board reads your summary', "You told the board what the cards can't show.", 'Five people want later hours, and the list says twelve cards can\'t show how many others do. The board asks Dana for evening sign-in counts before it decides anything.');
       break;
     case 'evening':
-      add('Thursday', 'cards', 'The board reads your summary', 'You told the board who had been asked.', 'They see that only evening visitors were asked. Dana is told to hand out cards in the mornings too, and the repairs are approved on the spot.');
+      add('Thursday', 'cards', 'The board reads your summary', 'You told the board who had been asked.', 'The board sees that only evening visitors were asked. Dana is told to hand out cards in the mornings too, and the repairs are approved on the spot.');
       break;
     case 'repairs':
       add('Thursday', 'cards', 'The board never hears about later hours', 'Your summary left out what five people had asked for.', 'The repairs are approved on the spot. Nobody notices that five of the twelve cards ask for later hours, until one of the five asks Dana about it.', { clue: 'Five of the twelve cards said the same thing. The summary did not mention it.' });
