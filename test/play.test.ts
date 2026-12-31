@@ -155,6 +155,14 @@ describe('doing a task again', () => {
     expect(titles(r)).toContain('Joan Bell brings a cake');
     expect(S.now(r)).toBe(S.used(r));
   });
+  it('counts the minutes that a choice takes: a notice up at 2:59 is in time for three o\'clock', () => {
+    const s = draft(begin({}, 'together', 'clinic'), 'wait', ['room'], 'wait.sign');
+    const at = (cost: number): string[] => { const x = { ...s, jobs: { ...s.jobs, karen: { ...s.jobs.karen, cost } } }; return S.options(x, 'wait').map((o) => o.id); };
+    const until = LUND_WAITS - S.now(s);
+    expect(at(until - 3)).toEqual(['tell', 'sign']);
+    expect(at(until - 2)).toEqual(['telllate', 'sign']);
+    expect(at(until - 1)).toEqual(['telllate', 'signlate']);
+  });
   it('says who did it in the end, whatever the plan said', () => {
     let s = begin({}, 'hand', 'instructor');
     s = out(draft(s, 'marks', ['six']), 'marks', 'post');

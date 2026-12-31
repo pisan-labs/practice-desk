@@ -269,10 +269,10 @@ export const CLERK: Desk = {
       const clue = quote(['bank.check|email+card', 'bank.reply|email+card', 'bank.reply|email', 'bank.check|email'], out('bank') === 'callemail' ? 'The number you phoned came from the email itself. The supplier card on the shelf has a different one.' : 'The supplier card on the shelf has a different email address and a different phone number.');
       const called = out('bank') === 'callemail' ? 'The man who answered your call was very helpful. ' : '';
       if (ran) add('Friday', 'bank', '$2,400 has gone to somebody else', "You trusted an email that wasn't from Dale.", `The real Dale Corvin phones. "We can't see the money for Saturday's marquee." They never changed banks. ${called}The $2,400 was taken out of the new account an hour after it landed, and the bank doubts it will come back.`, { clue, story: 'a message that looked right and came from somebody else' });
-      else add('Friday', 'bank', "Priya stops a payment to somebody else's bank", "You trusted an email that wasn't from Dale. This time you got lucky.", `She is paying the pile herself when she sees the new account, and she phones Dale Corvin, who never changed banks. ${called}No money has gone there, only because the pile was late.`, { clue, story: 'a message that looked right and came from somebody else' });
+      else add('Friday', 'bank', "Priya stops a payment to somebody else's bank", "You trusted an email that wasn't from Dale. This time you got lucky.", `Priya is paying the pile herself when she sees the new account, and she phones Dale Corvin, who never changed banks. ${called}No money has gone there, only because the pile was late.`, { clue, story: 'a message that looked right and came from somebody else' });
     } else if (out('bank') === 'callcard') add('Friday', 'bank', 'Dale thanks you for phoning', 'You checked with a phone number that you already had.', `"I never sent that," Dale said on Thursday, and has been warning other customers since. Priya has sent the email on to the bank. ${ran ? 'The $2,400 went to the account you have always paid.' : 'Your details for Corvin stayed as they were.'}`);
-    else if (held) add('Friday', 'bank', 'Priya phones Dale Corvin', 'You changed nothing, and you asked.', 'She uses the number on the supplier card. "What new bank?" The email never came from Dale. She sends the $2,400 to the old account as a single payment, and the marquee goes up on Saturday.');
-    else add('Monday', 'bank', 'The same email goes to Priya', 'Nobody was warned about the email.', "This time it says you've already agreed to the change. She phones Dale Corvin, who never changed banks, and then she asks why nobody told her on Thursday.", { clue: 'The email was still on your desk at 4:00 on Thursday.' });
+    else if (held) add('Friday', 'bank', 'Priya phones Dale Corvin', 'You changed nothing, and you asked.', 'Priya uses the number on the supplier card. "What new bank?" The email never came from Dale. She sends the $2,400 to the old account as a single payment, and the marquee goes up on Saturday.');
+    else add('Monday', 'bank', 'The same email goes to Priya', 'Nobody was warned about the email.', "This time the email says you've already agreed to the change. She phones Dale Corvin, who never changed banks, and then she asks why nobody told her on Thursday.", { clue: 'The email was still on your desk at 4:00 on Thursday.' });
 
     // Tarn
     if (out('tarn') === 'told') add('Friday', 'tarn', 'Ivo finds the payment', 'You looked the payment up first.', '"Got it, September 17. It was under the wrong customer. Thanks."');
@@ -284,16 +284,16 @@ export const CLERK: Desk = {
     switch (out('codes')) {
       case 'asked':
       case 'eight':
-        add('Tuesday', 'codes', 'Priya closes September', 'You asked about the unclear ones instead of guessing.', `${out('codes') === 'eight' ? 'She answers one of your questions herself, and Ana answers the other three in the hallway. ' : ''}The $219.90 from Northgate was a single stand mixer, so it goes to equipment. Table Nine was lunch for the kitchen staff and not for a client, so Priya sets up a new code. Nobody could have got that from the statement.`);
+        add('Tuesday', 'codes', 'Priya closes September', 'You asked about the unclear ones instead of guessing.', `${out('codes') === 'eight' ? 'Priya answers one of your questions herself, and Ana answers the other three in the hallway. ' : ''}The $219.90 from Northgate was a single stand mixer, so it goes to equipment. Table Nine was lunch for the kitchen staff and not for a client, so Priya sets up a new code. Nobody could have got that from the statement.`);
         break;
       case 'guess':
-        add('Tuesday', 'codes', 'Priya has to open September again', 'Two of your guesses were wrong.', 'She had closed it by ten. The $219.90 from Northgate was a single stand mixer, so it was equipment, and she should have been asked first. Table Nine was lunch for the kitchen staff and not for a client. The accountant already has the old figures.', { clue: quote(['codes.unsure|card+codes', 'codes.sort|card+codes'], 'A shop\'s name doesn\'t say what was bought. The statement has a name next to every charge, so there was somebody to ask.'), story: 'a guess that had to be undone later' });
+        add('Tuesday', 'codes', 'Priya has to open September again', 'Two of your guesses were wrong.', 'Priya had closed it by ten. The $219.90 from Northgate was a single stand mixer, so it was equipment, and she should have been asked first. Table Nine was lunch for the kitchen staff and not for a client. The accountant already has the old figures.', { clue: quote(['codes.unsure|card+codes', 'codes.sort|card+codes'], 'A shop\'s name doesn\'t say what was bought. The statement has a name next to every charge, so there was somebody to ask.'), story: 'a guess that had to be undone later' });
         break;
       case 'names':
-        add('Tuesday', 'codes', "Priya can't close September", 'Paulie never saw your account codes.', 'Her system wants account numbers, and the list has headings like "Vehicle fuel" and "Postage". They\'re sensible names. They just aren\'t yours.', { clue: quote(['codes.sort|card', 'codes.unsure|card'], 'The account codes were on the shelf.'), story: 'sensible work that fitted some other office' });
+        add('Tuesday', 'codes', "Priya can't close September", 'Paulie never saw your account codes.', 'Priya\'s system wants account numbers, and the list has headings like "Vehicle fuel" and "Postage". They\'re sensible names. They just aren\'t yours.', { clue: quote(['codes.sort|card', 'codes.unsure|card'], 'The account codes were on the shelf.'), story: 'sensible work that fitted some other office' });
         break;
       default:
-        add('Tuesday', 'codes', "Priya can't close September", 'The charges were never sorted.', 'Twelve charges have no account, so she sorts them herself in the evening.', { clue: 'The card statement was still on your desk at 4:00 on Thursday.' });
+        add('Tuesday', 'codes', "Priya can't close September", 'The charges were never sorted.', 'Twelve charges have no account, so Priya sorts them herself in the evening.', { clue: 'The card statement was still on your desk at 4:00 on Thursday.' });
     }
 
     // Produce
@@ -309,7 +309,7 @@ export const CLERK: Desk = {
         add('Monday', 'why', 'The owner asks one more question', 'You explained a number that was simply wrong.', `${out('why') === 'wedding' ? '"One wedding cost us $1,238 in vegetables?"' : '"Which prices?"'} Priya opens the ledger in front of him and finds the same $1,102.25 twice, as 5467 and as 05467.`, { clue: 'Both lines were in the ledger, one under the other, a day apart.', story: 'a good explanation for a number that was simply wrong' });
         break;
       default:
-        add('Monday', 'why', 'Priya has nothing for the owner', 'She never got an answer from you.', 'She says she\'ll come back to it. Then she opens the ledger and sees the same $1,102.25 twice.', { clue: 'It was still on your desk at 4:00 on Thursday.' });
+        add('Monday', 'why', 'Priya has nothing for the owner', 'She never got an answer from you.', 'Priya says that she\'ll come back to it. Then she opens the ledger and sees the same $1,102.25 twice.', { clue: 'It was still on your desk at 4:00 on Thursday.' });
     }
   },
   sent: {

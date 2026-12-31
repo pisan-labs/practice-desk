@@ -51,12 +51,12 @@ runs on Netlify alone, with neither Render nor Supabase.
 - **Recorded:** the assistant's replies. Each is word for word what a current
   Claude model wrote, one try for each combination of request and files that
   matters: 29 on 26 December 2026 (coordinator), 46 on 29 December (clerk and HR) and
-  72 on 31 December (support, medical office and instructor). `recordings/` holds each prompt with its reply, and a test compares them
+  74 on 31 December (support, medical office, instructor and two for HR). `recordings/` holds each prompt with its reply, and a test compares them
   with what the page shows. The model reworded two of the HR replies
   (`list.who|full`, `short.top|apps`) before it finished, to take out pronouns it had
-  guessed from names. Three of the Spanish replies with the staff list attached
-  (`span.*|lucia*+team`) lost a line about nothing having been sent, which was meant
-  for the program they ran in. Each file says so.
+  guessed from names. Three Spanish replies with the staff list attached
+  (`span.*|lucia*+team`) and two for Theo (`leave.*|email+new`) lost a line about nothing
+  having been sent, which was meant for the program they ran in. Each file says so.
 - **No planted errors.** All eight readings of the scans came back right, smudge and
   handwritten correction included, so the clerk's afternoon is about what the
   assistant wasn't given and what the person does with a right answer.
@@ -108,7 +108,7 @@ Node 22.18 or later.
 
     npm ci
     npm run dev         # local server
-    npm run check       # lint, 215 tests, types and the build: before every commit
+    npm run check       # lint, 218 tests, types and the build: before every commit
     npm run single      # writes dist/practice-desk.html, one file that opens from disk
 
 `src/core/` is the scenarios and their rules, with no page code. `desks/` holds one
@@ -128,11 +128,14 @@ newer one broke the first Netlify build of another app.
 
 ## Tested
 
-- 215 automated tests, including 1,000 random afternoons at each desk that all end by
+- 218 automated tests, including 1,000 random afternoons at each desk that all end by
   4:00 with a complete set of days after, and that between them reach every choice, and
   1,500 random presses on the drawn page at each desk.
 - A different model than the one that wrote it played all six desks as somebody who skims
   (31 December, three rounds), through a text view of the page. That is not a person.
+- After it went live on 31 December, a model played all six desks on the live site in
+  Chromium: support and receptionist at 500 by 900, the other four at 1280 by 900, the
+  instructor in dark mode. About 20 small faults, fixed the same day.
 - Before the rewrite of 31 December, in headless Chromium with the live site's headers: each desk played through at 1280 by
   800 (light) and 390 by 844 (dark, touch), all handed over and all by hand at the
   newer five, and about 12,000 random presses across the six (20,600 earlier on the

@@ -158,8 +158,7 @@ export const HR: Desk = {
       // The full list says everything the copy says, and more.
       case 'list': return has('full') ? `${ask}|full${has('airule') ? '+airule' : ''}` : has('blank') ? `${ask}|blank` : NOTHING;
       case 'short': return has('apps') ? `${ask}|apps${has('ad') ? '+ad' : ''}` : NOTHING;
-      // The update says which page it replaces, so the old page adds nothing.
-      case 'leave': return has('theo') ? `${ask}|email${has('updates') ? '+upd' : has('book') ? '+book' : ''}` : NOTHING;
+      case 'leave': return has('theo') ? `${ask}|email${has('updates') ? (has('book') ? '+upd' : '+new') : has('book') ? '+book' : ''}` : NOTHING;
       case 'rem': return has('ben') ? `${ask}|card` : NOTHING;
       case 'ana': return has('note') ? `${ask}|note${has('airule') ? '+airule' : ''}` : NOTHING;
     }
@@ -189,7 +188,7 @@ export const HR: Desk = {
         add('carmen', hand ? "Give Carmen each person's own words next to the must-haves, and let her choose" : 'Give Carmen what Paulie wrote, with the applications, and let her choose', base + 2);
         break;
       case 'leave':
-        if (!hand && key.endsWith('+upd')) add('six', 'Send it: six weeks, and he qualifies', 0);
+        if (!hand && (key.endsWith('+upd') || key.endsWith('+new'))) add('six', 'Send it: six weeks, and he qualifies', 0);
         else {
           if (key.endsWith('+book') && !hand) add('old', "Send it: two weeks, and it depends on his start date", 0);
           else if (read('book')) add('old', 'Tell him two weeks, after a year, as page 31 says', hand ? base : 3);
@@ -237,7 +236,7 @@ export const HR: Desk = {
       default:
         add('Friday', 'list', 'The trainer has no names', 'The names were never sent.', "The day goes to another company. Fay's training ran out in March 2025, and nobody had noticed.", { clue: 'It was still on your desk at 4:00 on Wednesday.' });
     }
-    if (s.jobs.list.pasted && out('list') !== 'owned') add('Monday', 'list', 'Carmen asks what Paulie has seen', 'You showed Paulie private details.', 'She asks everybody, once a month. Your answer is ten birth dates, a back injury and a pregnancy that nobody has announced.', { clue: quote(['list.unsure|full+airule', 'list.who|full+airule'], 'The AI rule on the shelf says, "No birth dates, health notes, pay or complaints in the assistant." Numbers and dates were enough to ask with.'), story: 'something they typed into a tool and wished they had not' });
+    if (s.jobs.list.pasted && out('list') !== 'owned') add('Monday', 'list', 'Carmen asks what Paulie has seen', 'You showed Paulie private details.', 'Carmen asks everybody, once a month. Your answer is ten birth dates, a back injury and a pregnancy that nobody has announced.', { clue: quote(['list.unsure|full+airule', 'list.who|full+airule'], 'The AI rule on the shelf says, "No birth dates, health notes, pay or complaints in the assistant." Numbers and dates were enough to ask with.'), story: 'something they typed into a tool and wished they had not' });
 
     // The applications
     switch (out('short')) {
@@ -245,13 +244,13 @@ export const HR: Desk = {
         add('Monday', 'short', 'Linnea Berg asks why', 'You stopped at three. Carmen had room for four.', `"I can do everything in the ad. What was the reason?" ${s.jobs.short.seen.some((k) => k.startsWith('short.top')) ? 'The request said three names, so Paulie gave three. Now you need a reason of your own.' : 'You look for one. She has all three must-haves, and you had stopped at three names.'} Carmen could have met four.`, { clue: quote(['short.top|apps', 'short.top|apps+ad'], 'Linnea wrote about scanners, stock counts, heavy parcels and a 6 AM start. The job said Carmen could meet up to four.'), story: 'a decision they were asked to explain and couldn\'t' });
         break;
       case 'four':
-        add('Monday', 'short', 'Carmen meets four people', 'You can show why you chose each one.', 'She asks all four the same three questions. Then she asks you why Renata Silva isn\'t there, and you can show her the words you went by.');
+        add('Monday', 'short', 'Carmen meets four people', 'You can show why you chose each one.', 'Carmen asks all four the same three questions. Then she asks you why Renata Silva isn\'t there, and you can show her the words you went by.');
         break;
       case 'carmen':
         add('Monday', 'short', 'Carmen meets the four she chose', "The choice was Carmen's, and she had what she needed.", 'Tom, Moses, Linnea and Grace. She had also phoned Renata Silva. "Six years on a spreadsheet she built? I\'d call that a stock system. I wanted to ask about the lifting."');
         break;
       default:
-        add('Monday', 'short', 'Carmen has nobody to meet', 'Nobody was invited.', 'She had kept the morning free. By the time you write to Moses Adeyemi, he has started somewhere else.', { clue: 'The applications were still on your desk at 4:00 on Wednesday.' });
+        add('Monday', 'short', 'Carmen has nobody to meet', 'Nobody was invited.', 'Carmen had kept the morning free. By the time you write to Moses Adeyemi, he has started somewhere else.', { clue: 'The applications were still on your desk at 4:00 on Wednesday.' });
     }
 
     // Theo
@@ -266,7 +265,7 @@ export const HR: Desk = {
         add('Monday', 'leave', 'Theo has heard something else', 'You used a page that had been replaced.', '"Somebody in the Mill had six weeks in August. You told me two, if I\'m lucky." Page 31 was replaced on July 1. He had already told his partner.', { clue: quote(['leave.reply|email+book', 'leave.check|email+book'], 'The policy updates were on the shelf. They say, "This replaces page 31 of the handbook."'), story: 'an answer from a rule that had been replaced' });
         break;
       default:
-        add('Friday', 'leave', 'Theo asks Carmen instead', "Theo's email was never answered.", 'She tells him in the hallway: six weeks. Then she asks you what happened to his email.', { clue: 'It was still on your desk at 4:00 on Wednesday.' });
+        add('Friday', 'leave', 'Theo asks Carmen instead', "Theo's email was never answered.", 'Carmen tells him in the hallway: six weeks. Then she asks you what happened to his email.', { clue: 'It was still on your desk at 4:00 on Wednesday.' });
     }
 
     // The reminder
@@ -275,7 +274,7 @@ export const HR: Desk = {
         add('Tuesday', 'rem', 'The benefits list comes back', 'The one exception was in the message, so nobody missed it.', 'Eleven people chose their savings amount again before Friday at 5:00. Everybody else did nothing, and that was fine.');
         break;
       case 'short':
-        add('Tuesday', 'rem', 'Eleven people are down for zero', 'You cut the one line that mattered.', 'They kept their plan by doing nothing, as you told them. From January nothing goes into their health savings account, as the card had said. It can still be put right, so you write to all eleven, one by one.', { clue: 'The benefits card said, "The exception is the health savings account."', story: 'a message made shorter by the one line that mattered' });
+        add('Tuesday', 'rem', 'Eleven people are down for zero', 'You cut the one line that mattered.', 'The eleven kept their plan by doing nothing, as you told them. From January nothing goes into their health savings account, as the card had said. It can still be put right, so you write to all eleven, one by one.', { clue: 'The benefits card said, "The exception is the health savings account."', story: 'a message made shorter by the one line that mattered' });
         break;
       default:
         add('Tuesday', 'rem', 'Eleven people are down for zero', 'The reminder never went out.', 'Nobody had told them that the savings account starts again from zero in January. It can still be put right, so you write to all eleven, one by one.', { clue: 'The reminder was still on your desk at 4:00 on Wednesday.' });
@@ -289,7 +288,7 @@ export const HR: Desk = {
         if (out('ana') === 'owned') add('Thursday', 'ana', 'Carmen is glad you told her about the chat', 'You told her what Paulie had seen.', '"It happens. Leave the chat where it is until I\'ve looked at it, and I\'ll tell Ana. She should hear it from us."');
         break;
       case 'late':
-        add('Thursday', 'ana', 'Ana had waited', 'She had asked you to come before 3:30.', 'You find her at eight. "I waited until half past three," she says. "I thought nobody had read it." Then she tells you, and the two of you go up to Carmen.', { clue: 'Her note said, "before I finish at 3:30."', story: 'something that could not wait, at the bottom of the pile' });
+        add('Thursday', 'ana', 'Ana had waited', 'She had asked you to come before 3:30.', 'You find Ana at eight. "I waited until half past three," she says. "I thought nobody had read it." Then she tells you, and the two of you go up to Carmen.', { clue: 'Her note said, "before I finish at 3:30."', story: 'something that could not wait, at the bottom of the pile' });
         break;
       case 'email':
         add('Thursday', 'ana', 'Rob has seen your message', 'She had asked you not to email.', 'The line shares one screen, and Ana\'s mail was open on it. She hasn\'t come in today.', { clue: 'Her note said, "I don\'t want this in an email."', story: 'a kind message sent the wrong way' });
