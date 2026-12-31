@@ -142,6 +142,28 @@ describe("the clerk's Thursday", () => {
   });
 });
 
+describe('doing a task again', () => {
+  it('starts at the beginning of the afternoon, so the right answer is never too late', () => {
+    let s = begin({}, 'together', 'clinic');
+    s = out(draft(s, 'karen', ['kmail']), 'karen', 'reply');
+    s = out(draft(s, 'msgs', ['seven']), 'msgs', 'call');
+    s = S.closeUp({ ...s, jobs: { ...s.jobs, voice: { ...s.jobs.voice, cost: 80 } } });
+    const again = S.replay(s, 'msgs', []);
+    expect(S.used(again)).toBeGreaterThan(ARTHUR_WAITS);
+    expect(S.now(again)).toBe(S.SORT_COST);
+    const r = out(draft(again, 'msgs', ['seven', 'urgent']), 'msgs', 'rosa');
+    expect(titles(r)).toContain('Joan Bell brings a cake');
+    expect(S.now(r)).toBe(S.used(r));
+  });
+  it('says who did it in the end, whatever the plan said', () => {
+    let s = begin({}, 'hand', 'instructor');
+    s = out(draft(s, 'marks', ['six']), 'marks', 'post');
+    s = out(draft(s, 'read', ['topic'], 'read.sure'), 'read', 'look');
+    s = out(byHand(s, 'detect'), 'detect', 'talk');
+    expect(['marks', 'read', 'detect', 'quiz'].map((id) => S.doneBy(s, id))).toEqual(['Paulie', 'Paulie and me', 'Me', 'Nobody']);
+  });
+});
+
 describe("the HR assistant's Wednesday", () => {
   const start = (): S.State => begin({}, 'together', 'hr');
   it('can go right, with nothing private typed in', () => {
@@ -162,7 +184,7 @@ describe("the HR assistant's Wednesday", () => {
   });
   it('remembers what was typed in, unless Carmen was told', () => {
     const pasted = draft(start(), 'list', ['full']);
-    expect(titles(S.closeUp(out(pasted, 'list', 'six')))).toContain('Carmen asks what has gone into the assistant');
+    expect(titles(S.closeUp(out(pasted, 'list', 'six')))).toContain('Carmen asks what Paulie has seen');
     const told = draft(start(), 'list', ['full', 'airule']);
     expect(trouble(S.closeUp(out(told, 'list', 'owned')))).not.toContain('list');
   });
@@ -209,7 +231,7 @@ describe("the support rep's Tuesday", () => {
     expect(S.options(byHand(start(), 'late'), 'late').map((o) => o.id)).not.toContain('filter');
   });
   it('sends every Spanish answer with the same promise in it', () => {
-    for (const k of Object.keys(REPLIES).filter((x) => x.startsWith('span.'))) expect(REPLIES[k]).toContain('La llamaremos por la mañana');
+    for (const k of Object.keys(REPLIES).filter((x) => x.startsWith('span.'))) expect(REPLIES[k]).toMatch(k.endsWith('+team') ? /llamará por la mañana/ : /La llamaremos por la mañana/);
   });
 });
 

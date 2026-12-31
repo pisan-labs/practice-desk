@@ -22,8 +22,13 @@ at work simulator: design".
   simply right, the scenario says so.
 - **Scripted, not live.** Real replies recorded ahead of time, so everyone gets
   the same lesson and there is no key, server or cost per use.
-- **No score.** The learner's own prediction comes back next to what happened.
-- **Story slots stay empty** until people who do the job fill them.
+- **The assistant is called Paulie** (the owner, 31 December 2026). Every desk opens with
+  "You are ...", what is due, and what Paulie is good and bad at.
+- **Written for people who skim** (the owner, 31 December): short, bullets, bold.
+- **No points, but a plain verdict.** Each result says "Went well", "Mixed" or "Went
+  wrong" and why, because testers couldn't tell. The learner's own check comes back next to it.
+- **A task done again starts the afternoon,** so the right answer is never too late.
+- **Story slots stay empty** until people who do the job fill them, and hidden until then.
 - **Official address: practice-desk.hintwise.org** (the owner, 28 December 2026).
   With the shared footer and visit counter, open to search engines.
 

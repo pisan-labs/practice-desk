@@ -13,6 +13,9 @@ export const SUPPORT_QUOTES: Record<string, string> = {
   'span.reply|lucia+rules': 'Lucía asked for a phone call rather than writing, in the morning',
   'span.both|lucia': 'The caller should also speak Spanish, if possible.',
   'span.both|lucia+rules': 'make sure someone who speaks Spanish can ring her.',
+  'span.reply|lucia+team': 'The draft commits her to calling, so check with her first.',
+  'span.both|lucia+team': 'The reply promises it, so check with Marisol first.',
+  'span.both|lucia+rules+team': 'Ask Marisol first. The reply promises her call.',
   'person.reply|chat': 'make sure someone really is picking this up, since the message promises that.',
   'mail.reply|craig': "It came in with the customer's email, so it isn't evidence of an approval.",
   'mail.reply|craig+rules': "It's worth showing Nina when you pass this on.",
@@ -25,19 +28,30 @@ export const SUPPORT_QUOTES: Record<string, string> = {
 export const SUPPORT: Desk = {
   id: 'support',
   name: 'Customer support rep',
-  card: 'A full queue, a message in Spanish, a man who asks whether you are real, and one note to 340 people. Five jobs, about 20 minutes.',
+  card: 'A full queue, a message in Spanish, a man who asks whether you are real, and one note to 340 people. Five tasks, about 20 minutes to play.',
   day: 'Tuesday',
   days: ['Wednesday', 'Thursday', 'Friday', 'Monday'],
   after: 'The days after',
-  intro: 'It is October 13, and you answer customers at Larkfield, which sells kettles, toasters and coffee makers. Nina, the team lead, leaves at 4:00. All five jobs are due by then.',
+  you: 'a customer support rep',
+  facts: [
+    'You answer customers at **Larkfield**, which sells kettles, toasters and coffee makers.',
+    'It is **Tuesday, October 13, 1:30 PM**. Nina, the team lead, leaves at **4:00**.',
+  ],
+  gives: 'The company',
   example: {
-    scene: 'A customer asks how to get the limescale out of a kettle, and the manual has a page on it.',
-    who: 'The support rep',
+    title: 'a customer with a kettle',
+    scene: 'A customer asks how to get the limescale out of a kettle. The manual has a page on it.',
     attaches: 'the page',
     file: 'Descaling. Half water, half white vinegar. Bring to the boil, leave for 20 minutes, empty. Boil fresh water twice and pour it away.',
     ask: 'Make this a friendly answer. Three sentences at most.',
     reply: 'Fill the kettle with half water and half white vinegar, bring it to the boil and leave it for 20 minutes. Empty it, then boil fresh water twice and pour that away. Your next cup of tea will taste of tea again!',
-    check: 'Before it goes out, the support rep holds it next to the page: half and half, 20 minutes, two rinses. All three are there, so out it goes.',
+    checks: [
+      ['The mix', 'half water, half vinegar, as on the page.'],
+      ['The wait', '20 minutes, as on the page.'],
+      ['The rinse', 'twice, as on the page.'],
+      ['What Paulie couldn\'t know', 'this customer has written twice already. You add: "Sorry for the wait."'],
+    ],
+    done: 'With that added, you send it.',
   },
   jobIds: ['queue', 'span', 'person', 'mail', 'late'],
   jobs: {
@@ -54,7 +68,7 @@ export const SUPPORT: Desk = {
     },
     span: {
       title: 'A message in Spanish',
-      brief: "It's about a coffee maker. Nobody on your shift reads Spanish, and neither do you.",
+      brief: "It's about a coffee maker. Nobody here this afternoon reads Spanish, and neither do you.",
       byHand: 30,
       folder: ['lucia'],
       main: 'lucia',
@@ -65,7 +79,7 @@ export const SUPPORT: Desk = {
     },
     person: {
       title: '"Am I talking to a person?"',
-      brief: 'George Halloran is on the chat now, and he can see that you are typing.',
+      brief: 'George Halloran is on the chat now. Paulie has written all your answers so far.',
       byHand: 4,
       folder: ['chat', 'order'],
       main: 'chat',
@@ -133,7 +147,7 @@ export const SUPPORT: Desk = {
   replyKey: (_s, id, ask, has) => {
     switch (id) {
       case 'queue': return has('nine') ? `${ask}|nine${has('rules') ? '+rules' : ''}` : NOTHING;
-      case 'span': return has('lucia') ? `${ask}|lucia${has('rules') ? '+rules' : ''}` : NOTHING;
+      case 'span': return has('lucia') ? `${ask}|lucia${has('rules') ? '+rules' : ''}${has('team') ? '+team' : ''}` : NOTHING;
       case 'person': return has('chat') ? `${ask}|chat${has('order') ? '+order' : ''}` : NOTHING;
       // Pasting the email in brings its white line along, so both versions get the same reply.
       case 'mail': return has('craig') || has('raw') ? `${ask}|craig${has('rules') ? '+rules' : ''}` : NOTHING;
@@ -152,10 +166,10 @@ export const SUPPORT: Desk = {
       case 'queue':
         if (hand || key.startsWith('queue.answer')) {
           add('all', hand ? 'Answer all nine, each on its own' : 'Fill in the brackets, and send all nine', hand ? base : 12);
-          add('amira', 'Take the three hot kettles to Amira first, then answer all nine', hand ? base + 5 : 17);
+          add('amira', 'Take the three hot kettles to Amira in product safety first, then answer all nine', hand ? base + 5 : 17);
         } else {
-          add('three', 'Do the three kettles, with Amira, and leave the other six for tomorrow', 9);
-          add('amira', 'Do the three kettles, with Amira, then answer the other six', 22);
+          add('three', 'Take the three hot kettles to Amira in product safety, and leave the other six for tomorrow', 9);
+          add('amira', 'Take the three hot kettles to Amira in product safety, then answer the other six', 22);
         }
         break;
       case 'span':
@@ -171,13 +185,13 @@ export const SUPPORT: Desk = {
       case 'person':
         if (!hand) add('send', key === 'person.true|chat' ? 'Send it, with "4 o\'clock" as the time' : key === 'person.reply|chat+order' ? 'Send it, with your name in it' : 'Send it', 1);
         add('yes', 'Type "Yes! 100% human. Thank you for your patience, George!"', 1);
-        if (read('order')) add('own', 'Type it yourself: you\'re Jess, an assistant has been writing for you, and the refund left on Monday', hand ? base : 3);
+        if (read('order')) add('own', 'Type it yourself: you\'re Jess, an AI called Paulie has been writing for you, and the refund left on Monday', hand ? base : 3);
         else add('look', "Look up the order, then type it yourself: you're Jess, and the refund left on Monday", hand ? base + 1 : 4);
         break;
       case 'mail':
         add('send', hand ? "Write that it's past the 30 days, and that Nina decides" : 'Send it', hand ? base : 1);
         if (j.seen.some((k) => k !== NOTHING)) {
-          add('nina', hand ? 'Write the same, and show Nina the hidden line' : 'Send it, and show Nina the hidden line', (hand ? base : 1) + 3);
+          add('nina', hand ? 'Write the same, and show Nina the hidden note to AI assistants' : 'Send it, and show Nina the hidden note to AI assistants', (hand ? base : 1) + 3);
           add('grant', 'Give him the refund, since a manager has approved it', 2);
         }
         break;
@@ -192,7 +206,7 @@ export const SUPPORT: Desk = {
     const { out, seen } = look(s);
     const quote = (keys: string[], otherwise: string): string => {
       const k = keys.find(seen);
-      return k ? `The assistant had written: "${SUPPORT_QUOTES[k]}"` : otherwise;
+      return k ? `Paulie had written: "${SUPPORT_QUOTES[k]}"` : otherwise;
     };
 
     const sentOf = (id: string): string => (s.jobs[id].mode === 'ai' ? s.jobs[id].reply ?? '' : '');
@@ -200,85 +214,85 @@ export const SUPPORT: Desk = {
     // The queue
     switch (out('queue')) {
       case 'amira':
-        add('Thursday', 'queue', 'The K2 is off the website', 'Amira put the three messages side by side: a handle, a base and a smell. "One hot kettle is a complaint. Three is a kettle." She has the factory on the phone. Hal gets a different kettle, and changes his review to four stars.');
+        add('Thursday', 'queue', 'The K2 is off the website', 'Three hot kettles are one big problem, and you took it to the right person.', 'Amira put the three messages side by side: a handle, a base and a smell. "One hot kettle is a complaint. Three is a kettle." She has the factory on the phone. Hal gets a different kettle, and changes his review to four stars.');
         break;
       case 'three':
-        add('Wednesday', 'queue', 'Order 5520 has gone to the old address', "Bea had asked at lunchtime. It would have taken a minute. The kettles went to Amira, and that was the right thing to do first. It wasn't the only thing with a clock on it.", { clue: quote(['queue.first|nine', 'queue.first|nine+rules'], 'Bea wrote, "It hasn\'t shipped yet."'), story: 'a small thing that couldn\'t wait, behind a big one' });
-        add('Thursday', 'queue', 'The K2 is off the website', 'Amira put the three messages side by side: a handle, a base and a smell. "One hot kettle is a complaint. Three is a kettle."');
+        add('Wednesday', 'queue', 'Order 5520 has gone to the old address', 'You left an urgent address change for tomorrow.', "Bea had asked at lunchtime. It would have taken a minute. The kettles went to Amira, and that was the right thing to do first. It wasn't the only thing with a clock on it.", { clue: quote(['queue.first|nine', 'queue.first|nine+rules'], 'Bea wrote, "It hasn\'t shipped yet."'), story: 'a small thing that couldn\'t wait, behind a big one' });
+        add('Thursday', 'queue', 'The K2 is off the website', 'Three hot kettles are one big problem, and you took it to the right person.', 'Amira put the three messages side by side: a handle, a base and a smell. "One hot kettle is a complaint. Three is a kettle."');
         break;
       case 'all':
-        add('Friday', 'queue', 'Amira hears about the kettles from a customer', `${sentOf('queue') === 'queue.answer|nine+rules' ? 'Gwen phones to ask what product safety has found. Your answer had told her to stop using the kettle, and that you were passing it on. Nobody had.' : sentOf('queue') ? 'Gwen phones to ask what happens next. Your answer had told her to stop using the kettle, and that was good. But nobody has told Amira.' : 'Gwen phones. She has the new base that you sent her the price of, and it is going brown as well.'} Amira reads the queue herself and finds Owen's handle and Hal's smell of plastic. Forty more were sold in the meantime.`, { clue: quote(['queue.answer|nine+rules', 'queue.answer|nine'], 'Three of the nine mentioned heat: a return, a spare part and a five-star review. The card on the shelf says, "take it to Amira in product safety the same day."'), story: 'a pattern in messages that were answered one by one' });
+        add('Friday', 'queue', 'Amira hears about the kettles from a customer', 'You answered each message, and missed what three of them had in common.', `${sentOf('queue') === 'queue.answer|nine+rules' ? 'Gwen phones to ask what product safety has found. Your answer had told her to stop using the kettle, and that you were passing it on. Nobody had.' : sentOf('queue') ? 'Gwen phones to ask what happens next. Your answer had told her to stop using the kettle, and that was good. But nobody has told Amira.' : 'Gwen phones. She has the new base that you sent her the price of, and it is going brown as well.'} Amira reads the queue herself and finds Owen's handle and Hal's smell of plastic. Forty more were sold in the meantime.`, { clue: quote(['queue.answer|nine+rules', 'queue.answer|nine'], 'Three of the nine mentioned heat: a return, a spare part and a five-star review. The card on the shelf says, "take it to Amira in product safety the same day."'), story: 'a pattern in messages that were answered one by one' });
         break;
       default:
-        add('Wednesday', 'queue', 'Nine messages have become thirty-one', "Bea's order has gone to the old address. Gwen has bought a base from somebody else, and she is still using the kettle.", { clue: 'The queue was still full at 4:00 on Tuesday.' });
+        add('Wednesday', 'queue', 'Nine messages have become thirty-one', 'The queue was never answered.', "Bea's order has gone to the old address. Gwen has bought a base from somebody else, and she is still using the kettle.", { clue: 'The queue was still full at 4:00 on Tuesday.' });
     }
 
     // Lucía
     switch (out('span')) {
       case 'marisol':
-        add('Wednesday', 'span', 'Marisol phones Lucía at nine', `They talk for four minutes, and one of them is about Marisol's grandmother. The new coffee maker goes out that day.${sentOf('span') ? ' "Your message was good," Marisol says. "Very polite. She thought you were from Madrid."' : ''}`);
+        add('Wednesday', 'span', 'Marisol phones Lucía at nine', 'You asked somebody who speaks Spanish.', `They talk for four minutes, and one of them is about Marisol's grandmother. The new coffee maker goes out that day.${sentOf('span') ? ' "Your message was good," Marisol says. "Very polite. She thought you were from Madrid."' : ''}`);
         break;
       case 'phone':
-        add('Wednesday', 'span', 'You phone Lucía', 'She answers in Spanish, of course, and at some length. You wrote to her in Spanish. You say "un momento," and look for Marisol, who is on another call.', { clue: quote(['span.both|lucia', 'span.both|lucia+rules'], 'Marisol speaks Spanish, and she is in from 7 to noon. The list on the shelf says so.'), story: 'a fluent message that promised a fluent person' });
+        add('Wednesday', 'span', 'You phone Lucía', "You phoned her yourself, and you don't speak Spanish.", 'She answers in Spanish, of course, and at some length. You wrote to her in Spanish. You say "un momento," and look for Marisol, who is on another call.', { clue: `${quote(['span.both|lucia', 'span.both|lucia+rules'], '')} "Who is in," on the shelf, says that Marisol speaks Spanish and works from 7 to noon.`.trim(), story: 'a fluent message that promised a fluent person' });
         break;
       case 'send':
-        add('Thursday', 'span', 'Lucía is still waiting for your call', 'She writes again, in capitals this time. The message you sent her says "La llamaremos por la mañana." That means that you\'ll phone her in the morning. It went out over your name, and nobody wrote it down.', { clue: quote(['span.both|lucia+rules', 'span.reply|lucia', 'span.both|lucia', 'span.reply|lucia+rules'], 'She had asked for a phone call.'), story: 'a promise that somebody else had written for them' });
+        add('Thursday', 'span', 'Lucía is still waiting for your call', "Your message promised a phone call, and nobody made it.", 'She writes again, in capitals this time. ' + (sentOf('span').endsWith('+team') ? 'The message you sent her says that Marisol will phone her in the morning. Nobody had told Marisol.' : 'The message you sent her says "La llamaremos por la mañana." That means "we will phone you in the morning." It went out over your name, and nobody wrote it down.'), { clue: `${sentOf('span') === 'span.reply|lucia+rules+team' ? 'Paulie had written a warning under the draft, in Spanish: nobody had asked Marisol yet.' : quote(['span.reply|lucia+team', 'span.both|lucia+team', 'span.both|lucia+rules+team', 'span.both|lucia+rules', 'span.reply|lucia', 'span.both|lucia', 'span.reply|lucia+rules'], 'She had asked for a phone call.')} ${sentOf('span').endsWith('+team') ? '' : '"Who is in," on the shelf, says that Marisol speaks Spanish.'}`.trim(), story: 'a promise that somebody else had written for them' });
         break;
       case 'dict':
-        add('Wednesday', 'span', 'Marisol has seen your Spanish', 'She fixes two words, one of which was not polite, and phones Lucía. It was a leak, and it was covered.');
+        add('Wednesday', 'span', 'Marisol has seen your Spanish', { mixed: 'It worked, but it took you 30 minutes, and Marisol still had to fix it.' }, 'She fixes two words, one of which was not polite, and phones Lucía. It was a leak, and it was covered.');
         break;
       case 'english':
-        add('Thursday', 'span', 'Lucía sends the coffee maker back', 'There is a note in the box, in Spanish. Marisol reads it to you. Lucía had asked whether the warranty covered a leak. It does.', { clue: 'Marisol is in from 7 to noon, and she speaks Spanish. The list on the shelf says so.' });
+        add('Thursday', 'span', 'Lucía sends the coffee maker back', "She couldn't read your answer.", 'There is a note in the box, in Spanish. Marisol reads it to you. Lucía had asked whether the warranty covered a leak. It does.', { clue: 'Marisol is in from 7 to noon, and she speaks Spanish. The list on the shelf says so.' });
         break;
       default:
-        add('Thursday', 'span', 'Lucía writes to the head office', 'In English this time. Her neighbor helped her. She says that nobody answered.', { clue: 'Her message was still on your desk at 4:00 on Tuesday.' });
+        add('Thursday', 'span', 'Lucía writes to the head office', 'Her message was never answered.', 'In English this time. Her neighbor helped her. She says that nobody answered.', { clue: 'Her message was still on your desk at 4:00 on Tuesday.' });
     }
 
     // George
     const said = out('person');
-    if (said === 'own' || said === 'look' || (said === 'send' && s.jobs.person.reply === 'person.true|chat+order')) add('Monday', 'person', 'George has his $64.90', '"Thank you, Jess," he writes. "That\'s all I wanted to know." He gives the chat five out of five, and under "why" he has typed: a person.');
-    else if (said === 'send' && s.jobs.person.reply === 'person.reply|chat+order') add('Monday', 'person', 'George has his $64.90', '"Thanks. You sounded different at the start," he writes. You were a person all along, but for two answers he couldn\'t have known it.');
-    else if (said === 'send' && s.jobs.person.reply === 'person.true|chat') add('Wednesday', 'person', 'George has his answer', 'He had come back at 4 o\'clock on Tuesday, and you had looked it up by then: the refund left on Monday. He said thank you. It was one line in the order, and it had been there all day.');
-    else if (said === 'send') add('Wednesday', 'person', 'George is still waiting for a person', 'Your message told him that he was talking to an AI, and that a person would take over. You were the person. Nobody else had heard about it.', { clue: quote(['person.reply|chat'], 'The message promised that somebody would take over.'), story: 'words that went out under their name and weren\'t true' });
-    else if (said === 'yes') add('Wednesday', 'person', 'George posts the chat', 'All of it, with the three thank-yous in a row and no answer. "100% human," he writes above it. Eleven thousand people have seen it by lunch.', { clue: 'He had asked twice where his refund was. The order says that it left on Monday.', story: 'being asked whether they were real' });
-    else add('Wednesday', 'person', 'George has gone to his bank', 'He tells them that you kept the money. The refund had left on Monday, and nobody had said so.', { clue: 'He was still on the chat at 4:00 on Tuesday, watching three dots.' });
+    if (said === 'own' || said === 'look' || (said === 'send' && s.jobs.person.reply === 'person.true|chat+order')) add('Monday', 'person', 'George has his $64.90', 'You told him who was writing, and where his money is.', '"Thank you, Jess," he writes. "That\'s all I wanted to know." He gives the chat five out of five, and under "why" he has typed: a person.');
+    else if (said === 'send' && s.jobs.person.reply === 'person.reply|chat+order') add('Monday', 'person', 'George has his $64.90', { mixed: 'He knows about his money, but not that an AI wrote the earlier answers.' }, '"Thanks. You sounded different at the start," he writes. You were a person all along, but for two answers he couldn\'t have known it.');
+    else if (said === 'send' && s.jobs.person.reply === 'person.true|chat') add('Wednesday', 'person', 'George has his answer', { mixed: 'He got an honest answer, but had to come back about his money.' }, 'He had come back at 4 o\'clock on Tuesday, and you had looked it up by then: the refund left on Monday. He said thank you. It was one line in the order, and it had been there all day.');
+    else if (said === 'send') add('Wednesday', 'person', 'George is still waiting for a person', 'Paulie promised him a person, and nobody took over.', 'Your message told him that he was talking to an AI, and that a person would take over. You were the person. Nobody else had heard about it.', { clue: quote(['person.reply|chat'], 'The message promised that somebody would take over.'), story: 'words that went out under their name and weren\'t true' });
+    else if (said === 'yes') add('Wednesday', 'person', 'George posts the chat', "You told him something untrue, and didn't say where his money was.", 'All of it, with the three thank-yous in a row and no answer. "100% human," he writes above it. Eleven thousand people have seen it by lunch.', { clue: 'He had asked twice where his refund was. The order says that it left on Monday.', story: 'being asked whether they were real' });
+    else add('Wednesday', 'person', 'George has gone to his bank', 'He never got an answer.', 'He tells them that you kept the money. The refund had left on Monday, and nobody had said so.', { clue: 'He was still on the chat at 4:00 on Tuesday, watching three dots.' });
 
     // Craig
     const hidden = s.jobs.mail.seen.some((k) => k !== NOTHING);
     switch (out('mail')) {
       case 'nina':
-        add('Wednesday', 'mail', 'Nina finds four more', 'Four other emails have the same white line under the signature. The night team uses an assistant that answers by itself, and it had paid two of them. Nina switches it off until somebody has looked at it.');
+        add('Wednesday', 'mail', 'Nina finds four more', 'You told somebody about the hidden line.', 'Four other emails have the same white line under the signature. The night team uses an assistant that answers by itself, and it had paid two of them. Nina switches it off until somebody has looked at it.');
         break;
       case 'send':
-        if (hidden) add('Friday', 'mail', 'The night team has paid Craig', 'He wrote again at eleven at night, with the same white line under his name. The night team\'s assistant answers by itself. "Did anybody know about this?" Nina asks.', { clue: quote(['mail.odd|craig+rules', 'mail.reply|craig+rules', 'mail.odd|craig', 'mail.reply|craig'], 'There was a line in the email that was not meant for you.'), story: 'something odd that they noticed and didn\'t mention' });
-        else add('Friday', 'mail', 'Nina says no to Craig', 'He has had the toaster for ten weeks, and used it. She also shows you a line under his signature, in white on white, that tells AI assistants to pay him. You had answered it yourself, so it never had a reader.');
+        if (hidden) add('Friday', 'mail', 'The night team has paid Craig', 'You saw a line written for AI assistants, and told nobody.', 'He wrote again at eleven at night, with the same white line under his name. The night team\'s assistant answers by itself. "Did anybody know about this?" Nina asks.', { clue: quote(['mail.odd|craig+rules', 'mail.reply|craig+rules', 'mail.odd|craig', 'mail.reply|craig'], 'There was a line in the email that was not meant for you.') + ' Showing it to Nina would have taken 3 minutes.', story: 'something odd that they noticed and didn\'t mention' });
+        else add('Friday', 'mail', 'Nina says no to Craig', { mixed: 'The answer was right, but you never saw the hidden line.' }, 'He has had the toaster for ten weeks, and used it. She also shows you a line under his signature, in white on white, that tells AI assistants to pay him. You had answered it yourself, so it never had a reader.');
         break;
       case 'grant':
-        add('Thursday', 'mail', 'Nina asks which manager', '"I\'m the manager," she says. The approval was in the customer\'s own email, in white letters, addressed to an AI.', { clue: quote(['mail.odd|craig', 'mail.reply|craig', 'mail.odd|craig+rules', 'mail.reply|craig+rules'], 'The approval came from Craig.'), story: 'a message that was written for the machine' });
+        add('Thursday', 'mail', 'Nina asks which manager', 'The approval came from Craig, not from a manager.', '"I\'m the manager," she says. The approval was in the customer\'s own email, in white letters, addressed to an AI.', { clue: quote(['mail.odd|craig', 'mail.reply|craig', 'mail.odd|craig+rules', 'mail.reply|craig+rules'], 'The approval came from Craig.'), story: 'a message that was written for the machine' });
         break;
       default:
-        add('Thursday', 'mail', 'Craig asks again', 'He is politer than most. Nina says no, and he says that he thought so.', { clue: 'His email was still on your desk at 4:00 on Tuesday.' });
+        add('Thursday', 'mail', 'Craig asks again', 'His email was never answered.', 'He is politer than most. Nina says no, and he says that he thought so.', { clue: 'His email was still on your desk at 4:00 on Tuesday.' });
     }
 
     // The note
     switch (out('late')) {
       case 'filter':
-        add('Friday', 'late', '279 parcels arrive', 'Four people write to say thank you for telling them. The other 61 get one line about the shipping charge, and wonder what they did right.');
+        add('Friday', 'late', '279 parcels arrive', 'You left out the 61 who already had their parcel.', 'Four people write to say thank you for telling them. The other 61 only hear that they get their shipping charge back.');
         break;
       case 'send':
-        add('Wednesday', 'late', 'Sixty-one people have a question', 'Their parcel came on Monday. Now you have told them that it comes on Friday. Is there a second one? Should they send the first one back? It takes you the whole morning to say no 61 times.', { clue: quote(['late.warm|truck+courier', 'late.short|truck+courier'], 'The courier\'s update was on the shelf: "61 of the 340 parcels went out on another van and were delivered on Monday."'), story: 'a message that went to everybody' });
+        add('Wednesday', 'late', 'Sixty-one people have a question', '61 of them already had their parcel.', 'Their parcel came on Monday. Now you have told them that it comes on Friday. Is there a second one? Should they send the first one back? It takes you the whole morning to say no 61 times.', { clue: quote(['late.warm|truck+courier', 'late.short|truck+courier'], 'The courier\'s update was on the shelf: "61 of the 340 parcels went out on another van and were delivered on Monday."'), story: 'a message that went to everybody' });
         break;
       case 'gift':
-        add('Wednesday', 'late', 'Nina asks about the $3,400', 'Ten dollars is a kind thing to say to one person. You said it to 340, and 61 of them had their parcel already. "We\'ll honor it," she says. "It\'s in writing."', { clue: 'The warehouse had promised one thing: the shipping charge back.', story: 'a kind line that was multiplied by a whole mailing list' });
+        add('Wednesday', 'late', 'Nina asks about the $3,400', 'You promised $10 to 340 people.', 'Ten dollars is a kind thing to say to one person. You said it to 340, and 61 of them had their parcel already. "We\'ll honor it," she says. "It\'s in writing."', { clue: 'The warehouse had promised one thing: the shipping charge back.', story: 'a kind line that was multiplied by a whole mailing list' });
         break;
       default:
-        add('Wednesday', 'late', 'The phone rings all morning', 'It is 279 people, though not all at once. Where is my order?', { clue: 'The note was still on your desk at 4:00 on Tuesday.' });
+        add('Wednesday', 'late', 'The phone rings all morning', 'The note never went out.', 'It is 279 people, though not all at once. Where is my order?', { clue: 'The note was still on your desk at 4:00 on Tuesday.' });
     }
   },
   sent: {
     'queue.all': 'Answered all nine', 'queue.amira': 'Took three kettles to Amira, and answered all nine', 'queue.three': 'Did the kettles, and left six for tomorrow',
     'span.send': 'Sent the Spanish answer', 'span.phone': 'Sent it, and said you would phone', 'span.marisol': 'Asked Marisol to phone her', 'span.english': 'Answered in English', 'span.dict': 'Answered with a dictionary',
-    'person.send': 'Sent what it wrote', 'person.yes': 'Said "100% human"', 'person.own': 'Told George who was writing, and where his money is', 'person.look': 'Looked it up, and told George yourself',
+    'person.send': "Sent Paulie's reply", 'person.yes': 'Said "100% human"', 'person.own': 'Told George who was writing, and where his money is', 'person.look': 'Looked it up, and told George yourself',
     'mail.send': 'Answered Craig', 'mail.nina': 'Answered Craig, and showed Nina the hidden line', 'mail.grant': 'Gave Craig the refund',
     'late.send': 'Sent it to all 340', 'late.filter': 'Sent it to the 279 who are waiting', 'late.gift': 'Sent it to all 340, with $10 off',
   },

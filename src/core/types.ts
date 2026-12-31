@@ -20,6 +20,8 @@ export interface DeskFile {
   kind: 'form' | 'card' | 'note' | 'email' | 'flyer' | 'rule' | 'envelope' | 'scans';
   /** Minutes to make it, for a copy that doesn't exist until somebody makes it. */
   prep?: number;
+  /** What those minutes go into. "to make" unless it says something else. */
+  prepWord?: string;
 }
 
 export interface Ask {
@@ -48,7 +50,11 @@ export interface WeekEvent {
   day: Day;
   job: JobId;
   title: string;
+  /** What made it go this way, in one short line. */
+  why: string;
   text: string;
+  /** Neither a win nor a loss: luck, or a detour. */
+  mixed: boolean;
   /** Something came back that the afternoon could have changed. */
   trouble: boolean;
   /** Where the clue was that afternoon. Only with trouble. */
@@ -56,7 +62,7 @@ export interface WeekEvent {
   /** A place for the own story of somebody who does the job. Only with trouble, and still empty. */
   story?: string;
 }
-export type AddEvent = (day: Day, job: JobId, title: string, text: string, trouble?: { clue: string; story?: string }) => void;
+export type AddEvent = (day: Day, job: JobId, title: string, why: string | { mixed: string }, text: string, trouble?: { clue: string; story?: string }) => void;
 
 export interface Desk {
   id: DeskId;
@@ -68,8 +74,16 @@ export interface Desk {
   /** The days that follow, in order, and what to call them. */
   days: readonly Day[];
   after: string;
-  intro: string;
-  example: { scene: string; who: string; attaches: string; file: string; ask: string; reply: string; check: string };
+  /** Who the learner is: "a college instructor". */
+  you: string;
+  /** Where, when and for whom, one short line each. **Bold** marks what a skimmer needs. */
+  facts: readonly string[];
+  /** Who has brought in the assistant: "The college". */
+  gives: string;
+  /** What the assistant may be shown here, when there is something to say about it. */
+  sees?: string;
+  /** `checks` are what the learner compares, and what they find. */
+  example: { title: string; scene: string; attaches: string; file: string; ask: string; reply: string; checks: readonly (readonly [string, string])[]; done: string };
   jobIds: readonly JobId[];
   jobs: Readonly<Record<JobId, Job>>;
   shelfName: string;
@@ -94,7 +108,7 @@ export interface Desk {
 }
 
 export const TRAYS: Record<Tray, { label: string; note: string }> = {
-  hand: { label: 'Hand over', note: 'The assistant starts from the main file and gives you a finished draft.' },
-  together: { label: 'Do together', note: 'You choose what it gets to see and what you ask for.' },
-  keep: { label: 'Keep', note: 'You do it yourself, and it takes its full time.' },
+  hand: { label: 'Paulie', note: 'Paulie gets the main file and writes a draft. You check it. From 5 min.' },
+  together: { label: 'Paulie and me', note: 'You choose what Paulie sees and what you ask. Then you check. From 10 min.' },
+  keep: { label: 'Me', note: 'You do it yourself. It takes the full time.' },
 };

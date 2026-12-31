@@ -1,5 +1,5 @@
 import { h } from './dom';
-import { parse, type Block, type Span } from '../core/md';
+import { parse, spans, type Block, type Span } from '../core/md';
 
 const inline = (list: Span[]): (Node | string)[] => list.map((s) => (s.t === 'br' ? h('br') : s.t === 'text' ? s.v : h(s.t, {}, s.v)));
 
@@ -17,3 +17,5 @@ function block(b: Block): HTMLElement {
   }
 }
 export const renderMd = (text: string): HTMLElement[] => parse(text).map(block);
+/** One line with **bold** in it. */
+export const rich = (text: string): (Node | string)[] => inline(spans(text));
