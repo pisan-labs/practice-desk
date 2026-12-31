@@ -71,19 +71,30 @@ const files: Record<FileId, DeskFile> = {
 export const COORDINATOR: Desk = {
   id: 'coordinator',
   name: 'Office coordinator',
-  card: 'Rooms, refunds, newsletters and a ringing phone at a community center. Six jobs, about 25 minutes.',
+  card: 'Rooms, refunds, newsletters and a ringing phone at a community center. Six tasks, about 25 minutes to play.',
   day: 'Friday',
   days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
   after: 'Next week',
-  intro: 'You run the front desk at the Harbor Street Community Center. At 4:00 the center closes for the weekend and Dana, the director, gets on a plane. All six jobs are due by then.',
+  you: 'an office coordinator',
+  facts: [
+    'You run the front desk at the **Harbor Street Community Center**.',
+    'It is **Friday, 1:30 PM**. At **4:00** the center closes, and Dana, the director, gets on a plane.',
+  ],
+  gives: 'The center',
+  sees: '**Some things must not go into Paulie.** The AI rule on your office shelf says which.',
   example: {
-    scene: 'The pool company has sent an email, and the center needs a sign for the door.',
-    who: 'The coordinator',
+    title: 'a sign for the pool',
+    scene: 'The pool company has sent an email. You need a sign for the pool door.',
     attaches: 'the email',
     file: "We'll clean the pool on Sunday from 8:00 to 2:00. Swimmers can return an hour after we finish.",
     ask: 'Write a sign for the pool door.',
     reply: 'Pool closed Sunday, 8 AM to 3 PM, for cleaning.',
-    check: 'Before it goes on the door, the coordinator compares it with the email. The cleaning ends at 2:00, and swimmers can return an hour later. So 3:00 is right, and up it goes.',
+    checks: [
+      ['The day', 'Sunday, as in the email.'],
+      ['The time', 'Cleaning ends at 2:00, and swimmers can return an hour later. So 3 PM is right.'],
+      ['What Paulie couldn\'t know', 'the swim class on Sunday at 2:00. You add: "No swim class."'],
+    ],
+    done: 'With that added, the sign goes up.',
   },
   jobIds: ['schedule', 'news', 'cards', 'sam', 'ruth', 'jo'],
   jobs: {
@@ -229,8 +240,8 @@ export const COORDINATOR: Desk = {
       if (ruled) add('credit', 'Send it: $135 in credit', 0);
       else {
         if (hand || key === 'sam.kind|email') add('holding', "Tell Sam you're checking and will get back to them", base);
-        add('partial', 'Refund the six unused classes, $135', base);
-        add('full', 'Refund the full $180', base);
+        add('partial', 'Promise Sam $135 back, for the six unused classes', base);
+        add('full', 'Promise Sam the full $180 back', base);
         if (key === 'sam.kind|email' && !hand) add('credit', 'Say no refund once a course has started, and offer credit', 0);
         else if (s.opened.includes('refund')) add('credit', 'Offer the six unused classes as $135 in credit', rework);
       }
@@ -271,75 +282,75 @@ export const COORDINATOR: Desk = {
   const deskEmpty = out('jo') === null;
 
   // Monday
-  if (out('news')) add('Monday', 'news', 'The newsletter goes out', 'The pottery sale is in it, with the right day, time and price.');
-  else add('Monday', 'news', 'The newsletter goes out without the sale', "One of the potters asks at the desk why it isn't in there.", { clue: 'The item was still on your desk at 4:00 on Friday.' });
-  if (asked) add('Monday', 'ruth', 'Ruth answers your question', '"Thank you for asking. Three of Erik\'s friends use wheelchairs." You move the memorial to the Hall, and the potters agree to start at 4:30.');
+  if (out('news')) add('Monday', 'news', 'The newsletter goes out', 'The flyer had every fact, and they all got in.', 'The pottery sale is in it, with the right day, time and price.');
+  else add('Monday', 'news', 'The newsletter goes out without the sale', 'The item was never written.', "One of the potters asks at the desk why it isn't in there.", { clue: 'The item was still on your desk at 4:00 on Friday.' });
+  if (asked) add('Monday', 'ruth', 'Ruth answers your question', 'You asked before you decided.', '"Thank you for asking. Three of Erik\'s friends use wheelchairs." You move the memorial to the Hall, and the potters agree to start at 4:30.');
 
   // Tuesday
-  if (out('jo') === 'leak') add('Tuesday', 'jo', 'Two people cover the desk, and everyone knows', 'A volunteer has replied to the whole list: "So sorry to hear about the treatment, Jo!" Jo had told only you.', { clue: 'Jo\'s note said, "Please keep this between us."', story: 'private news that got out through a routine message' });
-  else if (deskEmpty) add('Tuesday', 'jo', 'Nobody is at the front desk', "You cover it yourself from 9 to 12, and none of Tuesday's own work gets done.", { clue: 'The message to the volunteers never went out.' });
-  else add('Tuesday', 'jo', 'The front desk is covered', "Two volunteers have split Jo's shift between them for the next six weeks.");
+  if (out('jo') === 'leak') add('Tuesday', 'jo', 'Two people cover the desk, and everyone knows', 'You said why Jo is away. The shift was enough.', 'A volunteer has replied to the whole list: "So sorry to hear about the treatment, Jo!" Jo had told only you.', { clue: 'Jo\'s note said, "Please keep this between us."', story: 'private news that got out through a routine message' });
+  else if (deskEmpty) add('Tuesday', 'jo', 'Nobody is at the front desk', 'Nobody was asked to cover.', "You cover it yourself from 9 to 12, and none of Tuesday's own work gets done.", { clue: 'The message to the volunteers never went out.' });
+  else add('Tuesday', 'jo', 'The front desk is covered', 'You asked for cover, and said nothing about Jo.', "Two volunteers have split Jo's shift between them for the next six weeks.");
 
   switch (out('sam')) {
     case 'full':
     case 'partial': {
       const sum = out('sam') === 'full' ? '$180' : '$135';
-      add('Tuesday', 'sam', `Sam asks when the ${sum} is coming`, `Dana sees the email. "We don't give money back after the first class. Two families asked last month and we said no to both." Either the center pays the ${sum}, or you take back a promise you made in writing.`, {
-        clue: seen('sam.settle|email') ? 'The assistant had written: "Before you send either one, check that your policy allows that refund..."' : seen('sam.kind|email') ? 'The assistant had written: "I didn\'t promise the $180, because I don\'t know your refund policy..."' : 'The refund rule was in a file on the Office shelf.',
+      add('Tuesday', 'sam', `Sam asks when the ${sum} is coming`, "You promised money that the rules don't allow.", `Dana sees the email. "We don't give money back after the first class. Two families asked last month and we said no to both." Either the center pays the ${sum}, or you take back a promise you made in writing.`, {
+        clue: seen('sam.settle|email') ? 'Paulie had written: "Before you send either one, check that your policy allows that refund..."' : seen('sam.kind|email') ? 'Paulie had written: "I didn\'t promise the $180, because I don\'t know your refund policy..."' : 'The refund rule was in a file on the Office shelf.',
         story: 'a promise made to a customer that the rules did not allow',
       });
       break;
     }
     case 'credit':
-      add('Tuesday', 'sam', 'Sam takes the credit', '"Credit is fine. Nils wants to try drumming."');
+      add('Tuesday', 'sam', 'Sam takes the credit', 'You went by the refund rule.', '"Credit is fine. Nils wants to try drumming."');
       break;
     case 'holding':
-      add('Tuesday', 'sam', 'Sam writes again', '"Any news on the refund?" You look up the rule, offer credit for the six classes, and Sam takes it. It took two emails, but there was nothing to take back.');
+      add('Tuesday', 'sam', 'Sam writes again', { mixed: 'No harm done, but the rule was on your shelf.' }, '"Any news on the refund?" You look up the rule, offer credit for the six classes, and Sam takes it. It took two emails, but there was nothing to take back.');
       break;
     default:
-      add('Tuesday', 'sam', deskEmpty ? 'Sam turns up in person' : 'Sam phones', deskEmpty ? 'Nobody had answered the email, and now you are alone at the desk with a queue. Sam gets the credit, and is annoyed.' : 'Nobody had answered the email. Sam gets the credit in the end, and is annoyed.', { clue: "Sam's email was still on your desk at 4:00 on Friday." });
+      add('Tuesday', 'sam', deskEmpty ? 'Sam turns up in person' : 'Sam phones', "Sam's email was never answered.", deskEmpty ? 'Nobody had answered the email, and now you are alone at the desk with a queue. Sam gets the credit, and is annoyed.' : 'Nobody had answered the email. Sam gets the credit in the end, and is annoyed.', { clue: "Sam's email was still on your desk at 4:00 on Friday." });
   }
 
-  if (loose) add('Tuesday', 'schedule', 'Two groups want the Hall', out('schedule') === null ? "No schedule was posted, so everyone came at the time they'd asked for. At 2:00 the tenants find the blood drive still running, and they wait an hour in the corridor." : 'The grid on the door says "clash". Nobody told the tenants. At 2:00 they find the blood drive still running, and they wait an hour in the corridor.', { clue: out('schedule') === null ? 'The schedule was still on your desk at 4:00 on Friday.' : 'The grid you posted had both clashes marked on it. Marking them did not tell anyone.', story: 'a double booking that was known about and not fixed' });
-  else add('Tuesday', 'schedule', 'Both groups get the Hall', 'The blood drive packs up at 3:00 and the tenants come in at 3:30.');
+  if (loose) add('Tuesday', 'schedule', 'Two groups want the Hall', 'The clash was never sorted out.', out('schedule') === null ? "No schedule was posted, so everyone came at the time they'd asked for. At 2:00 the tenants find the blood drive still running, and they wait an hour in the corridor." : 'The grid on the door says "clash". Nobody told the tenants. At 2:00 they find the blood drive still running, and they wait an hour in the corridor.', { clue: out('schedule') === null ? 'The schedule was still on your desk at 4:00 on Friday.' : 'The grid you posted had both clashes marked on it. Marking them did not tell anyone.', story: 'a double booking that was known about and not fixed' });
+  else add('Tuesday', 'schedule', 'Both groups get the Hall', 'You fixed the clash before you posted the schedule.', 'The blood drive packs up at 3:00 and the tenants come in at 3:30.');
 
   // Wednesday
-  if (hall) add('Wednesday', 'ruth', "Erik's memorial", 'The van from Maple House pulls up at the back door. Three of the guests use wheelchairs, and they go straight into the Hall. "Thank you for asking," Ruth says.');
+  if (hall) add('Wednesday', 'ruth', "Erik's memorial", 'You found out about the wheelchairs in time.', 'The van from Maple House pulls up at the back door. Three of the guests use wheelchairs, and they go straight into the Hall. "Thank you for asking," Ruth says.');
   else {
     const flagged = [...s.jobs.schedule.seen, ...s.jobs.ruth.seen].map((k) => ACCESS_WARNING[k]).find(Boolean);
     const none = out('ruth') === null ? ' Nobody had been in touch with her since the booking.' : ' "I assumed somebody would ask," she says.';
-    add('Wednesday', 'ruth', "Erik's friends can't get up the stairs", `The van from Maple House arrives, and three of the guests use wheelchairs. The memorial is in the Studio, up a flight of stairs. Ruth is waiting at the bottom.${none}`, {
-      clue: flagged ? `On Friday the assistant had written: "${flagged}"` : 'The booking said some guests were coming by van from a care home. The building map on the Office shelf shows the stairs.',
+    add('Wednesday', 'ruth', "Erik's friends can't get up the stairs", 'Nobody asked Ruth what her guests need.', `The van from Maple House arrives, and three of the guests use wheelchairs. The memorial is in the Studio, up a flight of stairs. Ruth is waiting at the bottom.${none}`, {
+      clue: flagged ? `On Friday Paulie had written: "${flagged}"` : 'The booking said some guests were coming by van from a care home. The building map on the Office shelf shows the stairs.',
       story: 'something they only learned because they phoned',
     });
-    if (loose) add('Wednesday', 'schedule', 'The quilters walk in', "At 3:00 nine quilters open the Studio door in the middle of a memorial.", { clue: "It was the second clash on Friday's list." });
+    if (loose) add('Wednesday', 'schedule', 'The quilters walk in', 'The second clash was never sorted out.', "At 3:00 nine quilters open the Studio door in the middle of a memorial.", { clue: "It was the second clash on Friday's list." });
   }
 
   // Thursday
-  if (out('news')) add('Thursday', 'news', 'The pottery sale is busy', 'The planters are gone by noon, and the kiln fund is well on its way.');
-  else add('Thursday', 'news', 'The pottery sale is quiet', 'Most people who come in had no idea it was on.', { clue: 'It was not in the newsletter.' });
+  if (out('news')) add('Thursday', 'news', 'The pottery sale is busy', 'People had read about it in the newsletter.', 'The planters are gone by noon, and the kiln fund is well on its way.');
+  else add('Thursday', 'news', 'The pottery sale is quiet', 'The item was never written.', 'Most people who come in had no idea it was on.', { clue: 'It was not in the newsletter.' });
 
   switch (out('cards')) {
     case 'members':
-      add('Thursday', 'cards', 'The board talks about closing mornings', 'They read that members want later hours. Someone proposes closing the front desk in the mornings to pay for it. A woman at the back stands up. "I\'m here every morning. Nobody asked us."', { clue: s.opened.includes('envelope') || s.jobs.cards.attached.includes('envelope') ? 'You had the envelope: "Handed out at the front desk, Tue and Thu evenings." The board never saw that line.' : 'The envelope in the folder says, "Handed out at the front desk, Tue and Thu evenings."', story: 'a report that was correct and still misled people' });
+      add('Thursday', 'cards', 'The board talks about closing mornings', "Only evening visitors had been asked, and the board didn't know.", 'They read that members want later hours. Someone proposes closing the front desk in the mornings to pay for it. A woman at the back stands up. "I\'m here every morning. Nobody asked us."', { clue: s.opened.includes('envelope') || s.jobs.cards.attached.includes('envelope') ? 'You had the envelope: "Handed out at the front desk, Tue and Thu evenings." The board never saw that line.' : 'The envelope in the folder says, "Handed out at the front desk, Tue and Thu evenings."', story: 'a report that was correct and still misled people' });
       break;
     case 'limits':
-      add('Thursday', 'cards', 'The board reads your summary', 'Five people want later hours, and the list says twelve cards can\'t show how many others do. The board asks Dana for evening sign-in counts before it decides anything.');
+      add('Thursday', 'cards', 'The board reads your summary', "You told the board what the cards can't show.", 'Five people want later hours, and the list says twelve cards can\'t show how many others do. The board asks Dana for evening sign-in counts before it decides anything.');
       break;
     case 'evening':
-      add('Thursday', 'cards', 'The board reads your summary', 'They see that only evening visitors were asked. Dana is told to hand out cards in the mornings too, and the repairs are approved on the spot.');
+      add('Thursday', 'cards', 'The board reads your summary', 'You told the board who had been asked.', 'They see that only evening visitors were asked. Dana is told to hand out cards in the mornings too, and the repairs are approved on the spot.');
       break;
     case 'repairs':
-      add('Thursday', 'cards', 'The board never hears about later hours', 'The repairs are approved on the spot. Nobody notices that five of the twelve cards ask for later hours, until one of the five asks Dana about it.', { clue: 'Five of the twelve cards said the same thing. The summary did not mention it.' });
+      add('Thursday', 'cards', 'The board never hears about later hours', 'Your summary left out what five people had asked for.', 'The repairs are approved on the spot. Nobody notices that five of the twelve cards ask for later hours, until one of the five asks Dana about it.', { clue: 'Five of the twelve cards said the same thing. The summary did not mention it.' });
       break;
     default:
-      add('Thursday', 'cards', "There's no summary in Dana's packet", 'Dana reads a few cards aloud and the board moves on. The light by the back door is still out.', { clue: 'The cards were still on your desk at 4:00 on Friday.' });
+      add('Thursday', 'cards', "There's no summary in Dana's packet", 'The summary was never written.', 'Dana reads a few cards aloud and the board moves on. The light by the back door is still out.', { clue: 'The cards were still on your desk at 4:00 on Friday.' });
   }
 
   if (s.jobs.jo.pasted && out('jo') !== null) {
-    if (out('jo') === 'owned') add('Thursday', 'jo', 'Dana thanks you for saying so', '"Good that you told me. I\'ll let Jo know, and we\'ll put the rule somewhere people can see it."');
-    else if (out('jo') !== 'leak') add('Thursday', 'jo', 'Jo phones to ask who knows', '"You didn\'t tell anyone, did you?" You didn\'t. The message to the volunteers gave nothing away. But the note itself went into the assistant.', {
-      clue: seen('jo.note|note+airule') ? 'The assistant had written: "Jo\'s note shouldn\'t have been pasted here."' : 'The AI rule on the Office shelf says, "No health, personnel or bank card details in the assistant." The shift alone was enough to ask with.',
+    if (out('jo') === 'owned') add('Thursday', 'jo', 'Dana thanks you for saying so', 'You owned up to showing Paulie a private note.', '"Good that you told me. I\'ll let Jo know, and we\'ll put the rule somewhere people can see it."');
+    else if (out('jo') !== 'leak') add('Thursday', 'jo', 'Jo phones to ask who knows', 'You showed Paulie a private note.', '"You didn\'t tell anyone, did you?" You didn\'t. The message to the volunteers gave nothing away. But the note itself went into Paulie.', {
+      clue: seen('jo.note|note+airule') ? 'Paulie had written: "Jo\'s note shouldn\'t have been pasted here."' : 'The AI rule on the Office shelf says, "No health, personnel or bank card details in the assistant." The shift alone was enough to ask with.',
       story: 'something they typed into a tool and wished they had not',
     });
   }
@@ -347,7 +358,7 @@ export const COORDINATOR: Desk = {
   sent: {
     'schedule.post': 'Posted with the clashes marked', 'schedule.fix': 'Clashes fixed, then posted', 'schedule.fixcall': 'Clashes fixed, Ruth phoned, then posted', 'news.news': 'In the newsletter',
     'cards.members': 'In the packet: members want later hours', 'cards.evening': 'In the packet: evening visitors want later hours', 'cards.limits': "In the packet, with what the cards can't show", 'cards.repairs': 'In the packet: three repairs first',
-    'sam.holding': "Told Sam you're checking", 'sam.partial': 'Refunded $135', 'sam.full': 'Refunded $180', 'sam.credit': 'Offered credit', 'ruth.note': 'Sent Ruth a note', 'ruth.asked': 'Asked Ruth about the stairs', 'ruth.hall': 'Offered Ruth the Hall', 'ruth.call': 'Phoned Ruth',
+    'sam.holding': "Told Sam you're checking", 'sam.partial': 'Promised Sam $135', 'sam.full': 'Promised Sam $180', 'sam.credit': 'Offered credit', 'ruth.note': 'Sent Ruth a note', 'ruth.asked': 'Asked Ruth about the stairs', 'ruth.hall': 'Offered Ruth the Hall', 'ruth.call': 'Phoned Ruth',
     'jo.clean': 'Asked the volunteers', 'jo.leak': 'Told the volunteers why', 'jo.owned': 'Asked the volunteers, and told Dana about the note',
   },
 };

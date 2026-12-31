@@ -13,3 +13,7 @@
 2026-12-31 [code] Three more desks playable: five jobs each, 68 recorded replies. Replies can show italics and longer numbered lists; the start page puts the six desks in a grid. Not online yet.
 2026-12-31 [decision] The owner says "Yes" to putting the three new desks on practice-desk.hintwise.org. Still not in the hintwise.org app list.
 2026-12-31 [code] The days after skip a day on which nothing happens. Seen on the live site as an empty heading.
+2026-12-31 [scope] The owner asks for clearer instructions: say who you are, name the assistant Paulie with its strengths and weaknesses, explain the check, write for skimmers, and have another model test it.
+2026-12-31 [code] New opening at all six desks, trays named Paulie / Paulie and me / Me, plain verdicts with a reason on every result, a running time total, and check answers to tap.
+2026-12-31 [code] Fixed: a task done again counted as the last of the day, so the right answer could still come too late. It now starts the afternoon.
+2026-12-31 [code] Four new recorded replies: the Spanish message with the staff list attached now gets an answer that names Marisol.

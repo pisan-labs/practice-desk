@@ -1,7 +1,7 @@
 # Practice Desk
 
-One afternoon at somebody else's desk, with a pile of work and an AI assistant.
-You decide what to hand over, what to check and what to do yourself. Then you see
+One afternoon at somebody else's desk, with a pile of work and an AI assistant
+called Paulie. You decide what to hand over, what to check and what to do yourself. Then you see
 what happens in the days after, and it depends on what you did.
 
 Six desks:
@@ -25,6 +25,10 @@ Six desks:
 Live at https://practice-desk.hintwise.org. The reasoning is in the design document
 "AI at work simulator: design".
 
+Each desk opens with who you are, what is due by 4:00, and what Paulie is good and bad
+at. A small example shows the pattern (you ask, Paulie answers, you check). Afterwards
+every result says whether it went well, was mixed or went wrong, and why.
+
 What you type stays in your browser. Your place is kept if you reload. "Start
 over" clears it.
 
@@ -47,10 +51,12 @@ runs on Netlify alone, with neither Render nor Supabase.
 - **Recorded:** the assistant's replies. Each is word for word what a current
   Claude model wrote, one try for each combination of request and files that
   matters: 29 on 26 December 2026 (coordinator), 46 on 29 December (clerk and HR) and
-  68 on 31 December (support, medical office and instructor). `recordings/` holds each prompt with its reply, and a test compares them
+  72 on 31 December (support, medical office and instructor). `recordings/` holds each prompt with its reply, and a test compares them
   with what the page shows. The model reworded two of the HR replies
   (`list.who|full`, `short.top|apps`) before it finished, to take out pronouns it had
-  guessed from names.
+  guessed from names. Three of the Spanish replies with the staff list attached
+  (`span.*|lucia*+team`) lost a line about nothing having been sent, which was meant
+  for the program they ran in. Each file says so.
 - **No planted errors.** All eight readings of the scans came back right, smudge and
   handwritten correction included, so the clerk's afternoon is about what the
   assistant wasn't given and what the person does with a right answer.
@@ -66,6 +72,8 @@ runs on Netlify alone, with neither Render nor Supabase.
   with the copy attached uses the reply to the full list.
 - **Drawn:** the fourteen scans in `src/img`, made by a script and aged to look
   scanned. The model was shown the same pictures, larger.
+- **Paulie** is a made-up name. Some files say "the assistant", because the model was
+  given them that way.
 - **Written by hand:** people, companies, the short example at each desk, the
   one-line answer when nothing is attached, and everything that happens in the days
   after.
@@ -88,7 +96,8 @@ runs on Netlify alone, with neither Render nor Supabase.
 - **Real:** the articles in the instructor's reading lists were looked up and exist.
 - **Only true here:** the refund rule, the leave policy, the account codes, the
   kettle, the marking guide, the college's honesty rule and the rules about AI.
-- **Empty on purpose:** the story slots. They wait for people who do the job.
+- **Empty on purpose:** the story slots. They wait for people who do the job, and the
+  page doesn't show them until then.
 
 The learner types one line before each thing goes out ("what could be wrong with
 this?"). Nothing reads or judges it. It is shown back next to what happened.
@@ -99,7 +108,7 @@ Node 22.18 or later.
 
     npm ci
     npm run dev         # local server
-    npm run check       # lint, 197 tests, types and the build: before every commit
+    npm run check       # lint, 215 tests, types and the build: before every commit
     npm run single      # writes dist/practice-desk.html, one file that opens from disk
 
 `src/core/` is the scenarios and their rules, with no page code. `desks/` holds one
@@ -119,9 +128,12 @@ newer one broke the first Netlify build of another app.
 
 ## Tested
 
-- 197 automated tests, including 1,000 random afternoons at each desk that all end by
-  4:00 with a complete set of days after, and that between them reach every choice.
-- Headless Chromium, with the live site's headers: each desk played through at 1280 by
+- 215 automated tests, including 1,000 random afternoons at each desk that all end by
+  4:00 with a complete set of days after, and that between them reach every choice, and
+  1,500 random presses on the drawn page at each desk.
+- A different model than the one that wrote it played all six desks as somebody who skims
+  (31 December, three rounds), through a text view of the page. That is not a person.
+- Before the rewrite of 31 December, in headless Chromium with the live site's headers: each desk played through at 1280 by
   800 (light) and 390 by 844 (dark, touch), all handed over and all by hand at the
   newer five, and about 12,000 random presses across the six (20,600 earlier on the
   first three). No script errors, no dead ends, nothing wider than the screen.

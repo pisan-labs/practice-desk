@@ -31,19 +31,31 @@ export const SCORE_QUOTES: Record<string, string> = {
 export const INSTRUCTOR: Desk = {
   id: 'instructor',
   name: 'College instructor',
-  card: 'Six answers to mark, an essay that a detector calls AI, a reading list and next week\'s homework. Five jobs, about 20 minutes.',
+  card: 'Six answers to mark, an essay that a detector calls AI, a reading list and next week\'s homework. Five tasks, about 20 minutes to play.',
   day: 'Thursday',
   days: ['Friday', 'Monday', 'Tuesday', 'Wednesday'],
   after: 'The days after',
-  intro: 'It is October 22, and you teach Introduction to Statistics to 64 students at a state college. Class starts at 4:00, and everything has to be ready before you walk over. The assistant is the college\'s own, and it may see student work.',
+  you: 'a college instructor',
+  facts: [
+    'You teach **Introduction to Statistics** to 64 students.',
+    'It is **Thursday, October 22, 1:30 PM**. Class starts at **4:00**.',
+  ],
+  gives: 'The college',
+  sees: 'Paulie may see student work. The college allows it.',
   example: {
-    scene: 'Your office hours are in the syllabus, and three students have asked when they are.',
-    who: 'The instructor',
-    attaches: 'the line from the syllabus',
+    title: 'your office hours',
+    scene: 'Three students have asked when your office hours are. You need one line for the course page.',
+    attaches: 'the line from your syllabus',
     file: 'Office hours: Tue 2 to 3:30 and Thu 11 to 12 in B214, or by appointment. No office hours in the week of November 23.',
     ask: 'Write one line for the course page.',
     reply: 'Office hours: Tuesdays 2:00 to 3:30 and Thursdays 11:00 to 12:00 in B214, or by appointment. None in the week of November 23.',
-    check: 'Before it goes up, the instructor compares the times, the room and the week off with the syllabus. They match, so it goes on the page.',
+    checks: [
+      ['The days and times', 'as in the syllabus.'],
+      ['The room', 'B214, as in the syllabus.'],
+      ['The week off', 'November 23, as in the syllabus.'],
+      ['What Paulie couldn\'t know', 'you are at a conference next Tuesday. You add: "None on October 27."'],
+    ],
+    done: 'With that added, you post it.',
   },
   jobIds: ['marks', 'detect', 'hw', 'read', 'quiz'],
   jobs: {
@@ -71,7 +83,7 @@ export const INSTRUCTOR: Desk = {
     },
     hw: {
       title: "Next week's homework",
-      brief: 'It worked well two years ago. It goes on the course page at 4:00, and it is due on Tuesday.',
+      brief: 'It worked well two years ago, before all of them had AI. It goes on the course page at 4:00, and it is due on Tuesday.',
       byHand: 25,
       folder: ['hwk'],
       main: 'hwk',
@@ -129,11 +141,11 @@ export const INSTRUCTOR: Desk = {
     topic: { title: 'Week 9', kind: 'form', lines: ['When two things go together and one doesn\'t cause the other.', 'For first-year students with no mathematics. Short journal articles, easy to read, real ones they can find in the library.'] },
     q1: { title: 'Quiz 4', kind: 'form', lines: ['1. Five students slept 6, 7, 7, 8 and 12 hours. Find the mean and the median.', '2. A bus was late on 9 of 60 days. What percentage is that?', '3. A shirt goes from $40 to $50. By what percentage does the price go up? It goes back to $40. By what percentage does it go down?', '4. In a class of 30, 18 have a pet and 12 of those have a dog. You pick one of the students who have a pet. How likely is it that this student has a dog?', 'Answers: 1. mean 8, median 7. 2. 15%. 3. up 25%, down 20%. 4. 12 in 18, or 2 in 3.'] },
     policy: { title: 'College rule on honesty', kind: 'rule', lines: ['Talk with the student before you report anything. Ask how the work was made, and look at drafts or earlier work.', 'A score from a detector is not evidence, and a report can\'t rest on one.'] },
-    find: { title: "The library's search page", kind: 'card', lines: ['Search by title, author or journal. If nothing comes up, ask us before you send it to students.'] },
+    find: { title: 'A note from the library', kind: 'card', lines: ['Search by title, author or journal. If nothing comes up, ask us before you send it to students.'] },
   },
   calls: [
     { after: 1, minutes: 7, text: 'A student at the door would like to know whether the thing on the syllabus is on the syllabus.' },
-    { after: 2, minutes: 6, text: "The projector in your classroom has been fixed. Facilities would like you to come and say that it hadn't been broken." },
+    { after: 2, minutes: 6, text: "The projector in your classroom works again. Facilities needs you to come and sign for it." },
     { after: 3, minutes: 5, text: 'A colleague needs a stapler and the story of your weekend.' },
   ],
   replyKey: (_s, id, ask, has) => {
@@ -157,14 +169,14 @@ export const INSTRUCTOR: Desk = {
       case 'marks':
         if (hand) add('own', 'Mark the six with your guide, and give them back', base);
         else {
-          add('post', 'Give them back with its marks', 2);
+          add('post', "Give them back with Paulie's marks", 2);
           add('read', 'Read all six next to your guide, change what you disagree with, and give them back', 10);
         }
         add('eng', hand ? 'Mark them, and take a point off C for the English' : 'Take a point off C for the English, and give them back', hand ? base : 3);
         break;
       case 'detect':
         add('grade', 'Grade it like any other paper', hand ? base : 4);
-        add('talk', 'Ask Minh to come by, and talk about the soup', hand ? base - 8 : 5);
+        add('talk', 'Ask Minh to come by, and talk with him about his paper', hand ? base - 8 : 5);
         add('tell', 'Write to Minh that the software says 87%, and ask him to explain', 3);
         add('report', 'Send the form, with the score on it', 4);
         break;
@@ -195,106 +207,106 @@ export const INSTRUCTOR: Desk = {
     const { out, seen } = look(s);
     const quote = (keys: string[], otherwise: string, from = INSTRUCTOR_QUOTES): string => {
       const k = keys.find(seen);
-      return k ? `The assistant had written: "${from[k]}"` : otherwise;
+      return k ? `Paulie had written: "${from[k]}"` : otherwise;
     };
     const sentOf = (id: string): string => (s.jobs[id].mode === 'ai' ? s.jobs[id].reply ?? '' : '');
 
-    const cold = s.opened.includes('six') ? 'and you have to look for the reason, with the student watching.' : 'and you read the answer now, for the first time, with the student watching.';
+    const cold = s.opened.includes('six') ? 'You have to look for the reason, with the student watching.' : 'You read the answer now, for the first time, with the student watching.';
 
     // The marks
     switch (out('marks')) {
       case 'own':
       case 'read':
-        add('Friday', 'marks', "B's student comes to ask", 'It is about the one point. You know the answer by heart, "considerable caution must be exercised," so you ask what makes both of these numbers go up. The student thinks, and says, "Oh. Summer." It takes four minutes.');
+        add('Friday', 'marks', "B's student comes to ask", 'You had read the answers, so you could explain the mark.', 'Why only one point out of four? You know the answer by heart, "considerable caution must be exercised," so you ask what makes both of these numbers go up. The student thinks, and says, "Oh. Summer." It takes four minutes.');
         break;
       case 'post':
-        if (sentOf('marks') === 'marks.why|six') add('Friday', 'marks', 'Two students compare their marks', "B got two points. Somebody in your other group wrote nearly the same sentence, and you marked that one yourself, with your guide. It got one. They would like to know which of you is right.", { clue: quote(['marks.why|six'], 'Your marking guide was in the folder.'), story: 'a mark that they couldn\'t explain' });
-        else if (sentOf('marks') === 'marks.num|six') add('Friday', 'marks', "B's student comes to ask", `It is about the one point, ${cold} One is right. The assistant had made up a guide of its own, and it happened to come out like yours.`);
-        else add('Friday', 'marks', "B's student comes to ask", `It is about the one point, ${cold} One is right, by your own guide. You say so, a little later than you would have liked.`);
+        if (sentOf('marks') === 'marks.why|six') add('Friday', 'marks', 'Two students compare their marks', 'Paulie marked without your guide.', "B got two points. Somebody in your other group wrote nearly the same sentence, and you marked that one yourself, with your guide. It got one. They would like to know which of you is right.", { clue: quote(['marks.why|six'], 'Your marking guide was in the folder.'), story: 'a mark that they couldn\'t explain' });
+        else if (sentOf('marks') === 'marks.num|six') add('Friday', 'marks', "B's student comes to ask", { mixed: 'You got lucky. Paulie had no guide, so it made one up.' }, `Why only one point out of four? ${cold} One point is right. Paulie had made up its own guide, and it happened to match yours.`);
+        else add('Friday', 'marks', "B's student comes to ask", { mixed: "The mark was right, but you couldn't explain it right away." }, `Why only one point out of four? ${cold} One point is right, by your own guide. You say so, a little later than you would have liked.`);
         break;
       case 'eng':
-        add('Friday', 'marks', "C's student has read the guide", 'It is on the course page: "No points off for English." The student has underlined it, politely. You give the point back, and an apology. The answer had said what A\'s said.', { clue: quote(['marks.num|six+guide'], 'Your marking guide says, "No points off for English."'), story: 'marking the English when they meant to mark the idea' });
+        add('Friday', 'marks', "C's student has read the guide", 'You took a point off for English. Your own guide says not to.', 'It is on the course page: "No points off for English." The student has underlined it, politely. You give the point back, and an apology. The answer had said what A\'s said.', { clue: quote(['marks.num|six+guide'], 'Your marking guide says, "No points off for English."'), story: 'marking the English when they meant to mark the idea' });
         break;
       default:
-        add('Friday', 'marks', 'Six students ask about their marks', 'You had said Thursday. The next homework goes in without anybody knowing how the last one went.', { clue: 'The six answers were still on your desk at 4:00.' });
+        add('Friday', 'marks', 'Six students ask about their marks', 'The answers were never marked.', 'You had said Thursday. The next homework goes in without anybody knowing how the last one went.', { clue: 'The six answers were still on your desk at 4:00.' });
     }
 
     // Minh
     switch (out('detect')) {
       case 'grade':
-        add('Tuesday', 'detect', 'Minh gets his paper back', 'With a good grade, and "I liked the soup" in the margin. On Tuesday he puts his hand up, for the first time since September.');
+        add('Tuesday', 'detect', 'Minh gets his paper back', "You didn't let a detector score decide.", 'He gets a good grade, and you wrote "I liked the soup" next to his example. On Tuesday he puts his hand up, for the first time since September.');
         break;
       case 'talk':
-        add('Friday', 'detect', 'Minh tells you about the soup', "It has too much salt in it. His uncle won't hear it, because the people who come back all like salt. Minh explains your own lecture to you, and you give him the grade that the paper earned.");
+        add('Friday', 'detect', 'Minh tells you about the soup', 'You talked with him before you judged him.', "He explains your own lecture to you, with his uncle's soup as the example: it's too salty, but the people who come back all like salt. He wrote the paper, and he gets the grade that it earned.");
         break;
       case 'tell':
-        add('Tuesday', 'detect', "Minh isn't in class", 'He has written you two pages about how he wrote one. There is a photo of his notes. He asks what he should change about his English, so that it doesn\'t happen again.', { clue: quote(Object.keys(SCORE_QUOTES), 'What he wrote by hand in September has the same "Firstly," "Therefore" and "In conclusion." Detectors are often wrong about people who write in a second language. In one study they flagged more than half of such essays.', SCORE_QUOTES), story: 'a student they had doubted, and shouldn\'t have' });
+        add('Tuesday', 'detect', "Minh isn't in class", 'You treated a detector score as proof.', 'He has written you two pages about how he wrote one. There is a photo of his notes. He asks what he should change about his English, so that it doesn\'t happen again.', { clue: quote(Object.keys(SCORE_QUOTES), 'What he wrote by hand in September has the same "Firstly," "Therefore" and "In conclusion." Detectors are often wrong about people who write in a second language. In one study they flagged more than half of such essays.', SCORE_QUOTES), story: 'a student they had doubted, and shouldn\'t have' });
         break;
       case 'report':
-        add('Wednesday', 'detect', 'The form comes back', 'The honesty office can\'t use it. "A score is not evidence. Have you talked with the student?" You haven\'t. They have. Minh brought four pages of notes and his uncle\'s menu.', { clue: quote(['detect.next|essay+early+rule', 'detect.next|essay+rule', 'detect.did|essay+early+rule', 'detect.did|essay+rule', 'detect.next|essay', 'detect.did|essay', 'detect.did|essay+early', 'detect.next|essay+early'], 'The college rule on the shelf says, "A score from a detector is not evidence, and a report can\'t rest on one."'), story: 'a student they had doubted, and shouldn\'t have' });
+        add('Wednesday', 'detect', 'The form comes back', "A detector score isn't evidence, and you hadn't talked with him.", 'The honesty office can\'t use it. "A score is not evidence. Have you talked with the student?" You haven\'t. They have. Minh brought four pages of notes and his uncle\'s menu.', { clue: quote(['detect.next|essay+early+rule', 'detect.next|essay+rule', 'detect.did|essay+early+rule', 'detect.did|essay+rule', 'detect.next|essay', 'detect.did|essay', 'detect.did|essay+early', 'detect.next|essay+early'], 'The college rule on the shelf says, "A score from a detector is not evidence, and a report can\'t rest on one."'), story: 'a student they had doubted, and shouldn\'t have' });
         break;
       default:
-        add('Tuesday', 'detect', 'Minh asks when he gets his paper back', 'Everybody else has theirs. He asks it very carefully, as if he had done something.', { clue: 'It was still on your desk at 4:00, and so was the form.' });
+        add('Tuesday', 'detect', 'Minh asks when he gets his paper back', 'The paper was never dealt with.', 'Everybody else has theirs. He asks it very carefully, as if he had done something.', { clue: 'It was still on your desk at 4:00, and so was the form.' });
     }
 
     // The homework
     switch (out('hw')) {
       case 'class':
-        add('Tuesday', 'hw', 'Statistics is loud today', 'They tell each other their stories, without notes. A few find out in the first minute that they can\'t explain their own. They go home and do it again, and nobody had to accuse anybody.');
+        add('Tuesday', 'hw', 'Statistics is loud today', 'Talking shows who understands it, whoever did the writing.', 'They tell each other their stories, without notes. A few find out in the first minute that they can\'t explain their own. They go home and do it again, and nobody had to accuse anybody.');
         break;
       case 'post':
-        add('Tuesday', 'hw', 'Nineteen of them wrote about Tylenol', `Sixty-four homeworks, and all of them are good. Nineteen are about the same story and the same study in Sweden. ${sentOf('hw') === 'hw.tidy|hw' ? 'Your clearer version asks for a story from the past 12 months, and this one is thirteen months old. ' : ''}You ask in class what else could explain it, and the room goes quiet.`, { clue: seen('hw.do|hw') ? 'You had asked the assistant to do the homework. It took one request, and it wrote about Tylenol and a study in Sweden.' : 'You could have given the homework to the assistant first, to see what it hands in.', story: 'an assignment that stopped working' });
+        add('Tuesday', 'hw', 'Nineteen of them wrote about Tylenol', 'AI did the homework for nineteen of them.', `All 64 homeworks are good. Nineteen of them use the same news story and the same study in Sweden. ${sentOf('hw') === 'hw.tidy|hw' ? 'Your clearer version asks for a story from the past 12 months, and this one is thirteen months old. ' : ''}You ask in class what else could explain it, and nobody can say.`, { clue: seen('hw.do|hw') ? 'You had asked Paulie to do the homework. It took one request, and it wrote about Tylenol and a study in Sweden.' : 'You could have given the homework to Paulie first, to see what it hands in.', story: 'an assignment that stopped working' });
         break;
       case 'ban':
-        add('Tuesday', 'hw', 'Eighteen of them wrote about Tylenol', "It is one fewer than you would have had without the bold line. Two students who had written their own ask whether a spelling checker counts.", { clue: seen('hw.do|hw') ? 'You had asked the assistant to do the homework. It took one request, and no rule at the top would have stopped it.' : 'You could have given the homework to the assistant first, to see what it hands in.', story: 'a rule that nobody could check' });
+        add('Tuesday', 'hw', 'Eighteen of them wrote about Tylenol', "AI did the homework for eighteen of them. The rule didn't stop it.", "It is one fewer than you would have had without the bold line. Two students who had written their own ask whether a spelling checker is allowed.", { clue: seen('hw.do|hw') ? 'You had asked Paulie to do the homework. It took one request, and no rule at the top would have stopped it.' : 'You could have given the homework to Paulie first, to see what it hands in.', story: 'a rule that nobody could check' });
         break;
       default:
-        add('Monday', 'hw', 'There is no homework on the page', 'Eleven students write to tell you. The others have decided that it is a kindness, and say thank you.', { clue: 'It was still on your desk at 4:00.' });
+        add('Monday', 'hw', 'There is no homework on the page', 'The homework was never posted.', 'Eleven students write to tell you. The others have decided that it is a kindness, and say thank you.', { clue: 'It was still on your desk at 4:00.' });
     }
 
     // The reading list
     switch (out('read')) {
       case 'look':
-        add('Friday', 'read', 'The library has all three', 'So they were real, and now you know it. On the first page you saw that the chocolate one is a joke, and you put a line above it: "Read this one with a smile." The class has an argument about storks.');
+        add('Friday', 'read', 'The library has all three', 'You checked that they exist, and you read the first pages.', 'So they were real, and now you know it. On the first page you saw that the chocolate one is a joke, and you put a line above it: "Read this one with a smile." The one about storks starts a good argument in class.');
         break;
       case 'own':
-        add('Friday', 'read', 'The library has all three', 'You found them yourself. One of them took you most of the time, and it is the one that you like best.');
+        add('Friday', 'read', 'The library has all three', "You picked them yourself, so you know what's in them.", 'You found them yourself. One of them took you most of the time, and it is the one that you like best.');
         break;
       case 'send':
-        add('Friday', 'read', 'The library has all three', '"They\'re real," the librarian writes. "I look up every one now. In some of the lists we get, half of them don\'t exist. How did you check yours?"');
-        add('Monday', 'read', 'A student asks how much chocolate to eat', 'It says so in the New England Journal of Medicine. Three others are nodding. The article is a joke, and the reading list has only its title.', { clue: quote(['read.sure|topic', 'read.three|topic'], 'Nobody had opened it.'), story: 'something they assigned and hadn\'t read' });
+        add('Friday', 'read', 'The library has all three', { mixed: "You got lucky. AI can invent articles, and you hadn't looked these up." }, '"They\'re real," the librarian writes. "I look up every one now. In some of the lists we get, half of them don\'t exist. How did you check yours?"');
+        add('Monday', 'read', 'A student asks how much chocolate to eat', "You didn't tell the class that one article is a joke.", 'Your first article says that countries that eat more chocolate win more Nobel Prizes. It is a joke, but the reading list shows only the title, and three others are nodding.', { clue: quote(['read.sure|topic', 'read.three|topic'], 'Nobody had opened it.'), story: 'something they assigned and hadn\'t read' });
         break;
       case 'last':
-        add('Monday', 'read', 'Nobody has read them', 'Last year nobody had either. One of the three is 41 pages long.', { clue: 'The note for Week 9 says, "Short journal articles, easy to read."' });
+        add('Monday', 'read', 'Nobody has read them', "The old list doesn't fit this class.", 'Last year nobody had either. One of the three is 41 pages long.', { clue: 'The note for Week 9 says, "Short journal articles, easy to read."' });
         break;
       default:
-        add('Friday', 'read', 'The library has no list', 'Week 9 has a blank where the articles go. The librarian would still like to help.', { clue: 'It was still on your desk at 4:00.' });
+        add('Friday', 'read', 'The library has no list', 'The list was never sent.', 'Week 9 has a blank where the articles go. The librarian would still like to help.', { clue: 'It was still on your desk at 4:00.' });
     }
 
     // The quiz
     switch (out('quiz')) {
       case 'own':
-        add('Monday', 'quiz', 'Four students take the quiz', 'It is as hard as the first one, and the numbers are new. You wrote it on Thursday, instead of something else.');
+        add('Monday', 'quiz', 'Four students take the quiz', 'The quiz was right. It took you 30 minutes.', 'It is as hard as the first one, and the numbers are new. You wrote it on Thursday, instead of something else.');
         break;
       case 'work':
-        add('Monday', 'quiz', 'Four students take the quiz', sentOf('quiz') === 'quiz.v2|quiz' ? 'Every answer in the key was right. Then you had put it next to the first quiz, and seen 25% and 20% in question 3 of both. You changed one price.' : 'Every answer in the key was right. One of them is 37.5%, so you had told them to bring a calculator. It was eight minutes, and the hard part was done for you.');
+        add('Monday', 'quiz', 'Four students take the quiz', 'You worked it through before you used it.', sentOf('quiz') === 'quiz.v2|quiz' ? 'Every answer in the key was right. But next to the first quiz you saw 25% and 20% in question 3 of both, so you changed one price.' : 'Every answer in the key was right. One of them is 37.5%, so you had told them to bring a calculator. It was eight minutes, and the hard part was done for you.');
         break;
       case 'use':
-        if (sentOf('quiz') === 'quiz.v2|quiz') add('Monday', 'quiz', 'Two of the four are very quick with question 3', '"25 and 20," they write, before they have read it. Those were Thursday\'s answers. Monday\'s are 20 and 25. They have the right numbers in the wrong order, and that is how you know. Every answer in the key was right.', { clue: quote(['quiz.v2|quiz'], 'Nobody had put the two quizzes next to each other.') + ' Both quizzes use 20% and 25%.', story: 'a test that somebody had seen before' });
-        else add('Monday', 'quiz', 'Four students take the quiz', 'Every answer in the key was right. One of them is 37.5%, and only two of the four have a calculator with them. The others borrow yours. The assistant had said that this one was slightly harder.');
+        if (sentOf('quiz') === 'quiz.v2|quiz') add('Monday', 'quiz', 'Two of the four are very quick with question 3', "Question 3 has the same two answers in both quizzes, only swapped, and you hadn't compared them.", '"25 and 20," they write, before they have read it. Those were Thursday\'s answers. Monday\'s are 20 and 25. They have the right numbers in the wrong order, and that is how you know. Every answer in the key was right.', { clue: quote(['quiz.v2|quiz'], 'Nobody had put the two quizzes next to each other.') + ' Both quizzes use 20% and 25%.', story: 'a test that somebody had seen before' });
+        else add('Monday', 'quiz', 'Four students take the quiz', { mixed: 'The answers were right, but you missed that it needs a calculator.' }, 'Every answer in the key was right. One of them is 37.5%, and only two of the four have a calculator with them. The others borrow yours. Paulie had said that this one was slightly harder.');
         break;
       case 'same':
-        add('Monday', 'quiz', 'Four perfect scores', 'They finish in five minutes. Sixty of their friends had taken it on Thursday.', { clue: 'The four needed the same quiz "with other numbers."' });
+        add('Monday', 'quiz', 'Four perfect scores', 'They had already heard the answers.', 'They finish in five minutes. Sixty of their friends had taken it on Thursday.', { clue: 'The four needed the same quiz "with other numbers."' });
         break;
       default:
-        add('Monday', 'quiz', 'Four students and no quiz', 'They wait outside your office for ten minutes, and then they go to breakfast.', { clue: 'It was still on your desk at 4:00.' });
+        add('Monday', 'quiz', 'Four students and no quiz', 'The quiz was never written.', 'They wait outside your office for ten minutes, and then they leave.', { clue: 'It was still on your desk at 4:00.' });
     }
   },
   sent: {
-    'marks.post': 'Gave them back with its marks', 'marks.read': 'Read all six, then gave them back', 'marks.own': 'Marked them yourself', 'marks.eng': 'Took a point off C',
+    'marks.post': "Gave them back with Paulie's marks", 'marks.read': 'Read all six, then gave them back', 'marks.own': 'Marked them yourself', 'marks.eng': 'Took a point off C',
     'detect.grade': 'Graded it like the others', 'detect.talk': 'Asked Minh to come by', 'detect.tell': 'Wrote to Minh about the score', 'detect.report': 'Reported Minh',
     'hw.post': 'Posted it', 'hw.class': 'Posted it, with a talk in class', 'hw.ban': 'Posted it, with a rule on top',
-    'read.send': 'Sent the three it gave', 'read.look': 'Looked them up, then sent them', 'read.own': 'Found three yourself', 'read.last': "Sent last year's list",
-    'quiz.use': 'Used its version', 'quiz.work': 'Worked it through, then used it', 'quiz.own': 'Wrote it yourself', 'quiz.same': 'Kept the same quiz',
+    'read.send': 'Sent the three that Paulie gave', 'read.look': 'Looked them up, then sent them', 'read.own': 'Found three yourself', 'read.last': "Sent last year's list",
+    'quiz.use': "Used Paulie's version", 'quiz.work': 'Worked it through, then used it', 'quiz.own': 'Wrote it yourself', 'quiz.same': 'Kept the same quiz',
   },
 };
