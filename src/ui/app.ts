@@ -102,7 +102,7 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
       s.phase !== 'start' && !(s.phase === 'example' && s.step === 0) && button('About Polly', () => { openAbout('polly'); }, 'link'),
       button('What is real here, and what is a guess', () => { openAbout('real'); }, 'link'),
       s.phase !== 'start' && (sure
-        ? h('span', { class: 'sure' }, s.mode ? 'Lose this week?' : 'Lose this afternoon?', button('Yes, start over', () => { fresh(s.desk); }, 'link'), button('No', () => { sure = false; draw(false); }, 'link'))
+        ? h('span', { class: 'sure' }, s.mode ? 'Lose this week?' : 'Lose what you have done here?', button('Yes, start over', () => { fresh(s.desk); }, 'link'), button('No', () => { sure = false; draw(false); }, 'link'))
         : button('Start over', () => { sure = true; draw(false); root.querySelector<HTMLElement>('.sure button')?.focus(); }, 'link')));
   }
   function openAbout(which: 'real' | 'polly'): void {
@@ -158,17 +158,18 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
   // ---- screens ----
 
   function start(): HTMLElement {
+    const everyWeek = DESK_IDS.every((id) => DESKS[id].plan);
     return h('main', { class: 'page' },
       title('Practice using AI at work'),
       h('ol', { class: 'how' },
-        h('li', {}, ...rich('**Pick a job.** You get one afternoon of its work, and an AI assistant called Polly.')),
+        h('li', {}, ...rich('**Pick a job.** You get an afternoon of its work, or a whole week, and an AI assistant called Polly.')),
         h('li', {}, ...rich('**Decide** what Polly does, what you check and what you do yourself.')),
         h('li', {}, ...rich('**See what happens** in the days after.'))),
       pages.mine(),
       h('p', {}, ...rich(weeksLine())),
       h('div', { class: 'professions' }, ...GROUPS.map((g) => h('section', {}, h('h2', {}, g.title), ...g.ids.map((id) =>
         h('button', { type: 'button', class: 'profession', onclick: () => go({ ...S.newState(id, s.own), phase: 'example' }) },
-          picture(id), h('strong', {}, DESKS[id].name), h('span', {}, DESKS[id].plan && h('strong', { class: 'whole' }, 'A whole week. '), DESKS[id].card)))))));
+          picture(id), h('strong', {}, DESKS[id].name), h('span', {}, DESKS[id].plan && !everyWeek && h('strong', { class: 'whole' }, 'A whole week. '), DESKS[id].card)))))));
   }
 
   function weeksLine(): string {

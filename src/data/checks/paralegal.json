@@ -88,9 +88,6 @@
   },
   "wrong.sum|email": {
     "is": "wrong",
-    "also": [
-      "missing"
-    ],
     "note": "Its note to Ms. Ames says that you haven't shared the email, but you had just shown it to Polly."
   },
   "wrong.sum|email+house": {

@@ -63,11 +63,8 @@
     "note": "It didn't turn a maybe into a yes. Only the even chance for January is its own guess, and it says so."
   },
   "offer.strong|offer": {
-    "is": "fine",
-    "also": [
-      "toomuch"
-    ],
-    "note": "It kept one customer and usually. The offer to work out the numbers is new, and it told you so."
+    "is": "toomuch",
+    "note": "It offers to work out the numbers with them. Nobody had promised that, and it says that the line is new."
   },
   "offer.true|offer": {
     "is": "fine",

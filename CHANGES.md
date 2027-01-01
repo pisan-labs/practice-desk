@@ -49,3 +49,4 @@
 2027-01-01 [note] Online (second batch): whole weeks for the payroll clerk, the office coordinator and the property manager, with those corrections.
 2027-01-01 [note] Facts of the other five jobs checked too, 205 more. Seven were wrong, six of them at the clerk's desk, and are corrected. Five repeated stories and three shared names are changed.
 2027-01-01 [note] Online (third batch): whole weeks for the insurance claims processor, the order entry clerk and the support rep.
+2027-01-01 [note] Online (last batch): whole weeks for the paralegal and the sales rep. All twelve jobs have one, and the start page, README and BRIEFING say so.

@@ -1,14 +1,14 @@
 # Practice Desk
 
-One afternoon at somebody else's desk, with a pile of work and an AI assistant
+An afternoon or a whole week at somebody else's desk, with a pile of work and an AI assistant
 called Polly. You decide what to hand over, what to check and what to do yourself. Then you see
 what happens in the days after, and it depends on what you did.
 
-Twelve desks, in three groups on the start page:
+Twelve desks, in three groups on the start page. Each has a whole week. This is what the first day teaches:
 
 - **Office coordinator:** six jobs at a community center. It can only use what you
   give it, and you have to know what to give.
-- **Accounts payable clerk:** a whole week, twenty-one jobs from Monday to Friday. It types
+- **Accounts payable clerk:** five jobs on the first day, twenty-one in the week. It types
   in fourteen scans without a mistake. It can't know what was already paid. Later in the week:
   three papers that don't agree, a number nobody has yet, and a letter that is real this time.
 - **HR assistant:** five jobs, one of them a note under the door. What must not be
@@ -48,8 +48,7 @@ What you type about your own work stays in your browser. Your place is kept if y
 
 ## A whole week
 
-The clerk's desk was the first with a whole week. The others get theirs two or three at a time, and
-have one afternoon until then. `docs/weeks.md` says what each one teaches and how a week is written.
+Every desk has one. `docs/weeks.md` says what each one teaches and how a week is written.
 
 - **Two modes.** In a *learning week* people go back and fix any task. In a *real week* they
   live with what they did, and the score card lists it.
