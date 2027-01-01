@@ -1,6 +1,6 @@
 /** What the days after make of the afternoon. Pure: the same afternoon always gives the same days. */
-import { deskOf, type State } from './state';
-import type { JobId, WeekEvent } from './types';
+import { deskOf, isPast, type State } from './state';
+import type { Day, JobId, WeekEvent } from './types';
 
 /** What went out for a job, and whether a reply was ever on the screen. */
 export const look = (s: State): { out: (id: JobId) => string | null; seen: (key: string) => boolean } => ({
@@ -11,7 +11,7 @@ export const look = (s: State): { out: (id: JobId) => string | null; seen: (key:
 export function week(s: State): WeekEvent[] {
   const d = deskOf(s);
   const events: WeekEvent[] = [];
-  d.week(s, (day, job, title, why, text, trouble) => { events.push({ day, job, title, text, why: typeof why === 'string' ? why : why.mixed, mixed: typeof why !== 'string', trouble: Boolean(trouble), ...trouble }); });
+  d.week(s, (day, job, title, why, text, trouble) => { if (isPast(s, job)) events.push({ day, job, title, text, why: typeof why === 'string' ? why : why.mixed, mixed: typeof why !== 'string', trouble: Boolean(trouble), ...trouble }); });
   return events.sort((a, b) => d.days.indexOf(a.day) - d.days.indexOf(b.day));
 }
 
@@ -21,6 +21,11 @@ export function busyDays(s: State): readonly string[] {
   const on = new Set(week(s).map((e) => e.day));
   return on.size ? days.filter((x) => on.has(x)) : days.slice(0, 1);
 }
+
+/** Every problem that comes back takes this long to sort out that day. */
+export const MESS = 10;
+export const onDay = (s: State, day: Day): WeekEvent[] => week(s).filter((e) => e.day === day);
+export const lostOn = (s: State, day: Day): number => MESS * onDay(s, day).filter((e) => e.trouble).length;
 
 /** One line per job for the last table. */
 export function cameBack(s: State, id: JobId): { text: string; trouble: boolean; verdict: Verdict } {

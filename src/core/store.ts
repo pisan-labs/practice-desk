@@ -1,18 +1,31 @@
 /** The afternoon so far, kept in this browser only. */
 import { DESK_IDS } from './desks';
-import { deskOf, newState, type State } from './state';
+import { deskOf, isWeek, newState, type State } from './state';
 
 const KEY = 'practice-desk';
+/** A saved game from any version, or null when it makes no sense. */
+export function revive(x: unknown): State | null {
+  const raw = x as (Partial<Omit<State, 'v'>> & { v: number }) | null;
+  if (!raw || typeof raw !== 'object' || !(raw.v >= 1 && raw.v <= 4)) return null;
+  // Until there were more desks, every afternoon was the coordinator's.
+  const desk = raw.v === 1 ? 'coordinator' : raw.desk!;
+  if (!DESK_IDS.includes(desk)) return null;
+  const s = { ...newState(desk), ...raw, desk, v: 4 } as State;
+  const jobs = s.jobs ?? {};
+  // The clerk's afternoon became the Monday of a week. What was under way on the old one starts again.
+  if (raw.v < 4 && isWeek(s)) return { ...newState(desk, s.own) };
+  if (!Object.keys(newState(desk)).every((k) => k in s) || !deskOf(s).jobIds.every((id) => id in jobs)) return null;
+  // Until January 2027 the check was a line of the learner's own.
+  if (raw.v < 3) for (const j of Object.values(jobs)) { delete (j as { predict?: string }).predict; j.check = null; }
+  return s;
+}
 export function load(): State | null {
-  try {
-    const raw = JSON.parse(localStorage.getItem(KEY) ?? 'null') as (Omit<State, 'v'> & { v: number }) | null;
-    if (!raw) return null;
-    // Until there were more desks, every afternoon was the coordinator's.
-    const s = { ...raw, ...(raw.v === 1 && { desk: 'coordinator' }), v: 3 } as State;
-    // Until January 2027 the check was a line of the learner's own.
-    if (raw.v < 3) for (const j of Object.values(s.jobs)) { delete (j as { predict?: string }).predict; j.check = null; }
-    return raw.v <= 3 && DESK_IDS.includes(s.desk) && Object.keys(newState(s.desk)).every((k) => k in s) && deskOf(s).jobIds.every((id) => id in s.jobs) ? s : null;
-  } catch { return null; }
+  try { return revive(JSON.parse(localStorage.getItem(KEY) ?? 'null')); } catch { return null; }
 }
 export function save(s: State): void { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* Storage blocked: a reload starts over. */ } }
 export function wipe(): void { try { localStorage.removeItem(KEY); } catch { /* Nothing stored. */ } }
+
+/** Whose week it is that lies in this browser. Null while nobody is signed in. */
+const OWNER = 'practice-desk-owner';
+export function owner(): string | null { try { return localStorage.getItem(OWNER); } catch { return null; } }
+export function setOwner(id: string | null): void { try { if (id) localStorage.setItem(OWNER, id); else localStorage.removeItem(OWNER); } catch { /* Storage blocked. */ } }

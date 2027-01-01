@@ -10,9 +10,15 @@ import * as S from '../core/state';
 import { busyDays, cameBack, signature, verdictOf, week, type Verdict } from '../core/week';
 import { ownRequest } from '../core/own';
 import { load, save, wipe } from '../core/store';
+import type { Account } from '../core/account';
+import type { Certificate } from '../core/score';
+import { Session } from './session';
+import { weekPages } from './week-pages';
 
 type Child = Node | string | null | false;
-export function mountApp(root: HTMLElement): void {
+/** What the entry tells the page once the sign-in has loaded, or hasn't. */
+export interface Mounted { attach: (a: Account) => void; failed: () => void }
+export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
   let s: S.State = load() ?? S.newState();
   let file: FileId | null = null;
   let choosing = false;
@@ -21,15 +27,18 @@ export function mountApp(root: HTMLElement): void {
   let leaving = false;
   /** The afternoon before a task was taken back, for somebody who changes their mind. */
   let undo: S.State | null = null;
+  /** The certificates, which are not part of any week: the list, or one of them. */
+  let certs: 'list' | Certificate | null = null;
   /** The desk this afternoon is played at. */
   let d: Desk = S.deskOf(s);
 
   const go = (next: S.State, focus = true): void => {
     const moved = next.phase !== s.phase || next.step !== s.step || next.current !== s.current;
-    if (moved) { file = null; about = null; choosing = false; sure = false; leaving = false; }
-    s = next;
+    if (moved) { file = null; about = null; choosing = false; sure = false; leaving = false; certs = null; }
+    s = { ...next, at: Date.now() };
     d = S.deskOf(s);
     save(s);
+    if (moved) session.save(s);
     draw(focus && moved);
   };
   const button = (label: string, act: () => void, cls = '', extra: Record<string, string | boolean | undefined> = {}, ...more: Child[]): HTMLButtonElement =>
@@ -50,21 +59,40 @@ export function mountApp(root: HTMLElement): void {
   const minutes = (n: number): string => (n === 1 ? '1 minute' : `${n} minutes`);
   const fileButton = (f: FileId): HTMLButtonElement => button(fileTitle(f), () => view(f), `file${file === f ? ' on' : ''}`, { 'aria-pressed': String(file === f) });
 
+  // ---- who is signed in ----
+
+  const session = new Session({
+    now: () => s,
+    show: (next) => { if (next) { s = next; d = S.deskOf(s); save(s); } else { wipe(); s = S.newState(s.desk); d = S.deskOf(s); } file = null; about = null; certs = null; undo = null; draw(true); },
+    draw: () => { if (!session.person) certs = null; draw(false); },
+  }, offersSignIn);
+  /** One and the same box on every page, because the form in it must survive when the page is drawn again. */
+  const signInBox = h('div', { class: 'signin' });
+  const again = (id: JobId): void => { undo = s; go(S.replay(s, id, signature(s))); };
+  /** In a week the shelf changes from day to day. */
+  const shelfNow = (): readonly FileId[] => S.planOf(s).shelf;
+  const today = (): readonly JobId[] => S.planOf(s).jobIds;
+  const openCertificates = (show?: Certificate): void => { certs = show ?? 'list'; file = null; about = null; draw(true); };
+
   // ---- the frame ----
 
   function header(): HTMLElement {
-    const timed = ['sort', 'desk', 'job', 'call'].includes(s.phase);
+    const timed = !certs && !pages.locked() && ['sort', 'desk', 'job', 'call'].includes(s.phase);
     const u = S.now(s);
     return h('header', { class: 'top' },
       h('p', { class: 'name' }, 'Practice Desk'),
       timed && h('div', { class: `clock${S.left(s) < 30 ? ' late' : ''}` },
-        h('span', { class: 'time' }, S.clock(u)),
+        h('span', { class: 'time' }, S.isWeek(s) && !s.replaying && h('span', { class: 'weekday' }, S.planOf(s).day.slice(0, 3), ' '), S.clock(u)),
         h('span', { class: 'bar', 'aria-hidden': 'true' }, h('span', { style: `width:${(u / S.DAY) * 100}%` })),
         h('span', { class: 'left' }, s.replaying ? 'doing one task again' : S.left(s) ? `${S.left(s)} min to 4:00` : 'closing time')),
+      !timed && session.person !== null && certs === null && button('My certificates', () => openCertificates(), 'link certs-link'),
+      // The gate after Monday has the sign-in in the middle of the page instead.
+      !timed && session.account && !signInBox.dataset.taken && signInBox,
       h('hw-theme-toggle' as 'div'));
   }
   /** Back to the start screen. What the learner wrote for themselves is kept when they only change desks. */
   function fresh(desk: DeskId, own?: S.State['own']): void {
+    if (s.mode && !s.cert) session.drop(s.desk);
     wipe();
     go(S.newState(desk, own));
     draw(true);
@@ -74,7 +102,7 @@ export function mountApp(root: HTMLElement): void {
       s.phase !== 'start' && !(s.phase === 'example' && s.step === 0) && button('About Polly', () => { openAbout('polly'); }, 'link'),
       button('What is real here, and what is a guess', () => { openAbout('real'); }, 'link'),
       s.phase !== 'start' && (sure
-        ? h('span', { class: 'sure' }, 'Lose this afternoon?', button('Yes, start over', () => { fresh(s.desk); }, 'link'), button('No', () => { sure = false; draw(false); }, 'link'))
+        ? h('span', { class: 'sure' }, s.mode ? 'Lose this week?' : 'Lose this afternoon?', button('Yes, start over', () => { fresh(s.desk); }, 'link'), button('No', () => { sure = false; draw(false); }, 'link'))
         : button('Start over', () => { sure = true; draw(false); root.querySelector<HTMLElement>('.sure button')?.focus(); }, 'link')));
   }
   function openAbout(which: 'real' | 'polly'): void {
@@ -102,13 +130,14 @@ export function mountApp(root: HTMLElement): void {
         h('li', {}, h('strong', {}, 'Polly: '), 'a made-up parrot. Some files on the desks just say "the assistant."'),
         h('li', {}, h('strong', {}, 'Recorded: '), "Polly's long replies. They are word for word what a Claude model wrote in December 2026 and January 2027, one try for each combination of files and request. A file that has nothing to do with the request doesn't change the reply."),
         h('li', {}, h('strong', {}, 'Drawn: '), 'Polly, the picture of each job, and the fourteen scans on the accounts payable desk. Polly was given the same pictures, and read all of them.'),
-        h('li', {}, h('strong', {}, 'Put there on purpose: '), 'the words that the clinic\'s phone misheard, the white line in Craig\'s email, and the names under the paralegal\'s black boxes. Polly\'s own replies have no planted mistakes.'),
+        h('li', {}, h('strong', {}, 'Put there on purpose: '), 'the words that the clinic\'s phone misheard, the white line in Craig\'s email, and the names under the paralegal\'s black boxes. Polly\'s own replies have no planted mistakes. When Polly is wrong, a real model was wrong.'),
         h('li', {}, h('strong', {}, 'Real: '), 'the articles on the instructor\'s reading list. Each was looked up afterwards, and they all exist. The Social Security limits on the payroll desk are real too, and so are the court days that the paralegal counts.'),
         h('li', {}, h('strong', {}, 'Written for this page: '), 'the people and the companies, the short example at the start, the one-line answer when you attach nothing, and everything that happens in the days after.'),
         h('li', {}, h('strong', {}, 'Guessed: '), 'how long each task takes by hand. Nobody who does any of these jobs has checked them yet. Public sources back up the kinds of mistakes, but not the minutes.'),
         h('li', {}, h('strong', {}, 'Only true here: '), 'the refund rules, the leave policy, the clinic\'s cards, the marking guide, the city\'s 90 days, what the insurer pays and the rules about AI. Yours will be different.'),
         h('li', {}, h('strong', {}, 'Judged by hand: '), 'what was right or wrong with each of Polly\'s answers. A model suggested it, answer by answer, from the files on the desk. Some are a close call, so a second choice often counts as right too.'),
-        h('li', {}, h('strong', {}, 'Yours: '), 'what you type about your own work at the end stays in this browser. Visits are counted, without cookies.')),
+        h('li', {}, h('strong', {}, 'The certificate: '), 'practice, and not a professional qualification. The scores are worked out in your browser and nobody checks who played, so it shows what you practiced and proves nothing to an employer.'),
+        h('li', {}, h('strong', {}, 'Yours: '), 'what you type about your own work at the end stays in this browser. If you sign in, your HintWise account keeps your email address, the week you have under way and your certificates with the name you typed. Only you can see them here. You can delete each certificate, or everything with "Delete my account": press your email address at the top. Visits are counted, without cookies.')),
       button('Close', () => { about = null; draw(false); }, 'plain'));
   }
   function viewer(): HTMLElement | null {
@@ -118,7 +147,7 @@ export function mountApp(root: HTMLElement): void {
       h('div', { class: 'viewer-top' }, h('h2', { tabindex: '-1' }, fileTitle(f)), button('Close', () => { file = null; draw(false); }, 'link')),
       drawFile(S.fileOf(s, f)));
   }
-  const shelf = (): HTMLElement => h('section', { class: 'shelf' }, h('h2', {}, d.shelfName), h('p', { class: 'quiet' }, 'Rules and lists. Polly sees them only if you attach them.'), h('div', { class: 'files' }, ...d.shelf.map(fileButton)));
+  const shelf = (): HTMLElement => h('section', { class: 'shelf' }, h('h2', {}, d.shelfName), h('p', { class: 'quiet' }, 'Rules and lists. Polly sees them only if you attach them.'), h('div', { class: 'files' }, ...shelfNow().map(fileButton)));
   const withSide = (main: Child[], side: Child[]): HTMLElement =>
     h('main', { class: 'desk' }, h('div', { class: 'work' }, ...main), h('aside', {}, viewer(), ...side));
 
@@ -131,14 +160,15 @@ export function mountApp(root: HTMLElement): void {
         h('li', {}, ...rich('**Pick a job.** You get one afternoon of its work, and an AI assistant called Polly.')),
         h('li', {}, ...rich('**Decide** what Polly does, what you check and what you do yourself.')),
         h('li', {}, ...rich('**See what happens** in the days after.'))),
-      h('p', {}, 'Each job takes about 20 minutes to play. Start with the one closest to yours.'),
+      pages.mine(),
+      h('p', {}, ...rich('An afternoon takes about 20 minutes to play. The **accounts payable clerk** has a whole week, with a certificate at the end.')),
       h('div', { class: 'professions' }, ...GROUPS.map((g) => h('section', {}, h('h2', {}, g.title), ...g.ids.map((id) =>
         h('button', { type: 'button', class: 'profession', onclick: () => go({ ...S.newState(id, s.own), phase: 'example' }) },
-          picture(id), h('strong', {}, DESKS[id].name), h('span', {}, DESKS[id].card)))))));
+          picture(id), h('strong', {}, DESKS[id].name), h('span', {}, DESKS[id].plan && h('strong', { class: 'whole' }, 'A whole week. '), DESKS[id].card)))))));
   }
 
   const NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
-  const toDesk = (label: string, cls: string): HTMLButtonElement => button(label, () => go({ ...s, phase: 'sort', step: 0 }), cls);
+  const toDesk = (label: string, cls: string): HTMLButtonElement => button(label, () => go({ ...s, phase: S.isWeek(s) ? 'mode' : 'sort', step: 0 }), cls);
 
   /** Who you are, what is due and who Polly is. Then one small task, all the way through. */
   function example(): HTMLElement {
@@ -146,7 +176,7 @@ export function mountApp(root: HTMLElement): void {
       return h('main', { class: 'page' },
         h('div', { class: 'opening' }, title(`You are ${d.you}`), picture(d.id, ALT[d.id]),
           h('div', { class: 'told' },
-            bullets([...d.facts, `You have **${NUMBERS[d.jobIds.length]} tasks** to finish by then.`]),
+            bullets([...d.facts, d.plan ? `You have **four or five tasks** a day, and the week ends with a **certificate**.` : `You have **${NUMBERS[d.jobIds.length]} tasks** to finish by then.`]),
             h('p', { class: 'lead' }, ...rich(`${d.gives} has given you a new AI assistant, **Polly**. Make the best use of it to finish on time, and get it right.`)))),
         h('div', { class: 'meet' }, perch(), h('div', {}, h('h2', {}, 'Meet Polly'), h('p', {}, ...rich('Like any parrot, Polly **sounds sure of everything**, right or wrong. **That\'s why you check everything** before it goes out.')))),
         polly(),
@@ -178,10 +208,11 @@ export function mountApp(root: HTMLElement): void {
     };
     const ready = S.allSorted(s);
     return withSide([
-      title('Who does each task?'),
+      title(S.isWeek(s) ? `${S.planOf(s).day}: who does each task?` : 'Who does each task?'),
+      s.dayN === 0 && Boolean(d.plan) && h('p', { class: 'lead' }, ...rich(d.plan?.[0].opens ?? '')),
       bullets(['**Choose for each one.** You can still switch inside each task.', `**Watch the clock.** Everything is due at 4:00. Making this plan takes ${S.SORT_COST} minutes. Opening a file takes 1.`]),
       h('dl', { class: 'tray-key' }, ...(Object.keys(TRAYS) as Tray[]).flatMap((t) => [h('dt', {}, TRAYS[t].label), h('dd', {}, TRAYS[t].note)])),
-      h('ul', { class: 'jobs' }, ...d.jobIds.map(row)),
+      h('ul', { class: 'jobs' }, ...today().map(row)),
       h('p', { role: 'status' }, ...rich(`**${ready ? 'Your plan' : 'So far'}: about ${S.planned(s)} of your ${S.DAY} minutes.**${!ready ? '' : S.planned(s) > S.DAY - 20 ? " That's tight, because people will interrupt you." : ' Use the rest to read and check. People will interrupt you too.'}`)),
       button('Start the afternoon', () => go(S.finishSort(s)), 'go', { disabled: !ready }),
       !ready && h('p', { class: 'quiet' }, `${S.remaining(s).filter((id) => s.jobs[id].tray === null).length} still to choose.`),
@@ -190,10 +221,10 @@ export function mountApp(root: HTMLElement): void {
 
   function desk(): HTMLElement {
     const todo = S.remaining(s);
-    const done = d.jobIds.filter((id) => s.jobs[id].out !== null);
+    const done = today().filter((id) => s.jobs[id].out !== null);
     const stuck = todo.length > 0 && S.outOfTime(s);
     return withSide([
-      title(todo.length ? (stuck ? "You're out of time" : done.length ? 'What next?' : 'Pick a task to start with') : `All ${NUMBERS[d.jobIds.length]} tasks are done`),
+      title(todo.length ? (stuck ? "You're out of time" : done.length ? 'What next?' : 'Pick a task to start with') : `All ${NUMBERS[today().length]} tasks are done`),
       !done.length && h('p', { class: 'lead' }, 'Any order is fine, but some things can\'t wait until 4:00.'),
       todo.length > 0 && !stuck && h('ul', { class: 'jobs' }, ...todo.map((id) => {
         const tight = !S.fits(s, S.quickest(s, id));
@@ -203,8 +234,8 @@ export function mountApp(root: HTMLElement): void {
       stuck && h('p', {}, `It's nearly 4:00 and ${todo.length === 1 ? 'one task is' : `${todo.length} tasks are`} not done: ${todo.map((id) => d.jobs[id].title).join('; ')}.`),
       done.length > 0 && h('section', { class: 'done' }, h('h2', {}, 'Done'), h('ul', {}, ...done.map((id) => h('li', {}, h('strong', {}, d.jobs[id].title), h('span', {}, sentLabel(id)))))),
       todo.length === 0
-        ? h('div', {}, h('p', {}, `It's ${S.clock(S.used(s))}, and nothing on your screen tells you whether any of it was right.`), button('See what happens next', () => go(S.closeUp(s)), 'go'))
-        : stuck ? button('Close up, and see what happens', () => go(S.closeUp(s)), 'go')
+        ? h('div', {}, h('p', {}, `It's ${S.clock(S.used(s))}, and nothing on your screen tells you whether any of it was right.`), button(S.isWeek(s) ? 'Go home' : 'See what happens next', () => go(S.closeUp(s)), 'go'))
+        : stuck ? button(S.isWeek(s) ? 'Go home' : 'Close up, and see what happens', () => go(S.closeUp(s)), 'go')
           : leaving ? h('p', { class: 'sure leave' }, `Leave ${todo.length === 1 ? 'one task' : `${NUMBERS[todo.length]} tasks`} undone?`, button('Yes, close up', () => go(S.closeUp(s)), 'link'), button('No', () => { leaving = false; draw(false); }, 'link'))
             : button('Close up and leave the rest', () => { leaving = true; draw(false); root.querySelector<HTMLElement>('.leave button')?.focus(); }, 'link'),
     ], [shelf()]);
@@ -220,7 +251,7 @@ export function mountApp(root: HTMLElement): void {
     const J = d.jobs[id];
     const files = S.filesFor(s, id);
     const body: Child[] = [
-      s.replaying ? h('p', { class: 'tag' }, `Again, as your first task on ${d.day}. Everything else stays as you left it.`) : button('Back to the desk', () => go({ ...s, phase: 'desk', current: null }), 'link'),
+      s.replaying ? h('p', { class: 'tag' }, S.isWeek(s) ? 'Again, with an afternoon to itself. Everything else stays as you left it.' : `Again, as your first task on ${d.day}. Everything else stays as you left it.`) : button('Back to the desk', () => go({ ...s, phase: 'desk', current: null }), 'link'),
       s.replaying && undo && button('Leave it as it was', () => go(undo!), 'link'),
       title(J.title), h('p', { class: 'lead' }, J.brief),
     ];
@@ -238,8 +269,8 @@ export function mountApp(root: HTMLElement): void {
         button('Ask Polly something else', () => { choosing = true; go(S.askAgain(s, id)); }, useless ? 'go' : 'plain', { disabled: !S.fits(s, S.NEXT_ASK) }),
         button('Do it yourself instead', () => go(S.setMode(s, id, 'hand')), 'plain')));
     }
-    if (s.replaying && S.options(s, id).every((o) => !S.fits(s, o.minutes)) && !S.fits(s, S.askCost(s, id))) body.push(h('p', {}, `There's no time left for it on this ${d.day}.`), button('Leave it, and see what happens', () => go(S.closeUp(s)), 'go'));
-    return withSide(body, [h('section', { class: 'shelf' }, h('h2', {}, 'In the folder'), h('div', { class: 'files' }, ...files.filter((f) => !d.shelf.includes(f)).map(fileButton))), shelf()]);
+    if (s.replaying && S.options(s, id).every((o) => !S.fits(s, o.minutes)) && !S.fits(s, S.askCost(s, id))) body.push(h('p', {}, S.isWeek(s) ? 'The afternoon is used up.' : `There's no time left for it on this ${d.day}.`), button(S.isWeek(s) ? 'Leave it undone' : 'Leave it, and see what happens', () => go(S.isWeek(s) ? { ...s, phase: s.back!, back: null, replaying: null, current: null } : S.closeUp(s)), 'go'));
+    return withSide(body, [h('section', { class: 'shelf' }, h('h2', {}, 'In the folder'), h('div', { class: 'files' }, ...files.filter((f) => !shelfNow().includes(f)).map(fileButton))), shelf()]);
   }
 
   function compose(id: JobId, files: FileId[]): Child[] {
@@ -253,10 +284,10 @@ export function mountApp(root: HTMLElement): void {
     }
     return [
       h('fieldset', {}, h('legend', {}, 'What does Polly get to see?'),
-        h('p', { class: 'quiet' }, j.attached.length ? 'Polly sees only what you tick.' : 'Nothing ticked: Polly gets only your question.'), d.shelf.includes('airule') && h('p', { class: 'quiet' }, ...rich(d.sees!)),
+        h('p', { class: 'quiet' }, j.attached.length ? 'Polly sees only what you tick.' : 'Nothing ticked: Polly gets only your question.'), shelfNow().includes('airule') && Boolean(d.sees) && h('p', { class: 'quiet' }, ...rich(d.sees!)),
         ...files.map((f) => h('div', { class: 'pick' }, h('label', {}, h('input', { type: 'checkbox', checked: j.attached.includes(f), onchange: () => { choosing = true; go(S.toggleFile(s, id, f)); refocus(`[data-pick="${f}"]`); }, 'data-pick': f }), h('span', {}, fileTitle(f), Boolean(d.files[f].prep) && !s.opened.includes(f) && h('span', { class: 'quiet' }, `, ${minutes(d.files[f].prep!)} ${d.files[f].prepWord ?? 'to make'}`))), button(d.files[f].prepWord === 'to hear' ? 'Listen' : 'Read', () => view(f), 'link', { 'aria-label': `${d.files[f].prepWord === 'to hear' ? 'Listen to' : 'Read'} ${fileTitle(f)}` })))),
       h('fieldset', {}, h('legend', {}, 'What do you ask?'),
-        ...(d.jobIds.indexOf(id) % 2 ? [...d.jobs[id].asks].reverse() : d.jobs[id].asks).map((a) => h('label', { class: 'pick' }, h('input', { type: 'radio', name: 'ask', checked: j.ask === a.id, onchange: () => { choosing = true; go(S.setAsk(s, id, a.id)); refocus(`[data-ask="${a.id}"]`); }, 'data-ask': a.id }), h('span', {}, a.text)))),
+        ...(today().indexOf(id) % 2 ? [...d.jobs[id].asks].reverse() : d.jobs[id].asks).map((a) => h('label', { class: 'pick' }, h('input', { type: 'radio', name: 'ask', checked: j.ask === a.id, onchange: () => { choosing = true; go(S.setAsk(s, id, a.id)); refocus(`[data-ask="${a.id}"]`); }, 'data-ask': a.id }), h('span', {}, a.text)))),
       h('div', { class: 'row' }, send, self),
     ];
   }
@@ -285,22 +316,22 @@ export function mountApp(root: HTMLElement): void {
   }
 
   function call(): HTMLElement {
-    const c = d.calls[s.calls - 1];
+    const c = S.planOf(s).calls[s.calls - 1];
     return h('main', { class: 'page' }, title(`Interrupted: ${c.minutes} minutes gone`), h('p', { class: 'lead' }, c.text), button('Back to the desk', () => go({ ...s, phase: 'desk' }), 'go'));
   }
 
   const VERDICTS: Record<Verdict, string> = { good: 'Went well', mixed: 'Mixed', bad: 'Went wrong' };
   const tag = (v: Verdict): HTMLElement => h('span', { class: `verdict ${v}` }, VERDICTS[v]);
-  const isNew = (e: WeekEvent): boolean => s.replays > 0 && !s.before.includes(`${e.job}: ${e.title}: ${e.text}`);
-  function eventCard(e: WeekEvent, quoted: Set<JobId>): HTMLElement {
+  const isNew = (e: WeekEvent): boolean => s.replays > 0 && s.before.length > 0 && !s.before.includes(`${e.job}: ${e.title}: ${e.text}`);
+  function eventCard(e: WeekEvent, quoted: Set<JobId>, more: Child = null): HTMLElement {
     const said = quoted.has(e.job) ? null : S.judged(s, e.job);
     if (said) quoted.add(e.job);
     const changed = isNew(e);
     return h('article', { class: `event${e.trouble ? ' trouble' : ''}` },
-      h('p', { class: 'tags' }, tag(verdictOf(e)), changed && h('span', { class: 'tag' }, 'Changed by your replay')),
+      h('p', { class: 'tags' }, tag(verdictOf(e)), changed && h('span', { class: 'tag' }, S.isWeek(s) ? 'New since you did it again' : 'Changed by your replay')),
       h('h3', {}, e.title), h('p', {}, h('strong', {}, e.why)), h('p', {}, e.text),
       said && h('p', { class: 'wrote' }, ...checkLine(said)),
-      e.trouble && h('p', { class: 'clue' }, h('strong', {}, 'What you missed: '), e.clue!));
+      e.trouble && h('p', { class: 'clue' }, h('strong', {}, 'What you missed: '), e.clue!), more);
   }
 
   /** What they said about Polly's answer, and what it was. */
@@ -337,7 +368,12 @@ export function mountApp(root: HTMLElement): void {
     return h('main', { class: 'page wide' },
       title('How your afternoon went'),
       h('p', { class: 'lead' }, ...rich(`**${tally}.**${checks.length ? ` You judged ${checks.filter((c) => c.right).length} of ${checks.length} of Polly's answers right.` : ''} Do any of them again, differently, and see what changes.`)),
-      h('ul', { class: 'review' }, ...d.jobIds.map((id) => {
+      reviewList(),
+      h('p', {}, ...rich(S.remaining(s).length ? `You closed up at ${S.clock(S.used(s))} with tasks left over.` : spare >= 20 && count('bad') > 0 ? `**You were done at ${S.clock(S.used(s))}, with ${spare} minutes to spare.** That was time to read and check more.` : `You were done at ${S.clock(S.used(s))}.`)),
+      button('Now try it on your own work', () => go({ ...s, phase: 'own' }), 'go'));
+  }
+  function reviewList(): HTMLElement {
+    return h('ul', { class: 'review' }, ...d.jobIds.map((id) => {
         const said = S.judged(s, id);
         const c = cameBack(s, id);
         return h('li', { class: c.trouble ? 'trouble' : '' },
@@ -347,10 +383,9 @@ export function mountApp(root: HTMLElement): void {
             said && h('dt', {}, 'Your check'), said && h('dd', {}, ...rich(`**${PICKS[said.pick].label}.** ${said.right ? 'Right.' : `It was: **${PICKS[said.truth.is].label}.**`} ${said.truth.note}`)),
             h('dt', {}, 'What you did'), h('dd', {}, sentLabel(id)),
             h('dt', {}, 'Result'), h('dd', { class: 'came' }, tag(c.verdict), ' ', c.text)),
-          button('Do this one again', () => { undo = s; go(S.replay(s, id, signature(s))); }, 'plain', { 'aria-label': `Do this one again: ${d.jobs[id].title}` }));
-      })),
-      h('p', {}, ...rich(S.remaining(s).length ? `You closed up at ${S.clock(S.used(s))} with tasks left over.` : spare >= 20 && count('bad') > 0 ? `**You were done at ${S.clock(S.used(s))}, with ${spare} minutes to spare.** That was time to read and check more.` : `You were done at ${S.clock(S.used(s))}.`)),
-      button('Now try it on your own work', () => go({ ...s, phase: 'own' }), 'go'));
+          // In a real week there is no going back, and a certificate closes a learning week.
+          s.mode !== 'live' && !s.cert && button('Do this one again', () => again(id), 'plain', { 'aria-label': `Do this one again: ${d.jobs[id].title}` }));
+      }));
   }
 
   function own(): HTMLElement {
@@ -373,7 +408,7 @@ export function mountApp(root: HTMLElement): void {
       h('h2', {}, 'A request to take with you'), out,
       h('div', { class: 'row' }, button('Copy the request', () => { void copy(out).then((ok) => { status.textContent = ok ? `Copied.${out.textContent.includes('[') ? ' Fill in the parts in [brackets].' : ''}` : 'Press Ctrl or Cmd and C to copy it.'; }); }, 'go'), status),
       h('p', { class: 'quiet' }, 'Paste it into an AI that your workplace allows. The last two boxes are reminders for you, so they aren\'t copied.'),
-      h('div', { class: 'row' }, button('Back to your results', () => go({ ...s, phase: 'review' }), 'plain'), button('Try another desk', () => fresh(s.desk, s.own), 'plain')));
+      h('div', { class: 'row' }, button('Back to your results', () => go({ ...s, phase: S.isWeek(s) ? 'score' : 'review' }), 'plain'), button('Try another desk', () => fresh(s.desk, s.own), 'plain')));
   }
   async function copy(el: HTMLElement): Promise<boolean> {
     try { await navigator.clipboard.writeText(el.textContent ?? ''); return true; } catch {
@@ -382,11 +417,21 @@ export function mountApp(root: HTMLElement): void {
     }
   }
 
-  const screens: Record<S.Phase, () => HTMLElement> = { start, example, sort, desk, job, call, week: weekView, review, own };
+  const pages = weekPages({
+    s: () => s, d: () => d, session, go, redraw: () => draw(false), again, button, title, bullets, eventCard, sentLabel, reviewList, openCertificates,
+    checkLine: (id) => { const said = S.judged(s, id); return said && checkLine(said); },
+    closeCertificates: () => { certs = null; draw(true); },
+    signIn: () => { signInBox.dataset.taken = 'yes'; return signInBox; },
+  });
+  const { mode, evening, morning, after, score } = pages;
+  const screens: Record<S.Phase, () => HTMLElement> = { start, example, mode, sort, desk, job, call, week: weekView, review, evening, morning, after, score, own };
   function draw(focus: boolean): void {
     const y = window.scrollY;
-    root.replaceChildren(header(), ...(about ? [about === 'polly' ? aboutPolly() : aboutBox()] : []), screens[s.phase](), footer());
+    delete signInBox.dataset.taken;
+    const main = certs ? pages.certificates(certs === 'list' ? null : certs) : pages.locked() ? pages.lockedPage() : screens[s.phase]();
+    root.replaceChildren(header(), ...(about ? [about === 'polly' ? aboutPolly() : aboutBox()] : []), main, footer());
     if (focus) { window.scrollTo(0, 0); root.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true }); } else window.scrollTo(0, y);
   }
   draw(false);
+  return { attach: (a) => { a.mount(signInBox); session.attach(a); }, failed: () => session.failed() };
 }

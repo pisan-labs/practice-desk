@@ -4,8 +4,8 @@ import type { Pick } from '../src/core/checks';
 import * as S from '../src/core/state';
 
 export function begin(trays: Partial<Record<JobId, Tray>> = {}, fallback: Tray = 'together', desk: DeskId = 'coordinator'): S.State {
-  let s = { ...S.newState(desk), phase: 'sort' as S.Phase };
-  for (const id of DESKS[desk].jobIds) s = S.setTray(s, id, trays[id] ?? fallback);
+  let s: S.State = { ...S.newState(desk), phase: 'sort', mode: DESKS[desk].plan ? 'live' : null };
+  for (const id of S.planOf(s).jobIds) s = S.setTray(s, id, trays[id] ?? fallback);
   return S.finishSort(s);
 }
 /** Takes a job from the desk to a draft with the given files and request. */

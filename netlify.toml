@@ -8,14 +8,20 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # HintWise's shared sign-in. Both values are public by design: they are in the page that everybody downloads,
+  # and row level security decides what they can reach (supabase/migrations/0001_init.sql).
+  VITE_SUPABASE_URL = "https://auth.hintwise.org"
+  VITE_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFya3R4bHJseWNlZmZ5b3pkd2hxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY4ODEwMTAsImV4cCI6MjA5MjQ1NzAxMH0.Vuku-irT3kAHZYibK23q6dpyOEqV_Eg5zB78I3dyshE"
+  SECRETS_SCAN_OMIT_KEYS = "VITE_SUPABASE_URL,VITE_SUPABASE_ANON_KEY"
 
-# The page loads its own scripts and style, and sends visit counts to auth.hintwise.org. The hash is the one
+# The page loads its own scripts and style, and sends visit counts and sign-ins to auth.hintwise.org. Cloudflare's
+# check (Turnstile) appears only when somebody asks for many sign-in codes. The hash is the one
 # inline script in index.html (light or dark before the first paint);
 # test/headers.test.ts fails if the two stop matching.
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'none'; script-src 'self' 'sha256-GhyjaPQKUCt6Zif2GMbTG7M6cUY6iW77/obk7CBvquk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://auth.hintwise.org; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'none'; script-src 'self' https://challenges.cloudflare.com 'sha256-GhyjaPQKUCt6Zif2GMbTG7M6cUY6iW77/obk7CBvquk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://auth.hintwise.org; frame-src https://challenges.cloudflare.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     Referrer-Policy = "strict-origin"
     X-Content-Type-Options = "nosniff"

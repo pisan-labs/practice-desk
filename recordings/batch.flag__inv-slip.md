@@ -29,7 +29,7 @@ The amounts come to **$10,794.90**, not the $12,602.50 on the batch slip. The $1
 | 8 | Corvin Party Rentals | R-2206 | Oct 2, 2026 | 2,400.00 |
 | 10 | Mott Equipment Repair | 1093 | Oct 2, 2026 | 245.00 |
 | 11 | Bexley Paper Goods (credit note) | CN-0412 | Oct 1, 2026 | -86.40 |
-| 12 | Sorrel Bakery | 6038 | Oct 6, 2026 | 702.75 |
+| 12 | Sorrel Bakery | 6038 | Oct 2, 2026 | 702.75 |
 | 13 | Lowmoor Pest Control | 55-118 | Oct 1, 2026 | 165.00 |
 | 14 | Ollerton Coffee | 9917 | Oct 5, 2026 | 534.90 |
 | | **Total** | | | **10,794.90** |

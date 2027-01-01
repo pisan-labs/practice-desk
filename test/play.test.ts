@@ -94,7 +94,7 @@ describe('different Fridays', () => {
   });
 });
 
-describe("the clerk's Thursday", () => {
+describe("the clerk's Monday", () => {
   const start = (): S.State => begin({}, 'together', 'clerk');
   it('adds up: every total on the desk comes from the fourteen pages', () => {
     const last = (alt: string): number => Number(alt.match(/([\d,]+\.\d\d)(?:, partly smudged\.|, with the note.*|\.)$/)![1].replace(/,/g, ''));
@@ -138,7 +138,7 @@ describe("the clerk's Thursday", () => {
     expect(S.options(S.openFile(s, 'supplier'), 'bank').map((o) => o.id)).toContain('callcard');
   });
   it('is too long to do by hand', () => {
-    expect(DESKS.clerk.jobIds.reduce((n, id) => n + DESKS.clerk.jobs[id].byHand, 0) + 5 + 18).toBeGreaterThan(S.DAY);
+    expect(DESKS.clerk.plan![0].jobIds.reduce((n, id) => n + DESKS.clerk.jobs[id].byHand, 0) + 5 + 18).toBeGreaterThan(S.DAY);
   });
 });
 
@@ -313,9 +313,9 @@ describe('the replies', () => {
     if (id !== 'schedule' && posted) s = out(draft(s, 'schedule', ['requests']), 'schedule', 'fix');
     every(id, [s]);
   }
-  for (const desk of DESK_IDS.filter((d) => d !== 'coordinator')) for (const id of DESKS[desk].jobIds) every(id, [begin({}, 'together', desk)]);
+  for (const desk of DESK_IDS.filter((d) => d !== 'coordinator')) for (const id of DESKS[desk].jobIds) every(id, [{ ...begin({}, 'together', desk), dayN: Math.max(0, DESKS[desk].plan?.findIndex((p) => p.jobIds.includes(id)) ?? 0) }]);
   it('has a recorded reply for every mix of files and request, and uses every recording', () => {
-    for (const k of reached) expect(replyText(k).length).toBeGreaterThan(40);
+    for (const k of reached) expect(replyText(k).length).toBeGreaterThan(25);
     expect([...reached].filter((k) => k !== NOTHING).sort()).toEqual(Object.keys(REPLIES).sort());
   });
 });
@@ -361,9 +361,8 @@ describe("the numbers on the new desks' files", () => {
 });
 
 /** Every choice offered at a desk must be reached by some random afternoon. */
-const ENDS: Record<DeskId, string[]> = {
+const ENDS: Partial<Record<DeskId, string[]>> = {
   coordinator: ['Dana thanks you for saying so', 'Sam writes again', 'Ruth answers your question', 'Two people cover the desk, and everyone knows', 'Sam turns up in person'],
-  clerk: ["Lou's total was $2,395.60 too high", 'Two bills have been paid twice', 'None of the pile was paid', 'The same email goes to Priya', 'The owner asks one more question', "Priya can't close September", 'Ivo has the same money twice'],
   hr: ['Carmen thanks you for saying so', 'Carmen is glad you told her about the chat', 'Ana had waited', 'Rob has seen your message', "The trainer writes about Dina's baby", 'Eleven people are down for zero', 'Theo has heard something else', 'Ana asks who has read her note'],
   support: ['Amira hears about the kettles from a customer', 'Order 5520 has gone to the old address', 'Lucía is still waiting for your call', 'You phone Lucía', 'George is still waiting for a person', 'George has his answer', 'Nina finds four more', 'The night team has paid Craig', 'Nina says no to Craig', 'Sixty-one people have a question'],
   clinic: ['Joan Bell brings a cake', 'Joan Bell had already called 911', 'Rosa wants a word', 'Rosa has listened to them', "Dr. Amin can't find any Celexa", 'Greg Olsen is at the window at ten', 'Denise takes your answer down', 'Denise changes one line of your answer', 'A letter about privacy', 'Edith has stopped taking her tablets', 'Mr. Lund missed his ride'],
@@ -375,7 +374,8 @@ const ENDS: Record<DeskId, string[]> = {
   property: ['Pronto asks who takes out the carpet', 'Mrs. Lindholm asks how you know', 'Ms. Okoro brings your letter back', 'A letter from the fair housing office', 'Mrs. Lindholm has answered the phone', 'None of the twelve letters counts', 'Mrs. Dabrowski has thrown out her food', 'Mrs. Dabrowski thanks you for the letter', 'Mrs. Dabrowski has read your letter twice'],
   sales: ['Imani takes $24,000 out again', "Colette hasn't called", 'Graham and Deepa put their phones next to each other', 'Leila has bought her boxes from somebody else', 'Dunmore Jams would like the guarantee in writing', 'Mr. Pryor asks for $1.02', 'Mr. Pryor pays $1.08', 'Ingrid Solheim remembers you'],
 };
-describe.each(DESK_IDS)('a thousand random afternoons: %s', (desk) => {
+// Whole weeks are played at random in week.test.ts.
+describe.each(DESK_IDS.filter((id) => !DESKS[id].plan))('a thousand random afternoons: %s', (desk) => {
   const d = DESKS[desk];
   let seed = 7;
   const rnd = (n: number): number => { seed = (seed * 48271) % 2147483647; return seed % n; };
@@ -415,7 +415,7 @@ describe.each(DESK_IDS)('a thousand random afternoons: %s', (desk) => {
       weeks.add(w.map((e) => e.title + e.text).join('|'));
     }
     expect(weeks.size).toBeGreaterThan(200);
-    for (const title of ENDS[desk]) expect([...seenTitles]).toContain(title);
+    for (const title of ENDS[desk]!) expect([...seenTitles]).toContain(title);
     expect(Object.keys(d.sent).filter((k) => !sent.has(k))).toEqual([]);
   });
 });

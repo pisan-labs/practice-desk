@@ -1,8 +1,8 @@
-/** One afternoon, as plain data: what was sorted, opened, asked, sent, and what it cost. */
+/** One afternoon, or a week of them, as plain data: what was sorted, opened, asked, sent, and what it cost. */
 import { DESKS } from './desks';
-import { isRight, truthOf, type Pick, type Truth } from './checks';
+import { matches, truthOf, type Pick, type Truth } from './checks';
 import { NOTHING } from './reply';
-import { TRAYS, type Desk, type DeskFile, type DeskId, type FileId, type JobId, type Option, type Tray } from './types';
+import { TRAYS, type Desk, type DeskFile, type DeskId, type FileId, type JobId, type Mode, type Option, type Tray } from './types';
 
 /** 1:30 to 4:00. */
 export const DAY = 150;
@@ -32,10 +32,11 @@ export interface JobState {
   via: JobId | null;
 }
 
-export type Phase = 'start' | 'example' | 'sort' | 'desk' | 'job' | 'call' | 'week' | 'review' | 'own';
+/** `week` and `review` end a single afternoon. A whole week goes evening, morning, and then `after` and `score`. */
+export type Phase = 'start' | 'example' | 'mode' | 'sort' | 'desk' | 'job' | 'call' | 'week' | 'review' | 'evening' | 'morning' | 'after' | 'score' | 'own';
 
 export interface State {
-  v: 3;
+  v: 4;
   desk: DeskId;
   phase: Phase;
   step: number;
@@ -52,6 +53,23 @@ export interface State {
   shift?: number;
   /** Titles of the events before a replay, to mark what changed. */
   before: string[];
+  /** The rest is for a whole week. */
+  mode: Mode | null;
+  /** 0 is Monday. */
+  dayN: number;
+  /** Today is over: what was left undone stays undone. */
+  closed: boolean;
+  /** Files read today, which is when they cost a minute. */
+  today: FileId[];
+  /** Minutes that today's trouble takes before anything else. */
+  lost: number;
+  /** Where to go back to after fixing something, and what was fixed. */
+  back: Phase | null;
+  fixed: JobId[];
+  /** The certificate of this week, once it has been made. */
+  cert: string | null;
+  /** When it was last changed, to tell which of two copies is newer. */
+  at?: number;
   own: { task: string; reader: string; tell: string; check: string; against: string; hold: string };
 }
 
@@ -65,18 +83,36 @@ export const freshJob = (d: Desk, id: JobId, tray: Tray | null = null): JobState
 export function newState(desk: DeskId = 'coordinator', own?: State['own']): State {
   const d = DESKS[desk];
   return {
-    v: 3, desk, phase: 'start', step: 0, current: null, opened: [], sorted: false, finished: 0, calls: 0, replays: 0, replaying: null, before: [],
+    v: 4, desk, phase: 'start', step: 0, current: null, opened: [], sorted: false, finished: 0, calls: 0, replays: 0, replaying: null, before: [],
+    mode: null, dayN: 0, closed: false, today: [], lost: 0, back: null, fixed: [], cert: null,
     jobs: Object.fromEntries(d.jobIds.map((id) => [id, freshJob(d, id)])),
     own: own ?? { task: '', reader: '', tell: '', check: '', against: '', hold: '' },
   };
+}
+
+type Today = { day: Desk['day']; jobIds: readonly JobId[]; shelf: readonly FileId[]; calls: Desk['calls'] };
+/** Today's tasks, shelf and interruptions. A single afternoon is its own plan. */
+export const planOf = (s: State): Today => { const d = deskOf(s); return d.plan ? d.plan[s.dayN] : d; };
+export const isWeek = (s: State): boolean => Boolean(deskOf(s).plan);
+export const lastDay = (s: State): boolean => s.dayN >= (deskOf(s).plan?.length ?? 1) - 1;
+/** Whether the day of this job is over. Until then nothing comes of it. */
+export function isPast(s: State, id: JobId): boolean {
+  const { plan } = deskOf(s);
+  if (!plan) return true;
+  const n = plan.findIndex((p) => p.jobIds.includes(id));
+  return n < s.dayN || (n === s.dayN && s.closed);
 }
 
 /** Reading a file takes a minute. A copy that has to be made first takes longer. */
 export const openCost = (s: State, f: FileId): number => deskOf(s).files[f].prep ?? OPEN_COST;
 
 export function used(s: State): number {
-  const phone = deskOf(s).calls.slice(0, s.calls).reduce((n, c) => n + c.minutes, 0);
-  return (s.sorted ? SORT_COST : 0) + s.opened.reduce((n, f) => n + openCost(s, f), 0) + phone + deskOf(s).jobIds.reduce((n, id) => n + s.jobs[id].cost, 0);
+  const read = (isWeek(s) ? s.today : s.opened).reduce((n, f) => n + openCost(s, f), 0);
+  // In a week, a task done again has an afternoon of its own.
+  if (isWeek(s) && s.replaying) return SORT_COST + read + s.jobs[s.replaying].cost;
+  const { calls, jobIds } = planOf(s);
+  const phone = calls.slice(0, s.calls).reduce((n, c) => n + c.minutes, 0);
+  return (s.sorted ? SORT_COST : 0) + s.lost + read + phone + jobIds.reduce((n, id) => n + s.jobs[id].cost, 0);
 }
 /** What the clock on the wall says. Some things can only be done before a certain time. */
 export const now = (s: State): number => used(s) - (s.shift ?? 0);
@@ -91,7 +127,7 @@ export function clock(minutesUsed: number): string {
 /** Files that can be attached or opened for a job. */
 export function filesFor(s: State, id: JobId): FileId[] {
   const d = deskOf(s);
-  return [...d.jobs[id].folder, ...(d.extra?.(s, id) ?? []), ...d.shelf];
+  return [...d.jobs[id].folder, ...(d.extra?.(s, id) ?? []), ...planOf(s).shelf];
 }
 export const fileOf = (s: State, f: FileId): DeskFile => deskOf(s).fileNow?.(s, f) ?? deskOf(s).files[f];
 
@@ -102,7 +138,7 @@ export const withJob = (s: State, id: JobId, change: Partial<JobState>): State =
 export function setTray(s: State, id: JobId, tray: Tray): State {
   return withJob(s, id, { tray });
 }
-export const allSorted = (s: State): boolean => deskOf(s).jobIds.every((id) => s.jobs[id].tray !== null);
+export const allSorted = (s: State): boolean => planOf(s).jobIds.every((id) => s.jobs[id].tray !== null);
 
 export function finishSort(s: State): State {
   return allSorted(s) ? { ...s, sorted: true, phase: 'desk' } : s;
@@ -111,7 +147,7 @@ export function finishSort(s: State): State {
 export function openFile(s: State, f: FileId): State {
   // The first look costs a minute, once the clock is running.
   if (s.opened.includes(f) || !['sort', 'desk', 'job'].includes(s.phase)) return s;
-  return fits(s, openCost(s, f)) ? { ...s, opened: [...s.opened, f] } : s;
+  return fits(s, openCost(s, f)) ? { ...s, opened: [...s.opened, f], today: [...s.today, f] } : s;
 }
 
 export function startJob(s: State, id: JobId): State {
@@ -141,7 +177,7 @@ export function ask(s: State, id: JobId): State {
   const d = deskOf(s);
   const has = (f: FileId): boolean => j.attached.includes(f);
   const reply = d.replyKey(s, id, j.ask, has);
-  return withJob({ ...s, opened: [...s.opened, ...toMake(s, id)] }, id, { reply, asks: j.asks + 1, cost: j.cost + askCost(s, id), seen: j.seen.includes(reply) ? j.seen : [...j.seen, reply], pasted: j.pasted || d.isPrivate(id, has) });
+  return withJob({ ...s, opened: [...s.opened, ...toMake(s, id)], today: [...s.today, ...toMake(s, id)] }, id, { reply, asks: j.asks + 1, cost: j.cost + askCost(s, id), seen: j.seen.includes(reply) ? j.seen : [...j.seen, reply], pasted: j.pasted || d.isPrivate(id, has) });
 }
 /** Back to choosing files, keeping the draft's cost. */
 export const askAgain = (s: State, id: JobId): State => withJob(s, id, { reply: null, check: null });
@@ -162,7 +198,8 @@ export const canSend = (s: State, id: JobId): boolean => s.jobs[id].mode === 'ha
 export function judged(s: State, id: JobId): { pick: Pick; right: boolean; truth: Truth } | null {
   const j = s.jobs[id];
   if (j.mode !== 'ai' || j.check === null || j.out === null || !j.reply || j.reply === NOTHING) return null;
-  return { pick: j.check, right: isRight(j.reply, j.check), truth: truthOf(j.reply) };
+  const truth = deskOf(s).truth?.(s, j.reply) ?? truthOf(j.reply);
+  return { pick: j.check, right: matches(truth, j.check), truth };
 }
 
 /** Whether reading one more file would put another choice on the list. */
@@ -176,14 +213,15 @@ export function send(s: State, id: JobId, optionId: string): State {
   if (!o || !fits(s, o.minutes) || !canSend(s, id)) return s;
   let next = withJob(s, id, { out: o.id, cost: s.jobs[id].cost + o.minutes });
   next = deskOf(s).afterSend?.(s, next, id, o.id) ?? next;
+  if (s.replaying && s.back) return { ...next, phase: s.back, current: null, replaying: null, back: null, fixed: s.fixed.includes(id) ? s.fixed : [...s.fixed, id] };
   if (s.replaying) return { ...next, phase: 'week', step: 0, current: null, replaying: null, shift: 0 };
   next = { ...next, finished: s.finished + 1, current: null, phase: 'desk' };
-  const call = deskOf(s).calls[next.calls];
+  const call = planOf(s).calls[next.calls];
   if (call && next.finished >= call.after && remaining(next).length > 0 && fits(next, call.minutes)) return { ...next, calls: next.calls + 1, phase: 'call' };
   return next;
 }
 
-export const remaining = (s: State): JobId[] => deskOf(s).jobIds.filter((id) => s.jobs[id].out === null);
+export const remaining = (s: State): JobId[] => planOf(s).jobIds.filter((id) => s.jobs[id].out === null);
 
 /** The fewest minutes any way of finishing this job could take from here. */
 export function quickest(s: State, id: JobId): number {
@@ -193,7 +231,7 @@ export function quickest(s: State, id: JobId): number {
 }
 /** A rough guess at what a task costs. Reading and interruptions come on top. */
 export const guess = (s: State, id: JobId, tray: Tray): number => ({ hand: 8, together: 12, keep: deskOf(s).jobs[id].byHand })[tray];
-export const planned = (s: State): number => deskOf(s).jobIds.reduce((n, id) => { const t = s.jobs[id].tray; return t ? n + guess(s, id, t) : n; }, SORT_COST);
+export const planned = (s: State): number => planOf(s).jobIds.reduce((n, id) => { const t = s.jobs[id].tray; return t ? n + guess(s, id, t) : n; }, SORT_COST + s.lost);
 /** Who did it in the end, whatever the plan said. */
 export function doneBy(s: State, id: JobId): string {
   const j = s.jobs[id];
@@ -205,11 +243,17 @@ export function doneBy(s: State, id: JobId): string {
 }
 export const outOfTime = (s: State): boolean => remaining(s).every((id) => !fits(s, quickest(s, id)));
 
-export const closeUp = (s: State): State => ({ ...s, phase: 'week', step: 0, current: null, replaying: null, shift: 0 });
+export const closeUp = (s: State): State => (isWeek(s) ? { ...s, phase: 'evening', step: 0, current: null, closed: true } : { ...s, phase: 'week', step: 0, current: null, replaying: null, shift: 0 });
+
+/** From the evening to the next morning, or past Friday. */
+export const nextDay = (s: State): State => (lastDay(s) ? { ...s, phase: 'after', step: 0 } : { ...s, dayN: s.dayN + 1, closed: false, phase: 'morning', step: 0, replays: 0, before: [] });
+/** From the morning to the desk. `lost` is what the morning's trouble costs. */
+export const startDay = (s: State, lost: number): State => ({ ...s, phase: 'sort', step: 0, sorted: false, finished: 0, calls: 0, today: [], lost });
 
 /** Do one job again on the same afternoon. Everything else stays as it was. */
 export function replay(s: State, id: JobId, before: string[]): State {
   let next = withJob(s, id, freshJob(deskOf(s), id, s.jobs[id].tray));
   next = deskOf(s).beforeReplay?.(s, next, id) ?? next;
+  if (isWeek(s)) return { ...startJob({ ...next, today: [], replaying: id, back: s.phase }, id), replays: s.replays + 1, before };
   return { ...startJob({ ...next, replaying: id, shift: Math.max(0, used(next) - SORT_COST) }, id), replays: s.replays + 1, before };
 }

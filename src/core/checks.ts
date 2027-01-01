@@ -2,6 +2,7 @@
 import clerk from '../data/checks/clerk.json';
 import claims from '../data/checks/claims.json';
 import clinic from '../data/checks/clinic.json';
+import clerkWeek from '../data/checks/clerk-week.json';
 import coordinator from '../data/checks/coordinator.json';
 import hr from '../data/checks/hr.json';
 import instructor from '../data/checks/instructor.json';
@@ -25,11 +26,11 @@ export const isPick = (x: unknown): x is Pick => typeof x === 'string' && x in P
 
 /** `is` is the best answer, `also` are others that a careful reader could give, `note` says what it was. */
 export interface Truth { is: Pick; also?: readonly Pick[]; note: string }
-export const TRUTHS = { ...coordinator, ...clerk, ...hr, ...support, ...clinic, ...instructor, ...payroll, ...claims, ...orders, ...paralegal, ...property, ...sales } as Record<string, Truth>;
+export const TRUTHS = { ...coordinator, ...clerk, ...clerkWeek, ...hr, ...support, ...clinic, ...instructor, ...payroll, ...claims, ...orders, ...paralegal, ...property, ...sales } as Record<string, Truth>;
 
 export function truthOf(key: string): Truth {
   const t = TRUTHS[key];
   if (!t) throw new Error(`Nobody has judged the reply ${key}`);
   return t;
 }
-export const isRight = (key: string, pick: Pick): boolean => { const t = truthOf(key); return t.is === pick || (t.also ?? []).includes(pick); };
+export const matches = (t: Truth, pick: Pick): boolean => t.is === pick || (t.also ?? []).includes(pick);
