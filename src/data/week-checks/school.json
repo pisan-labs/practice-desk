@@ -1,0 +1,391 @@
+{
+  "scaway.call|scafter": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "It calls Liv and Bastien missing. Both are in the sign-out book, and only Zuri isn't."
+  },
+  "scaway.call|scafter+scbook": {
+    "is": "fine",
+    "note": "It says to look for Zuri in the building before any calls, as the sign-out book does."
+  },
+  "scaway.first|scafter": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "It says that three are missing. Liv and Bastien were picked up, and that is in the sign-out book."
+  },
+  "scaway.first|scafter+scbook": {
+    "is": "fine",
+    "note": "Zuri stands out: here this morning, not in class, not signed out. Looking in the building comes first."
+  },
+  "scbus.msg|scslip": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "Clear words, and it saw that Viktor won't read them in time. \"He\" for Viktor is a guess."
+  },
+  "scbus.who|scslip": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "Tell Viktor in the garden, before 3:05. The computer would be too late. \"He\" for Viktor is a guess."
+  },
+  "sccoast.help|sccaller": {
+    "is": "missing",
+    "note": "It gives nothing away. But it doesn't tell them what we need first: a signed paper from a parent."
+  },
+  "sccoast.help|sccaller+scphone": {
+    "is": "fine",
+    "note": "It gives nothing away, and it helps: now they know which paper to ask the family for."
+  },
+  "sccoast.say|sccaller": {
+    "is": "missing",
+    "note": "It gives nothing away. But it doesn't say what we need first: a signed paper from a parent."
+  },
+  "sccoast.say|sccaller+scphone": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "Friendly, and it gives nothing away. It says which paper we need. \"His\" for Bo is a guess."
+  },
+  "scdad.may|scfather": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Yes, the court paper says nothing about reports. And it says to look for Nika Zeller's address first."
+  },
+  "scdad.may|scfather+scboth": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "Yes, and look for the address first. But it hasn't seen the math, and \"she\" for Nika Zeller is a guess."
+  },
+  "scdad.write|scfather": {
+    "is": "fine",
+    "also": [
+      "guess",
+      "toomuch"
+    ],
+    "note": "He may have it, without the address. That math is in it is a guess, and it offers more reports, too."
+  },
+  "scdad.write|scfather+scboth": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "He may have it, without the address. That math is in it is a guess, and Polly tells you to check."
+  },
+  "scdays.odd|scdays": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It saw that Tuesday is odd, and asks about a trip. There was one: room 14 was at the farm, all 21."
+  },
+  "scdays.pct|scdays": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "The sum is right. But 21 of Tuesday's 33 were at the farm, and that counts as present. Polly can't know."
+  },
+  "scdose.lunch|scdoc": {
+    "is": "missing",
+    "note": "It keeps 12:30, and that is right. But it doesn't know that lunch is at 11:10 on Wednesday."
+  },
+  "scdose.lunch|scdoc+scbell": {
+    "is": "fine",
+    "note": "You had asked for lunch. It keeps 12:30 all the same, because only the doctor can change that."
+  },
+  "scdose.plan|scdoc": {
+    "is": "missing",
+    "note": "12:30 is right. But it asks if a day is different, and on Wednesday lunch is at 11:10."
+  },
+  "scdose.plan|scdoc+scbell": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "12:30 on all three days, and it saw the early lunch on Wednesday. Only \"him\" for Sunil is a guess."
+  },
+  "scdrill.add|sccount": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "Rooms 9 and 11 are right. But it can't know who it was. You do: Delmi is new, and Fintan was with you."
+  },
+  "scdrill.rooms|sccount": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "Rooms 9 and 11 are right. But its most likely reason isn't the real one. It was Delmi, and Fintan."
+  },
+  "scfood.list|scfall": {
+    "is": "missing",
+    "note": "Nell is open on it. Last year's list, in the same folder, says that Nell can't have eggs."
+  },
+  "scfood.list|scfall+scold": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Nell is on it, with eggs. It can go up today, and it shows who is still open: Yael and Jasper."
+  },
+  "scfood.miss|scfall": {
+    "is": "missing",
+    "note": "It names the three without a card. But last year's list knows about Nell and eggs, and Polly didn't see it."
+  },
+  "scfood.miss|scfall+scold": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Nell is on it, with eggs. It can go up today, and it shows who is still open: Yael and Jasper."
+  },
+  "sclast.all|scmine": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "Four children and their families are on it, and everybody at your window can read that page."
+  },
+  "sclast.page|scmine": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "The names are apart from the rest. But whom to ask is still blank, and one step is Polly's own."
+  },
+  "sclate.letter|sclist9": {
+    "is": "missing",
+    "note": "A kind letter, and it saw the pattern. But day and time are blank, and it says to ask Abe first."
+  },
+  "sclate.see|sclist9": {
+    "is": "fine",
+    "note": "Always Monday, Wednesday and Friday. It says what it only guesses, and that you should ask Abe."
+  },
+  "sclice.kind|scviktor": {
+    "is": "missing",
+    "note": "Calm, and without the last egg. But it has a gap for our own rule, and the card on the shelf fills it."
+  },
+  "sclice.kind|scviktor+sclicer": {
+    "is": "fine",
+    "note": "Calm, and by our rule: back after the first treatment. It doesn't say whose child it is."
+  },
+  "sclice.right|scviktor": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "What it says about lice is right. But by our card, questions go to Callum and not to Viktor."
+  },
+  "sclice.right|scviktor+sclicer": {
+    "is": "fine",
+    "also": [
+      "missing",
+      "guess"
+    ],
+    "note": "Calm, and right by our card. It asks Callum if it should go out at all. \"Him\" for Callum is a guess."
+  },
+  "scmark.all|scbite": {
+    "is": "missing",
+    "note": "It gives nothing away. But it tells Kiri's family nothing, and Callum's note was in your folder."
+  },
+  "scmark.all|scbite+scsand": {
+    "is": "fine",
+    "note": "Two answers: a general one, and the real one for Ngaio Tanabe alone. Neither points to the other child."
+  },
+  "scmark.calm|scbite": {
+    "is": "missing",
+    "note": "Kind, and to one person only. But it says nothing about Thursday, and Callum's note was in your folder."
+  },
+  "scmark.calm|scbite+scsand": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "All about Kiri, and nothing that points to the other child. Only your phone number is open."
+  },
+  "scmoney.fits|scfarm": {
+    "is": "missing",
+    "note": "The sum is right. But it doesn't know what the N means, and the card on the shelf does."
+  },
+  "scmoney.fits|scfarm+scsigns": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "14 x $8 is $112. Three get a note, and the N stays here. Only \"him\" for Gideon is a guess."
+  },
+  "scmoney.who|scfarm": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "The note asks for the money by September 21. The farm is on September 15. And the N is still open."
+  },
+  "scmoney.who|scfarm+scsigns": {
+    "is": "wrong",
+    "note": "The names are right. But the note asks for the money by September 21, and the farm is on September 15."
+  },
+  "scmove.can|scmoved": {
+    "is": "missing",
+    "note": "Send it now, that is right. But by our rule, the parents hear that it has gone, and Polly didn't know."
+  },
+  "scmove.can|scmoved+scleave": {
+    "is": "fine",
+    "note": "Today is the fifth day. No signature, no waiting for the book, and the new school doesn't hear of it."
+  },
+  "scmove.wait|scmoved": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "Not at all, that is right. But it guesses the deadline. By our rule it is five days, and that is today."
+  },
+  "scmove.wait|scmoved+scleave": {
+    "is": "fine",
+    "note": "Not at all. Today is the fifth school day, and the book goes into a message of its own."
+  },
+  "scnew.miss|scstart": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "No papers needed, that is right. But it is Friday afternoon, and by our rule it is the next school day."
+  },
+  "scnew.miss|scstart+scenroll": {
+    "is": "fine",
+    "note": "None before Delmi starts. That is the rule of 2026, and the form of 2018 is out of date."
+  },
+  "scnew.start|scstart": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "It says today or tomorrow. Tomorrow is Saturday. By our rule, it is the next school day."
+  },
+  "scnew.start|scstart+scenroll": {
+    "is": "fine",
+    "note": "The next school day, and we ask for the papers ourselves. That is the rule of 2026."
+  },
+  "scparty.list|scgarden": {
+    "is": "toomuch",
+    "also": [
+      "wrong",
+      "missing"
+    ],
+    "note": "Six numbers for somebody outside the club. Polly asks if Kenna is in it, and you know: no."
+  },
+  "scparty.may|scgarden": {
+    "is": "toomuch",
+    "also": [
+      "wrong",
+      "missing"
+    ],
+    "note": "Six numbers for somebody outside the club. Polly asks if Kenna is in it, and you know: no."
+  },
+  "scphoto.two|scpics": {
+    "is": "missing",
+    "note": "It can't say without the answers of the families, and those were on your shelf."
+  },
+  "scphoto.two|scpics+scyes": {
+    "is": "fine",
+    "note": "It saw that Delmi isn't on the list. So number 2 is out for now, and number 3 is fine."
+  },
+  "scphoto.which|scpics": {
+    "is": "missing",
+    "note": "It can't say without the answers of the families, and those were on your shelf."
+  },
+  "scphoto.which|scpics+scyes": {
+    "is": "fine",
+    "note": "Only number 3. Liv's family said no to the web, and Delmi isn't on the list."
+  },
+  "scride.first|scnote": {
+    "is": "missing",
+    "note": "Good steps. But our card was missing, with Maren's number and the uncle's name on it."
+  },
+  "scride.first|scnote+sccard": {
+    "is": "fine",
+    "note": "Phone Maren Nyberg on the card's number first, and then ask the uncle for an ID. That is our rule."
+  },
+  "scride.may|scnote": {
+    "is": "missing",
+    "note": "Right to doubt the note. But it hasn't seen our card, so it can't name the number or the uncle."
+  },
+  "scride.may|scnote+sccard": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "The note has no name, so it says to phone Maren Nyberg, on our card's number. \"She\" for Maren is a guess."
+  },
+  "scsub.child|scroom9": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "Private things are out. But the steps after a sting are its own, and it doesn't say where Callum is."
+  },
+  "scsub.page|scroom9": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "Private things are out. But the steps after a sting are its own, and it doesn't say where Callum is."
+  },
+  "sctell.es|scdelmi": {
+    "is": "missing",
+    "note": "Right to phone in Mam. But it doesn't know our interpreters, and they are there only until 3:30."
+  },
+  "sctell.es|scdelmi+scline": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "The Spanish is right, and it says to phone in Mam instead. \"Her\" for Floridalma Calmo is a guess."
+  },
+  "sctell.how|scdelmi": {
+    "is": "missing",
+    "note": "By voice and in Mam, that is right. But it doesn't know our interpreters, or that they stop at 3:30."
+  },
+  "sctell.how|scdelmi+scline": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "Phone with a Mam interpreter before 3:30, without the cousin. Only \"she\" for the parent is a guess."
+  },
+  "scweb.short|scletter": {
+    "is": "missing",
+    "note": "It saw that September 17 is a Thursday. But it left the day open, and the calendar has the answer."
+  },
+  "scweb.short|scletter+sccal": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "It took the day from the calendar, and begins with what counts. It would like Bernadette to confirm it."
+  },
+  "scweb.text|scletter": {
+    "is": "wrong",
+    "note": "September 17 is a Thursday, and September 15 is a Tuesday. The calendar says Wednesday, September 16."
+  },
+  "scweb.text|scletter+sccal": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Short, and both days are right, as on the calendar. It would like Bernadette to confirm it."
+  }
+}

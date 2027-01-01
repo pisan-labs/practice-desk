@@ -3,16 +3,16 @@
 ## What it is
 
 A simulation for people who can't see how AI would fit their job. The learner
-takes an afternoon or a whole week at one of fifteen desks (accounts payable clerk, payroll clerk,
+takes an afternoon or a whole week at one of eighteen desks (accounts payable clerk, payroll clerk,
 insurance claims processor, order entry and inventory clerk, medical biller, loan processor; office
-coordinator, HR assistant, medical office receptionist, property manager, truck dispatcher; customer support rep, sales
-rep, paralegal, college instructor), decides which jobs to hand to an AI assistant, and then lives
+coordinator, HR assistant, medical office receptionist, property manager, truck dispatcher, school secretary; customer support rep, sales
+rep, paralegal, college instructor, city permit clerk, marketing assistant), decides which jobs to hand to an AI assistant, and then lives
 through the days that follow. The owner's idea; the design is in the Claude Doc "AI
 at work simulator: design".
 
 ## Decisions
 
-- **Fifteen desks.** The coordinator first, then finance and HR, the owner's choice for
+- **Eighteen desks.** The coordinator first, then finance and HR, the owner's choice for
   a wider audience (26 and 29 December 2026). On 31 December the owner asked for three
   more; support, medical office and instructor were our picks. Each teaches something else: give it
   what it needs; a right answer can still pay a bill twice; some things stay out of
@@ -23,8 +23,9 @@ at work simulator: design".
   wrong question; a leading question; what lands in the spreadsheet; what shouldn't be read
   at all; your own rule before the general one; practice as a use for AI. The same evening the owner
   asked for "6 more professions"; which six was our pick again: medical biller, loan processor, truck
-  dispatcher, then school secretary, city permit clerk and marketing assistant. The first three add: what
-  happened and not what gets paid; a gap is a question; a plan is only as new as what it was made from.
+  dispatcher, school secretary, city permit clerk and marketing assistant. They add: what
+  happened and not what gets paid; a gap is a question; a plan is only as new as what it was made from;
+  who is asking, and what they may have; the same answer for everybody; and a first idea that everybody has.
 - **Three groups on the start page,** each job with one short line, so that all of them
   can be read at a glance.
 - **A job is loaded when somebody opens it** (January 2027). With all the replies in one file the first

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "A simulated desk in fifteen jobs, for an afternoon or a whole week. Decide what to hand to an AI assistant, check its answers, then live with what comes of it.",
+  "description": "A simulated desk in eighteen jobs, for an afternoon or a whole week. Decide what to hand to an AI assistant, check its answers, then live with what comes of it.",
   "license": "MIT",
   "engines": {
     "node": ">=22.18"

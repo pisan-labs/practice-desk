@@ -315,9 +315,10 @@ says nothing about why.
   button.
 - Wednesday: a product text from a list of facts. An answer to a comment that is half a joke. Who should
   get which email. A date for the launch that is a bad day.
-- Thursday: a voice guide of one page. Two versions of a subject line, and when a test is over. Words
-  under a picture for somebody who can't see it. What an influencer has to say about being paid.
-- Friday: a slogan in another language. A plan for posts for the whole summer, and what a small team can
-  do. A survey with a question that gives away the answer. A competitor's page that sounds like yours.
+- Thursday: a voice guide of one page. Two versions of a subject line, and when a test is over. A slogan
+  in another language. What an influencer has to say about being paid.
+- Friday: words under a picture for somebody who can't see it. A plan for posts for the whole summer,
+  and what a small team can do. A survey with a question that gives away the answer. A competitor's page
+  that sounds like yours.
 - Monday: the report for the boss, in three numbers. A picture made by an AI. A story from a customer, and
   what the customer agreed to. What you would do again.
