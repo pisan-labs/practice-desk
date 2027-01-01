@@ -1,7 +1,7 @@
 # Practice Desk
 
 One afternoon at somebody else's desk, with a pile of work and an AI assistant
-called Paulie. You decide what to hand over, what to check and what to do yourself. Then you see
+called Polly. You decide what to hand over, what to check and what to do yourself. Then you see
 what happens in the days after, and it depends on what you did.
 
 Twelve desks, in three groups on the start page:
@@ -38,8 +38,8 @@ Twelve desks, in three groups on the start page:
 Live at https://practice-desk.hintwise.org. The reasoning is in the design document
 "AI at work simulator: design".
 
-Each desk opens with who you are, what is due by 4:00, and what Paulie is good and bad
-at. A small example shows the pattern (you ask, Paulie answers, you check). Afterwards
+Each desk opens with who you are, what is due by 4:00, and what Polly is good and bad
+at. A small example shows the pattern (you ask, Polly answers, you check). Afterwards
 every result says whether it went well, was mixed or went wrong, and why.
 
 What you type stays in your browser. Your place is kept if you reload. "Start
@@ -88,8 +88,8 @@ runs on Netlify alone, with neither Render nor Supabase.
   with the copy attached uses the reply to the full list.
 - **Drawn:** the fourteen scans in `src/img`, made by a script and aged to look
   scanned. The model was shown the same pictures, larger. Also the picture of each job,
-  Paulie's badge and `public/shared-link.png`, drawn in code for this page.
-- **Paulie** is a made-up name. Some files say "the assistant", because the model was
+  Polly, and `public/shared-link.png`, drawn in code for this page.
+- **Polly** is a made-up parrot ("Polly wants a cracker"), called Paulie until January 2027. Some files say "the assistant", because the model was
   given them that way.
 - **Written by hand:** people, companies, the short example at each desk, the
   one-line answer when nothing is attached, and everything that happens in the days
@@ -129,8 +129,13 @@ runs on Netlify alone, with neither Render nor Supabase.
 - **Empty on purpose:** the story slots. They wait for people who do the job, and the
   page doesn't show them until then.
 
-The learner types one line before each thing goes out ("what could be wrong with
-this?"). Nothing reads or judges it. It is shown back next to what happened.
+Before anything that Polly wrote can go out, the learner says what they think of it: wrong
+fact, something missing, it's a guess, says too much, or looks fine. The same five at every
+desk (`PICKS` in `src/core/checks.ts`). `src/data/checks/` holds the answer for every recorded
+reply, with one line on what exactly was the matter. A model suggested them on 1 January 2027,
+desk by desk, from the files and from what happens afterwards. Nobody who does these jobs has
+read them. Close calls have a second right answer (`also`). About 6 in 10 replies are fine,
+mostly those with the right files attached. Work done by hand isn't asked about.
 
 ## Work on it
 
@@ -138,7 +143,7 @@ Node 22.18 or later.
 
     npm ci
     npm run dev         # local server
-    npm run check       # lint, 372 tests, types and the build: before every commit
+    npm run check       # lint, 653 tests, types and the build: before every commit
     npm run single      # writes dist/practice-desk.html, one file that opens from disk
 
 `src/core/` is the scenarios and their rules, with no page code. `desks/` holds one
@@ -162,7 +167,7 @@ newer one broke the first Netlify build of another app.
 
 ## Tested
 
-- 372 automated tests, including 1,000 random afternoons at each desk that all end by
+- 653 automated tests, including 1,000 random afternoons at each desk that all end by
   4:00 with a complete set of days after, and that between them reach every choice, and
   1,500 random presses on the drawn page at each desk.
 - A different model than the one that wrote it played the first six desks as somebody who skims

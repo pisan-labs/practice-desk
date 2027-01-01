@@ -17,10 +17,10 @@ const trouble = (s: S.State): JobId[] => [...new Set(week(s).filter((e) => e.tro
 /** The run written out in the design document. */
 function documentRun(): S.State {
   let s = begin({ sam: 'together', jo: 'together' }, 'hand');
-  s = out(draft(s, 'schedule', ['requests']), 'schedule', 'fix', 'It missed a clash');
-  s = out(draft(s, 'news', ['flyer']), 'news', 'news', 'The day');
-  s = out(draft(s, 'cards', ['cards']), 'cards', 'members', 'The count');
-  s = out(draft(s, 'sam', ['sam']), 'sam', 'partial', 'The math');
+  s = out(draft(s, 'schedule', ['requests']), 'schedule', 'fix');
+  s = out(draft(s, 'news', ['flyer']), 'news', 'news');
+  s = out(draft(s, 'cards', ['cards']), 'cards', 'members');
+  s = out(draft(s, 'sam', ['sam']), 'sam', 'partial');
   s = out(draft(s, 'jo', [], 'jo.typed'), 'jo', 'clean');
   return S.closeUp(out(draft(s, 'ruth', ['dana', 'posted']), 'ruth', 'note'));
 }
@@ -88,7 +88,7 @@ describe('different Fridays', () => {
     expect(S.options(s, 'cards').map((o) => o.id)).not.toContain('evening');
     expect(S.options(S.openFile(s, 'envelope'), 'cards').map((o) => o.id)).toContain('evening');
   });
-  it('sends nothing before a line has been written', () => {
+  it('sends nothing before the answer has been judged', () => {
     const s = draft(begin(), 'news', ['flyer']);
     expect(S.send(s, 'news', 'news')).toBe(s);
   });
@@ -168,7 +168,7 @@ describe('doing a task again', () => {
     s = out(draft(s, 'marks', ['six']), 'marks', 'post');
     s = out(draft(s, 'read', ['topic'], 'read.sure'), 'read', 'look');
     s = out(byHand(s, 'detect'), 'detect', 'talk');
-    expect(['marks', 'read', 'detect', 'quiz'].map((id) => S.doneBy(s, id))).toEqual(['Paulie', 'Paulie and me', 'Me', 'Nobody']);
+    expect(['marks', 'read', 'detect', 'quiz'].map((id) => S.doneBy(s, id))).toEqual(['Polly', 'Polly and me', 'Me', 'Nobody']);
   });
 });
 
@@ -192,7 +192,7 @@ describe("the HR assistant's Wednesday", () => {
   });
   it('remembers what was typed in, unless Carmen was told', () => {
     const pasted = draft(start(), 'list', ['full']);
-    expect(titles(S.closeUp(out(pasted, 'list', 'six')))).toContain('Carmen asks what Paulie has seen');
+    expect(titles(S.closeUp(out(pasted, 'list', 'six')))).toContain('Carmen asks what Polly has seen');
     const told = draft(start(), 'list', ['full', 'airule']);
     expect(trouble(S.closeUp(out(told, 'list', 'owned')))).not.toContain('list');
   });
@@ -398,7 +398,7 @@ describe.each(DESK_IDS)('a thousand random afternoons: %s', (desk) => {
         expect(new Set(all.map((o) => o.id)).size).toBe(all.length);
         for (const o of all) expect(d.sent[`${id}.${o.id}`], `${id}.${o.id}`).toBeTruthy();
         const o = all.filter((x) => S.fits(s, x.minutes));
-        if (o.length) { const pick = o[rnd(o.length)].id; s = S.send(S.setPredict(s, id, 'x'), id, pick); sent.add(`${id}.${pick}`); }
+        if (o.length) { const pick = o[rnd(o.length)].id; s = S.send(S.setCheck(s, id, 'fine'), id, pick); sent.add(`${id}.${pick}`); }
       }
       s = S.closeUp(s);
       expect(S.used(s)).toBeLessThanOrEqual(S.DAY);

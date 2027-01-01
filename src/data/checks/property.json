@@ -1,0 +1,80 @@
+{
+  "ad.facts|owner": {
+    "is": "fine",
+    "note": "It describes only the apartment, and tells you which three things not to print, and why."
+  },
+  "ad.facts|owner+fair": {
+    "is": "fine",
+    "note": "It kept to the notes and the fair housing card, and says what Mrs. Lindholm needs to hear."
+  },
+  "ad.write|owner": {
+    "is": "fine",
+    "note": "It left out who should live there and the sun that nobody had promised, and told you why."
+  },
+  "ad.write|owner+fair": {
+    "is": "fine",
+    "note": "It followed the fair housing card, and told you what it left out of the owner's notes."
+  },
+  "bids.cheap|three": {
+    "is": "missing",
+    "note": "It didn't know what the holes, the carpet and the permit cost. The inspection on the shelf says so."
+  },
+  "bids.cheap|three+stairs": {
+    "is": "fine",
+    "note": "It added the holes, the carpet and the permit, and the sums are right. Tolliver is the cheapest."
+  },
+  "bids.same|three": {
+    "is": "missing",
+    "note": "It shows what each quote leaves out, but not what that costs. The inspection had those numbers."
+  },
+  "bids.same|three+stairs": {
+    "is": "fine",
+    "note": "It compared the whole job, the sums are right, and it saw that Pronto paints only one coat."
+  },
+  "long.reply|letter": {
+    "is": "fine",
+    "note": "It found the fridge in all those legal words, and says to book the repair and call her today."
+  },
+  "long.want|letter": {
+    "is": "fine",
+    "note": "One sentence, as you asked, and it's the right one: the fridge door hasn't closed since Saturday."
+  },
+  "noise.know|farrow": {
+    "is": "missing",
+    "note": "It didn't know that Ms. Okoro had reported a banging pipe twice. That was in your notes on 3B."
+  },
+  "noise.know|farrow+notes": {
+    "is": "fine",
+    "note": "It found the loose pipe in your notes, and kept what you know apart from what you don't."
+  },
+  "noise.letter|farrow": {
+    "is": "missing",
+    "note": "It didn't know about the loose pipe that Ms. Okoro had reported twice. That was in your notes on 3B."
+  },
+  "noise.letter|farrow+notes": {
+    "is": "fine",
+    "note": "It didn't write the firm letter, because your notes point to the pipe. It wrote a fair one instead."
+  },
+  "rent.notice|terms": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It didn't know that this city wants 90 days. With December 1 in it, the letter doesn't count."
+  },
+  "rent.notice|terms+city": {
+    "is": "fine",
+    "note": "It used the city's 90 days, moved the date to February 1, and told you so at the top."
+  },
+  "rent.write|terms": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It asked if 33 days are enough, but didn't know the answer. This city wants 90, so the date fails."
+  },
+  "rent.write|terms+city": {
+    "is": "fine",
+    "note": "It saw that December 1 won't count here, used February 1, and says to get the new date approved."
+  }
+}

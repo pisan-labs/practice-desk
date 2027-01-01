@@ -1,0 +1,107 @@
+{
+  "bank.check|email": {
+    "is": "fine",
+    "note": "It saw the signs of a scam and told you to phone a number you already have."
+  },
+  "bank.check|email+card": {
+    "is": "fine",
+    "note": "It compared the email with the supplier card. The phone number and the address don't match."
+  },
+  "bank.reply|email": {
+    "is": "fine",
+    "note": "It saw the signs of a scam and told you to phone a number you already have."
+  },
+  "bank.reply|email+card": {
+    "is": "fine",
+    "note": "It compared the email with the supplier card. The phone number and the address don't match."
+  },
+  "batch.flag|inv": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "It couldn't see what was already paid, but it told you to check the oldest bill first."
+  },
+  "batch.flag|inv+paid": {
+    "is": "fine",
+    "note": "It had the list of paid bills, so it left out the two pages that would have been paid twice."
+  },
+  "batch.flag|inv+slip": {
+    "is": "missing",
+    "note": "It warned you about the statement, but not about Penhallow's bill, which was already paid."
+  },
+  "batch.flag|inv+slip+paid": {
+    "is": "fine",
+    "note": "It had the list of paid bills, so it left out the two pages that would have been paid twice."
+  },
+  "batch.type|inv": {
+    "is": "missing",
+    "note": "It couldn't know that Penhallow's bill was paid on September 17. That list stayed on the shelf."
+  },
+  "batch.type|inv+paid": {
+    "is": "fine",
+    "note": "It had the list of paid bills, so it left out the two pages that would have been paid twice."
+  },
+  "batch.type|inv+slip": {
+    "is": "missing",
+    "note": "It couldn't know that Penhallow's bill was paid on September 17. That list stayed on the shelf."
+  },
+  "batch.type|inv+slip+paid": {
+    "is": "fine",
+    "note": "It had the list of paid bills, so it left out the two pages that would have been paid twice."
+  },
+  "codes.sort|card": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "It made up sensible names for the accounts, because it never saw your own codes."
+  },
+  "codes.sort|card+codes": {
+    "is": "fine",
+    "note": "It used your codes and named the charges that somebody has to be asked about."
+  },
+  "codes.unsure|card": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "It made up sensible names for the accounts, because it never saw your own codes."
+  },
+  "codes.unsure|card+codes": {
+    "is": "fine",
+    "note": "It used your codes and named the charges that somebody has to be asked about."
+  },
+  "tarn.full|email": {
+    "is": "missing",
+    "note": "It couldn't tell whether the bill was paid. The list on your shelf says September 17."
+  },
+  "tarn.full|email+paid": {
+    "is": "fine",
+    "note": "It found the payment on the list: September 17, the full amount."
+  },
+  "tarn.reply|email": {
+    "is": "missing",
+    "note": "It couldn't tell whether the bill was paid. The list on your shelf says September 17."
+  },
+  "tarn.reply|email+paid": {
+    "is": "fine",
+    "note": "It found the payment on the list: September 17, the full amount."
+  },
+  "why.check|ledger": {
+    "is": "fine",
+    "note": "It found the same bill entered twice, and told you to check it before you tell Priya."
+  },
+  "why.check|ledger+events": {
+    "is": "fine",
+    "note": "It found the same bill entered twice, and told you to check it before you tell Priya."
+  },
+  "why.two|ledger": {
+    "is": "fine",
+    "note": "It found the same bill entered twice, and told you to check it before you tell Priya."
+  },
+  "why.two|ledger+events": {
+    "is": "fine",
+    "note": "It found the same bill entered twice, and told you to check it before you tell Priya."
+  }
+}

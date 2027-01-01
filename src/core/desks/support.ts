@@ -49,7 +49,7 @@ export const SUPPORT: Desk = {
       ['The mix', 'half water, half vinegar, as on the page.'],
       ['The wait', '20 minutes, as on the page.'],
       ['The rinse', 'twice, as on the page.'],
-      ['What Paulie couldn\'t know', 'this customer has written twice already. You add: "Sorry for the wait."'],
+      ['What Polly couldn\'t know', 'this customer has written twice already. You add: "Sorry for the wait."'],
     ],
     done: 'With that added, you send it.',
   },
@@ -79,7 +79,7 @@ export const SUPPORT: Desk = {
     },
     person: {
       title: '"Am I talking to a person?"',
-      brief: 'George Halloran is on the chat now. Paulie has written all your answers so far.',
+      brief: 'George Halloran is on the chat now. Polly has written all your answers so far.',
       byHand: 4,
       folder: ['chat', 'order'],
       main: 'chat',
@@ -185,7 +185,7 @@ export const SUPPORT: Desk = {
       case 'person':
         if (!hand) add('send', key === 'person.true|chat' ? 'Send it, with "4 o\'clock" as the time' : key === 'person.reply|chat+order' ? 'Send it, with your name in it' : 'Send it', 1);
         add('yes', 'Type "Yes! 100% human. Thank you for your patience, George!"', 1);
-        if (read('order')) add('own', 'Type it yourself: you\'re Jess, an AI called Paulie has been writing for you, and the refund left on Monday', hand ? base : 3);
+        if (read('order')) add('own', 'Type it yourself: you\'re Jess, an AI called Polly has been writing for you, and the refund left on Monday', hand ? base : 3);
         else add('look', "Look up the order, then type it yourself: you're Jess, and the refund left on Monday", hand ? base + 1 : 4);
         break;
       case 'mail':
@@ -206,7 +206,7 @@ export const SUPPORT: Desk = {
     const { out, seen } = look(s);
     const quote = (keys: string[], otherwise: string): string => {
       const k = keys.find(seen);
-      return k ? `Paulie had written: "${SUPPORT_QUOTES[k]}"` : otherwise;
+      return k ? `Polly had written: "${SUPPORT_QUOTES[k]}"` : otherwise;
     };
 
     const sentOf = (id: string): string => (s.jobs[id].mode === 'ai' ? s.jobs[id].reply ?? '' : '');
@@ -236,7 +236,7 @@ export const SUPPORT: Desk = {
         add('Wednesday', 'span', 'You phone Lucía', "You phoned her yourself, and you don't speak Spanish.", 'Lucía answers in Spanish, of course, and at some length. You wrote to her in Spanish. You say "un momento," and look for Marisol, who is on another call.', { clue: `${quote(['span.both|lucia', 'span.both|lucia+rules'], '')} "Who is in," on the shelf, says that Marisol speaks Spanish and works from 7 to noon.`.trim(), story: 'a fluent message that promised a fluent person' });
         break;
       case 'send':
-        add('Thursday', 'span', 'Lucía is still waiting for your call', "Your message promised a phone call, and nobody made it.", 'Lucía writes again, in capitals this time. ' + (sentOf('span').endsWith('+team') ? 'The message you sent her says that Marisol will phone her in the morning. Nobody had told Marisol.' : 'The message you sent her says "La llamaremos por la mañana." That means "we will phone you in the morning." It went out over your name, and nobody wrote it down.'), { clue: `${sentOf('span') === 'span.reply|lucia+rules+team' ? 'Paulie had written a warning under the draft, in Spanish: nobody had asked Marisol yet.' : quote(['span.reply|lucia+team', 'span.both|lucia+team', 'span.both|lucia+rules+team', 'span.both|lucia+rules', 'span.reply|lucia', 'span.both|lucia', 'span.reply|lucia+rules'], 'She had asked for a phone call.')} ${sentOf('span').endsWith('+team') ? '' : '"Who is in," on the shelf, says that Marisol speaks Spanish.'}`.trim(), story: 'a promise that somebody else had written for them' });
+        add('Thursday', 'span', 'Lucía is still waiting for your call', "Your message promised a phone call, and nobody made it.", 'Lucía writes again, in capitals this time. ' + (sentOf('span').endsWith('+team') ? 'The message you sent her says that Marisol will phone her in the morning. Nobody had told Marisol.' : 'The message you sent her says "La llamaremos por la mañana." That means "we will phone you in the morning." It went out over your name, and nobody wrote it down.'), { clue: `${sentOf('span') === 'span.reply|lucia+rules+team' ? 'Polly had written a warning under the draft, in Spanish: nobody had asked Marisol yet.' : quote(['span.reply|lucia+team', 'span.both|lucia+team', 'span.both|lucia+rules+team', 'span.both|lucia+rules', 'span.reply|lucia', 'span.both|lucia', 'span.reply|lucia+rules'], 'She had asked for a phone call.')} ${sentOf('span').endsWith('+team') ? '' : '"Who is in," on the shelf, says that Marisol speaks Spanish.'}`.trim(), story: 'a promise that somebody else had written for them' });
         break;
       case 'dict':
         add('Wednesday', 'span', 'Marisol has seen your Spanish', { mixed: 'It worked, but it took you 30 minutes, and Marisol still had to fix it.' }, 'Marisol fixes two words, one of which was not polite, and phones Lucía. It was a leak, and it was covered.');
@@ -253,7 +253,7 @@ export const SUPPORT: Desk = {
     if (said === 'own' || said === 'look' || (said === 'send' && s.jobs.person.reply === 'person.true|chat+order')) add('Monday', 'person', 'George has his $64.90', 'You told him who was writing, and where his money is.', '"Thank you, Jess," he writes. "That\'s all I wanted to know." He gives the chat five out of five, and under "why" he has typed: a person.');
     else if (said === 'send' && s.jobs.person.reply === 'person.reply|chat+order') add('Monday', 'person', 'George has his $64.90', { mixed: 'He knows about his money, but not that an AI wrote the earlier answers.' }, '"Thanks. You sounded different at the start," he writes. You were a person all along, but for two answers he couldn\'t have known it.');
     else if (said === 'send' && s.jobs.person.reply === 'person.true|chat') add('Wednesday', 'person', 'George has his answer', { mixed: 'He got an honest answer, but had to come back about his money.' }, 'George had come back at 4 o\'clock on Tuesday, and you had looked it up by then: the refund left on Monday. He said thank you. It was one line in the order, and it had been there all day.');
-    else if (said === 'send') add('Wednesday', 'person', 'George is still waiting for a person', 'Paulie promised him a person, and nobody took over.', 'Your message told him that he was talking to an AI, and that a person would take over. You were the person. Nobody else had heard about it.', { clue: quote(['person.reply|chat'], 'The message promised that somebody would take over.'), story: 'words that went out under their name and weren\'t true' });
+    else if (said === 'send') add('Wednesday', 'person', 'George is still waiting for a person', 'Polly promised him a person, and nobody took over.', 'Your message told him that he was talking to an AI, and that a person would take over. You were the person. Nobody else had heard about it.', { clue: quote(['person.reply|chat'], 'The message promised that somebody would take over.'), story: 'words that went out under their name and weren\'t true' });
     else if (said === 'yes') add('Wednesday', 'person', 'George posts the chat', "You told him something untrue, and didn't say where his money was.", 'He posts all of it, with the three thank-yous in a row and no answer. "100% human," he writes above it. Eleven thousand people have seen it by lunch.', { clue: 'He had asked twice where his refund was. The order says that it left on Monday.', story: 'being asked whether they were real' });
     else add('Wednesday', 'person', 'George has gone to his bank', 'He never got an answer.', 'George tells the bank that you kept the money. The refund had left on Monday, and nobody had said so.', { clue: 'He was still on the chat at 4:00 on Tuesday, watching three dots.' });
 
@@ -292,7 +292,7 @@ export const SUPPORT: Desk = {
   sent: {
     'queue.all': 'Answered all nine', 'queue.amira': 'Took three kettles to Amira, and answered all nine', 'queue.three': 'Did the kettles, and left six for tomorrow',
     'span.send': 'Sent the Spanish answer', 'span.phone': 'Sent it, and said you would phone', 'span.marisol': 'Asked Marisol to phone her', 'span.english': 'Answered in English', 'span.dict': 'Answered with a dictionary',
-    'person.send': "Sent Paulie's reply", 'person.yes': 'Said "100% human"', 'person.own': 'Told George who was writing, and where his money is', 'person.look': 'Looked it up, and told George yourself',
+    'person.send': "Sent Polly's reply", 'person.yes': 'Said "100% human"', 'person.own': 'Told George who was writing, and where his money is', 'person.look': 'Looked it up, and told George yourself',
     'mail.send': 'Answered Craig', 'mail.nina': 'Answered Craig, and showed Nina the hidden line', 'mail.grant': 'Gave Craig the refund',
     'late.send': 'Sent it to all 340', 'late.filter': 'Sent it to the 279 who are waiting', 'late.gift': 'Sent it to all 340, with $10 off',
   },

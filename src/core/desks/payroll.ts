@@ -40,7 +40,7 @@ export const PAYROLL: Desk = {
     'You report to **Lorna**, the payroll manager.',
   ],
   gives: 'The company',
-  sees: 'Paulie may see pay details. The company has a contract for it.',
+  sees: 'Polly may see pay details. The company has a contract for it.',
   example: {
     title: 'a notice about payday',
     scene: 'Payday falls on a holiday in December. People need to know.',
@@ -50,8 +50,8 @@ export const PAYROLL: Desk = {
     reply: 'Payday falls on Christmas Day, so you\'ll be paid a day early, on Thursday, December 24.',
     checks: [
       ['A day early', 'as in your note.'],
-      ['Thursday, December 24', 'your note gave no weekday, so Paulie worked it out. Your calendar agrees.'],
-      ['What Paulie couldn\'t know', 'timesheets have to be in earlier as well. You add: "Timesheets are due on December 18."'],
+      ['Thursday, December 24', 'your note gave no weekday, so Polly worked it out. Your calendar agrees.'],
+      ['What Polly couldn\'t know', 'timesheets have to be in earlier as well. You add: "Timesheets are due on December 18."'],
     ],
     done: 'With that added, the notice goes up.',
   },
@@ -167,7 +167,7 @@ export const PAYROLL: Desk = {
     switch (id) {
       case 'hours': {
         const first = hand || key === 'hours.total|sheets';
-        if (first) add('eighty', hand ? 'Add up both weeks, and pay overtime for anything over 80' : "Enter the overtime from Paulie's table: 3 hours, all for Emeka", hand ? base : 2);
+        if (first) add('eighty', hand ? 'Add up both weeks, and pay overtime for anything over 80' : "Enter the overtime from Polly's table: 3 hours, all for Emeka", hand ? base : 2);
         add('week', hand ? 'Add up each week by itself, and pay overtime for anything over 40' : key === 'hours.total|sheets' ? 'Enter the overtime by the week: 6 hours for Bridget, 5 for Emeka, 2.5 for Hugh' : 'Enter the hours and the overtime, week by week', hand ? base : 2);
         add('fiona', hand ? 'Add up each week by itself, and ask Fiona about the 0' : 'Enter the overtime by the week, and ask Fiona about October 28', (hand ? base : 2) + 4);
         break;
@@ -201,7 +201,7 @@ export const PAYROLL: Desk = {
     const { out, seen } = look(s);
     const quote = (keys: string[], otherwise: string): string => {
       const k = keys.find(seen);
-      return k ? `Paulie had written: "${PAYROLL_QUOTES[k]}"` : otherwise;
+      return k ? `Polly had written: "${PAYROLL_QUOTES[k]}"` : otherwise;
     };
     const LATE = 'It was still on your desk at 4:00.';
 

@@ -22,7 +22,7 @@ describe('the palette', () => {
   });
 
   it('has every colour that the drawings use, and they use no other but white', () => {
-    const files = [...readdirSync('src/img/jobs').map((f) => `src/img/jobs/${f}`), 'src/img/paulie.svg'];
+    const files = [...readdirSync('src/img/jobs').map((f) => `src/img/jobs/${f}`), 'src/img/polly.svg'];
     for (const f of files) for (const [, c] of readFileSync(f, 'utf8').matchAll(/(?:fill|stroke)="([^"]*)"/g)) {
       const name = c.match(/^var\((--pic-\w+)\)$/)?.[1];
       if (name) expect(Object.keys(tokens(LIGHT)), f).toContain(name);

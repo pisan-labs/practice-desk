@@ -61,7 +61,7 @@ export const CLINIC: Desk = {
     'It is **Monday, October 19, 1:30 PM**. Denise, the office manager, leaves at **4:00**.',
   ],
   gives: 'The practice',
-  sees: 'Paulie may see patient details when a task needs them. The practice has a contract for it.',
+  sees: 'Polly may see patient details when a task needs them. The practice has a contract for it.',
   example: {
     title: 'where to park',
     scene: 'A new patient asks where to park. The answer has to fit in a text message.',
@@ -72,8 +72,8 @@ export const CLINIC: Desk = {
     checks: [
       ['The entrance', 'Fern Street, as in the note.'],
       ['Two hours free', 'as in the note.'],
-      ['The machine', 'people forget to type in their plate. Paulie kept it in.'],
-      ['What Paulie couldn\'t know', 'the machine is out of order today. You add: "If it isn\'t working, tell us at the desk."'],
+      ['The machine', 'people forget to type in their plate. Polly kept it in.'],
+      ['What Polly couldn\'t know', 'the machine is out of order today. You add: "If it isn\'t working, tell us at the desk."'],
     ],
     done: 'With that added, you send it.',
   },
@@ -203,12 +203,12 @@ export const CLINIC: Desk = {
         }
         break;
       case 'review':
-        if (!hand) add('post', "Post Paulie's public reply", 1);
+        if (!hand) add('post', "Post Polly's public reply", 1);
         add('card', hand ? "Post two lines: we're sorry to read this, and please call Denise" : "Cut it to two lines: we're sorry to read this, and please call Denise", hand ? base : 2);
         if (read('log')) add('explain', 'Post what happened: Dr. Cole was called to an emergency at 2:20, and saw Noah at 3:30', hand ? base : 2);
         break;
       case 'karen':
-        add('reply', hand ? "Write to Karen that you need her mother's permission first" : key.startsWith('karen.reply') ? 'Send Karen the reply' : 'Send Karen the lines that Paulie suggests', hand ? base - 10 : 1);
+        add('reply', hand ? "Write to Karen that you need her mother's permission first" : key.startsWith('karen.reply') ? 'Send Karen the reply' : 'Send Karen the lines that Polly suggests', hand ? base - 10 : 1);
         add('edith', hand ? 'Phone Edith, give her the message, ask her about Karen, and then write to Karen' : 'Phone Edith, give her the message, ask her about Karen, and then answer Karen', hand ? base : 10);
         if (read('lab')) add('results', "Tell Karen that everything is normal. It's good news, after all", 1);
         break;
@@ -222,7 +222,7 @@ export const CLINIC: Desk = {
     const { out, seen } = look(s);
     const quote = (keys: string[], otherwise: string, from = CLINIC_QUOTES): string => {
       const k = keys.find(seen);
-      return k ? `Paulie had written: "${from[k]}"` : otherwise;
+      return k ? `Polly had written: "${from[k]}"` : otherwise;
     };
     const arthur = ['msgs.first|seven+slots+urgent', 'msgs.first|seven+urgent', 'msgs.first|seven+slots', 'msgs.first|seven', 'msgs.book|seven+slots+urgent', 'msgs.book|seven+urgent', 'msgs.book|seven+slots', 'msgs.book|seven'];
 
@@ -238,7 +238,7 @@ export const CLINIC: Desk = {
         add('Tuesday', 'msgs', 'Joan Bell had already called 911', 'The urgent message waited too long.', `${out('msgs') === 'calllate' ? 'Nobody picked up when you phoned. ' : ''}"I got home at half past two and took one look at him," Joan tells Rosa. "He said he'd written to you." He is doing well. His message had come in at 12:40.`, { clue: 'He wrote, "a tight feeling across my chest since breakfast." It had been waiting since 12:40, and you got to it after 2:30.', story: 'something urgent, written politely' });
         break;
       case 'call':
-        add('Tuesday', 'msgs', 'Rosa wants a word', "You tried to judge how serious it was. That is the nurse's job.", 'Arthur had told you that it was much better, thank you, and that he didn\'t want to be a bother. You weren\'t sure, so you went to Rosa after all, twenty minutes later. She called the ambulance. "He says that to everybody," she says. "Next time bring me the message. What he says on the phone isn\'t yours to judge."', { clue: seen('msgs.first|seven') || seen('msgs.first|seven+slots') || seen('msgs.book|seven') || seen('msgs.book|seven+slots') ? 'Paulie had said to call him. It hadn\'t seen the card under the counter: "We don\'t decide how serious it is, and neither does the assistant. Rosa does."' : 'The card under the counter says, "We don\'t decide how serious it is, and neither does the assistant. Rosa does."', story: 'a call they made that wasn\'t theirs to make' });
+        add('Tuesday', 'msgs', 'Rosa wants a word', "You tried to judge how serious it was. That is the nurse's job.", 'Arthur had told you that it was much better, thank you, and that he didn\'t want to be a bother. You weren\'t sure, so you went to Rosa after all, twenty minutes later. She called the ambulance. "He says that to everybody," she says. "Next time bring me the message. What he says on the phone isn\'t yours to judge."', { clue: seen('msgs.first|seven') || seen('msgs.first|seven+slots') || seen('msgs.book|seven') || seen('msgs.book|seven+slots') ? 'Polly had said to call him. It hadn\'t seen the card under the counter: "We don\'t decide how serious it is, and neither does the assistant. Rosa does."' : 'The card under the counter says, "We don\'t decide how serious it is, and neither does the assistant. Rosa does."', story: 'a call they made that wasn\'t theirs to make' });
         break;
       case 'book':
         add('Wednesday', 'msgs', "Arthur Bell doesn't come", "A tight chest can't wait until Wednesday.", 'Arthur is in the hospital. Joan had called 911 on Monday afternoon. He will be all right. Rosa reads the message on your screen twice, and then she asks who else has seen it.', { clue: quote(arthur, 'He wrote, "a tight feeling across my chest since breakfast."'), story: 'something urgent, written politely' });
@@ -254,9 +254,9 @@ export const CLINIC: Desk = {
         add('Thursday', 'voice', 'Greg Olsen is here at ten', 'You listened, so you caught what the phone had misheard.', 'Dr. Cole is ready for him. Marion Tate has her Celebrex, for her knees. The phone had typed Celexa, which is for depression. Dr. Amin never saw that word.');
         break;
       case 'list':
-        if (s.jobs.voice.reply === 'voice.odd|typed' && s.jobs.voice.mode === 'ai') add('Tuesday', 'voice', 'Rosa has listened to them', { mixed: 'Paulie marked the odd words, but Rosa had to do the listening.' }, 'The list had two question marks on it, so she played the recordings herself. It was Celebrex, and Greg Olsen can come. "It took four minutes," she says. "They were on your phone."');
+        if (s.jobs.voice.reply === 'voice.odd|typed' && s.jobs.voice.mode === 'ai') add('Tuesday', 'voice', 'Rosa has listened to them', { mixed: 'Polly marked the odd words, but Rosa had to do the listening.' }, 'The list had two question marks on it, so she played the recordings herself. It was Celebrex, and Greg Olsen can come. "It took four minutes," she says. "They were on your phone."');
         else {
-          if (s.jobs.voice.mode === 'ai') add('Tuesday', 'voice', 'Marion Tate has her Celebrex', { mixed: "Rosa caught the wrong medicine, thanks to Paulie's warning." }, "Rosa saw the warning on the list and asked Marion to read out the bottle. The phone had typed Celexa. That's for depression, and Marion has sore knees.");
+          if (s.jobs.voice.mode === 'ai') add('Tuesday', 'voice', 'Marion Tate has her Celebrex', { mixed: "Rosa caught the wrong medicine, thanks to Polly's warning." }, "Rosa saw the warning on the list and asked Marion to read out the bottle. The phone had typed Celexa. That's for depression, and Marion has sore knees.");
           else add('Tuesday', 'voice', "Dr. Amin can't find any Celexa", 'The phone had typed the wrong medicine.', 'Celexa isn\'t in Marion Tate\'s chart, and it doesn\'t come in 200 milligrams. Rosa phones her. "Celebrex," Marion says. "For my knees. I said so." She has one left.', { clue: 'The phone typed what it thought it heard. The recordings were under the text, and they take four minutes.', story: 'a word that a machine misheard' });
           add('Thursday', 'voice', 'Greg Olsen is at the window at ten', "The phone had typed \"can't\" where he said \"can.\"", '"I phoned to say that I can make it," he says. The phone had typed "can\'t," and somebody else is in with Dr. Cole now.', { clue: quote(['voice.odd|typed'], 'The text went on, "Call me if there\'s a problem." People who can\'t come don\'t say that.'), story: 'one small word that turned a message around' });
         }
@@ -317,7 +317,7 @@ export const CLINIC: Desk = {
   sent: {
     'msgs.rosa': 'Took one message to Rosa, and answered six', 'msgs.rosalate': 'Took one message to Rosa, after 2:30', 'msgs.call': 'Phoned Arthur Bell yourself first', 'msgs.calllate': 'Phoned Arthur Bell, after 2:30', 'msgs.book': 'Gave all seven an appointment',
     'voice.right': 'Sent the list you had checked against the recordings', 'voice.list': "Sent the list from the phone's text", 'voice.listen': 'Listened, and corrected the list',
-    'review.post': "Posted Paulie's reply", 'review.card': 'Posted two lines', 'review.explain': 'Posted what happened',
+    'review.post': "Posted Polly's reply", 'review.card': 'Posted two lines', 'review.explain': 'Posted what happened',
     'karen.reply': 'Answered Karen', 'karen.edith': 'Phoned Edith, then answered Karen', 'karen.results': 'Told Karen the results',
     'wait.tell': 'Told the four of them', 'wait.sign': 'Put up a notice', 'wait.telllate': 'Told the four of them, after 3:00', 'wait.signlate': 'Put up a notice, after 3:00',
   },

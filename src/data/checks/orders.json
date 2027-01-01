@@ -1,0 +1,21 @@
+{
+  "count.list|count": {"is": "fine", "note": "It put the likely reason first, said where to look, and told you not to change the number yet."},
+  "count.why|count": {"is": "fine", "also": ["guess"], "note": "112 and 30 make 142, so its reason fits. It also said to check the delivery slip before you change anything."},
+  "low.make|none": {"is": "missing", "also": ["guess"], "note": "It hadn't seen the sheet, so it didn't warn you about words like 2 cs, which never say ORDER."},
+  "low.make|stock": {"is": "fine", "note": "Its formula marks the rows it can't read with CHECK, and it told you to fix those first."},
+  "low.wrong|stock": {"is": "fine", "note": "It showed which two rows the short formula gets wrong, and gave you a safer one that says CHECK."},
+  "orders.ask|mails": {"is": "missing", "also": ["wrong"], "note": "It didn't know that the system counts gloves in cases, so Maple Street School isn't ready to enter."},
+  "orders.ask|mails+packs": {"is": "missing", "note": "The units are right, but Dr. Fenn's order is empty, because it hadn't seen the October orders."},
+  "orders.ask|mails+packs+past": {"is": "fine", "note": "It turned boxes and rolls into cases, and filled in Dr. Fenn's order from October."},
+  "orders.ask|mails+past": {"is": "missing", "note": "It asked about boxes and cases, but without the product list it couldn't say what number to enter."},
+  "orders.type|mails": {"is": "missing", "note": "It doesn't say that gloves and paper towels go in by the case, and Dr. Fenn's order is still empty."},
+  "orders.type|mails+packs": {"is": "missing", "note": "The units are right, but Dr. Fenn's order isn't filled in. It needed the October orders for that."},
+  "orders.type|mails+packs+past": {"is": "fine", "note": "Every number is in the unit that the system counts in, and Dr. Fenn's order matches October."},
+  "orders.type|mails+past": {"is": "missing", "also": ["wrong"], "note": "It didn't know that the system counts in cases. Typed in as 10 and 12, that is far too much."},
+  "swap.before|gloves": {"is": "fine", "also": ["missing"], "note": "It put the latex question first and said to ask before sending. The answer was on the customer card."},
+  "swap.before|gloves+cards": {"is": "fine", "note": "It knew about the allergy from the card, and it listed what to ask before anything goes on the truck."},
+  "swap.near|gloves": {"is": "fine", "also": ["missing"], "note": "It warned about latex and said to call first. It hadn't seen the card that says no latex at all."},
+  "swap.near|gloves+cards": {"is": "fine", "note": "It ruled out latex because of the allergy, and said to call them before the vinyl goes on the truck."},
+  "web.keep|ten": {"is": "fine", "note": "All ten numbers are right, and it told you how to keep the zeros and what to check after pasting."},
+  "web.table|ten": {"is": "fine", "note": "All ten numbers are right, and it warned you to set the column to text before you paste."}
+}

@@ -1,5 +1,6 @@
 /** One afternoon, as plain data: what was sorted, opened, asked, sent, and what it cost. */
 import { DESKS } from './desks';
+import { isRight, truthOf, type Pick, type Truth } from './checks';
 import { NOTHING } from './reply';
 import { TRAYS, type Desk, type DeskFile, type DeskId, type FileId, type JobId, type Option, type Tray } from './types';
 
@@ -20,7 +21,8 @@ export interface JobState {
   asks: number;
   /** Every reply seen, so the week can quote a warning that was passed over. */
   seen: string[];
-  predict: string;
+  /** What the learner said about the reply on the screen. Not asked when they do it by hand. */
+  check: Pick | null;
   /** The id of what went out, or null while the job is on the desk. */
   out: string | null;
   cost: number;
@@ -33,7 +35,7 @@ export interface JobState {
 export type Phase = 'start' | 'example' | 'sort' | 'desk' | 'job' | 'call' | 'week' | 'review' | 'own';
 
 export interface State {
-  v: 2;
+  v: 3;
   desk: DeskId;
   phase: Phase;
   step: number;
@@ -56,14 +58,14 @@ export interface State {
 export const deskOf = (s: State): Desk => DESKS[s.desk];
 
 export const freshJob = (d: Desk, id: JobId, tray: Tray | null = null): JobState => ({
-  tray, mode: null, attached: [], ask: d.jobs[id].asks[0].id, reply: null, asks: 0, seen: [], predict: '', out: null, cost: 0, pasted: false, via: null,
+  tray, mode: null, attached: [], ask: d.jobs[id].asks[0].id, reply: null, asks: 0, seen: [], check: null, out: null, cost: 0, pasted: false, via: null,
 });
 
 /** A new afternoon. The learner's own request survives a change of desk. */
 export function newState(desk: DeskId = 'coordinator', own?: State['own']): State {
   const d = DESKS[desk];
   return {
-    v: 2, desk, phase: 'start', step: 0, current: null, opened: [], sorted: false, finished: 0, calls: 0, replays: 0, replaying: null, before: [],
+    v: 3, desk, phase: 'start', step: 0, current: null, opened: [], sorted: false, finished: 0, calls: 0, replays: 0, replaying: null, before: [],
     jobs: Object.fromEntries(d.jobIds.map((id) => [id, freshJob(d, id)])),
     own: own ?? { task: '', reader: '', tell: '', check: '', against: '', hold: '' },
   };
@@ -121,7 +123,7 @@ export function startJob(s: State, id: JobId): State {
 }
 export const setMode = (s: State, id: JobId, mode: 'ai' | 'hand'): State => withJob(s, id, { mode });
 export const setAsk = (s: State, id: JobId, ask: string): State => withJob(s, id, { ask });
-export const setPredict = (s: State, id: JobId, predict: string): State => withJob(s, id, { predict });
+export const setCheck = (s: State, id: JobId, check: Pick): State => withJob(s, id, { check });
 export function toggleFile(s: State, id: JobId, f: FileId): State {
   const a = s.jobs[id].attached;
   return withJob(s, id, { attached: a.includes(f) ? a.filter((x) => x !== f) : [...a, f] });
@@ -142,7 +144,7 @@ export function ask(s: State, id: JobId): State {
   return withJob({ ...s, opened: [...s.opened, ...toMake(s, id)] }, id, { reply, asks: j.asks + 1, cost: j.cost + askCost(s, id), seen: j.seen.includes(reply) ? j.seen : [...j.seen, reply], pasted: j.pasted || d.isPrivate(id, has) });
 }
 /** Back to choosing files, keeping the draft's cost. */
-export const askAgain = (s: State, id: JobId): State => withJob(s, id, { reply: null, predict: '' });
+export const askAgain = (s: State, id: JobId): State => withJob(s, id, { reply: null, check: null });
 
 /** What can go out now. Some choices need a file to have been read or attached. */
 export function options(s: State, id: JobId): Option[] {
@@ -153,6 +155,16 @@ export function options(s: State, id: JobId): Option[] {
   return list;
 }
 
+/** Whether Polly's answer still waits to be judged. Work done by hand has none. */
+export const canSend = (s: State, id: JobId): boolean => s.jobs[id].mode === 'hand' || s.jobs[id].check !== null;
+
+/** What the learner said about the answer they used, next to what it was. Null when they used none. */
+export function judged(s: State, id: JobId): { pick: Pick; right: boolean; truth: Truth } | null {
+  const j = s.jobs[id];
+  if (j.mode !== 'ai' || j.check === null || j.out === null || !j.reply || j.reply === NOTHING) return null;
+  return { pick: j.check, right: isRight(j.reply, j.check), truth: truthOf(j.reply) };
+}
+
 /** Whether reading one more file would put another choice on the list. */
 export const canUnlock = (s: State, id: JobId): boolean => {
   const n = options(s, id).length;
@@ -161,7 +173,7 @@ export const canUnlock = (s: State, id: JobId): boolean => {
 
 export function send(s: State, id: JobId, optionId: string): State {
   const o = options(s, id).find((x) => x.id === optionId);
-  if (!o || !fits(s, o.minutes) || !s.jobs[id].predict.trim()) return s;
+  if (!o || !fits(s, o.minutes) || !canSend(s, id)) return s;
   let next = withJob(s, id, { out: o.id, cost: s.jobs[id].cost + o.minutes });
   next = deskOf(s).afterSend?.(s, next, id, o.id) ?? next;
   if (s.replaying) return { ...next, phase: 'week', step: 0, current: null, replaying: null, shift: 0 };

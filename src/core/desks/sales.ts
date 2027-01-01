@@ -45,8 +45,8 @@ export const SALES: Desk = {
     checks: [
       ['How many', '800, as on the slip.'],
       ['Friday, November 6', 'as on the slip.'],
-      ['Sunday, November 8', 'Paulie added two days. The sum is right.'],
-      ['What Paulie couldn\'t know', 'the truck doesn\'t run on weekends. You change it to Tuesday, November 10.'],
+      ['Sunday, November 8', 'Polly added two days. The sum is right.'],
+      ['What Polly couldn\'t know', 'the truck doesn\'t run on weekends. You change it to Tuesday, November 10.'],
     ],
     done: 'With that changed, you send it.',
   },
@@ -168,7 +168,7 @@ export const SALES: Desk = {
         break;
       case 'fair':
         add('same', hand ? 'Write one friendly message, and send it to all six' : key === 'fair.gap|cards' ? 'Leave the gap out, and send the same message to all six' : 'Make it one message, and send it to all six', hand ? 10 : 3);
-        if (!hand) add('send', key === 'fair.gap|cards' ? "Put in Paulie's six lines, and send them" : 'Send all six', 4);
+        if (!hand) add('send', key === 'fair.gap|cards' ? "Put in Polly's six lines, and send them" : 'Send all six', 4);
         add('own', hand ? 'Phone Leila, and write to the other five' : 'Phone Leila now, put a line of your own in the others, and send them', hand ? base : 13);
         break;
       case 'offer':
@@ -194,7 +194,7 @@ export const SALES: Desk = {
     const { out, seen } = look(s);
     const quote = (keys: string[], otherwise: string): string => {
       const k = keys.find(seen);
-      return k ? `Paulie had written: "${SALES_QUOTES[k]}"` : otherwise;
+      return k ? `Polly had written: "${SALES_QUOTES[k]}"` : otherwise;
     };
     const sentOf = (id: string): string => (s.jobs[id].mode === 'ai' ? s.jobs[id].reply ?? '' : '');
     const LATE = 'It was still on your desk at 4:00.';
@@ -279,7 +279,7 @@ export const SALES: Desk = {
   },
   sent: {
     'notes.count': 'Counted her for $24,000', 'notes.maybe': 'Put her down for January, and sent the sample', 'notes.wait': 'Put her down for January',
-    'fair.same': 'Sent all six the same message', 'fair.send': "Sent Paulie's six messages", 'fair.own': 'Phoned Leila, and wrote to the others',
+    'fair.same': 'Sent all six the same message', 'fair.send': "Sent Polly's six messages", 'fair.own': 'Phoned Leila, and wrote to the others',
     'offer.send': 'Sent the offer', 'offer.number': 'Added the number of jars', 'offer.bold': 'Guaranteed 20%',
     'pryor.mani': 'Practiced with Imani', 'pryor.aloud': 'Practiced out loud', 'pryor.read': 'Read it', 'pryor.low': 'Decided to start at $1.05',
     'norvale.call': 'Phoned her', 'norvale.sorry': 'Phoned her, and began with 2022', 'norvale.look': 'Looked in your records, then phoned her', 'norvale.list': 'Sent the price list',

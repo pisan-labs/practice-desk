@@ -49,7 +49,7 @@ export const ORDERS: Desk = {
       ['The item number', '02960, as on the delivery note.'],
       ['The size', '1 gallon, as on the delivery note.'],
       ['The temperature', 'it is there.'],
-      ['What Paulie couldn\'t know', 'the old cleaner has nearly the same name. You add: "New formula. Don\'t mix with 02950."'],
+      ['What Polly couldn\'t know', 'the old cleaner has nearly the same name. You add: "New formula. Don\'t mix with 02950."'],
     ],
     done: 'With that added, you print it.',
   },
@@ -188,7 +188,7 @@ export const ORDERS: Desk = {
     const { out, seen } = look(s);
     const quote = (keys: string[], otherwise: string, from = ORDERS_QUOTES): string => {
       const k = keys.find(seen);
-      return k ? `Paulie had written: "${from[k]}"` : otherwise;
+      return k ? `Polly had written: "${from[k]}"` : otherwise;
     };
     const sentOf = (id: string): string => (s.jobs[id].mode === 'ai' ? s.jobs[id].reply ?? '' : '');
     const LATE = 'It was still on your desk at 4:00.';
@@ -200,7 +200,7 @@ export const ORDERS: Desk = {
         add('Friday', 'orders', 'Six orders arrive, and nobody phones', 'You looked up what the system counts in.', 'Ten boxes of gloves went in as one case, and so did twelve rolls of paper towels. Dr. Fenn\'s office got exactly what they had in October, with twice the table paper.');
         break;
       case 'enter':
-        if (typed.endsWith('+packs+past')) add('Friday', 'orders', 'Six orders arrive, and nobody phones', 'Paulie knew what the system counts in, because you had attached the list.', 'Ten boxes of gloves went in as one case, and so did twelve rolls of paper towels. Dr. Fenn\'s office got exactly what they had in October, with twice the table paper.');
+        if (typed.endsWith('+packs+past')) add('Friday', 'orders', 'Six orders arrive, and nobody phones', 'Polly knew what the system counts in, because you had attached the list.', 'Ten boxes of gloves went in as one case, and so did twelve rolls of paper towels. Dr. Fenn\'s office got exactly what they had in October, with twice the table paper.');
         else if (typed.endsWith('+packs')) add('Friday', 'orders', "Dr. Fenn's office didn't get anything", { mixed: 'Five orders were right. The sixth needed a list that you hadn\'t attached.' }, '"Same as last month" was in the October orders, on your shelf. You look it up on Friday, and it goes out with the next truck. They had just enough table paper, if nobody rolled over.');
         else add('Friday', 'orders', 'Riverside Day Care has 144 rolls of paper towels', 'The customers wrote rolls and boxes. The system counts in cases.', `Twelve rolls went in as twelve, and that is twelve cases. They are in the hallway, and the children have built something. Maple Street School has a hundred boxes of gloves.${typed.endsWith('+past') ? '' : ' Dr. Fenn\'s office got nothing, because nobody had looked up last month.'}`, { clue: `${quote(['orders.ask|mails+past', 'orders.ask|mails'], '')} The product list on the shelf says what each thing is sold by.`.trim(), story: 'a number that was right, in the wrong unit' });
         break;
@@ -262,7 +262,7 @@ export const ORDERS: Desk = {
         add('Friday', 'web', 'Ten products are on the website', 'You looked at the numbers once they were in the sheet.', '00417 still has its zeros, and 3-10 is still a mop handle. The web team loaded the sheet without looking, as they had said.');
         break;
       case 'paste':
-        add('Friday', 'web', 'The mop handle is called March 10', 'The spreadsheet changed the numbers when they went in.', 'It took the zeros off seven of them, and made dates out of three. 00417 is now 417, and the website doesn\'t know a 417. ' + (sentOf('web') ? 'Paulie\'s table was right. The sheet wasn\'t.' : 'You had typed every one of them correctly.'), { clue: quote(['web.table|ten', 'web.keep|ten'], 'The first number had been 00417, and the sheet showed 417.'), story: 'a program that corrected them without asking' });
+        add('Friday', 'web', 'The mop handle is called March 10', 'The spreadsheet changed the numbers when they went in.', 'It took the zeros off seven of them, and made dates out of three. 00417 is now 417, and the website doesn\'t know a 417. ' + (sentOf('web') ? 'Polly\'s table was right. The sheet wasn\'t.' : 'You had typed every one of them correctly.'), { clue: quote(['web.table|ten', 'web.keep|ten'], 'The first number had been 00417, and the sheet showed 417.'), story: 'a program that corrected them without asking' });
         break;
       default:
         add('Friday', 'web', 'The website has ten empty boxes', 'The numbers were never sent.', 'Each one says "Name of product." Two people have ordered it.', { clue: LATE });

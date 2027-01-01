@@ -63,7 +63,7 @@ export const PARALEGAL: Desk = {
     'It is **Monday, November 2, 1:30 PM**. Ms. Ames, the lawyer on the case, leaves for court in another city at **4:00**.',
   ],
   gives: 'The firm',
-  sees: 'Paulie may see client files. The firm has a contract for it.',
+  sees: 'Polly may see client files. The firm has a contract for it.',
   example: {
     title: 'a line for the client',
     scene: 'The date of a meeting has moved. You need to tell the client.',
@@ -74,7 +74,7 @@ export const PARALEGAL: Desk = {
     checks: [
       ['The day and time', 'Monday, November 16, 10:30, as in the note.'],
       ['The shoes', '"that you were wearing that day" isn\'t in the note, but it is what Ms. Ames means.'],
-      ['What Paulie couldn\'t know', 'the elevator is out that week. You add: "Ring at the back, and we\'ll let you in on the ground floor."'],
+      ['What Polly couldn\'t know', 'the elevator is out that week. You add: "Ring at the back, and we\'ll let you in on the ground floor."'],
     ],
     done: 'With that added, you send it.',
   },
@@ -192,7 +192,7 @@ export const PARALEGAL: Desk = {
       case 'quotes':
         add('leave', 'Leave the page as it is. Ms. Ames was in the room when he said it', 1);
         if (!hand && key.endsWith('+trans')) {
-          add('swap', "Put in Paulie's version, and send her the page", 2);
+          add('swap', "Put in Polly's version, and send her the page", 2);
           add('fix', 'Look up each line in the transcript, correct the page, and show Ms. Ames what changed', 9);
         } else add('fix', hand ? 'Look up all four, correct the page, and show Ms. Ames what changed' : 'Look up all four in the transcript yourself, correct the page, and show Ms. Ames what changed', hand ? base : 25);
         break;
@@ -222,7 +222,7 @@ export const PARALEGAL: Desk = {
     const { out, seen } = look(s);
     const quote = (keys: string[], otherwise: string, from = PARALEGAL_QUOTES): string => {
       const k = keys.find(seen);
-      return k ? `Paulie had written: "${from[k]}"` : otherwise;
+      return k ? `Polly had written: "${from[k]}"` : otherwise;
     };
     const LATE = 'It was still on your desk at 4:00.';
 
@@ -235,7 +235,7 @@ export const PARALEGAL: Desk = {
         add('Tuesday', 'quotes', 'Ms. Ames finds out at the last minute', { mixed: 'The quotes are right now, but nobody had told her that her best line was gone.' }, 'She reads the page at 8:40, and files it at 9. The argument around the quotes still says that he had seen water. She rewrites three sentences standing up.');
         break;
       case 'leave':
-        add('Thursday', 'quotes', 'Mr. Pruitt has read the transcript', seen('quotes.match|page+trans') || seen('quotes.lines|page+trans') ? 'Paulie had found four problems, and the page went out as it was.' : 'Nobody compared the quotes with what was said.', 'He writes to the judge. Mr. Ferris never said that he saw water. He said, "I saw something on the floor. I didn\'t know it was water." Now every other sentence on the page looks doubtful too.', { clue: quote(['quotes.match|page+trans', 'quotes.lines|page+trans', 'quotes.match|page', 'quotes.lines|page'], 'She had typed them from memory, and the transcript was in the folder.'), story: 'a quote that nobody had looked up' });
+        add('Thursday', 'quotes', 'Mr. Pruitt has read the transcript', seen('quotes.match|page+trans') || seen('quotes.lines|page+trans') ? 'Polly had found four problems, and the page went out as it was.' : 'Nobody compared the quotes with what was said.', 'He writes to the judge. Mr. Ferris never said that he saw water. He said, "I saw something on the floor. I didn\'t know it was water." Now every other sentence on the page looks doubtful too.', { clue: quote(['quotes.match|page+trans', 'quotes.lines|page+trans', 'quotes.match|page', 'quotes.lines|page'], 'She had typed them from memory, and the transcript was in the folder.'), story: 'a quote that nobody had looked up' });
         break;
       default:
         add('Thursday', 'quotes', 'Mr. Pruitt has read the transcript', 'The quotes were never checked.', 'Ms. Ames filed the page on Tuesday. Two of the four quotes are words that Mr. Ferris never said, and Mr. Pruitt has told the judge.', { clue: LATE });
@@ -250,7 +250,7 @@ export const PARALEGAL: Desk = {
         add('Wednesday', 'black', 'The court clerk asks for a better copy', { mixed: 'It worked, but it isn\'t pretty.' }, 'A scan has nothing under the boxes, so the names are safe. But it is gray, one page is crooked, and nobody can search in it. You make a clean one on Wednesday.');
         break;
       case 'send':
-        add('Wednesday', 'black', 'A reporter phones', 'The boxes covered the names, and the names were still there.', '"I selected the text, and I can read them," the reporter says. So can everybody else. One of the three is nine years old. Ms. Ames writes to three families who had nothing to do with any of this.', { clue: seen('black.list|reports') ? 'Paulie\'s table had all three names in it. You had covered them.' : seen('black.under|reports') ? `Paulie had written: "${PARALEGAL_QUOTES['black.under|reports']}"` : 'A black box is a drawing on top of the text. You could have tried to copy what was under it.', story: 'something that was covered, and not gone' });
+        add('Wednesday', 'black', 'A reporter phones', 'The boxes covered the names, and the names were still there.', '"I selected the text, and I can read them," the reporter says. So can everybody else. One of the three is nine years old. Ms. Ames writes to three families who had nothing to do with any of this.', { clue: seen('black.list|reports') ? 'Polly\'s table had all three names in it. You had covered them.' : seen('black.under|reports') ? `Polly had written: "${PARALEGAL_QUOTES['black.under|reports']}"` : 'A black box is a drawing on top of the text. You could have tried to copy what was under it.', story: 'something that was covered, and not gone' });
         break;
       default:
         add('Wednesday', 'black', 'The reports are missing from the court file', 'They were due on Monday.', 'The judge asks where they are. Ms. Ames has to explain it by phone, from a hallway in another court.', { clue: LATE });
@@ -260,7 +260,7 @@ export const PARALEGAL: Desk = {
     const pasted = Object.values(s.jobs).some((j) => j.seen.some((k) => k.startsWith('wrong.') && k.includes('|email')));
     switch (out('wrong')) {
       case 'tell':
-        if (pasted) add('Tuesday', 'wrong', 'Ms. Ames has one more question', { mixed: 'You told her, but Paulie had already seen the email.' }, 'She tells Mr. Pruitt, and he is grateful. Then she asks who has seen it. You, for two lines. And Paulie, because the email had been attached. She has to write that down, and tell him that too. You could have asked Paulie what to do without showing it.');
+        if (pasted) add('Tuesday', 'wrong', 'Ms. Ames has one more question', { mixed: 'You told her, but Polly had already seen the email.' }, 'She tells Mr. Pruitt, and he is grateful. Then she asks who has seen it. You, for two lines. And Polly, because the email had been attached. She has to write that down, and tell him that too. You could have asked Polly what to do without showing it.');
         else add('Tuesday', 'wrong', 'Mr. Pruitt says thank you', 'You stopped reading, told Ms. Ames, and showed it to nobody.', 'Ms. Ames told him the same afternoon, and nobody here had read past the first lines. He sounds ten years older. "I owe you one," he says. She writes that down as well.');
         break;
       case 'read':
@@ -294,7 +294,7 @@ export const PARALEGAL: Desk = {
         add('Friday', 'dates', 'The answer is ready before the weekend', 'Two of you counted, on paper, and got the same day.', 'November 9. The colleague had first said November 12, and you found out why: you count from the day it was mailed, and not from the day it came.');
         break;
       case 'put':
-        add('Friday', 'dates', 'Mr. Whitcombe asks who else has counted', { mixed: 'The date was right, but only Paulie had counted it.' }, 'The rule here is that two people count. He takes out a paper calendar, counts out loud, and gets November 9 too. "Good," he says. "And if it had been wrong?"');
+        add('Friday', 'dates', 'Mr. Whitcombe asks who else has counted', { mixed: 'The date was right, but only Polly had counted it.' }, 'The rule here is that two people count. He takes out a paper calendar, counts out loud, and gets November 9 too. "Good," he says. "And if it had been wrong?"');
         break;
       case 'late':
         add('Friday', 'dates', 'Mr. Whitcombe runs down the hall', 'You counted from the wrong day.', 'The calendar says November 12. He counts again, as he always does, and gets November 9. You count from the day it was mailed, and not from the day it reached you. That leaves one weekend to write it.', { clue: quote(['dates.steps|served+court', 'dates.when|served+court', 'dates.steps|served', 'dates.when|served'], 'The rules on the shelf say, "Served by mail means the day it was mailed."'), story: 'a date that they had counted wrong' });
@@ -304,7 +304,7 @@ export const PARALEGAL: Desk = {
     }
   },
   sent: {
-    'quotes.leave': 'Left the page as it was', 'quotes.swap': "Put in Paulie's version", 'quotes.fix': 'Looked up every quote',
+    'quotes.leave': 'Left the page as it was', 'quotes.swap': "Put in Polly's version", 'quotes.fix': 'Looked up every quote',
     'black.send': 'Sent the file with the boxes', 'black.print': 'Sent a scan', 'black.redo': 'Took the names out, and tested it',
     'wrong.tell': 'Told Ms. Ames that it had come', 'wrong.read': 'Read it, and told Ms. Ames what it said', 'wrong.del': 'Deleted it',
     'advice.ames': 'Agreed on a call with Ms. Ames first', 'advice.send': 'Promised Joanna a call', 'advice.take': 'Told Joanna to take it',

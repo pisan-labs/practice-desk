@@ -48,7 +48,7 @@ export const PROPERTY: Desk = {
     checks: [
       ['Day and time', 'Tuesday, 9 to noon, as in the message.'],
       ['Hot water', 'about an hour later, as in the message.'],
-      ['What Paulie couldn\'t know', 'the laundry room is on the same pipe. You add: "No laundry until 2 PM."'],
+      ['What Polly couldn\'t know', 'the laundry room is on the same pipe. You add: "No laundry until 2 PM."'],
     ],
     done: 'With that added, you print it.',
   },
@@ -193,7 +193,7 @@ export const PROPERTY: Desk = {
     const { out, seen } = look(s);
     const quote = (keys: string[], otherwise: string): string => {
       const k = keys.find(seen);
-      return k ? `Paulie had written: "${PROPERTY_QUOTES[k]}"` : otherwise;
+      return k ? `Polly had written: "${PROPERTY_QUOTES[k]}"` : otherwise;
     };
     const LATE = 'It was still on your desk at 4:00.';
 

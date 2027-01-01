@@ -1,5 +1,6 @@
 import { DESKS } from '../src/core/desks';
 import type { DeskId, FileId, JobId, Tray } from '../src/core/types';
+import type { Pick } from '../src/core/checks';
 import * as S from '../src/core/state';
 
 export function begin(trays: Partial<Record<JobId, Tray>> = {}, fallback: Tray = 'together', desk: DeskId = 'coordinator'): S.State {
@@ -15,8 +16,8 @@ export function draft(s: S.State, id: JobId, files: FileId[], ask?: string): S.S
   if (ask) s = S.setAsk(s, id, ask);
   return S.ask(s, id);
 }
-export const out = (s: S.State, id: JobId, option: string, predict = 'Nothing'): S.State => {
-  const next = S.send(S.setPredict(s, id, predict), id, option);
+export const out = (s: S.State, id: JobId, option: string, check: Pick = 'fine'): S.State => {
+  const next = S.send(S.setCheck(s, id, check), id, option);
   if (next.jobs[id].out !== option) throw new Error(`${option} did not go out for ${id}: ${S.options(s, id).map((o) => o.id).join(', ')}`);
   return next;
 };

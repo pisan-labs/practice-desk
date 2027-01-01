@@ -27,3 +27,7 @@
 2027-01-01 [code] Another model played the six new desks twice, and a reader looked for contradictions: about 80 points fixed, 17 replies recorded again because a file had changed.
 2027-01-01 [code] A drawing of each job's desk, a badge on what Paulie writes, and a picture for shared links. SVG in the page, so it follows the dark switch.
 2027-01-01 [decision] The owner says "Put both online": the six new jobs and the pictures.
+2027-01-01 [scope] The owner asks for a whole work week, two modes, a score card that is a certificate, a sign-in from day 2, and "AIs name is changed to Polly (from Polly want a cracker)" with a parrot.
+2027-01-01 [code] Paulie is now Polly everywhere, with a parrot drawn in code: on a perch where people meet it, a head as the badge, and on the shared-link picture. Not online yet.
+2027-01-01 [scope] The owner asks for concrete choices at the checking step: "What do you think of Polly's answers: Wrong fact, looks fine, ...".
+2027-01-01 [code] Five choices at every desk, and all 265 recorded replies judged, each with a line on what was the matter. The chosen one stays marked. Not online yet.
