@@ -20,3 +20,10 @@
 2026-12-31 [decision] The owner says "Put it online" to the version with Paulie. Still not in the hintwise.org app list.
 2026-12-31 [code] About 20 small faults from playing all six desks on the live site: result texts that leaned on their heading, a deadline two minutes early, a cut-off table, a way back from doing a task again.
 2026-12-31 [code] Two new recorded replies for Theo's leave: with only the policy updates attached, Paulie quoted a handbook page it hadn't been given.
+2027-01-01 [scope] The owner asks for six more professions. The six are our pick: payroll clerk, insurance claims processor, order entry and inventory clerk, paralegal, property manager, sales rep.
+2027-01-01 [code] Six new desks, 30 tasks and 116 recorded replies, one try each. Claims behind them were checked against public sources (README). Minutes by hand are guesses.
+2027-01-01 [code] The start page sorts the twelve jobs into three groups of four, with one short line each.
+2027-01-01 [code] Replies can show a formula or a table to copy, and a list inside a list.
+2027-01-01 [code] Another model played the six new desks twice, and a reader looked for contradictions: about 80 points fixed, 17 replies recorded again because a file had changed.
+2027-01-01 [code] A drawing of each job's desk, a badge on what Paulie writes, and a picture for shared links. SVG in the page, so it follows the dark switch.
+2027-01-01 [decision] The owner says "Put both online": the six new jobs and the pictures.

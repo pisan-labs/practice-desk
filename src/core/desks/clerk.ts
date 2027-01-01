@@ -67,7 +67,7 @@ export const CLERK_QUOTES: Record<string, string> = {
 export const CLERK: Desk = {
   id: 'clerk',
   name: 'Accounts payable clerk',
-  card: 'A pile of invoices to type in, a new bank account and a card statement, before the payments leave at 4:00. Five tasks, about 20 minutes to play.',
+  card: 'Invoices, a new bank account and a card statement',
   day: 'Thursday',
   days: ['Friday', 'Monday', 'Tuesday'],
   after: 'The days after',

@@ -4,7 +4,7 @@ import replies from '../data/replies.json';
 export const REPLIES = replies as Record<string, string>;
 /** Written for this page, not recorded: nothing useful was attached. */
 export const NOTHING = 'nothing';
-const NOTHING_TEXT = "There's nothing here for me to work from. Attach the file, or paste in what you have.";
+const NOTHING_TEXT = "I can't do this from what I have here. What should I work from?";
 
 export function replyText(key: string): string {
   if (key === NOTHING) return NOTHING_TEXT;

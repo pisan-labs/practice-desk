@@ -1,7 +1,8 @@
 import { h } from './dom';
 import { drawFile } from './file';
 import { renderMd, rich } from './md';
-import { DESKS, DESK_IDS } from '../core/desks';
+import { ALT, badge, picture } from './pictures';
+import { DESKS, GROUPS } from '../core/desks';
 import { TRAYS, type Desk, type DeskId, type FileId, type JobId, type Tray, type WeekEvent } from '../core/types';
 import { NOTHING, replyText } from '../core/reply';
 import * as S from '../core/state';
@@ -91,20 +92,20 @@ export function mountApp(root: HTMLElement): void {
       h('section', {}, h('h3', {}, 'Bad at'), bullets(['**Knowing your workplace.** Paulie sees only the files you attach', '**Filling gaps.** With facts missing, Paulie may guess and still sound sure', '**Acting.** Paulie can\'t phone, look things up or decide'])));
   }
   function aboutPaulie(): HTMLElement {
-    return h('section', { class: 'about', 'aria-labelledby': 'about-h' }, h('h2', { id: 'about-h', tabindex: '-1' }, 'Paulie, your AI assistant'), paulie(), button('Close', () => { about = null; draw(false); }, 'plain'));
+    return h('section', { class: 'about', 'aria-labelledby': 'about-h' }, h('h2', { id: 'about-h', tabindex: '-1' }, badge(), 'Paulie, your AI assistant'), paulie(), button('Close', () => { about = null; draw(false); }, 'plain'));
   }
   function aboutBox(): HTMLElement {
     return h('section', { class: 'about', 'aria-labelledby': 'about-h' },
       h('h2', { id: 'about-h', tabindex: '-1' }, 'What is real here, and what is a guess'),
       h('ul', {},
         h('li', {}, h('strong', {}, 'Paulie: '), 'a made-up name for the assistant. Some files on the desks just say "the assistant."'),
-        h('li', {}, h('strong', {}, 'Recorded: '), "Paulie's long replies. They are word for word what a Claude model wrote in December 2026, one try for each combination of files and request."),
-        h('li', {}, h('strong', {}, 'Drawn: '), 'the fourteen scans on the clerk\'s desk. Paulie was given the same pictures, and read all of them.'),
-        h('li', {}, h('strong', {}, 'Put there on purpose: '), 'the words that the clinic\'s phone misheard, and the white line in Craig\'s email. Paulie\'s own replies have no planted mistakes.'),
-        h('li', {}, h('strong', {}, 'Real: '), 'the articles on the instructor\'s reading list. Each was looked up afterwards, and they all exist.'),
+        h('li', {}, h('strong', {}, 'Recorded: '), "Paulie's long replies. They are word for word what a Claude model wrote in December 2026 and January 2027, one try for each combination of files and request. A file that has nothing to do with the request doesn't change the reply."),
+        h('li', {}, h('strong', {}, 'Drawn: '), 'the picture of each job, and the fourteen scans on the accounts payable desk. Paulie was given the same pictures, and read all of them.'),
+        h('li', {}, h('strong', {}, 'Put there on purpose: '), 'the words that the clinic\'s phone misheard, the white line in Craig\'s email, and the names under the paralegal\'s black boxes. Paulie\'s own replies have no planted mistakes.'),
+        h('li', {}, h('strong', {}, 'Real: '), 'the articles on the instructor\'s reading list. Each was looked up afterwards, and they all exist. The Social Security limits on the payroll desk are real too, and so are the court days that the paralegal counts.'),
         h('li', {}, h('strong', {}, 'Written for this page: '), 'the people and the companies, the short example at the start, the one-line answer when you attach nothing, and everything that happens in the days after.'),
         h('li', {}, h('strong', {}, 'Guessed: '), 'how long each task takes by hand. Nobody who does any of these jobs has checked them yet. Public sources back up the kinds of mistakes, but not the minutes.'),
-        h('li', {}, h('strong', {}, 'Only true here: '), 'the refund rules, the leave policy, the clinic\'s cards, the marking guide and the rules about AI. Yours will be different.'),
+        h('li', {}, h('strong', {}, 'Only true here: '), 'the refund rules, the leave policy, the clinic\'s cards, the marking guide, the city\'s 90 days, what the insurer pays and the rules about AI. Yours will be different.'),
         h('li', {}, h('strong', {}, 'Not judged: '), 'anything you type. It stays in this browser and nothing reads it. Visits are counted, without cookies.')),
       button('Close', () => { about = null; draw(false); }, 'plain'));
   }
@@ -128,9 +129,10 @@ export function mountApp(root: HTMLElement): void {
         h('li', {}, ...rich('**Pick a job.** You get one afternoon of its work, and an AI assistant called Paulie.')),
         h('li', {}, ...rich('**Decide** what Paulie does, what you check and what you do yourself.')),
         h('li', {}, ...rich('**See what happens** in the days after.'))),
-      h('div', { class: 'professions' }, ...DESK_IDS.map((id) =>
+      h('p', {}, 'Each job takes about 20 minutes to play. Start with the one closest to yours.'),
+      h('div', { class: 'professions' }, ...GROUPS.map((g) => h('section', {}, h('h2', {}, g.title), ...g.ids.map((id) =>
         h('button', { type: 'button', class: 'profession', onclick: () => go({ ...S.newState(id, s.own), phase: 'example' }) },
-          h('strong', {}, DESKS[id].name), h('span', {}, DESKS[id].card), h('span', { class: 'go-word' }, 'Start')))));
+          picture(id), h('strong', {}, DESKS[id].name), h('span', {}, DESKS[id].card)))))));
   }
 
   const NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
@@ -140,10 +142,11 @@ export function mountApp(root: HTMLElement): void {
   function example(): HTMLElement {
     if (s.step === 0) {
       return h('main', { class: 'page' },
-        title(`You are ${d.you}`),
-        bullets([...d.facts, `You have **${NUMBERS[d.jobIds.length]} tasks** to finish by then.`]),
-        h('p', { class: 'lead' }, ...rich(`${d.gives} has given you a new AI assistant, **Paulie**. Make the best use of it to finish on time, and get it right.`)),
-        h('h2', {}, 'Meet Paulie'), paulie(),
+        h('div', { class: 'opening' }, title(`You are ${d.you}`), picture(d.id, ALT[d.id]),
+          h('div', { class: 'told' },
+            bullets([...d.facts, `You have **${NUMBERS[d.jobIds.length]} tasks** to finish by then.`]),
+            h('p', { class: 'lead' }, ...rich(`${d.gives} has given you a new AI assistant, **Paulie**. Make the best use of it to finish on time, and get it right.`)))),
+        h('h2', {}, badge(), 'Meet Paulie'), paulie(),
         h('p', {}, ...rich('**That\'s why you check everything** before it goes out.')),
         h('div', { class: 'row' }, button('See a quick example', () => go({ ...s, step: 1 }), 'go'), toDesk('Skip to my tasks', 'link')));
     }
@@ -156,7 +159,7 @@ export function mountApp(root: HTMLElement): void {
       h('ol', { class: 'steps', 'aria-label': 'Steps' }, ...steps.map((t, i) => h('li', { class: i < n ? 'on' : '', 'aria-current': i === n - 1 ? 'step' : undefined }, t))),
       h('div', { class: 'chat' },
         h('div', { class: 'you' }, h('p', { class: 'who' }, `You attach ${x.attaches}`), h('div', { class: 'paper email' }, h('p', {}, x.file)), h('p', { class: 'who' }, 'You ask Paulie'), h('p', {}, h('strong', {}, x.ask))),
-        n > 1 && h('div', { class: 'it' }, h('p', { class: 'who' }, 'Paulie answers'), h('p', {}, h('strong', {}, x.reply))),
+        n > 1 && h('div', { class: 'it' }, h('p', { class: 'who' }, badge(), 'Paulie answers'), h('p', {}, h('strong', {}, x.reply))),
         n > 2 && h('div', { class: 'you check' }, h('p', { class: 'who' }, `You check the answer against ${x.attaches}`),
           h('ul', {}, ...x.checks.map(([what, found]) => h('li', {}, h('strong', {}, `${what}: `), found))), h('p', {}, x.done))),
       n > 2 && h('p', {}, ...rich('**Do the same with every answer from Paulie.**')),
@@ -227,7 +230,7 @@ export function mountApp(root: HTMLElement): void {
       const useless = j.reply === NOTHING;
       body.push(h('div', { class: 'chat' },
         h('div', { class: 'you' }, h('p', { class: 'who' }, 'You ask Paulie'), j.attached.length > 0 && h('p', { class: 'chips' }, ...j.attached.map((f) => h('span', { class: 'chip' }, fileTitle(f)))), h('p', {}, J.asks.find((a) => a.id === j.ask)!.text)),
-        h('div', { class: 'it' }, h('p', { class: 'who' }, 'Paulie answers'), ...renderMd(replyText(j.reply)))));
+        h('div', { class: 'it' }, h('p', { class: 'who' }, badge(), 'Paulie answers'), ...renderMd(replyText(j.reply)))));
       if (!useless) body.push(...decide(id));
       body.push(h('div', { class: 'row' },
         button('Ask Paulie something else', () => { choosing = true; go(S.askAgain(s, id)); }, useless ? 'go' : 'plain', { disabled: !S.fits(s, S.NEXT_ASK) }),
@@ -279,7 +282,7 @@ export function mountApp(root: HTMLElement): void {
         h('div', { class: 'files guesses' }, ...(hand ? ['A rule I should look up', 'A person I should ask', 'Nothing comes to mind'] : ['A fact is wrong', 'Something is missing', 'A rule I should look up', 'Looks fine to me']).map((g) => button(g, () => { input.value = g; s = S.setPredict(s, id, g); save(s); gate(); }, 'file'))),
         input,
         h('p', { class: 'quiet' }, 'Tap one or write your own. It doesn\'t change the result, and you\'ll see it again next to it.')),
-      h('div', { class: 'options' }, h('h2', {}, hand ? 'What do you do?' : 'What do you do with it?'), S.canUnlock(s, id) && h('p', { class: 'quiet' }, 'There may be more choices. Look at the other files.'), hint, ...buttons),
+      h('div', { class: 'options' }, h('h2', {}, hand ? 'What do you do?' : 'What do you do with it?'), S.canUnlock(s, id) && h('p', { class: 'quiet' }, 'There may be more choices. Look at the files you haven\'t opened, on the shelf too.'), hint, ...buttons),
     ];
   }
 
@@ -342,9 +345,9 @@ export function mountApp(root: HTMLElement): void {
             h('dt', {}, 'Your check'), h('dd', {}, j.predict.trim() || '(none)'),
             h('dt', {}, 'What you did'), h('dd', {}, sentLabel(id)),
             h('dt', {}, 'Result'), h('dd', { class: 'came' }, tag(c.verdict), ' ', c.text)),
-          button('Do this one again', () => { undo = s; go(S.replay(s, id, signature(s))); }, 'plain'));
+          button('Do this one again', () => { undo = s; go(S.replay(s, id, signature(s))); }, 'plain', { 'aria-label': `Do this one again: ${d.jobs[id].title}` }));
       })),
-      h('p', {}, ...rich(S.remaining(s).length ? `You closed up at ${S.clock(S.used(s))} with tasks left over.` : spare >= 20 && count('good') < d.jobIds.length ? `**You were done at ${S.clock(S.used(s))}, with ${spare} minutes to spare.** That was time to read and check more.` : `You were done at ${S.clock(S.used(s))}.`)),
+      h('p', {}, ...rich(S.remaining(s).length ? `You closed up at ${S.clock(S.used(s))} with tasks left over.` : spare >= 20 && count('bad') > 0 ? `**You were done at ${S.clock(S.used(s))}, with ${spare} minutes to spare.** That was time to read and check more.` : `You were done at ${S.clock(S.used(s))}.`)),
       button('Now try it on your own work', () => go({ ...s, phase: 'own' }), 'go'));
   }
 

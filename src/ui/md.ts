@@ -1,13 +1,14 @@
 import { h } from './dom';
 import { parse, spans, type Block, type Span } from '../core/md';
 
-const inline = (list: Span[]): (Node | string)[] => list.map((s) => (s.t === 'br' ? h('br') : s.t === 'text' ? s.v : h(s.t, {}, s.v)));
+const inline = (list: Span[]): (Node | string)[] => list.flatMap((s) => (s.t === 'br' ? (s.dot ? [h('br'), '• '] : h('br')) : s.t === 'text' ? s.v : h(s.t, {}, s.v)));
 
 function block(b: Block): HTMLElement {
   switch (b.t) {
     case 'h': return h('p', { class: 'md-h' }, ...inline(b.spans));
     case 'p': return h('p', {}, ...inline(b.spans));
     case 'hr': return h('hr');
+    case 'pre': return h('pre', { class: 'code', tabindex: '0', role: 'region', 'aria-label': 'To copy' }, b.v);
     case 'quote': return h('blockquote', {}, ...b.blocks.map(block));
     case 'table':
       return h('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Table' },

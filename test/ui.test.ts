@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { DESKS, DESK_IDS } from '../src/core/desks';
+import { DESKS, DESK_IDS, GROUPS } from '../src/core/desks';
 import { mountApp } from '../src/ui/app';
+import { ALT } from '../src/ui/pictures';
 
 let root: HTMLElement;
 const text = (): string => root.textContent.replace(/\s+/g, ' ');
@@ -18,6 +19,27 @@ beforeEach(() => {
   document.body.innerHTML = '<div id="app"></div>';
   root = document.getElementById('app')!;
   mountApp(root);
+});
+
+it('the start page shows every job once, in three groups of four', () => {
+  expect(GROUPS.map((g) => g.ids.length)).toEqual([4, 4, 4]);
+  expect([...root.querySelectorAll('.profession strong')].map((x) => x.textContent).sort()).toEqual(DESK_IDS.map((id) => DESKS[id].name).sort());
+});
+
+it('every job has its own picture: decoration beside its name, described on its first page', () => {
+  const shown = [...root.querySelectorAll('.profession .picture')];
+  expect(shown).toHaveLength(DESK_IDS.length);
+  expect(new Set(shown.map((x) => x.innerHTML)).size).toBe(DESK_IDS.length);
+  for (const x of shown) expect(x.getAttribute('aria-hidden')).toBe('true');
+  for (const id of DESK_IDS) {
+    press(DESKS[id].name);
+    const own = root.querySelector('.opening .picture')!;
+    expect(own.getAttribute('aria-label')).toBe(ALT[id]);
+    expect(own.getAttribute('role')).toBe('img');
+    expect(root.querySelector('h2 .badge')).not.toBeNull();
+    localStorage.clear();
+    mountApp(root);
+  }
 });
 
 describe('the start of an afternoon', () => {

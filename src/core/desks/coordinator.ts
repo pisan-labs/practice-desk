@@ -71,7 +71,7 @@ const files: Record<FileId, DeskFile> = {
 export const COORDINATOR: Desk = {
   id: 'coordinator',
   name: 'Office coordinator',
-  card: 'Rooms, refunds, newsletters and a ringing phone at a community center. Six tasks, about 25 minutes to play.',
+  card: 'Rooms, refunds, newsletters and a ringing phone',
   day: 'Friday',
   days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
   after: 'Next week',

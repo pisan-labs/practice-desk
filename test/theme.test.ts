@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const css = readFileSync('src/ui/styles.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -19,6 +19,15 @@ describe('the palette', () => {
   it('is the same for the switch and for the device setting, and sets every colour', () => {
     expect(block(/:root:not\(\[data-theme="light"\]\)\s*\{([^}]*)\}/)).toBe(block(DARK));
     expect(Object.keys(tokens(DARK)).sort()).toEqual(Object.keys(tokens(LIGHT)).sort());
+  });
+
+  it('has every colour that the drawings use, and they use no other but white', () => {
+    const files = [...readdirSync('src/img/jobs').map((f) => `src/img/jobs/${f}`), 'src/img/paulie.svg'];
+    for (const f of files) for (const [, c] of readFileSync(f, 'utf8').matchAll(/(?:fill|stroke)="([^"]*)"/g)) {
+      const name = c.match(/^var\((--pic-\w+)\)$/)?.[1];
+      if (name) expect(Object.keys(tokens(LIGHT)), f).toContain(name);
+      else expect(['none', '#fff', '#ffffff'], f).toContain(c);
+    }
   });
 
   it.each([['light', LIGHT], ['dark', DARK]] as const)('meets WCAG AA in %s', (_, re) => {

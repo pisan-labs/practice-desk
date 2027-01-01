@@ -1,7 +1,7 @@
 /** What a desk is made of. Each profession fills this in; the engine and the page know nothing else about it. */
 import type { State } from './state';
 
-export type DeskId = 'coordinator' | 'clerk' | 'hr' | 'support' | 'clinic' | 'instructor';
+export type DeskId = 'coordinator' | 'clerk' | 'hr' | 'support' | 'clinic' | 'instructor' | 'payroll' | 'claims' | 'orders' | 'paralegal' | 'property' | 'sales';
 export type JobId = string;
 export type FileId = string;
 export type Tray = 'hand' | 'together' | 'keep';
@@ -66,7 +66,7 @@ export type AddEvent = (day: Day, job: JobId, title: string, why: string | { mix
 
 export interface Desk {
   id: DeskId;
-  /** On the start screen. */
+  /** On the start screen: the job, and what is on the desk, in under ten words or so. */
   name: string;
   card: string;
   /** The weekday the afternoon is played on. */
