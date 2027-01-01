@@ -18,8 +18,8 @@ function pieces(text: string): Span[] {
   return text.split(/(`[^`]+`|\*\*.+?\*\*(?!\*)|\*[^*\s][^*]*\*|<br>)/).filter(Boolean).map((v): Span => {
     if (v === '<br>') return { t: 'br' };
     if (/^`[^`]+`$/.test(v)) return { t: 'code', v: v.slice(1, -1) };
-    // Italics inside bold are drawn as bold.
-    if (/^\*\*.+\*\*$/.test(v)) return { t: 'strong', v: v.slice(2, -2).replace(/\*/g, '') };
+    // Italics and code inside bold are drawn as bold. A third star at the end alone points to a footnote.
+    if (/^\*\*.+\*\*$/.test(v)) return { t: 'strong', v: v.slice(2, -2).replace(/[*`]/g, '') + (/^\*\*[^*].*[^*]\*{3}$/.test(v) ? STAR : '') };
     return /^\*[^*]+\*$/.test(v) ? { t: 'em', v: v.slice(1, -1) } : { t: 'text', v };
   });
 }

@@ -226,7 +226,7 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
     const ready = S.allSorted(s);
     return withSide([
       title(S.isWeek(s) ? `${S.planOf(s).day}: who does each task?` : 'Who does each task?'),
-      s.dayN === 0 && Boolean(d.plan) && h('p', { class: 'lead' }, ...rich(d.plan?.[0].opens ?? '')),
+      Boolean(d.plan) && h('p', { class: 'lead' }, ...rich(d.plan?.[s.dayN].opens ?? '')),
       bullets(['**Choose for each one.** You can still switch inside each task.', `**Watch the clock.** Everything is due at 4:00. Making this plan takes ${S.SORT_COST} minutes. Opening a file takes 1.`, ...(s.lost ? [`**${s.lost} minutes are gone already.** This morning's trouble took them.`] : [])]),
       h('dl', { class: 'tray-key' }, ...(Object.keys(TRAYS) as Tray[]).flatMap((t) => [h('dt', {}, TRAYS[t].label), h('dd', {}, TRAYS[t].note)])),
       h('ul', { class: 'jobs' }, ...today().map(row)),
