@@ -2,7 +2,7 @@ import { h } from './dom';
 import { drawFile } from './file';
 import { renderMd, rich } from './md';
 import { ALT, badge, perch, picture } from './pictures';
-import { DESKS, GROUPS } from '../core/desks';
+import { DESKS, DESK_IDS, GROUPS } from '../core/desks';
 import { TRAYS, type Desk, type DeskId, type FileId, type JobId, type Tray, type WeekEvent } from '../core/types';
 import { PICKS, type Pick } from '../core/checks';
 import { NOTHING, replyText } from '../core/reply';
@@ -11,7 +11,7 @@ import { busyDays, cameBack, signature, verdictOf, week, type Verdict } from '..
 import { ownRequest } from '../core/own';
 import { load, save, wipe } from '../core/store';
 import type { Account } from '../core/account';
-import { handedWell, lacked, type Certificate } from '../core/score';
+import { handedWell, lacked, spare, type Certificate } from '../core/score';
 import { Session } from './session';
 import { weekPages } from './week-pages';
 
@@ -129,11 +129,11 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
     const line = (what: string, text: string): HTMLElement => h('li', {}, h('strong', {}, `${what}: `), text);
     const list = (...x: [boolean, string][]): string => x.filter(([on]) => on).map(([, t]) => t).join(' ');
     const real = list([at('instructor'), "Every article on the instructor's reading list was looked up afterwards, and they all exist."], [at('payroll'), 'The Social Security limits on the payroll desk are the real ones.'], [at('paralegal'), 'The court days that the paralegal counts are real.']);
-    const planted = list([at('clinic'), "The words that the clinic's phone misheard."], [at('support'), "The white line in Craig's email."], [at('paralegal'), "The names under the paralegal's black boxes."], [at('clerk'), 'The bill in the pile that was already paid, the two emails about a new bank, and the other traps in the files.']);
+    const planted = list([at('clinic'), "The words that the clinic's phone misheard."], [at('support'), "The white line in Craig's email."], [at('paralegal'), "The names under the paralegal's black boxes."], [at('clerk'), 'The bill in the pile that was already paid, the two emails about a new bank, and the other traps in the files.'], [s.phase === 'start' || (Boolean(d.plan) && s.desk !== 'clerk'), 'What is missing, out of date or easy to overlook in the files of a whole week.']);
     return h('section', { class: 'about', 'aria-labelledby': 'about-h' },
       h('h2', { id: 'about-h', tabindex: '-1' }, 'What is real here, and what is a guess'),
       h('ul', {},
-        line('Recorded', `Polly's long replies, word for word what a Claude model wrote in December 2026 and January 2027, one try for each combination of files and request. When Polly is wrong, a real model was wrong.${at('clerk') ? ' One thing was changed later: the date on the Sorrel Bakery bill, in the scan and in the replies that list it.' : ''}`),
+        line('Recorded', `Polly's long replies, word for word what a Claude model wrote in December 2026 and January 2027, one try for each combination of files and request. When Polly is wrong, a real model was wrong. That goes for "he" and "she" too, which it sometimes guesses from a name.${at('clerk') ? ' One thing was changed later: the date on the Sorrel Bakery bill, in the scan and in the replies that list it.' : ''}`),
         line('Judged by a model', "what was right or wrong with each of Polly's answers, from the files on the desk. No person has gone through them all. Some are a close call, so a second choice often counts as right too."),
         line('Guessed', 'how long each task takes by hand. Nobody who does these jobs has checked that yet.'),
         line('Made up', "Polly, the people, the companies, their rules, the short example at the start and everything that happens afterwards. Your workplace's rules will be different."),
@@ -165,10 +165,16 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
         h('li', {}, ...rich('**Decide** what Polly does, what you check and what you do yourself.')),
         h('li', {}, ...rich('**See what happens** in the days after.'))),
       pages.mine(),
-      h('p', {}, ...rich('An afternoon takes about 20 minutes to play. The **accounts payable clerk** has a whole week, with a certificate at the end.')),
+      h('p', {}, ...rich(weeksLine())),
       h('div', { class: 'professions' }, ...GROUPS.map((g) => h('section', {}, h('h2', {}, g.title), ...g.ids.map((id) =>
         h('button', { type: 'button', class: 'profession', onclick: () => go({ ...S.newState(id, s.own), phase: 'example' }) },
           picture(id), h('strong', {}, DESKS[id].name), h('span', {}, DESKS[id].plan && h('strong', { class: 'whole' }, 'A whole week. '), DESKS[id].card)))))));
+  }
+
+  function weeksLine(): string {
+    const weeks = DESK_IDS.filter((id) => DESKS[id].plan);
+    const names = weeks.map((id) => `**${DESKS[id].name.toLowerCase().replace(/^hr/, 'HR')}**`);
+    return `An afternoon takes about 20 minutes to play. ${weeks.length === DESK_IDS.length ? '**Every job has a whole week**' : names.length > 3 ? '**Some jobs have a whole week**' : `The ${names.join(names.length === 2 ? ' and the ' : ', the ')} ${names.length > 1 ? 'have' : 'has'} a whole week`}, with a certificate at the end.`;
   }
 
   const NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
@@ -180,7 +186,7 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
       return h('main', { class: 'page' },
         h('div', { class: 'opening' }, title(`You are ${d.you}`), picture(d.id, ALT[d.id]),
           h('div', { class: 'told' },
-            bullets([...d.facts, d.plan ? `You have **four or five tasks** a day, and the week ends with a **certificate**.` : `You have **${NUMBERS[d.jobIds.length]} tasks** to finish by then.`]),
+            bullets([...d.facts, d.plan ? `You have **about four tasks a day** for five working days, and the week ends with a **certificate**.` : `You have **${NUMBERS[d.jobIds.length]} tasks** to finish by then.`]),
             h('p', { class: 'lead' }, ...rich(`${d.gives} has given you a new AI assistant, **Polly**. Make the best use of it to finish on time, and get it right.`)))),
         h('div', { class: 'meet' }, perch(), h('div', {}, h('h2', {}, 'Meet Polly'), h('p', {}, ...rich('Like any parrot, Polly **sounds sure of everything**, right or wrong. **That\'s why you check everything** before it goes out.')))),
         polly(),
@@ -214,7 +220,7 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
     return withSide([
       title(S.isWeek(s) ? `${S.planOf(s).day}: who does each task?` : 'Who does each task?'),
       s.dayN === 0 && Boolean(d.plan) && h('p', { class: 'lead' }, ...rich(d.plan?.[0].opens ?? '')),
-      bullets(['**Choose for each one.** You can still switch inside each task.', `**Watch the clock.** Everything is due at 4:00. Making this plan takes ${S.SORT_COST} minutes. Opening a file takes 1.`]),
+      bullets(['**Choose for each one.** You can still switch inside each task.', `**Watch the clock.** Everything is due at 4:00. Making this plan takes ${S.SORT_COST} minutes. Opening a file takes 1.`, ...(s.lost ? [`**${s.lost} minutes are gone already.** This morning's trouble took them.`] : [])]),
       h('dl', { class: 'tray-key' }, ...(Object.keys(TRAYS) as Tray[]).flatMap((t) => [h('dt', {}, TRAYS[t].label), h('dd', {}, TRAYS[t].note)])),
       h('ul', { class: 'jobs' }, ...today().map(row)),
       h('p', { role: 'status' }, ...rich(`**${ready ? 'Your plan' : 'So far'}: about ${S.planned(s)} of your ${S.length(s)} minutes.**${!ready ? '' : S.planned(s) > S.length(s) - 20 ? " That's tight, because people will interrupt you." : ' Use the rest to read and check. People will interrupt you too.'}`)),
@@ -288,7 +294,7 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
     }
     return [
       h('fieldset', {}, h('legend', {}, 'What does Polly get to see?'),
-        h('p', { class: 'quiet' }, j.attached.length ? 'Polly sees only what you tick.' : 'Nothing ticked: Polly gets only your question.'), shelfNow().includes('airule') && Boolean(d.sees) && h('p', { class: 'quiet' }, ...rich(d.sees!)),
+        h('p', { class: 'quiet' }, j.attached.length ? 'Polly sees only what you tick. Tick what the task needs, and no more.' : 'Nothing ticked: Polly gets only your question.'), shelfNow().includes('airule') && Boolean(d.sees) && h('p', { class: 'quiet' }, ...rich(d.sees!)),
         ...files.map((f) => h('div', { class: 'pick' }, h('label', {}, h('input', { type: 'checkbox', checked: j.attached.includes(f), onchange: () => { choosing = true; go(S.toggleFile(s, id, f)); refocus(`[data-pick="${f}"]`); }, 'data-pick': f }), h('span', {}, fileTitle(f), Boolean(d.files[f].prep) && !s.opened.includes(f) && h('span', { class: 'quiet' }, `, ${minutes(d.files[f].prep!)} ${d.files[f].prepWord ?? 'to make'}`))), button(d.files[f].prepWord === 'to hear' ? 'Listen' : 'Read', () => view(f), 'link', { 'aria-label': `${d.files[f].prepWord === 'to hear' ? 'Listen to' : 'Read'} ${fileTitle(f)}` })))),
       h('fieldset', {}, h('legend', {}, 'What do you ask?'),
         ...(today().indexOf(id) % 2 ? [...d.jobs[id].asks].reverse() : d.jobs[id].asks).map((a) => h('label', { class: 'pick' }, h('input', { type: 'radio', name: 'ask', checked: j.ask === a.id, onchange: () => { choosing = true; go(S.setAsk(s, id, a.id)); refocus(`[data-ask="${a.id}"]`); }, 'data-ask': a.id }), h('span', {}, a.text)))),
@@ -313,6 +319,7 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
     return [
       hand ? s.finished === 0 && !s.replaying && bullets(['**Read the files.** Each takes 1 minute to open.']) : h('fieldset', { class: 'judge' },
         h('legend', {}, "What do you think of Polly's answer?"),
+        h('p', { class: 'quiet' }, 'Judge it as it stands, with everything you know: could it go out like this? If Polly leaves something open, it can\'t go out yet.'),
         s.finished === 0 && !s.replaying && bullets(["**Compare** it with your files. Each takes 1 minute to open.", "**Think** about what Polly couldn't know."]),
         ...(Object.keys(PICKS) as Pick[]).map((p) => h('label', { class: 'pick' }, h('input', { type: 'radio', name: 'judge', value: p, checked: j.check === p, onchange: () => { s = S.setCheck(s, id, p); save(s); gate(); } }), h('span', {}, h('strong', {}, PICKS[p].label), h('span', { class: 'quiet' }, `: ${PICKS[p].hint}`))))),
       h('div', { class: 'options' }, h('h2', {}, hand ? 'What do you do?' : 'What do you do with it?'), S.canUnlock(s, id) && h('p', {}, ...rich('**There may be more choices.** Look at the files you haven\'t opened, on the shelf too.')), hint, ...buttons),
@@ -381,9 +388,11 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
     const j = s.jobs[id];
     if (j.pasted) return 'Not good. Polly saw something it must not see.';
     const well = handedWell(s, id);
+    if (j.via) return 'You settled this one while you did another.';
     if (well === null) return j.out === null ? 'Nobody did it.' : "You did it yourself. It was a long one, so it doesn't count either way.";
     if (well) return j.mode === 'hand' ? 'Good. It was short enough to do yourself.' : 'Good. Polly had what it needed.';
-    return `Not good. Polly never saw: ${lacked(s, id).join(', ')}.`;
+    const never = lacked(s, id);
+    return never.length ? `Not good. Polly never saw: ${never.join(', ')}.` : `Not good. Polly also got what the task didn't need: ${spare(s, id).map(fileTitle).join(', ')}.`;
   }
   function reviewList(): HTMLElement {
     return h('ul', { class: 'review' }, ...d.jobIds.map((id) => {

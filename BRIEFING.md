@@ -41,8 +41,15 @@ at work simulator: design".
   Polly's answers: wrong fact, looks fine, ..."). The result says whether the choice was right, and
   what exactly was the matter.
 - **A task done again starts the afternoon,** so the right answer is never too late.
-- **A whole week, at the clerk's desk first** (the owner, 1 January 2027). The other eleven follow
-  once the owner has played it.
+- **A whole week at every desk** (the owner, 1 January 2027): the clerk first, then "Start the other
+  11", and "Keep putting them online as they are finished, 2-3 at a time". Finished means that
+  another model has replayed it after the fixes and that the facts of the trade are checked.
+- **Each week starts on the day its job already had,** so the first afternoons and their recordings
+  stay. HR's week runs from Wednesday to Tuesday.
+- **Weeks are data** (`src/core/later.ts`), so that a change to how a week works reaches them all.
+- **Checking counts more than handing over.** 50 points for results, 35 for checking, 15 for handing
+  over. Expert takes 90 points, three in four answers judged right, and a real week. Testers had
+  reached Expert without reading Polly's answers.
 - **Two modes, and both earn a certificate.** Only the one without going back can reach Expert.
 - **Three levels,** Beginner, Skilled and Expert, from what people hand over, what they check and
   how it went, and never from speed.

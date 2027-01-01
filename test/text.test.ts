@@ -40,9 +40,11 @@ describe('the recorded replies', () => {
   });
   it.each(Object.keys(REPLIES))('%s is drawn without stray markup and loses no words', (k) => {
     const shown = parse(REPLIES[k]).map(words).join(' ');
-    expect(shown).not.toMatch(/`|\*|<br>|^#|\| /);
-    const plain = (t: string): string => t.replace(/^```\w*$/gm, '').replace(/`/g, '').replace(/<br>/g, ' ').replace(/^\|[-:|]+\|$/gm, '').replace(/^\s*(> ?)?(- |\d+\. |#+ )?/gm, '').replace(/^---$/gm, '').replace(/[*|>#\s]/g, '').replace(/-+$/, '');
-    expect(plain(shown)).toBe(plain(REPLIES[k]).replace(/---/g, ''));
+    // A star right behind a word, or at the start of a remark that it points to, is a footnote.
+    expect(shown.replace(/(?<=\w)\*(?!\w)|(?<= )\*(?=[A-Z0-9])/g, '')).not.toMatch(/`|\*|<br>|^#|\| /);
+    const bare = (t: string): string => t.replace(/[*|>#`\\\s]/g, '').replace(/-+$/, '');
+    const plain = (t: string): string => bare(t.replace(/^```\w*$/gm, '').replace(/<br>/g, ' ').replace(/^\|[-:|]+\|$/gm, '').replace(/^\s*(> ?)?(- |\d+\. |#+ )?/gm, '').replace(/^---$/gm, ''));
+    expect(bare(shown)).toBe(plain(REPLIES[k]).replace(/---/g, ''));
   });
   it('contain every warning that the week quotes', () => {
     const flat = (t: string): string => t.replace(/\*\*/g, '');

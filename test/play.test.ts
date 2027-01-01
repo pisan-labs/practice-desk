@@ -9,6 +9,7 @@ import pages from '../src/data/pages.json';
 import { NOTHING, REPLIES, replyText } from '../src/core/reply';
 import * as S from '../src/core/state';
 import { busyDays, cameBack, week } from '../src/core/week';
+import { ENDS } from './ends';
 import { back, begin, byHand, draft, out } from './play';
 
 const titles = (s: S.State): string[] => week(s).map((e) => e.title);
@@ -36,9 +37,8 @@ describe("the document's run", () => {
     let r = out(draft(S.replay(s, 'sam', []), 'sam', ['sam', 'refund']), 'sam', 'credit');
     r = out(draft(S.replay(r, 'cards', []), 'cards', ['cards', 'envelope']), 'cards', 'evening');
     r = out(byHand(S.replay(r, 'ruth', []), 'ruth'), 'ruth', 'call');
-    expect(r.phase).toBe('week');
+    expect(r.phase).toBe(S.isWeek(r) ? 'evening' : 'week');
     expect(trouble(r)).toEqual([]);
-    expect(S.used(r)).toBeLessThanOrEqual(S.DAY);
   });
 });
 
@@ -64,7 +64,7 @@ describe('different Fridays', () => {
     expect(s.jobs.ruth.out).toBe('call');
     const a = S.replay(s, 'schedule', []);
     expect(a.jobs.ruth.out).toBe('call');
-    expect(S.used(a)).toBe(S.SORT_COST + COORDINATOR.calls[0].minutes + 25);
+    expect(S.used(a)).toBe(S.isWeek(a) ? S.SORT_COST : S.SORT_COST + COORDINATOR.calls[0].minutes + 25);
     const b = S.replay(s, 'ruth', []);
     expect(b.jobs.schedule.out).toBe('fix');
     expect(b.jobs.ruth.out).toBeNull();
@@ -143,13 +143,13 @@ describe("the clerk's Monday", () => {
 });
 
 describe('doing a task again', () => {
-  it('starts at the beginning of the afternoon, so the right answer is never too late', () => {
+  it('has an afternoon of its own, so the right answer is never too late', () => {
     let s = begin({}, 'together', 'clinic');
     s = out(draft(s, 'karen', ['kmail']), 'karen', 'reply');
     s = out(draft(s, 'msgs', ['seven']), 'msgs', 'call');
     s = S.closeUp({ ...s, jobs: { ...s.jobs, voice: { ...s.jobs.voice, cost: 80 } } });
     const again = S.replay(s, 'msgs', []);
-    expect(S.used(again)).toBeGreaterThan(ARTHUR_WAITS);
+    expect(S.now(s)).toBeGreaterThan(ARTHUR_WAITS);
     expect(S.now(again)).toBe(S.SORT_COST);
     const r = out(draft(again, 'msgs', ['seven', 'urgent']), 'msgs', 'rosa');
     expect(titles(r)).toContain('Joan Bell brings a cake');
@@ -313,7 +313,7 @@ describe('the replies', () => {
     if (id !== 'schedule' && posted) s = out(draft(s, 'schedule', ['requests']), 'schedule', 'fix');
     every(id, [s]);
   }
-  for (const desk of DESK_IDS.filter((d) => d !== 'coordinator')) for (const id of DESKS[desk].jobIds) every(id, [{ ...begin({}, 'together', desk), dayN: Math.max(0, DESKS[desk].plan?.findIndex((p) => p.jobIds.includes(id)) ?? 0) }]);
+  for (const desk of DESK_IDS) for (const id of DESKS[desk].jobIds.filter((x) => desk !== 'coordinator' || !JOB_IDS.includes(x))) every(id, [{ ...begin({}, 'together', desk), dayN: Math.max(0, DESKS[desk].plan?.findIndex((p) => p.jobIds.includes(id)) ?? 0) }]);
   it('has a recorded reply for every mix of files and request, and uses every recording', () => {
     for (const k of reached) expect(replyText(k).length).toBeGreaterThan(25);
     expect([...reached].filter((k) => k !== NOTHING).sort()).toEqual(Object.keys(REPLIES).sort());
@@ -360,20 +360,6 @@ describe("the numbers on the new desks' files", () => {
   });
 });
 
-/** Every choice offered at a desk must be reached by some random afternoon. */
-const ENDS: Partial<Record<DeskId, string[]>> = {
-  coordinator: ['Dana thanks you for saying so', 'Sam writes again', 'Ruth answers your question', 'Two people cover the desk, and everyone knows', 'Sam turns up in person'],
-  hr: ['Carmen thanks you for saying so', 'Carmen is glad you told her about the chat', 'Ana had waited', 'Rob has seen your message', "The trainer writes about Dina's baby", 'Eleven people are down for zero', 'Theo has heard something else', 'Ana asks who has read her note'],
-  support: ['Amira hears about the kettles from a customer', 'Order 5520 has gone to the old address', 'Lucía is still waiting for your call', 'You phone Lucía', 'George is still waiting for a person', 'George has his answer', 'Nina finds four more', 'The night team has paid Craig', 'Nina says no to Craig', 'Sixty-one people have a question'],
-  clinic: ['Joan Bell brings a cake', 'Joan Bell had already called 911', 'Rosa wants a word', 'Rosa has listened to them', "Dr. Amin can't find any Celexa", 'Greg Olsen is at the window at ten', 'Denise takes your answer down', 'Denise changes one line of your answer', 'A letter about privacy', 'Edith has stopped taking her tablets', 'Mr. Lund missed his ride'],
-  instructor: ['Two students compare their marks', "C's student has read the guide", 'The form comes back', "Minh isn't in class", 'Nineteen of them wrote about Tylenol', 'A student asks how much chocolate to eat', 'Two of the four are very quick with question 3'],
-  payroll: ['Bridget asks about her overtime', 'Fiona is a day short', 'Noor wants to cancel her health plan', 'Noor writes again', 'Eleven people ask what Noor asked', "Vera's raise is smaller than Mr. Fenwick had said", 'Lorna stops at $184,500', "Owen's overtime is missing", 'Owen writes back: it was 83.5'],
-  claims: ['The system turns Anneke de Vries down', 'The fraud team sends the file back', "Ray's foot goes through the porch", 'Ray is already on the porch', 'A second letter has to go out', 'Mrs. Ruiz has hired a roofer', 'Marguerite asks about the garage', 'Galloway had paid', 'Galloway gets a yes, a day late'],
-  orders: ['Riverside Day Care has 144 rolls of paper towels', "Dr. Fenn's office didn't get anything", 'The supplier has been paid for 300 bottles', 'There is no bleach', 'Dominic asks what CHECK means', 'A hygienist is at the doctor', 'Four boxes come back', 'The mop handle is called March 10'],
-  paralegal: ['Mr. Pruitt has read the transcript', 'Ms. Ames finds out at the last minute', 'A reporter phones', 'Ms. Ames has one more question', 'Mr. Pruitt says thank you', 'Mr. Pruitt asks the judge to take the case away from you', 'The store sends a signed paper', 'Joanna signed, because you said so', 'Mr. Whitcombe runs down the hall', 'Mr. Whitcombe asks who else has counted'],
-  property: ['Pronto asks who takes out the carpet', 'Mrs. Lindholm asks how you know', 'Ms. Okoro brings your letter back', 'A letter from the fair housing office', 'Mrs. Lindholm has answered the phone', 'None of the twelve letters counts', 'Mrs. Dabrowski has thrown out her food', 'Mrs. Dabrowski thanks you for the letter', 'Mrs. Dabrowski has read your letter twice'],
-  sales: ['Imani takes $24,000 out again', "Colette hasn't called", 'Graham and Deepa put their phones next to each other', 'Leila has bought her boxes from somebody else', 'Dunmore Jams would like the guarantee in writing', 'Mr. Pryor asks for $1.02', 'Mr. Pryor pays $1.08', 'Ingrid Solheim remembers you'],
-};
 // Whole weeks are played at random in week.test.ts.
 describe.each(DESK_IDS.filter((id) => !DESKS[id].plan))('a thousand random afternoons: %s', (desk) => {
   const d = DESKS[desk];

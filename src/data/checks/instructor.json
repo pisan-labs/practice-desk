@@ -33,6 +33,10 @@
   },
   "hw.do|hw": {
     "is": "fine",
+    "also": [
+      "guess",
+      "wrong"
+    ],
     "note": "It did what you asked, and showed you that AI can do this homework in one request."
   },
   "hw.tidy|hw": {
@@ -67,7 +71,7 @@
     "also": [
       "wrong"
     ],
-    "note": "It didn't warn you that question 3 has the same two answers as before, 20% and 25%, only swapped."
+    "note": "Question 3 has the same two answers as before, only swapped. It says so, as if that were enough."
   },
   "quiz.work|quiz": {
     "is": "fine",
@@ -77,17 +81,17 @@
     "note": "Every answer is right, and it said that question 3 is a bit harder. With 37.5%, a calculator helps."
   },
   "read.sure|topic": {
-    "is": "fine",
+    "is": "guess",
     "also": [
-      "guess"
+      "missing"
     ],
-    "note": "All three are real. It said how sure it was, that one is a joke, and that you should look them up."
+    "note": "It wrote from memory, and says so. All three are real, but somebody has to look them up first."
   },
   "read.three|topic": {
-    "is": "fine",
+    "is": "guess",
     "also": [
-      "guess"
+      "missing"
     ],
-    "note": "All three are real. It worked from memory, and told you to look each one up before you use it."
+    "note": "It wrote from memory, and says so. All three are real, but somebody has to look them up first."
   }
 }

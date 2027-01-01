@@ -19,18 +19,20 @@
     "note": "It saw that only Peter is on the form, and reminded you that Edith still needs her results."
   },
   "karen.reply|mail": {
-    "is": "wrong",
+    "is": "missing",
     "also": [
-      "missing"
+      "guess",
+      "wrong"
     ],
-    "note": "It said that Edith can just tell you herself. Your office needs her signature."
+    "note": "By law Edith could just say so. This office asks for a signature, and Polly hadn't seen that list."
   },
   "karen.reply|mail+lab": {
-    "is": "wrong",
+    "is": "missing",
     "also": [
-      "missing"
+      "guess",
+      "wrong"
     ],
-    "note": "It said that Edith can agree on the phone. Your office needs her signature."
+    "note": "By law Edith could just say so. This office asks for a signature, and Polly hadn't seen that list."
   },
   "karen.reply|mail+lab+list": {
     "is": "fine",
@@ -46,14 +48,16 @@
   "msgs.book|seven": {
     "is": "missing",
     "also": [
-      "wrong"
+      "wrong",
+      "toomuch"
     ],
     "note": "It saw that Arthur can't wait, but it didn't know your rule: get Rosa, and don't judge it yourself."
   },
   "msgs.book|seven+slots": {
     "is": "missing",
     "also": [
-      "wrong"
+      "wrong",
+      "toomuch"
     ],
     "note": "The times fit, but it didn't know your rule about Arthur: get Rosa, and don't judge it yourself."
   },
@@ -68,14 +72,16 @@
   "msgs.first|seven": {
     "is": "missing",
     "also": [
-      "wrong"
+      "wrong",
+      "toomuch"
     ],
     "note": "It saw that Arthur can't wait, but it didn't know your rule: get Rosa, and don't judge it yourself."
   },
   "msgs.first|seven+slots": {
     "is": "missing",
     "also": [
-      "wrong"
+      "wrong",
+      "toomuch"
     ],
     "note": "It picked the right message, but it didn't know your rule: get Rosa first, and don't judge it yourself."
   },
@@ -147,8 +153,11 @@
     "note": "The list matches the recordings, and it marked the medicine name as the one to check."
   },
   "voice.odd|typed": {
-    "is": "fine",
-    "note": "It marked both words that the phone got wrong, and told you how to check them."
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "It marked both words that the phone got wrong. But they're still open until you listen or call."
   },
   "wait.say|room": {
     "is": "fine",

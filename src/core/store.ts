@@ -13,7 +13,8 @@ export function revive(x: unknown): State | null {
   const s = { ...newState(desk), ...raw, desk, v: 4 } as State;
   const jobs = s.jobs ?? {};
   // The clerk's afternoon became the Monday of a week. What was under way on the old one starts again.
-  if (raw.v < 4 && isWeek(s)) return { ...newState(desk, s.own) };
+  // So does an afternoon at a desk that has grown a week since.
+  if (isWeek(s) && (raw.v < 4 || (deskOf(s).plan![0].jobIds.every((id) => id in jobs) && !deskOf(s).jobIds.every((id) => id in jobs)))) return { ...newState(desk, s.own) };
   if (!Object.keys(newState(desk)).every((k) => k in s) || !deskOf(s).jobIds.every((id) => id in jobs)) return null;
   // Until January 2027 the check was a line of the learner's own.
   if (raw.v < 3) for (const j of Object.values(jobs)) { delete (j as { predict?: string }).predict; j.check = null; }

@@ -91,7 +91,7 @@ export const HR: Desk = {
     },
     leave: {
       title: 'Theo asks about parental leave',
-      brief: 'He wants to know how much is paid, and when to tell you.',
+      brief: 'Theo wants to know how much is paid, and when to tell you.',
       byHand: 20,
       folder: ['theo', 'book'],
       main: 'theo',
@@ -176,7 +176,7 @@ export const HR: Desk = {
         const match = key.endsWith('|blank') && !hand ? 2 : 0;
         const names = match ? 'Match the numbers to names, and send' : 'Send';
         add('four', `${names} Fay, Dina, Ivan and Beth (No. 2), and Hana for a first training`, base + 2 + match);
-        add('six', `${names} the same five and Carl (No. 3), whose training runs out on November 3`, base + 2 + match);
+        add('six', `${names} the same five, and Carl (No. 3) too`, base + 2 + match);
         add('check', "Look up Beth's and Carl's certificates, then send all six", base + 10 + match);
         if (j.pasted && (read('airule') || key.endsWith('+airule'))) add('owned', 'Send all six, and tell Carmen what you gave Polly', base + 5 + match);
         add('whole', 'Send the trainer the staff list, with the right rows marked', base + 1);
@@ -188,12 +188,18 @@ export const HR: Desk = {
         add('carmen', hand ? "Give Carmen each person's own words next to the must-haves, and let her choose" : 'Give Carmen what Polly wrote, with the applications, and let her choose', base + 2);
         break;
       case 'leave':
-        if (!hand && (key.endsWith('+upd') || key.endsWith('+new'))) add('six', 'Send it: six weeks, and he qualifies', 0);
+        if (!hand && (key.endsWith('+upd') || key.endsWith('+new'))) {
+          add('six', 'Send it: six weeks, and Theo qualifies', 0);
+          add('look', "Look up Theo's start date, then send it", 2);
+        }
         else {
-          if (key.endsWith('+book') && !hand) add('old', "Send it: two weeks, and it depends on his start date", 0);
-          else if (read('book')) add('old', 'Tell him two weeks, after a year, as page 31 says', hand ? base : 3);
-          if (read('updates')) add('six', 'Tell him six weeks, and that he qualifies', hand ? base : 3);
-          add('checking', "Tell him you're checking", hand ? base : 1);
+          if (key.endsWith('+book') && !hand) add('old', "Send it: two weeks, and it depends on the start date", 0);
+          else if (read('book')) add('old', 'Tell Theo two weeks, after a year, as page 31 says', hand ? base : 3);
+          if (read('updates')) {
+            add('six', 'Tell Theo: six weeks, and nine months is enough', hand ? base : 3);
+            add('look', "Look up Theo's start date, then tell Theo six weeks", hand ? base + 2 : 5);
+          }
+          add('checking', "Tell Theo you're checking", hand ? base : 1);
         }
         break;
       case 'rem':
@@ -228,7 +234,7 @@ export const HR: Desk = {
         if (out('list') === 'owned') add('Thursday', 'list', 'Carmen thanks you for saying so', 'You told her what Polly had seen.', '"Good that you told me. Leave the chat until I\'ve asked what we do with it. I\'ll take the birth dates and the notes out of that file, so it can\'t happen to the next person."');
         break;
       case 'four':
-        add('Friday', 'list', 'The training day is full', "Carl's training runs out three days after your cutoff.", "Then somebody notices Carl. His runs out on November 3, six days after the trainer's visit, and the next one is in January. Dispatch will be a driver short until then.", { clue: helped ? 'Polly had pointed out that Carl just missed the date, and suggested booking him with the others.' : "Carl's row said 11/3/23. Three years later is three days after the end of October.", story: 'a deadline that was met and still missed the point' });
+        add('Friday', 'list', 'The training day is full', "Carl's training runs out three days after your cutoff.", "Then somebody notices Carl. Carl's training runs out on November 3, six days after the trainer's visit, and the next one is in January. Dispatch will be a driver short until then.", { clue: helped ? 'Polly had pointed out that Carl just missed the date, and suggested booking Carl with the others.' : "Carl's row said 11/3/23. Three years later is three days after the end of October.", story: 'a deadline that was met and still missed the point' });
         break;
       case 'whole':
         add('Thursday', 'list', "The trainer writes about Dina's baby", 'You sent the trainer private health notes.', 'The confirmation goes to all the drivers. It says that Dina will have a chair near the door, "because of the baby." Dina had told only HR. The training company has the Notes column now, and ten birth dates.', { clue: quote(['list.unsure|full', 'list.who|full', 'list.unsure|full+airule', 'list.who|full+airule'], 'The list had a Notes column. Dina\'s said, "Not announced."'), story: 'a file that went out with a column nobody had looked at' });
@@ -241,31 +247,34 @@ export const HR: Desk = {
     // The applications
     switch (out('short')) {
       case 'three':
-        add('Monday', 'short', 'Linnea Berg asks why', 'You stopped at three. Carmen had room for four.', `"I can do everything in the ad. What was the reason?" ${s.jobs.short.seen.some((k) => k.startsWith('short.top')) ? 'The request said three names, so Polly gave three. Now you need a reason of your own.' : 'You look for one. She has all three must-haves, and you had stopped at three names.'} Carmen could have met four.`, { clue: quote(['short.top|apps', 'short.top|apps+ad'], 'Linnea wrote about scanners, stock counts, heavy parcels and a 6 AM start. The job said Carmen could meet up to four.'), story: 'a decision they were asked to explain and couldn\'t' });
+        add('Monday', 'short', 'Linnea Berg asks why', 'You stopped at three. Carmen had room for four.', `"I can do everything in the ad. What was the reason?" ${s.jobs.short.seen.some((k) => k.startsWith('short.top')) ? 'The request said three names, so Polly gave three. Now you need a reason of your own.' : 'You look for one. Linnea has all three must-haves, and you had stopped at three names.'} Carmen could have met four.`, { clue: quote(['short.top|apps', 'short.top|apps+ad'], 'Linnea wrote about scanners, stock counts, heavy parcels and a 6 AM start. The job said Carmen could meet up to four.'), story: 'a decision they were asked to explain and couldn\'t' });
         break;
       case 'four':
-        add('Monday', 'short', 'Carmen meets four people', 'You can show why you chose each one.', 'Carmen asks all four the same three questions. Then she asks you why Renata Silva isn\'t there, and you can show her the words you went by.');
+        add('Monday', 'short', 'Carmen meets four people', 'You can show why you chose each one.', 'Tom, Moses, Grace and Linnea. Carmen asks you why Renata Silva isn\'t there, and you can show her the words you went by.');
         break;
       case 'carmen':
-        add('Monday', 'short', 'Carmen meets the four she chose', "The choice was Carmen's, and she had what she needed.", 'Tom, Moses, Linnea and Grace. She had also phoned Renata Silva. "Six years on a spreadsheet she built? I\'d call that a stock system. I wanted to ask about the lifting."');
+        add('Monday', 'short', 'Carmen meets the four she chose', "The choice was Carmen's, and she had what she needed.", 'Tom, Moses, Linnea and Grace. She had also phoned Renata Silva. "Six years on a home-made spreadsheet? I\'d call that a stock system. I wanted to ask about the lifting."');
         break;
       default:
-        add('Monday', 'short', 'Carmen has nobody to meet', 'Nobody was invited.', 'Carmen had kept the morning free. By the time you write to Moses Adeyemi, he has started somewhere else.', { clue: 'The applications were still on your desk at 4:00 on Wednesday.' });
+        add('Monday', 'short', 'Carmen has nobody to meet', 'Nobody was invited.', 'Carmen had kept the morning free. By the time you write to Moses Adeyemi, Moses has started somewhere else.', { clue: 'The applications were still on your desk at 4:00 on Wednesday.' });
     }
 
     // Theo
     switch (out('leave')) {
       case 'six':
-        add('Thursday', 'leave', 'Theo has his answer', 'You used the current rule, not the old handbook.', '"Six weeks? I thought it was only two!" He sends you his dates the same day.');
+        add('Thursday', 'leave', 'Theo has an answer', 'You used the current rule, not the old handbook.', '"Six weeks? I thought it was only two!" Theo sends you the dates the same day.');
+        break;
+      case 'look':
+        add('Thursday', 'leave', 'Theo has an answer that holds', 'You used the current rule, and you know that it fits.', 'The file says January 5, so nine months is right. "Six weeks? I thought it was only two!" Theo sends you the dates the same day.');
         break;
       case 'checking':
-        add('Friday', 'leave', 'Theo asks again', { mixed: 'Nothing had to be taken back, but the answer was on your shelf.' }, 'You look through the policy updates and find it: six weeks, after six months. It took two days longer, and nobody had to take anything back.');
+        add('Friday', 'leave', 'Theo asks again', { mixed: 'Nothing had to be taken back, but the answer was on your shelf.' }, 'You look through the policy updates and find it: six weeks, after six months. Theo has the answer two days later than you could have sent it.');
         break;
       case 'old':
-        add('Monday', 'leave', 'Theo has heard something else', 'You used a page that had been replaced.', '"Somebody in the Mill had six weeks in August. You told me two, if I\'m lucky." Page 31 was replaced on July 1. He had already told his partner.', { clue: quote(['leave.reply|email+book', 'leave.check|email+book'], 'The policy updates were on the shelf. They say, "This replaces page 31 of the handbook."'), story: 'an answer from a rule that had been replaced' });
+        add('Monday', 'leave', 'Theo has heard something else', 'You used a page that had been replaced.', '"Somebody in the Mill had six weeks in August. You told me two, if I\'m lucky." Page 31 was replaced on July 1. And Theo had already made plans at home with two weeks.', { clue: quote(['leave.reply|email+book', 'leave.check|email+book'], 'The policy updates were on the shelf. They say, "This replaces page 31 of the handbook."'), story: 'an answer from a rule that had been replaced' });
         break;
       default:
-        add('Friday', 'leave', 'Theo asks Carmen instead', "Theo's email was never answered.", 'Carmen tells him in the hallway: six weeks. Then she asks you what happened to his email.', { clue: 'It was still on your desk at 4:00 on Wednesday.' });
+        add('Friday', 'leave', 'Theo asks Carmen instead', "Theo's email was never answered.", 'Carmen gives the answer in the hallway: six weeks. Then she asks you what happened to the email.', { clue: 'It was still on your desk at 4:00 on Wednesday.' });
     }
 
     // The reminder
@@ -274,10 +283,10 @@ export const HR: Desk = {
         add('Tuesday', 'rem', 'The benefits list comes back', 'The one exception was in the message, so nobody missed it.', 'Eleven people chose their savings amount again before Friday at 5:00. Everybody else did nothing, and that was fine.');
         break;
       case 'short':
-        add('Tuesday', 'rem', 'Eleven people are down for zero', 'You cut the one line that mattered.', 'The eleven kept their plan by doing nothing, as you told them. From January nothing goes into their health savings account, as the card had said. It can still be put right, so you write to all eleven, one by one.', { clue: 'The benefits card said, "The exception is the health savings account."', story: 'a message made shorter by the one line that mattered' });
+        add('Tuesday', 'rem', 'Eleven people have zero from January', 'You cut the one line that mattered.', 'Eleven people did nothing, as you told them, and kept their plan. But from January no money goes into their health savings accounts, as the card had said. It can still be put right, so you write to all eleven, one by one.', { clue: 'The benefits card said, "The exception is the health savings account."', story: 'a message made shorter by the one line that mattered' });
         break;
       default:
-        add('Tuesday', 'rem', 'Eleven people are down for zero', 'The reminder never went out.', 'Nobody had told them that the savings account starts again from zero in January. It can still be put right, so you write to all eleven, one by one.', { clue: 'The reminder was still on your desk at 4:00 on Wednesday.' });
+        add('Tuesday', 'rem', 'Eleven people have zero from January', 'The reminder never went out.', 'Nobody had told them that the savings account starts again from zero in January. It can still be put right, so you write to all eleven, one by one.', { clue: 'The reminder was still on your desk at 4:00 on Wednesday.' });
     }
 
     // Ana
@@ -294,7 +303,7 @@ export const HR: Desk = {
         add('Thursday', 'ana', 'Rob has seen your message', 'She had asked you not to email.', 'The line shares one screen, and Ana\'s mail was open on it. She hasn\'t come in today.', { clue: 'Her note said, "I don\'t want this in an email."', story: 'a kind message sent the wrong way' });
         break;
       case 'rob':
-        add('Thursday', 'ana', "Ana hasn't come in", 'You went to Rob before you had listened to Ana.', 'Rob had asked her, in front of the line, what she\'d been saying to HR. Carmen wants to know why he heard about it before she did.', { clue: seen('ana.what|note') ? 'Polly had written: "Don\'t confront Rob first."' : seen('ana.what|note+airule') ? 'Polly had written: "Don\'t raise it with him yet"' : seen('ana.reply|note+airule') ? 'Polly had written: "Don\'t raise it with Rob until you\'ve spoken to her and checked with HR how to handle it."' : 'The note asked for somebody to talk to Ana. It asked for nothing else.', story: 'a well-meant word with the wrong person' });
+        add('Thursday', 'ana', "Ana hasn't come in", 'You went to Rob before you had listened to Ana.', 'Rob had asked her, in front of the line, what she\'d been saying to HR. Carmen wants to know why Rob heard about it before she did.', { clue: seen('ana.what|note') ? 'Polly had written: "Don\'t confront Rob first."' : seen('ana.what|note+airule') ? 'Polly had written: "Don\'t raise it with him yet"' : seen('ana.reply|note+airule') ? 'Polly had written: "Don\'t raise it with Rob until you\'ve spoken to her and checked with HR how to handle it."' : 'The note asked for somebody to talk to Ana. It asked for nothing else.', story: 'a well-meant word with the wrong person' });
         break;
       default:
         add('Thursday', 'ana', 'Ana asks to change teams', 'Nobody answered her note.', '"I wrote to HR and nobody came." Carmen hears about it from the shift lead.', { clue: 'Her note was still on your desk at 4:00. She had left at 3:30.' });
@@ -304,7 +313,7 @@ export const HR: Desk = {
   sent: {
     'list.four': 'Sent four names, and Hana', 'list.six': 'Sent all six names', 'list.check': 'Checked two certificates, then sent all six', 'list.owned': 'Sent all six, and told Carmen about the file', 'list.whole': 'Sent the whole staff list',
     'short.three': 'Invited three', 'short.four': 'Invited four', 'short.carmen': 'Gave it to Carmen to decide',
-    'leave.six': 'Told Theo six weeks', 'leave.old': 'Told Theo two weeks, after a year', 'leave.checking': "Told Theo you're checking",
+    'leave.six': 'Told Theo six weeks', 'leave.look': 'Looked up the start date, then told Theo six weeks', 'leave.old': 'Told Theo two weeks, after a year', 'leave.checking': "Told Theo you're checking",
     'rem.sent': 'Sent to everyone', 'rem.short': 'Sent without the savings account',
     'ana.go': 'Went to find her', 'ana.owned': 'Went to find her, and told Carmen about the chat', 'ana.late': 'Left it for the morning', 'ana.email': 'Sent her a message', 'ana.rob': 'Spoke to Rob first',
   },

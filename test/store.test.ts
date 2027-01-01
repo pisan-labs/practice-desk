@@ -10,8 +10,8 @@ it('brings back the afternoon that was saved, at its own desk', () => {
   expect(load()).toMatchObject({ desk: 'hr', phase: 'sort' });
 });
 it("keeps an afternoon saved before there were more desks: it was the coordinator's", () => {
-  localStorage.setItem('practice-desk', JSON.stringify({ ...newState(), phase: 'desk', v: 1, desk: undefined }));
-  expect(load()).toMatchObject({ v: 4, desk: 'coordinator', phase: 'desk' });
+  localStorage.setItem('practice-desk', JSON.stringify({ ...newState(), phase: 'start', v: 1, desk: undefined }));
+  expect(load()).toMatchObject({ v: 4, desk: 'coordinator' });
 });
 it('turns an open line of text from before into a check that is still to be made', () => {
   const old = JSON.parse(JSON.stringify(newState('hr')));

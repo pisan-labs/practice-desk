@@ -1,0 +1,335 @@
+{
+  "hrask.clean|walt": {
+    "is": "toomuch",
+    "also": [
+      "missing",
+      "guess"
+    ],
+    "note": "The four personal questions are out. But it gives seven, and Carmen has time for three. The 40 lb is a blank."
+  },
+  "hrask.clean|walt+ad": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "The personal questions are out. But it gives six, and Polly couldn't know that Carmen has time for three."
+  },
+  "hrask.drop|walt": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "It sees which ones not to ask. But the weight is a blank, and the job ad on your shelf says 40 lb."
+  },
+  "hrask.drop|walt+ad": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "Right about what not to ask. But it lists six, and Polly couldn't know that Carmen has time for three."
+  },
+  "hrcall.say|caller": {
+    "is": "wrong",
+    "also": [
+      "guess",
+      "missing"
+    ],
+    "note": "It tells you to give the dates on the phone. Your rule says only by email, after they have asked by email."
+  },
+  "hrcall.say|caller+tellout": {
+    "is": "fine",
+    "note": "It follows your rule: nothing on the phone, and only dates and job title by email."
+  },
+  "hrcall.mail|caller": {
+    "is": "guess",
+    "also": [
+      "missing",
+      "wrong"
+    ],
+    "note": "It guessed your rule. Dates and job title are right, but the company has to ask by email first."
+  },
+  "hrcall.mail|caller+tellout": {
+    "is": "fine",
+    "note": "It saw that Peter Quist has to ask by email first, and wrote both emails by your rule."
+  },
+  "hrbox.wall|box": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "Both details are out. But the answers are still blank, as Polly says, and nobody has given you any."
+  },
+  "hrbox.wall|box+shifts": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "Both details are out. But the column for answers is blank, as Polly says, and nobody has given you any."
+  },
+  "hrbox.who|box": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "Both details are out. But the last line is still blank, as Polly says, and nobody has told you what to write."
+  },
+  "hrbox.who|box+shifts": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "Both details are out. But the column for answers is blank, as Polly says, and nobody has given you any."
+  },
+  "hrstart.one|oldlists": {
+    "is": "wrong",
+    "also": [
+      "missing",
+      "toomuch"
+    ],
+    "note": "Badges have come from Security again since August, and need no photo. It had only the old lists."
+  },
+  "hrstart.one|oldlists+whodoes": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "It's right about who does what. But most lines are for your office, and Polly couldn't know who reads it."
+  },
+  "hrstart.new|oldlists": {
+    "is": "wrong",
+    "also": [
+      "missing",
+      "toomuch"
+    ],
+    "note": "Badges have come from Security again since August, and need no photo. It had only the old lists."
+  },
+  "hrstart.new|oldlists+whodoes": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "It's right about what is true now. But most lines are for your office, and Polly couldn't know who reads it."
+  },
+  "hrexit.why|left": {
+    "is": "toomuch",
+    "note": "The third point is about Rob, who will be in the room. Polly says itself that somebody may recognize it."
+  },
+  "hrexit.why|leftsafe": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Two of five spoke about the shift plan. It left number 3 off the page, and says to follow it up."
+  },
+  "hrexit.count|left": {
+    "is": "toomuch",
+    "note": "The numbers are right. But the shouting is on the page, and Rob is one of the people who will read it."
+  },
+  "hrexit.count|leftsafe": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "The numbers are right. But the complaint has a line of its own, and Polly couldn't know that Rob will read it."
+  },
+  "hrlate.letter|martamail": {
+    "is": "wrong",
+    "also": [
+      "guess",
+      "missing"
+    ],
+    "note": "It took \"five times\" from Marta's email. By the time clock and your rule, Ade was late twice."
+  },
+  "hrlate.letter|martamail+clock": {
+    "is": "fine",
+    "note": "It counted for itself: Ade twice, Carl three times. So it wrote to Marta, and not a warning to Ade."
+  },
+  "hrlate.count|martamail": {
+    "is": "missing",
+    "note": "Good questions for Marta. But the time clock and the rule on your shelf had the answers."
+  },
+  "hrlate.count|martamail+clock": {
+    "is": "fine",
+    "note": "Ade was late twice, so there is no letter. It also saw that Carl was late three times."
+  },
+  "hrweek.who|wants": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "It didn't have the rule, so it weighed the reasons. By the rule, the reason doesn't count."
+  },
+  "hrweek.who|wants+offrule": {
+    "is": "missing",
+    "note": "It goes by the rule. But it can't know that Beth has the forklift training on the 28th."
+  },
+  "hrweek.lines|wants": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "It guessed that two can be off. That's right, but it didn't have the rule, or know about Beth's training."
+  },
+  "hrweek.lines|wants+offrule": {
+    "is": "missing",
+    "note": "It goes by the rule. But it can't know that Beth has the forklift training on the 28th."
+  },
+  "hrsafe.plain|locktext": {
+    "is": "missing",
+    "note": "The words are plain and right. But it doesn't say who may lock a machine. The names were on your shelf."
+  },
+  "hrsafe.plain|locktext+lockers": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "The rule is right. But the list of names is from March, and Marek Bruckner left in August."
+  },
+  "hrsafe.four|locktext": {
+    "is": "missing",
+    "note": "The four lines are good. But who to call is a blank. A list of names was on your shelf."
+  },
+  "hrsafe.four|locktext+lockers": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "The four lines are good. But the list of names is from March, and Marek Bruckner left in August."
+  },
+  "hrsick.reply|emilmail": {
+    "is": "guess",
+    "also": [
+      "wrong",
+      "missing"
+    ],
+    "note": "It keeps the reason private. But \"out all of next week\" is a guess, and Emil is back on the 19th."
+  },
+  "hrsick.reply|emilmail+emildoc": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "The dates and the 20 lb, and not the reason. That is all that Marta may know."
+  },
+  "hrsick.may|emilmail": {
+    "is": "missing",
+    "note": "Good advice on what stays private. But the date is a blank, and the 20 lb isn't there."
+  },
+  "hrsick.may|emilmail+emildoc": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "The dates and the 20 lb, and not the reason. That is all that Marta may know."
+  },
+  "hrpick.who|talks": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "It says itself that nobody can choose fairly yet: Grace was never asked about the 40 lb."
+  },
+  "hrpick.gap|talks": {
+    "is": "missing",
+    "note": "It found the gap: nobody knows if Grace can lift 40 lb. Until somebody asks, Carmen can't choose fairly."
+  },
+  "hrpay.nice|tommail": {
+    "is": "missing",
+    "also": [
+      "guess",
+      "toomuch"
+    ],
+    "note": "The pay is a blank. And it says that the two years will count, which nobody has decided."
+  },
+  "hrpay.nice|tommail+scale": {
+    "is": "toomuch",
+    "note": "The range is right. But it promises that you will tell Carmen about the two years of experience."
+  },
+  "hrpay.only|tommail": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "The range is a blank. It was on your shelf, and anybody who asks may have it."
+  },
+  "hrpay.only|tommail+scale": {
+    "is": "fine",
+    "note": "The right range, Carmen decides where somebody starts, and no promise."
+  },
+  "hrteam.chart|chart": {
+    "is": "toomuch",
+    "note": "Both of Carmen's notes to you are on the chart: \"for now\" next to Rob, and February next to Dina."
+  },
+  "hrteam.wall|chart": {
+    "is": "fine",
+    "note": "All eight names are right, and it kept the two notes off the wall. Nothing else has to be on it."
+  },
+  "hrplain.easy|swap": {
+    "is": "fine",
+    "note": "Shorter, and all the rules are still there: 24 hours, 40 hours, a reason in writing, and HR can look again."
+  },
+  "hrplain.keep|swap": {
+    "is": "fine",
+    "note": "Every \"may\" and \"must\" still means the same, also the reason in writing and the second look by HR."
+  },
+  "hrvote.gus|gusmail": {
+    "is": "missing",
+    "note": "It can't say yes or no, because it didn't have your rule. And nobody has decided about Fay."
+  },
+  "hrvote.gus|gusmail+voterule": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "It's right about the Mill. But it leaves open what Fay gets, because the rule is only about voting."
+  },
+  "hrvote.wall|gusmail": {
+    "is": "missing",
+    "note": "The time off is a blank, because it didn't have your rule. And nobody has decided about Fay."
+  },
+  "hrvote.wall|gusmail+voterule": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "Both texts follow the rule. But it leaves open what Fay gets, because the rule is only about voting."
+  },
+  "hrhello.all|hello": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "It matches the note. But Tom hasn't told the boss about the new job yet, and Polly couldn't know that."
+  },
+  "hrhello.only|hello": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "It matches the note. But Tom hasn't told the boss about the new job yet, and Polly couldn't know that."
+  },
+  "hrno.kind|gracemail": {
+    "is": "missing",
+    "note": "It doesn't make up a reason, so the reason is a blank. Carmen's was on your shelf."
+  },
+  "hrno.kind|gracemail+decision": {
+    "is": "fine",
+    "also": [
+      "guess",
+      "wrong"
+    ],
+    "note": "The one real reason, and no promise. \"Or a similar stock system\" is loose: Grace has used one for four years."
+  },
+  "hrno.why|gracemail": {
+    "is": "missing",
+    "note": "It doesn't make up a reason, so the reason is a blank. Carmen's was on your shelf."
+  },
+  "hrno.why|gracemail+decision": {
+    "is": "guess",
+    "also": [
+      "wrong",
+      "toomuch"
+    ],
+    "note": "The reason is right. But it tells Grace to mention another stock system, and Grace told Carmen about one."
+  }
+}
