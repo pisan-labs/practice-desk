@@ -107,7 +107,7 @@ export function mountApp(root: HTMLElement): void {
         h('li', {}, h('strong', {}, 'Written for this page: '), 'the people and the companies, the short example at the start, the one-line answer when you attach nothing, and everything that happens in the days after.'),
         h('li', {}, h('strong', {}, 'Guessed: '), 'how long each task takes by hand. Nobody who does any of these jobs has checked them yet. Public sources back up the kinds of mistakes, but not the minutes.'),
         h('li', {}, h('strong', {}, 'Only true here: '), 'the refund rules, the leave policy, the clinic\'s cards, the marking guide, the city\'s 90 days, what the insurer pays and the rules about AI. Yours will be different.'),
-        h('li', {}, h('strong', {}, 'Judged by hand: '), 'what was right or wrong with each of Polly\'s answers. A model suggested it, answer by answer, from the files on the desk. Some are a close call, so a second choice often counts as right too.'),
+        h('li', {}, h('strong', {}, 'Judged by a model: '), 'what was right or wrong with each of Polly\'s answers, from the files on the desk. No person has gone through them all. Some are a close call, so a second choice often counts as right too.'),
         h('li', {}, h('strong', {}, 'Yours: '), 'what you type about your own work at the end stays in this browser. Visits are counted, without cookies.')),
       button('Close', () => { about = null; draw(false); }, 'plain'));
   }

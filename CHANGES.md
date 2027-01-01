@@ -31,3 +31,4 @@
 2027-01-01 [code] Paulie is now Polly everywhere, with a parrot drawn in code: on a perch where people meet it, a head as the badge, and on the shared-link picture. Not online yet.
 2027-01-01 [scope] The owner asks for concrete choices at the checking step: "What do you think of Polly's answers: Wrong fact, looks fine, ...".
 2027-01-01 [code] Five choices at every desk, and all 265 recorded replies judged, each with a line on what was the matter. The chosen one stays marked. Not online yet.
+2027-01-01 [decision] The owner says "Put Polly online now", and a minute later "Put the whole week o line as well" (online).

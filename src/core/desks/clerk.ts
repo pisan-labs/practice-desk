@@ -74,7 +74,7 @@ export const CLERK: Desk = {
     ask: 'Write one line for our suppliers.',
     reply: 'No deliveries on Monday, October 12. On Tuesday, October 13, please deliver before 7 AM.',
     checks: [
-      ['Monday, October 12', 'as in the note.'],
+      ['Monday, October 12', 'the note only says Monday the 12th. Polly added October, and that\'s right.'],
       ['Tuesday, October 13', 'the note gave no date, so Polly worked it out. Your calendar agrees.'],
       ['Before 7 AM', 'as in the note.'],
       ['What Polly couldn\'t know', 'the side gate is being repaired. You add: "Please use the front gate."'],
