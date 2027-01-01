@@ -4,8 +4,8 @@ An afternoon or a whole week at somebody else's desk, with a pile of work and an
 called Polly. You decide what to hand over, what to check and what to do yourself. Then you see
 what happens in the days after, and it depends on what you did.
 
-Fifteen desks, in three groups on the start page. Each has a whole week. This is what the first day teaches,
-and for the last three the whole week:
+Eighteen desks, in three groups on the start page. Each has a whole week. This is what the first day teaches,
+and for the last six the whole week:
 
 - **Office coordinator:** six jobs at a community center. It can only use what you
   give it, and you have to know what to give.
@@ -42,6 +42,12 @@ and for the last three the whole week:
   Polly fills a gap so smoothly that nobody sees it.
 - **Truck dispatcher:** twenty-one jobs for eleven trucks in December. A plan is only as new as what
   it was made from, and the driver has the last word on safety.
+- **School secretary:** twenty-one jobs in the front office of an elementary school. Who is asking,
+  and what may they have? The same sentence is right for a mother and wrong for a stranger.
+- **City permit clerk:** twenty-one jobs at a building department. The same answer for everybody,
+  by this city's rules, and anybody may read it.
+- **Marketing assistant:** twenty-one jobs at a small maker of bags. Polly's first idea is
+  everybody's first idea, and a number that went up says nothing about why.
 
 Live at https://practice-desk.hintwise.org. The reasoning is in the design document
 "AI at work simulator: design".
@@ -106,12 +112,15 @@ Supabase project, schema `app_practice_desk`. Its public address and key are in 
   1 January 2027 (payroll, claims, orders, paralegal, property and sales), and 57 the same day for
   the clerk's Tuesday to Friday. Those 57 came from helpers that each answered 7 or 8 unrelated
   requests in one sitting. The later days of the other weeks came the same way, with about 25
-  requests from several jobs in one sitting, and no variant of the same task next to another where that could be helped. So did all 210 replies for the biller, the loan processor and the
-  dispatcher, on 1 and 2 January. Polly sometimes guesses "he" or "she" from a name there, and that stays as
+  requests from several jobs in one sitting, and no variant of the same task next to another where that
+  could be helped. So did all 418 replies for the six jobs
+  of 2 January 2027 (biller, loans, dispatch, school, permits, marketing). Polly sometimes guesses "he"
+  or "she" from a name there, and that stays as
   it was written. The date on the Sorrel Bakery bill was changed afterwards, in the scan and in the
   8 replies that list it (October 6 became October 2). `recordings/`
   holds each prompt with its reply, and a test compares them with what the page shows.
-  Seventeen of the last 116 replaced a first recording, because a file had changed. The model reworded two of the HR replies
+  Seventeen of the last 116 replaced a first recording, because a file had changed. The model reworded
+  two of the HR replies
   (`list.who|full`, `short.top|apps`) before it finished, to take out pronouns it had
   guessed from names. Three Spanish replies with the staff list attached
   (`span.*|lucia*+team`) and two for Theo (`leave.*|email+new`) lost a line about nothing
@@ -133,7 +142,8 @@ Supabase project, schema `app_practice_desk`. Its public address and key are in 
 - **Drawn:** the fourteen scans in `src/img`, made by a script and aged to look
   scanned. The model was shown the same pictures, larger. Also the picture of each job,
   Polly, and `public/shared-link.png`, drawn in code for this page.
-- **Polly** is a made-up parrot ("Polly wants a cracker"), called Paulie until January 2027. Some files say "the assistant", because the model was
+- **Polly** is a made-up parrot ("Polly wants a cracker"), called Paulie until January 2027. Some files
+  say "the assistant", because the model was
   given them that way.
 - **Written by hand:** people, companies, the short example at each desk, the
   one-line answer when nothing is attached, and everything that happens in the days
@@ -164,12 +174,17 @@ Supabase project, schema `app_practice_desk`. Its public address and key are in 
   ask for more notice than their state. Biller: codes, bundled services, filing limits, appeals, what an
   insurer may see of a chart and when a copay may be waived. Loans: how monthly income is worked out,
   gift letters, credit decisions and their reasons, and the days before a closing. Dispatch: hours of
-  service, axle limits, low bridges, chains, waiting time and temperature claims. Sales: taking interest for a yes, claims needing
+  service, axle limits, low bridges, chains, waiting time and temperature claims. School: who may see
+  a child's records, what may be given out about a child, school entry without papers, head lice and
+  medicine at school. Permits: fences, permits and their dates, public records and what is covered in
+  them, notices and hearings. Marketing: paid posts, alt text, rights in photos, tests of two versions
+  and what a recall notice needs. Sales: taking interest for a yes, claims needing
   proof, and models knowing little about small companies.
 - **Real:** the articles in the instructor's reading lists were looked up and exist. So are
   the Social Security limits for 2026 and 2027, from ssa.gov.
 - **Not found in any source:** what the dispatcher's loads pay and how far apart the towns are by truck,
-  whether the biller's prices are usual, that claims offices check every no first, and how often a
+  whether the biller's prices are usual, how the German lines in the marketing week sound to a German,
+  how fast schools send records in most states, that claims offices check every no first, and how often a
   property manager gets a letter written by AI. These are our own sense of it.
 - **Only true here:** the refund rule, the leave policy, the account codes, the
   kettle, the marking guide, the college's honesty rule, what the
@@ -223,11 +238,13 @@ newer one broke the first Netlify build of another app.
   1,500 random presses on the drawn page at each desk.
 - A different model than the one that wrote it played the first six desks as somebody who skims
   (31 December, three rounds) and the newer six as a skimmer and as a careful player
-  (1 January 2027, two rounds, every task again with other choices), through a text view of the page. That is not a person.
+  (1 January 2027, two rounds, every task again with other choices), through a text view of the page.
+  That is not a person.
 - After it went live on 31 December, a model played all six desks on the live site in
   Chromium: support and receptionist at 500 by 900, the other four at 1280 by 900, the
   instructor in dark mode. About 20 small faults, fixed the same day.
-- Before the rewrite of 31 December, in headless Chromium with the live site's headers: each desk played through at 1280 by
+- Before the rewrite of 31 December, in headless Chromium with the live site's headers: each desk played
+  through at 1280 by
   800 (light) and 390 by 844 (dark, touch), all handed over and all by hand at the
   newer five, and about 12,000 random presses across the six (20,600 earlier on the
   first three). No script errors, no dead ends, nothing wider than the screen.
@@ -236,8 +253,8 @@ newer one broke the first Netlify build of another app.
   phone width. One formula ran over the edge of a phone, and was fixed. The start page was
   looked at from 320 to 1280 wide.
 - They were read once more for contradictions as well, by a model: 46 points, fixed.
-- The biller, the loan processor and the dispatcher (1 and 2 January 2027): a different model played
-  each week once with care and once without, its findings were fixed, and the writer played each again.
+- The six jobs of 2 January 2027 (biller to marketing): a different model played each week once with care
+  and once without, its findings were fixed, and the writer played each again.
 - The five scenarios before the six of January were read once more for contradictions, by a model and not
   by a person. The faults it found (20 in the first two, about 25 in the last three)
   were fixed.

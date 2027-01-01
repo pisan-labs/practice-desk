@@ -24,13 +24,16 @@ export const CARDS: Readonly<Record<DeskId, { name: string; card: string }>> = {
   biller: { name: 'Medical biller', card: 'A claim that came back, and a patient who asks about $212' },
   loans: { name: 'Loan processor', card: 'Pay stubs, a deadline and $6,000 that nobody explained' },
   dispatch: { name: 'Truck dispatcher', card: 'Eleven trucks, a low bridge and snow on the way' },
+  school: { name: 'School secretary', card: 'Notes from home, a list with a gap and somebody at the window' },
+  permits: { name: 'City permit clerk', card: 'A fence, a deck and a neighbor who wants to know' },
+  marketing: { name: 'Marketing assistant', card: 'Ten slogans, one newsletter and a photo of somebody' },
 };
 export const DESK_IDS = Object.keys(CARDS) as readonly DeskId[];
 /** How the start page sorts them, so that all of them can be read at a glance. */
 export const GROUPS: readonly { title: string; ids: readonly DeskId[] }[] = [
   { title: 'Numbers and records', ids: ['clerk', 'payroll', 'claims', 'orders', 'biller', 'loans'] },
-  { title: 'Keeping a place running', ids: ['coordinator', 'hr', 'clinic', 'property', 'dispatch'] },
-  { title: 'Customers, clients and students', ids: ['support', 'sales', 'paralegal', 'instructor'] },
+  { title: 'Keeping a place running', ids: ['coordinator', 'hr', 'clinic', 'property', 'dispatch', 'school'] },
+  { title: 'Customers, clients and the public', ids: ['support', 'sales', 'paralegal', 'instructor', 'permits', 'marketing'] },
 ];
 
 const PACKS: Readonly<Record<DeskId, () => Promise<{ PACK: Pack }>>> = {
@@ -49,6 +52,9 @@ const PACKS: Readonly<Record<DeskId, () => Promise<{ PACK: Pack }>>> = {
   biller: () => import('../packs/biller'),
   loans: () => import('../packs/loans'),
   dispatch: () => import('../packs/dispatch'),
+  school: () => import('../packs/school'),
+  permits: () => import('../packs/permits'),
+  marketing: () => import('../packs/marketing'),
 };
 /** The jobs that have been loaded so far. */
 export const DESKS = {} as Record<DeskId, Desk>;

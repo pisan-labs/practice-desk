@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CARDS, DESKS, DESK_IDS, GROUPS } from '../src/core/desks';
 import * as S from '../src/core/state';
@@ -24,8 +25,13 @@ beforeEach(() => {
 });
 
 it('the start page shows every job once, in three groups', () => {
-  expect(GROUPS.map((g) => g.ids.length)).toEqual([6, 5, 4]);
+  expect(GROUPS.map((g) => g.ids.length)).toEqual([6, 6, 6]);
   expect([...root.querySelectorAll('.profession > strong')].map((x) => x.textContent).sort()).toEqual(DESK_IDS.map((id) => DESKS[id].name).sort());
+});
+
+it('has a row for every job on a wide screen, so that no card lies on top of another', () => {
+  const rows = /\.professions \{[^}]*grid-template-rows: repeat\((\d+), auto\)/.exec(readFileSync('src/ui/styles.css', 'utf8'))![1];
+  expect(Number(rows)).toBe(Math.max(...GROUPS.map((g) => g.ids.length)) + 1);
 });
 
 describe('a job that is loaded when somebody sits down', () => {

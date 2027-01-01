@@ -1,0 +1,385 @@
+{
+  "mkab.rule|mksub": {
+    "is": "missing",
+    "note": "Right, no rule. But it hadn't seen our card, so \"No difference seen\" isn't in its note. B \"slightly ahead\" is."
+  },
+  "mkab.rule|mksub+mktest": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "No winner and no rule: 7 clicks apart, and the card asks for 17. In the note, [A/B] is left for you."
+  },
+  "mkab.who|mksub": {
+    "is": "missing",
+    "note": "Right, it can be luck. But it hadn't seen our card, so it suggests \"B did a bit better\" for the record."
+  },
+  "mkab.who|mksub+mktest": {
+    "is": "fine",
+    "note": "Seven clicks apart, and the card asks for 17. No winner, B for the others, and the right words for the note."
+  },
+  "mkai.diff|mkfake": {
+    "is": "missing",
+    "note": "It hadn't seen our page about the Burr. So it can't say that the pockets and the buckle are wrong."
+  },
+  "mkai.diff|mkfake+mkburr": {
+    "is": "fine",
+    "note": "Two pockets in place of one, and the buckle is on the left. It says what it couldn't see, too."
+  },
+  "mkai.use|mkfake": {
+    "is": "fine",
+    "note": "No, by our own rule: what people see is what is in the parcel. The answer for Tove is ready."
+  },
+  "mkai.use|mkfake+mkburr": {
+    "is": "fine",
+    "note": "No: two pockets in place of one, and the buckle is on the wrong side. Tove gets a friendly answer."
+  },
+  "mkalt.gaps|mkshots": {
+    "is": "missing",
+    "note": "Number 2 isn't finished. It asks if there is a hand in the picture, and you can see that there is."
+  },
+  "mkalt.gaps|mkshots+mkalts": {
+    "is": "missing",
+    "note": "Number 2 isn't finished. It asks what the hand does, and you can see it. Number 3 is right: no words."
+  },
+  "mkalt.three|mkshots": {
+    "is": "missing",
+    "note": "Polly couldn't see the picture. Number 2 says nothing about the hand that opens the bag."
+  },
+  "mkalt.three|mkshots+mkalts": {
+    "is": "missing",
+    "note": "It leaves number 2 open, because it couldn't see the hand. You can. Number 3 is right: no words."
+  },
+  "mkask.nice|mksurv": {
+    "is": "wrong",
+    "also": [
+      "guess"
+    ],
+    "note": "Fair questions now. But it tells people \"the fall after this one,\" and the fabric is for this fall."
+  },
+  "mkask.nice|mksurv+mkhow": {
+    "is": "wrong",
+    "also": [
+      "guess"
+    ],
+    "note": "Short and fair. But it tells people \"the fall after this one,\" and the fabric is for this fall."
+  },
+  "mkask.push|mksurv": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "The questions are fair now. But the one about mending has no price yet, and it isn't about the fabric."
+  },
+  "mkask.push|mksurv+mkhow": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "The questions are fair now. But the one about mending has no price yet, and it isn't about the fabric."
+  },
+  "mkbutt.say|mkform": {
+    "is": "fine",
+    "note": "It says what happens: one email, on the day the bag is here. And it says that no bag is put aside."
+  },
+  "mkbutt.ten|mkform": {
+    "is": "fine",
+    "note": "All ten are true, and it picks one. None of them promises a bag."
+  },
+  "mkday.all|mkjune": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "It counted from June 12. With the buckles on June 17, only June 24 is left of its four days."
+  },
+  "mkday.best|mkjune": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "Counted well, from the wrong day. The buckles come on June 17, so the first day is June 24."
+  },
+  "mkjoke.both|mkcomm": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "It didn't know if the buckle can be locked, so it wrote two replies, with gaps to fill in."
+  },
+  "mkjoke.both|mkcomm+mkburr": {
+    "is": "fine",
+    "note": "First something light, then the lock. It doesn't promise that nobody can steal from the bag."
+  },
+  "mkjoke.funny|mkcomm": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "A joke, and a gap. It didn't know that a quarter turn locks the buckle, and it says that people will ask."
+  },
+  "mkjoke.funny|mkcomm+mkburr": {
+    "is": "fine",
+    "note": "Light, short, and it answers the real question: a quarter turn, and the buckle is locked."
+  },
+  "mklang.five|mkslo": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "Five correct lines. How they sound in Munich, nobody here can check. Polly says so: show Gerda."
+  },
+  "mklang.one|mkslo": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "Correct German. But nobody here can check how it sounds in Munich. Polly says so: show Gerda."
+  },
+  "mknews.one|mkdraft": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "One story, and the wrong day. It had no card about parcels, so it kept June 16. It has to be June 15."
+  },
+  "mknews.one|mkdraft+mkship": {
+    "is": "fine",
+    "note": "One story, under 60 words. It counted the mail days and the holiday, and changed June 16 to June 15."
+  },
+  "mknews.short|mkdraft": {
+    "is": "wrong",
+    "also": [
+      "guess"
+    ],
+    "note": "It kept June 16. With the holiday, an order from that day arrives on June 22, after Father's Day."
+  },
+  "mknews.short|mkdraft+mkship": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "June 15 is right. But it waits for a link to the tips, and three other stories are still in it."
+  },
+  "mknext.list|mkweek": {
+    "is": "toomuch",
+    "note": "All of it is useful. But you wanted something that you will really look at, and this is a whole page."
+  },
+  "mknext.three|mkweek": {
+    "is": "fine",
+    "note": "Three short questions, and each thing that nearly went wrong is caught by one of them."
+  },
+  "mkpaid.change|mkcap": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "It hadn't seen that we mailed the bag on June 3. So it has to ask, and its example says three weeks."
+  },
+  "mkpaid.change|mkcap+mkdeal": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "It asks for \"Ad\" first, and for the true time in place of \"all spring.\" Only [Name] is left for you to add."
+  },
+  "mkpaid.ok|mkcap": {
+    "is": "wrong",
+    "also": [
+      "guess"
+    ],
+    "note": "It put \"all spring\" into a new text for Rashida. We mailed the bag on June 3, and it hadn't seen that."
+  },
+  "mkpaid.ok|mkcap+mkdeal": {
+    "is": "fine",
+    "note": "Both things are in it: \"Ad\" comes first, and \"all spring\" can't be true. What Rashida thinks stays as it is."
+  },
+  "mkphoto.thanks|mkpic": {
+    "is": "missing",
+    "note": "It asks for both, Thalia and Dov. But it doesn't say that we pay $75 for a photo on the website."
+  },
+  "mkphoto.thanks|mkpic+mkrights": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "Thalia and Dov both have to say yes, and the $75 is in it. \"He\" for Stavros and Dov is a guess from a name."
+  },
+  "mkphoto.who|mkpic": {
+    "is": "missing",
+    "note": "The right two people. But the message to Thalia doesn't say that we pay $75."
+  },
+  "mkphoto.who|mkpic+mkrights": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "Thalia and Dov each get a message, with the $75 in Thalia's. \"He\" for Stavros is a guess from a name."
+  },
+  "mkplan.dates|mkwish": {
+    "is": "toomuch",
+    "also": [
+      "guess"
+    ],
+    "note": "80 posts, and you have time for three a week. It guessed one hour for each, and it takes you two."
+  },
+  "mkplan.make|mkwish": {
+    "is": "toomuch",
+    "also": [
+      "wrong"
+    ],
+    "note": "80 posts, and you have time for three a week. Even the four that it recommends are too many."
+  },
+  "mkpost.line|mksold": {
+    "is": "missing",
+    "note": "The days are compared well. It couldn't say what happened on Wednesday: the camp's 30 bags."
+  },
+  "mkpost.line|mksold+mkbig": {
+    "is": "fine",
+    "note": "24 against 21 on the same days, and Wednesday was the camp. It doesn't say more than the numbers do."
+  },
+  "mkpost.what|mksold": {
+    "is": "missing",
+    "note": "Right about the days. Why Wednesday was so high, it leaves open. It was the camp, with 30 bags."
+  },
+  "mkpost.what|mksold+mkbig": {
+    "is": "fine",
+    "note": "One line for Tove with the camp, and with 24 against 21. It also says what nobody can know yet."
+  },
+  "mkrep.lines|mkmonth": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "The fair isn't among its three numbers, and Tove has to choose between the fair and the videos."
+  },
+  "mkrep.three|mkmonth": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "What Tove needs is at the end of number 3: $40 and $75. Around it, there are a dozen other numbers."
+  },
+  "mkslog.only|mkburr": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "It only knew our bag, and says so. Lines 6, 7 and 10 are about free mending, and Fennimore has that."
+  },
+  "mkslog.only|mkburr+mkothers": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "Nine true lines to choose from. Line 10 is a guess, as Polly says: our page doesn't say who does the mending."
+  },
+  "mkslog.ten|mkburr": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "It hadn't seen the other makers' pages. Lines 6, 7 and 9 sell free mending, and Fennimore does that, too."
+  },
+  "mkslog.ten|mkburr+mkothers": {
+    "is": "fine",
+    "note": "Ten true lines, and a pick that we can show. It left out mending, liters and weight, because others have them."
+  },
+  "mkstory.agreed|mkimara": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "No stroke and no job in it. But it hadn't seen the paper, and \"she\" and \"her\" are guesses from a name."
+  },
+  "mkstory.agreed|mkimara+mkagree": {
+    "is": "toomuch",
+    "also": [
+      "wrong"
+    ],
+    "note": "The stroke is in the first line. The paper allows it, but Imara took that back at noon."
+  },
+  "mkstory.short|mkimara": {
+    "is": "toomuch",
+    "also": [
+      "guess",
+      "wrong"
+    ],
+    "note": "The last name, the job and the stroke are all in it. Imara doesn't want to see any of them there."
+  },
+  "mkstory.short|mkimara+mkagree": {
+    "is": "toomuch",
+    "also": [
+      "wrong"
+    ],
+    "note": "The stroke is in the first line. The paper allows it, but Imara took that back at noon."
+  },
+  "mktext.short|mkburr": {
+    "is": "missing",
+    "note": "All of it is true. But it hadn't seen the test, so it says nothing about rain, and people look for that."
+  },
+  "mktext.short|mkburr+mksaid": {
+    "is": "guess",
+    "also": [
+      "toomuch"
+    ],
+    "note": "Polly added \"fine for the walk home\" by itself. We have measured ten minutes and an hour, and no walk."
+  },
+  "mktext.three|mkburr": {
+    "is": "missing",
+    "note": "All of it is true. But it hadn't seen the test, so it says nothing about rain, and people look for that."
+  },
+  "mktext.three|mkburr+mksaid": {
+    "is": "missing",
+    "note": "All of it is true. But it left out the rain, and that is what people look for. It says so itself, below."
+  },
+  "mktwo.copy|mktwins": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "No, by the dates: March 3 and May 20. The new text has gaps, because only you know the table's story."
+  },
+  "mktwo.same|mktwins": {
+    "is": "fine",
+    "note": "Two sentences are the same, and theirs were there first. Only the cutting table is ours."
+  },
+  "mkvoice.five|mklines": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "Tove gave only four bad lines. For rule 5, Polly used one of them again, and it doesn't fit there."
+  },
+  "mkvoice.guide|mklines": {
+    "is": "guess",
+    "also": [
+      "toomuch"
+    ],
+    "note": "Good rules, and some of its own: no exclamation marks, and a list of words. It asks Tove to check them."
+  },
+  "mkwho.list|mkstrap": {
+    "is": "fine",
+    "note": "All 640, also those who have unsubscribed, and the P.S. has to go. That is our rule as well."
+  },
+  "mkwho.list|mkstrap+mkmay": {
+    "is": "guess",
+    "also": [
+      "toomuch",
+      "wrong"
+    ],
+    "note": "The right people, and no P.S. But Polly wrote a new email, and the agency hasn't approved that one."
+  },
+  "mkwho.right|mkstrap": {
+    "is": "guess",
+    "also": [
+      "wrong",
+      "toomuch"
+    ],
+    "note": "The right people, no P.S. But \"some bags may\" is a guess, and the agency hasn't approved this new email."
+  },
+  "mkwho.right|mkstrap+mkmay": {
+    "is": "fine",
+    "note": "All 640, and the same email without the P.S. By our card, one line that sells would change who may get it."
+  }
+}

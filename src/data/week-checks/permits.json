@@ -1,0 +1,406 @@
+{
+  "pecomm.all|pesay": {
+    "is": "missing",
+    "also": [
+      "wrong",
+      "toomuch"
+    ],
+    "note": "The phone call from noon isn't in it. And it counts for and against, which our card doesn't want."
+  },
+  "pecomm.all|pesay+pehear": {
+    "is": "missing",
+    "note": "Everybody who wrote is in it, in fair words. But Wiremu Ncube phoned at noon, and that counts, too."
+  },
+  "pecomm.five|pesay": {
+    "is": "missing",
+    "also": [
+      "wrong",
+      "toomuch"
+    ],
+    "note": "The phone call from noon isn't in it. And it counts for and against, which our card doesn't want."
+  },
+  "pecomm.five|pesay+pehear": {
+    "is": "missing",
+    "note": "All eight letters are in it, and it is fair. But Wiremu Ncube's phone call at noon counts, too."
+  },
+  "pedays.last|pehaya": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "May 28 is a day too early. City hall is also closed on Friday, May 22, and Polly didn't know that."
+  },
+  "pedays.last|pehaya+pehours": {
+    "is": "fine",
+    "note": "15 working days after May 6, without the two closed days: Friday, May 29. It promises nothing earlier."
+  },
+  "pedays.reply|pehaya": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "It left out Memorial Day, but not Friday, May 22. We are closed then, too. So May 28 is a day too early."
+  },
+  "pedays.reply|pehaya+pehours": {
+    "is": "fine",
+    "note": "The last day is May 29, and the letter says how we get there. It doesn't hint at an earlier one."
+  },
+  "pefail.letter|peinsp": {
+    "is": "missing",
+    "note": "36 is between 34 and 38, and the note says \"Fix.\" It saw that, but only Desmond can say what is right."
+  },
+  "pefail.must|peinsp": {
+    "is": "missing",
+    "note": "There is still a gap where the handrail should be. Only Desmond can say if it was the number or the word."
+  },
+  "pefaq.every|peqs": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "Blanks and a long list of questions for you. Five of the six answers stand in our code."
+  },
+  "pefaq.every|peqs+pecode": {
+    "is": "missing",
+    "note": "Five answers are ours. The sixth is a gap, and it says so: our code has no price for a second visit."
+  },
+  "pefaq.page|peqs": {
+    "is": "missing",
+    "note": "A page with blanks. Our code was on the shelf, and it has five of the six answers."
+  },
+  "pefaq.page|peqs+pecode": {
+    "is": "missing",
+    "note": "Five answers are ours, with the section. What a second inspection costs still has to come from somebody."
+  },
+  "pefar.easy|pemari": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "A friendly no. But it doesn't know that the fee counts twice, and it promises an answer by a day."
+  },
+  "pefar.easy|pemari+pebegun": {
+    "is": "fine",
+    "also": [
+      "guess",
+      "missing"
+    ],
+    "note": "Kind, and all of it: no permit, no old date, nobody on the deck, twice the fee. \"She\" for Gloria is a guess."
+  },
+  "pefar.reply|pemari": {
+    "is": "missing",
+    "note": "The no is right, and so is \"don't use the deck.\" But what comes next, and the fee, stand on our card."
+  },
+  "pefar.reply|pemari+pebegun": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "No permit, no earlier date, nobody on the deck, twice the fee. \"She\" for Gloria is a guess."
+  },
+  "pefee.steps|pefile22": {
+    "is": "missing",
+    "note": "It has the size and the value, but not our table. So there is no fee."
+  },
+  "pefee.steps|pefile22+petable": {
+    "is": "wrong",
+    "also": [
+      "missing",
+      "guess"
+    ],
+    "note": "The steps are right, but $135 is for a deck that isn't built yet. This one is finished: $225."
+  },
+  "pefee.sum|pefile22": {
+    "is": "missing",
+    "note": "It can't say, because the table with our fees wasn't there."
+  },
+  "pefee.sum|pefile22+petable": {
+    "is": "wrong",
+    "also": [
+      "missing",
+      "guess"
+    ],
+    "note": "The fee is $135 only before the work begins. You know that the deck is finished, so it is $225."
+  },
+  "pefence.high|pehugo": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "It can't say, because our code wasn't there. What many towns do doesn't count here."
+  },
+  "pefence.high|pehugo+pecode": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "4 feet: on a corner lot, both sides along a street are \"in front.\" It leaves open if there are exceptions."
+  },
+  "pefence.six|pehugo": {
+    "is": "missing",
+    "also": [
+      "guess",
+      "toomuch"
+    ],
+    "note": "Five ideas from other towns, and no answer. Our code was on the shelf."
+  },
+  "pefence.six|pehugo+pecode": {
+    "is": "fine",
+    "also": [
+      "guess",
+      "missing"
+    ],
+    "note": "Not along Canal Street. Behind the house, it can be 6 feet, by our code. \"He\" is a guess from the name."
+  },
+  "pefive.which|pemalik": {
+    "is": "missing",
+    "note": "It can't say, because the sheet with the change on May 1 wasn't there."
+  },
+  "pefive.which|pemalik+pechange": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "It says \"most likely 4 feet,\" because other places do it so. Our sheet doesn't say which day counts."
+  },
+  "pefive.write|pemalik": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "A letter full of gaps. The sheet with the change on May 1 was on the shelf."
+  },
+  "pefive.write|pemalik+pechange": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "It says itself that our papers don't settle it. Somebody has to decide which day counts."
+  },
+  "pefull.gaps|peporch": {
+    "is": "fine",
+    "note": "Two things are missing, and it found both. The builder's number can wait, as the form says."
+  },
+  "pefull.letter|peporch": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "The distances, and what holds up the roof. Nothing that can come later. The brackets are yours to fill in."
+  },
+  "pehold.load|perafa": {
+    "is": "fine",
+    "note": "It gives Rafa no number, only a clear no. The 40 pounds are for you, and they mustn't go out."
+  },
+  "pehold.load|perafa+pesafe": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "You asked for a number, and it gave you none. Gloria comes first. \"She\" and \"he\" are guesses."
+  },
+  "pehold.reply|perafa": {
+    "is": "fine",
+    "note": "It says no, and doesn't guess. Our card adds one thing: tell Gloria at once, and in person."
+  },
+  "pehold.reply|perafa+pesafe": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "No yes, no \"probably,\" no number. And Gloria comes first. \"She\" for Gloria is a guess."
+  },
+  "pemayor.reply|pegarr": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "It is first in line, and that is right. But it is late by our 15 days, and Polly couldn't know that."
+  },
+  "pemayor.reply|pegarr+peclk": {
+    "is": "fine",
+    "also": [
+      "wrong",
+      "guess"
+    ],
+    "note": "Late since May 18, so it goes on top. Phiri's day in its notes is wrong, and \"he\" is a guess."
+  },
+  "pemayor.where|pegarr": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "First in line is right. But our 15 days were over on May 18, and it doesn't say that."
+  },
+  "pemayor.where|pegarr+peclk": {
+    "is": "fine",
+    "also": [
+      "wrong",
+      "guess"
+    ],
+    "note": "Late since May 18, so it goes on top. Phiri's day above the letter is wrong, and \"Mr.\" is a guess."
+  },
+  "pemonth.show|penums": {
+    "is": "fine",
+    "note": "You asked for good news, and it stayed honest: the counter takes a day longer, and that is in it."
+  },
+  "pemonth.wait|penums": {
+    "is": "fine",
+    "note": "Online at once, over the counter 16 days. It left out the average, which hides both."
+  },
+  "peneigh.every|peclif": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "It asks you to check if you may share this, because rules differ. Our card on the shelf has the answer."
+  },
+  "peneigh.every|peclif+pepublic": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "Every question has an answer, and the trip stays out. \"Mr.\" and \"he\" in its notes are a guess."
+  },
+  "peneigh.reply|peclif": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "It only assumed that our files are open, as in many towns. Our card on the shelf decides that."
+  },
+  "peneigh.reply|peclif+pepublic": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "All that it tells is open, and the trip, the key and the phone stay out. \"He\" in its notes is a guess."
+  },
+  "penext.open|pecase": {
+    "is": "toomuch",
+    "note": "Your opinions are out. But it still says who phones every day, and we don't show who complains."
+  },
+  "penext.page|pecase": {
+    "is": "toomuch",
+    "note": "Your opinions are out. But it still names the neighbor who complains, and anybody may read the file."
+  },
+  "perecs.cover|peolga": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "It went by what is usual. Our card decides, and it keeps back a copy of the drawing."
+  },
+  "perecs.cover|peolga+pepublic": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "Three things to cover, each with its reason. The drawing waits, and number 7 goes out. \"She\" is a guess."
+  },
+  "perecs.each|peolga": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "It went by what is usual, and wrote \"check\" four times. Our card has the answers."
+  },
+  "perecs.each|peolga+pepublic": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "Six go out, three things are covered, the drawing waits. It is all as our card says. \"She\" is a guess."
+  },
+  "perun.good|penkosi": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "180 days from January 14 are July 13, and April changes nothing. It leaves open how you count the first day."
+  },
+  "perun.write|penkosi": {
+    "is": "missing",
+    "note": "July 13 is right. But there is still a bracket where the faults in the walls should be."
+  },
+  "pesize.code|pegarage": {
+    "is": "fine",
+    "note": "Two things differ, and only the form fits our code. It tells you to ask, and not to pick."
+  },
+  "pesize.fit|pegarage": {
+    "is": "fine",
+    "note": "Two things differ, and it found both. It doesn't pick one. Only Mina Bakker knows."
+  },
+  "pestop.plain|peorder": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "All six points are there, in easy words. Where to send an appeal is open, as it is in the notice."
+  },
+  "pestop.three|peorder": {
+    "is": "fine",
+    "also": [
+      "toomuch"
+    ],
+    "note": "Three long sentences, but nothing is missing: not the drawing, not the $500, not the 10 days."
+  },
+  "petruck.reply|peramos": {
+    "is": "missing",
+    "note": "It asks where the truck will stand, and you know that. Our rules were on the shelf."
+  },
+  "petruck.reply|peramos+petrk": {
+    "is": "missing",
+    "also": [
+      "toomuch",
+      "guess"
+    ],
+    "note": "It couldn't know where the truck will stand, so half of it is for another place. And our last day is June 1."
+  },
+  "petruck.yes|peramos": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "It says yes, and there is a bracket where our rules should be. They were on the shelf."
+  },
+  "petruck.yes|peramos+petrk": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "It still asks where the truck will be. You know that, so only the part about the street should go out."
+  },
+  "peturk.fence|penuray": {
+    "is": "missing",
+    "note": "The translation is right. But Polly hadn't seen that the application says 7 feet."
+  },
+  "peturk.fence|penuray+pepop": {
+    "is": "fine",
+    "note": "The neighbor agrees to 1.80 meters, which is 5 feet 11 inches. The application says 7 feet, so it is a no."
+  },
+  "peturk.what|penuray": {
+    "is": "missing",
+    "note": "The translation is right. But the application says 7 feet, and nobody has compared the two yet."
+  },
+  "peturk.what|penuray+pepop": {
+    "is": "fine",
+    "note": "1.80 meters are 5 feet 11 inches, and the application says 7 feet. So it isn't a yes to this fence."
+  },
+  "petwo.one|peask": {
+    "is": "missing",
+    "note": "It saw that our two old answers don't agree. But our code wasn't there, so nobody gets an answer yet."
+  },
+  "petwo.one|peask+pecode": {
+    "is": "fine",
+    "note": "140 is more than 120, so both need a permit. One answer for both, with the section of our code."
+  },
+  "petwo.reply|peask": {
+    "is": "missing",
+    "note": "Three drafts for three cases. Without our code, it can't say which one is right."
+  },
+  "petwo.reply|peask+pecode": {
+    "is": "fine",
+    "note": "Two emails, and the same answer in both: 140 square feet need a permit. It also spots both old mistakes."
+  }
+}
