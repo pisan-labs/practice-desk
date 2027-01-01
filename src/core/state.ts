@@ -131,10 +131,10 @@ export function clock(s: State, minutesUsed = used(s)): string {
   return `${Math.floor(t / 60) - 12}:${String(t % 60).padStart(2, '0')}`;
 }
 
-/** Files that can be attached or opened for a job. */
+/** Files that can be attached or opened for a job, each once: one can lie in the folder and on the shelf. */
 export function filesFor(s: State, id: JobId): FileId[] {
   const d = deskOf(s);
-  return [...d.jobs[id].folder, ...(d.extra?.(s, id) ?? []), ...planFor(s, id).shelf];
+  return [...new Set([...d.jobs[id].folder, ...(d.extra?.(s, id) ?? []), ...planFor(s, id).shelf])];
 }
 export const fileOf = (s: State, f: FileId): DeskFile => deskOf(s).fileNow?.(s, f) ?? deskOf(s).files[f];
 

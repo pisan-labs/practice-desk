@@ -3,7 +3,8 @@ export type Span = { t: 'text' | 'strong' | 'em' | 'code'; v: string } | { t: 'b
 export type Block =
   | { t: 'h'; level: number; spans: Span[] }
   | { t: 'p'; spans: Span[] }
-  | { t: 'ul' | 'ol'; items: Span[][] }
+  | { t: 'ul'; items: Span[][] }
+  | { t: 'ol'; items: Span[][]; start?: number }
   | { t: 'quote'; blocks: Block[] }
   | { t: 'table'; head: Span[][]; rows: Span[][][] }
   | { t: 'pre'; v: string }
@@ -42,8 +43,9 @@ export function parse(md: string): Block[] {
     if (h) { out.push({ t: 'h', level: h[1].length, spans: spans(h[2]) }); i++; continue; }
     if (/^>/.test(line)) { const j = take(/^>/, i); out.push({ t: 'quote', blocks: parse(lines.slice(i, j).map((l) => l.replace(/^> ?/, '')).join('\n')) }); i = j; continue; }
     if (/^\|/.test(line)) { const j = take(/^\|/, i); out.push({ t: 'table', head: cells(line), rows: lines.slice(i + 2, j).map(cells) }); i = j; continue; }
-    // A numbered list, with blank lines between its items and more lines under each.
+    // A numbered list, with blank lines between its items and more lines under each. It may go on after a heading, at 5.
     if (/^\d+\. /.test(line)) {
+      const start = parseInt(line, 10);
       const items: Span[][] = [];
       while (i < lines.length) {
         if (/^\d+\. /.test(lines[i])) items.push(spans(lines[i].replace(/^\d+\. /, '')));
@@ -51,7 +53,7 @@ export function parse(md: string): Block[] {
         else if (lines[i].trim() || !/^\d+\. /.test(lines[i + 1] ?? '')) break;
         i++;
       }
-      out.push({ t: 'ol', items }); continue;
+      out.push(start === 1 ? { t: 'ol', items } : { t: 'ol', items, start }); continue;
     }
     if (/^- /.test(line)) {
       const items: Span[][] = [];

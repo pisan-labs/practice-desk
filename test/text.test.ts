@@ -67,6 +67,10 @@ it('keeps a numbered list in one piece, with the lines under each item', () => {
   expect(list).toEqual({ t: 'ol', items: [[{ t: 'strong', v: 'One' }, { t: 'text', v: ' ' }, { t: 'em', v: 'of' }, { t: 'br' }, { t: 'text', v: 'two' }], [{ t: 'text', v: 'Next' }, { t: 'br' }, { t: 'em', v: 'more' }]] });
 });
 
+it('goes on with the numbers of a list after a heading', () => {
+  expect(parse('1. One\n\n### More\n\n2. Two')[2]).toEqual({ t: 'ol', items: [[{ t: 'text', v: 'Two' }]], start: 2 });
+});
+
 it('draws a list inside a list as lines with a dot', () => {
   expect(parse('- One\n  - a\n- Two')).toEqual([{ t: 'ul', items: [[{ t: 'text', v: 'One' }, { t: 'br', dot: true }, { t: 'text', v: 'a' }], [{ t: 'text', v: 'Two' }]] }]);
 });

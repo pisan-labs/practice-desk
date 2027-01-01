@@ -22,6 +22,9 @@ export const ALT: Readonly<Record<DeskId, string>> = {
   sales: 'An offer with a line to sign, a sales case and business cards.',
   paralegal: 'A binder with tabs, and a row of law books.',
   instructor: 'A chalkboard with a graph, and marked papers.',
+  biller: 'An X-ray of a knee, and a bill in a window envelope.',
+  loans: 'A small house on a pile of papers, a tag with a percent sign, and a pencil.',
+  dispatch: 'A truck in front of a road map with a route on it.',
 };
 
 function draw(source: string, cls: string, alt?: string): SVGElement {

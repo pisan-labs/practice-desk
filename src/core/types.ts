@@ -2,7 +2,7 @@
 import type { Truth } from './checks';
 import type { State } from './state';
 
-export type DeskId = 'coordinator' | 'clerk' | 'hr' | 'support' | 'clinic' | 'instructor' | 'payroll' | 'claims' | 'orders' | 'paralegal' | 'property' | 'sales';
+export type DeskId = 'coordinator' | 'clerk' | 'hr' | 'support' | 'clinic' | 'instructor' | 'payroll' | 'claims' | 'orders' | 'paralegal' | 'property' | 'sales' | 'biller' | 'loans' | 'dispatch';
 export type JobId = string;
 export type FileId = string;
 export type Tray = 'hand' | 'together' | 'keep';

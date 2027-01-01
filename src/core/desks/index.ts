@@ -21,12 +21,15 @@ export const CARDS: Readonly<Record<DeskId, { name: string; card: string }>> = {
   paralegal: { name: 'Paralegal', card: "Quotes, a deadline and an email that isn't for you" },
   property: { name: 'Property manager', card: 'Three quotes, a noisy neighbor and a letter full of legal words' },
   sales: { name: 'Sales rep', card: 'Call notes, follow-ups and a hard talk to practice' },
+  biller: { name: 'Medical biller', card: 'A claim that came back, and a patient who asks about $212' },
+  loans: { name: 'Loan processor', card: 'Pay stubs, a deadline and $6,000 that nobody explained' },
+  dispatch: { name: 'Truck dispatcher', card: 'Eleven trucks, a low bridge and snow on the way' },
 };
 export const DESK_IDS = Object.keys(CARDS) as readonly DeskId[];
 /** How the start page sorts them, so that all of them can be read at a glance. */
 export const GROUPS: readonly { title: string; ids: readonly DeskId[] }[] = [
-  { title: 'Numbers and records', ids: ['clerk', 'payroll', 'claims', 'orders'] },
-  { title: 'Running an office or a building', ids: ['coordinator', 'hr', 'clinic', 'property'] },
+  { title: 'Numbers and records', ids: ['clerk', 'payroll', 'claims', 'orders', 'biller', 'loans'] },
+  { title: 'Keeping a place running', ids: ['coordinator', 'hr', 'clinic', 'property', 'dispatch'] },
   { title: 'Customers, clients and students', ids: ['support', 'sales', 'paralegal', 'instructor'] },
 ];
 
@@ -43,6 +46,9 @@ const PACKS: Readonly<Record<DeskId, () => Promise<{ PACK: Pack }>>> = {
   paralegal: () => import('../packs/paralegal'),
   property: () => import('../packs/property'),
   sales: () => import('../packs/sales'),
+  biller: () => import('../packs/biller'),
+  loans: () => import('../packs/loans'),
+  dispatch: () => import('../packs/dispatch'),
 };
 /** The jobs that have been loaded so far. */
 export const DESKS = {} as Record<DeskId, Desk>;

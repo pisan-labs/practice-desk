@@ -219,7 +219,7 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
     const row = (id: JobId): HTMLElement => {
       const j = d.jobs[id];
       return h('li', { class: 'sort-row' },
-        h('div', { class: 'sort-what' }, h('h2', {}, j.title), h('p', {}, j.brief, ' ', h('span', { class: 'quiet' }, `${j.byHand} min by hand.`)), h('div', { class: 'files' }, ...j.folder.map(fileButton))),
+        h('div', { class: 'sort-what' }, h('h2', {}, j.title), h('p', {}, ...rich(j.brief), ' ', h('span', { class: 'quiet' }, `${j.byHand} min by hand.`)), h('div', { class: 'files' }, ...j.folder.map(fileButton))),
         h('div', { class: 'trays', role: 'radiogroup', 'aria-label': `Who does it: ${j.title}` },
           ...(Object.keys(TRAYS) as Tray[]).map((t) => h('label', {}, h('input', { type: 'radio', name: `tray-${id}`, checked: s.jobs[id].tray === t, onchange: () => { go(S.setTray(s, id, t)); root.querySelector<HTMLElement>(`input[name="tray-${id}"]:checked`)?.focus({ preventScroll: true }); } }), h('span', {}, TRAYS[t].label)))));
     };
@@ -270,7 +270,7 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
     const body: Child[] = [
       s.replaying ? h('p', { class: 'tag' }, S.isWeek(s) ? `From ${S.planFor(s, id).day}, with an afternoon to itself. Everything else stays as you left it.` : `Again, as your first task on ${d.day}. Everything else stays as you left it.`) : button('Back to the desk', () => go({ ...s, phase: 'desk', current: null }), 'link'),
       s.replaying && (S.isWeek(s) || undo) && button('Leave it as it was', () => go(S.isWeek(s) ? S.leaveIt(s) : undo!), 'link'),
-      title(J.title), h('p', { class: 'lead' }, J.brief),
+      title(J.title), h('p', { class: 'lead' }, ...rich(J.brief)),
     ];
     const stuck = j.mode === 'hand' && S.options(s, id).every((o) => !S.fits(s, o.minutes));
     if (stuck && S.fits(s, S.askCost(s, id))) body.push(h('p', {}, ...rich(`**There isn't enough time left to do this by hand.** Polly can draft it in ${S.askCost(s, id)} minutes.`)), button('Use Polly', () => go(S.setMode(s, id, 'ai')), 'go'));

@@ -1,0 +1,391 @@
+{
+  "dibill.letter|disigned": {
+    "is": "missing",
+    "note": "The times are right, but there is no amount. Halyard's paper has the free hours and the price."
+  },
+  "dibill.letter|disigned+dirate": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "The $150 is right. The blanks are yours: company, numbers, and the time of the email you sent."
+  },
+  "dibill.sum|disigned": {
+    "is": "missing",
+    "note": "It has the right times and no amount. The terms are in Halyard's paper, on the shelf."
+  },
+  "dibill.sum|disigned+dirate": {
+    "is": "fine",
+    "note": "The $150 is right. It asks if the email went out in time, and you know that Halyard has agreed to pay."
+  },
+  "dibridge.can|dimill": {
+    "is": "fine",
+    "note": "The sign may be older than the new blacktop, so nobody knows the height. The Grain Road is right."
+  },
+  "dibridge.can|dimill+disize": {
+    "is": "fine",
+    "note": "4 inches on paper, less after the new blacktop. Our card says to take another road then."
+  },
+  "dibridge.way|dimill": {
+    "is": "fine",
+    "note": "Clear and short for a driver: the Grain Road, not Mill Street, and why."
+  },
+  "dibridge.way|dimill+disize": {
+    "is": "fine",
+    "note": "Clear and short for a driver, and it follows our card: if nobody is certain, take another road."
+  },
+  "dibroke.mail|dijosefa": {
+    "is": "missing",
+    "note": "True for Josefa's truck. But another truck can pull the trailer, and the list shows which."
+  },
+  "dibroke.mail|dijosefa+diwhere": {
+    "is": "toomuch",
+    "also": [
+      "wrong",
+      "guess"
+    ],
+    "note": "It promises 5:30 to the bakery. Nobody has asked Oriol, and 1:30 is already over."
+  },
+  "dibroke.who|dijosefa": {
+    "is": "missing",
+    "note": "It can't name a driver or a time, because it hasn't seen where the trucks are."
+  },
+  "dibroke.who|dijosefa+diwhere": {
+    "is": "toomuch",
+    "also": [
+      "wrong",
+      "guess"
+    ],
+    "note": "The email promises 5:15. For that, Oriol had to leave at 1:15, and nobody has asked them yet."
+  },
+  "dicool.good|dicold": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "By our rule, the store doesn't decide, and the doors stay closed. It had not seen the rule."
+  },
+  "dicool.good|dicold+diwarmr": {
+    "is": "fine",
+    "note": "It doesn't say good or bad. The dairy gets all the numbers, and nobody unloads."
+  },
+  "dicool.write|dicold": {
+    "is": "missing",
+    "note": "All the numbers are in it. Our rule also wants the answer in writing, from somebody trained."
+  },
+  "dicool.write|dicold+diwarmr": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "All six numbers, the bad ones too. The dairy decides, the doors stay closed. Only your name is open."
+  },
+  "dicrash.report|dihoang": {
+    "is": "missing",
+    "note": "The clinic first, and nothing about fault. But the report has blanks that only Hoang can fill."
+  },
+  "dicrash.report|dihoang+diafter": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "The clinic first, and both times are right. But the report has blanks for Hoang, and it guesses \"he\"."
+  },
+  "dicrash.today|dihoang": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "It leaves open if Hoang drives again today. Our card says that nobody does after an accident like this."
+  },
+  "dicrash.today|dihoang+diafter": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "The clinic first, and both times are right. But the report has blanks for Hoang, and it guesses \"he\"."
+  },
+  "dihome.can|ditavita": {
+    "is": "fine",
+    "note": "14 hours end at 7:00 PM, and the yard is 15 minutes too far. Sprague and a car do it."
+  },
+  "dihome.can|ditavita+dihos": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "14 hours end at 7:00 PM, 15 minutes before the yard. Sprague and a car do it. The open name is yours."
+  },
+  "dihome.how|ditavita": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Sprague at 6:35 PM is inside the 14 hours, and a car does the rest. The open name is yours."
+  },
+  "dihome.how|ditavita+dihos": {
+    "is": "fine",
+    "note": "Sprague at 6:35 PM is inside the 14 hours, and a car does the rest. No private time."
+  },
+  "dihours.check|ditomorrow": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "It lets Kalani start at 2:00 AM. Nobody has started to unload Kalani, so the 10 hours end later."
+  },
+  "dihours.check|ditomorrow+dihos": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "It says that no call is needed. But Kalani is still at the dock, and can't start at 2:00 AM."
+  },
+  "dihours.who|ditomorrow": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "It lets Kalani start at 2:00 AM. Nobody has started to unload Kalani, so the 10 hours end later."
+  },
+  "dihours.who|ditomorrow+dihos": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "It says that no call is needed. But Kalani is still at the dock, and can't start at 2:00 AM."
+  },
+  "dimake.hours|dibohdan": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "The hours are right, and it saw the rest: sick, something for a cold, no rush. Only \"he\" is a guess."
+  },
+  "dimake.tell|dibohdan": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "It didn't promise tonight, and it keeps Bohdan's health out of it. Only \"he\" is a guess."
+  },
+  "dimiles.best|dioffers": {
+    "is": "guess",
+    "also": [
+      "wrong",
+      "missing"
+    ],
+    "note": "It guessed 6.5 miles for a gallon, and counted only the diesel. Our card has the whole cost."
+  },
+  "dimiles.best|dioffers+dicost": {
+    "is": "fine",
+    "note": "It took $2.45 for a mile with the diesel of today, and counted the miles back. Kent leaves $238."
+  },
+  "dimiles.table|dioffers": {
+    "is": "guess",
+    "also": [
+      "wrong",
+      "missing"
+    ],
+    "note": "It guessed 6 miles for a gallon, and counted only the diesel. Our card has the whole cost."
+  },
+  "dimiles.table|dioffers+dicost": {
+    "is": "fine",
+    "note": "It took $2.45 for a mile with the diesel of today, and counted the miles back. Kent leaves $238."
+  },
+  "dinight.open|diboard": {
+    "is": "missing",
+    "note": "It can't know when Bohdan sleeps, and says so. The board is from 1:00, too."
+  },
+  "dinight.open|diboard+dineeds": {
+    "is": "missing",
+    "note": "It can't know when Bohdan sleeps, or what has changed since 1:00. It says both."
+  },
+  "dinight.page|diboard": {
+    "is": "missing",
+    "note": "It can't know when Bohdan sleeps, and says so. The board is from 1:00, too."
+  },
+  "dinight.page|diboard+dineeds": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "Bohdan's place is empty, and it says \"True at 4:00 PM\" about a board from 1:00."
+  },
+  "diontime.answer|disteel": {
+    "is": "fine",
+    "also": [
+      "missing",
+      "guess"
+    ],
+    "note": "6 of 10, by the time agreed on first, and it names the four days. Only your name is open."
+  },
+  "diontime.ninety|disteel": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "It didn't send the 90% alone. By the first time, it is 6 of 10. Only your name is open."
+  },
+  "dipass.go|diyohannes": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "It doesn't push. But it opens the question again at 5:00, and here, a driver's no is the last word."
+  },
+  "dipass.text|diyohannes": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "It doesn't push. But it opens the question again at 5:00, and here, a driver's no is the last word."
+  },
+  "dirich.odd|dirichmail": {
+    "is": "missing",
+    "note": "It saw the risk. It couldn't see that the federal list has another phone number."
+  },
+  "dirich.odd|dirichmail+dilist": {
+    "is": "fine",
+    "note": "It compared the two phone numbers, and tells you to phone the one on the federal list."
+  },
+  "dirich.take|dirichmail": {
+    "is": "missing",
+    "note": "Good that it didn't take it. But it couldn't see that the federal list has another number."
+  },
+  "dirich.take|dirichmail+dilist": {
+    "is": "fine",
+    "note": "It didn't take the load. It tells you to phone the number on the federal list first."
+  },
+  "diseal.blame|diseals": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "It didn't blame anybody, and asks. Both counts and seals are in it. Date and number are yours to add."
+  },
+  "diseal.show|diseals": {
+    "is": "fine",
+    "note": "Two counts and two seals. It says what nobody knows yet, and to ask Mirela about the seal."
+  },
+  "dishare.reply|disee": {
+    "is": "missing",
+    "note": "It only says that you will look into it. Our system can make a link for one load."
+  },
+  "dishare.yes|disee": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "A link for each delivery, and not for the truck. Our system can do that. Only your name is open."
+  },
+  "distates.add|ditrips": {
+    "is": "missing",
+    "note": "The sums are right. It saw that 410 miles are missing, and only the truck's log can show them."
+  },
+  "distates.match|ditrips": {
+    "is": "missing",
+    "note": "The sums are right. It saw that 410 miles are missing, and only the truck's log can show them."
+  },
+  "disticks.next|diyearly": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "It plans for \"tomorrow, Tuesday\". That is today, and truck 3 has passed already."
+  },
+  "disticks.next|diyearly+disticker": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "It plans for \"tomorrow, Tuesday\". That is today, and truck 3 has passed already."
+  },
+  "disticks.plan|diyearly": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "It starts with today, and the inspector has left. And truck 3 has passed already."
+  },
+  "disticks.plan|diyearly+disticker": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "It starts with \"Tomorrow, Tuesday\". That is today, and truck 3 has passed already."
+  },
+  "ditexts.do|diselam": {
+    "is": "fine",
+    "note": "All three texts are right, and it saw that the lights can't wait."
+  },
+  "ditexts.words|diselam": {
+    "is": "fine",
+    "note": "All three texts are right, and it saw that the third one can't wait."
+  },
+  "ditime.steps|disnake": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "The time zone is right. The miles and the speed are from memory, and Hoang knows the road."
+  },
+  "ditime.when|disnake": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "The time zone is right. The miles and the speed are from memory, and Hoang knows the road."
+  },
+  "diwait.do|dikent": {
+    "is": "missing",
+    "note": "The price is open. It couldn't see Halyard's paper, and that has the address and the terms."
+  },
+  "diwait.do|dikent+dirate": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Two hours free from 12:30, and the email by 2:30, as in the paper. The blanks are your name and number."
+  },
+  "diwait.pay|dikent": {
+    "is": "missing",
+    "note": "All it can say is \"Probably\". The terms are in Halyard's paper, on the shelf."
+  },
+  "diwait.pay|dikent+dirate": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Two hours free from 12:30, and the email by 2:30, as in the paper. The blanks are your name and number."
+  },
+  "diweigh.holes|diticket": {
+    "is": "guess",
+    "also": [
+      "wrong",
+      "missing"
+    ],
+    "note": "It took 250 pounds for a hole, and got 9. Our card says about 400, and that makes 6."
+  },
+  "diweigh.holes|diticket+dilimits": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "It counted the 840 pounds of diesel. 6 holes, and then weigh again. Only \"he\" is a guess."
+  },
+  "diweigh.ok|diticket": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "It guessed \"6 to 8 holes\". Our card has the pounds for a hole, and 6 are enough."
+  },
+  "diweigh.ok|diticket+dilimits": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "The total is fine, the drive axles aren't. 6 holes with the diesel, then weigh. Only \"he\" is a guess."
+  }
+}

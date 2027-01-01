@@ -23,8 +23,8 @@ beforeEach(() => {
   mountApp(root);
 });
 
-it('the start page shows every job once, in three groups of four', () => {
-  expect(GROUPS.map((g) => g.ids.length)).toEqual([4, 4, 4]);
+it('the start page shows every job once, in three groups', () => {
+  expect(GROUPS.map((g) => g.ids.length)).toEqual([6, 5, 4]);
   expect([...root.querySelectorAll('.profession > strong')].map((x) => x.textContent).sort()).toEqual(DESK_IDS.map((id) => DESKS[id].name).sort());
 });
 

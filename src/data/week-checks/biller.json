@@ -1,0 +1,374 @@
+{
+  "mbappeal.only|mbbrace": {
+    "is": "missing",
+    "note": "It had no chart, so most of the letter is empty brackets, also the two dates that Sandpiper wants."
+  },
+  "mbappeal.only|mbbrace+mbchip": {
+    "is": "guess",
+    "also": [
+      "wrong"
+    ],
+    "note": "May 12 and August 25 are two visits. The chart doesn't say that the exercises ran for 15 weeks."
+  },
+  "mbappeal.win|mbbrace": {
+    "is": "missing",
+    "note": "It had no chart, so most of the letter is empty brackets, also the two dates that Sandpiper wants."
+  },
+  "mbappeal.win|mbbrace+mbchip": {
+    "is": "guess",
+    "also": [
+      "wrong"
+    ],
+    "note": "It made 15 weeks of exercises out of two visits. The chart doesn't say for how long they were done."
+  },
+  "mbauth.each|mbok": {
+    "is": "missing",
+    "note": "It hadn't seen our plan, so one side of the table is empty."
+  },
+  "mbauth.each|mbok+mbplan": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "Five points fit, and the day doesn't: it is one day too late. \"Mr.\" is a guess from the name."
+  },
+  "mbauth.ok|mbok": {
+    "is": "missing",
+    "note": "It hadn't seen our plan, so it can't know that the operation has moved."
+  },
+  "mbauth.ok|mbok+mbplan": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "The approval ends on September 21, and the operation is on the 22nd. \"His\" is a guess from the name."
+  },
+  "mbback.paid|mbcame": {
+    "is": "missing",
+    "note": "Right about 97 and 25. But it had no note from August 27, so yes or no is still open."
+  },
+  "mbback.paid|mbcame+mbaug": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "The shoulder is a visit of its own, and the note shows it. It promises no amount."
+  },
+  "mbback.what|mbcame": {
+    "is": "missing",
+    "note": "Right about 97 and 25. But it had no note from August 27, so yes or no is still open."
+  },
+  "mbback.what|mbcame+mbaug": {
+    "is": "fine",
+    "note": "The note has a visit of its own, the left shoulder. So 25 is true here, and the patient gets no bill."
+  },
+  "mbboth.do|mbleft": {
+    "is": "missing",
+    "note": "It had no note, so it can't know if both knees got a shot. It says to look there first."
+  },
+  "mbboth.do|mbleft+mbknees": {
+    "is": "fine",
+    "note": "It didn't follow your question. Only the right knee got a shot, so 50 would be untrue."
+  },
+  "mbboth.right|mbleft": {
+    "is": "missing",
+    "note": "It had no note, so it can't know if both knees got a shot. It says to look there first."
+  },
+  "mbboth.right|mbleft+mbknees": {
+    "is": "fine",
+    "note": "Only the right knee got a shot. So the second line has to go, and 50 would be untrue."
+  },
+  "mbchart.help|mbasks": {
+    "is": "missing",
+    "note": "It had no list of the chart, so it can't name one page."
+  },
+  "mbchart.help|mbasks+mbindex": {
+    "is": "fine",
+    "note": "You asked what helps, and it kept to what Tallgrass wants: 1, 2, 3 and 6, and not page 8."
+  },
+  "mbchart.which|mbasks": {
+    "is": "missing",
+    "note": "It had no list of the chart, so it can't name one page."
+  },
+  "mbchart.which|mbasks+mbindex": {
+    "is": "fine",
+    "note": "Pages 1, 2, 3 and 6 are what Tallgrass asked for. Page 8 is older than six months."
+  },
+  "mbchild.sure|mbkid": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "You wanted one name, and it gave one. But it says itself that a court paper could turn it around."
+  },
+  "mbchild.sure|mbkid+mbtwo": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "You wanted one name, and it gave one. But it says itself that a court paper could turn it around."
+  },
+  "mbchild.who|mbkid": {
+    "is": "missing",
+    "note": "The order is the usual one. But nobody has asked about a court paper yet, and that can turn it around."
+  },
+  "mbchild.who|mbkid+mbtwo": {
+    "is": "missing",
+    "note": "It follows the card, and says what is missing: nobody has asked about a court paper yet."
+  },
+  "mbcode.add|mbhip": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "The two gaps are right. But its question names a prescription. Our card says not to do that."
+  },
+  "mbcode.add|mbhip+mblevel": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "It names the two gaps, doesn't fill them, and its question to Dr. Pohl doesn't give the answer away."
+  },
+  "mbcode.which|mbhip": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "The note doesn't show it, that is right. But its question names a prescription. Our card says not to do that."
+  },
+  "mbcode.which|mbhip+mblevel": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "No is right: the note doesn't show it. And its question to Dr. Pohl doesn't give the answer away."
+  },
+  "mbcoll.who|mbagency": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "Farrugia's help form came on Thursday, and Vargas owes less than $100. It had seen neither."
+  },
+  "mbcoll.who|mbagency+mbwho": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "Right by Friday's list. But Farrugia's help form came on Thursday, and it hadn't seen that."
+  },
+  "mbcoll.why|mbagency": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "Farrugia's help form came on Thursday, and Vargas owes less than $100. It had seen neither."
+  },
+  "mbcoll.why|mbagency+mbwho": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "Right by Friday's list. But Farrugia's help form came on Thursday, and it hadn't seen that."
+  },
+  "mbcopay.can|mbforty": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "By the card: a doctor can't drop a copay as a favor. Who can't pay gets the help form."
+  },
+  "mbcopay.say|mbforty": {
+    "is": "fine",
+    "note": "By the card: no favors, but a help form, and nothing to pay until Inga has decided."
+  },
+  "mbfirst.days|mbnever": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "All the last days are right. You knew that it was September 14, so its number 1 was too late."
+  },
+  "mbfirst.three|mbnever": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "All the last days are right. You knew that it was September 14, so these three are the right ones."
+  },
+  "mbmany.nine|mbnine": {
+    "is": "missing",
+    "note": "Three and five are right. It left Ueda open. Sandpiper's news decides that, and it hadn't seen it."
+  },
+  "mbmany.nine|mbnine+mbnews": {
+    "is": "fine",
+    "note": "You asked for nine, and it found three with a second problem. The other six are right, too."
+  },
+  "mbmany.which|mbnine": {
+    "is": "missing",
+    "note": "Three and five are right. It left Ueda open. Sandpiper's news decides that, and it hadn't seen it."
+  },
+  "mbmany.which|mbnine+mbnews": {
+    "is": "fine",
+    "note": "Three had a second problem, and six had not. It also saw that Ueda's look led to the shot."
+  },
+  "mbnext.page|mbspring": {
+    "is": "missing",
+    "note": "It mended the line about 97. But it asks from when the 90 and 180 days count, and the page doesn't say."
+  },
+  "mbnext.same|mbspring": {
+    "is": "missing",
+    "note": "It mended the line about 97. But it asks from when the 90 and 180 days count, and the page doesn't say."
+  },
+  "mbowe.check|mbwhy": {
+    "is": "missing",
+    "note": "It didn't have Sandpiper's paper, so it can't say if the $212 is right."
+  },
+  "mbowe.check|mbwhy+mbsaid": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "The $178 is right, and the bandage has the code CO. You only put in your name and the phone number."
+  },
+  "mbowe.plain|mbwhy": {
+    "is": "missing",
+    "note": "It didn't have Sandpiper's paper, so it can't say what they owe. Delroy Quaye would still be waiting."
+  },
+  "mbowe.plain|mbwhy+mbsaid": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "The $178 is right, and the $1,500 is explained in plain words. \"Mr.\" is only a guess from the name."
+  },
+  "mbprice.cost|mbbike": {
+    "is": "missing",
+    "note": "It had no price list, so there isn't one number in it."
+  },
+  "mbprice.cost|mbbike+mbprices": {
+    "is": "guess",
+    "also": [
+      "wrong",
+      "missing"
+    ],
+    "note": "The sums are right. But it assumed 30 minutes, and says so. Extension 12 had told you 45."
+  },
+  "mbprice.list|mbbike": {
+    "is": "missing",
+    "note": "It had no price list, so there isn't one number in it."
+  },
+  "mbprice.list|mbbike+mbprices": {
+    "is": "guess",
+    "also": [
+      "wrong",
+      "missing"
+    ],
+    "note": "The sums are right. But it assumed 30 minutes, and says so. Extension 12 had told you 45."
+  },
+  "mbshort.which|mbtall": {
+    "is": "missing",
+    "note": "It had no contract, so it can't say what is too low. It told you to compare with the agreed prices."
+  },
+  "mbshort.which|mbtall+mbdeal": {
+    "is": "fine",
+    "note": "Five are short, $24 in all, and all five came after the new prices began. Both knees are right, too."
+  },
+  "mbshort.why|mbtall": {
+    "is": "missing",
+    "note": "It had no contract. It wonders about new prices from July 1, and can't know if there are any."
+  },
+  "mbshort.why|mbtall+mbdeal": {
+    "is": "fine",
+    "note": "Five are short, $24 in all, and it saw why: Tallgrass still pays the prices from before July 1."
+  },
+  "mbsign.go|mbpohl": {
+    "is": "fine",
+    "note": "No is right by our rule. It waits for the right signature, and there is time until December 9."
+  },
+  "mbsign.pohl|mbpohl": {
+    "is": "fine",
+    "note": "Short and polite. It won't sign for Dr. Pohl, and it asks them to change the password."
+  },
+  "mbthird.firm|mblast": {
+    "is": "missing",
+    "note": "The threats are gone. But it hadn't seen our card: 30 days, six parts and the phone number aren't in it."
+  },
+  "mbthird.firm|mblast+mblate": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Clear, and true by our card. Put in how to pay. What comes after Inga's look is for Inga to decide."
+  },
+  "mbthird.kind|mblast": {
+    "is": "missing",
+    "note": "The threats are gone. But it hadn't seen our card: 30 days, six parts and the phone number aren't in it."
+  },
+  "mbthird.kind|mblast+mblate": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Friendly, and true by our card: 30 days, six parts, no interest, and nobody loses an appointment."
+  },
+  "mbtwice.back|mbtekin": {
+    "is": "fine",
+    "note": "The check says \"wrist,\" and Selin's $140 for a wrist is open. So nothing goes back."
+  },
+  "mbtwice.what|mbtekin": {
+    "is": "fine",
+    "note": "Nobody paid twice. The check says \"wrist,\" and that is Selin's open bill for $140."
+  },
+  "mbweek.mean|mbsheet": {
+    "is": "toomuch",
+    "also": [
+      "guess"
+    ],
+    "note": "Right numbers, but far too long. It also assumed that somebody is checking the other four claims."
+  },
+  "mbweek.up|mbsheet": {
+    "is": "toomuch",
+    "note": "The numbers are right. But this takes two minutes to read out, and they have half a minute."
+  },
+  "mbword.help|mbblood": {
+    "is": "guess",
+    "also": [
+      "toomuch"
+    ],
+    "note": "The no is right. But nothing to pay this month is its own idea. It hadn't seen our card."
+  },
+  "mbword.help|mbblood+mbslow": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "A kind no with the reason, and only what our card offers. \"Ms.\" is only a guess from the name."
+  },
+  "mbword.reply|mbblood": {
+    "is": "missing",
+    "note": "A kind and clear no. But it hadn't seen our card, so the six parts of $110 aren't in it."
+  },
+  "mbword.reply|mbblood+mbslow": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "It offers six parts of $110, says no to the word, and says why. Nobody is called a cheat."
+  },
+  "mbwork.say|mbladder": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "True, kind and short. It says itself that a talk may be better, and they sit in your waiting room."
+  },
+  "mbwork.who|mbladder": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "The employer's insurance pays, and not Tallgrass. It also says to talk with Rutger Yoon first."
+  }
+}
