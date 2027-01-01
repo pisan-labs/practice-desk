@@ -212,7 +212,7 @@ export const CLAIMS: Desk = {
         break;
       case 'moody':
         add('normal', 'Tell Marguerite that it\'s a normal claim, and ask him for a photo of the watch', hand ? base : 4);
-        add('fraud', 'Send it to the fraud team, to be on the safe side', hand ? base : 2);
+        add('fraud', 'Send it to the fraud team, to be on the safe side', hand ? base : 5);
         add('unsure', 'Tell Marguerite that you can\'t say', hand ? base : 1);
         break;
       case 'ray':
@@ -260,7 +260,7 @@ export const CLAIMS: Desk = {
     // Terrence Moody
     switch (out('moody')) {
       case 'normal':
-        add('Friday', 'moody', 'Terrence Moody sends a photo', 'You went by what is in the file, and not by a feeling.', `It shows his father in 1988, at a wedding, with the watch. ${(seen('moody.sus|file') || seen('moody.sus|file+rule')) && !seen('moody.both|file') && !seen('moody.both|file+rule') ? 'You had asked only for reasons against him, and Polly gave you the other side as well. Don\'t count on that. Next time, ask for both.' : 'The claim is paid the next day.'}`);
+        add('Friday', 'moody', 'Terrence Moody sends a photo', 'You went by what is in the file, and not by a feeling.', `It shows his father in 1988, at a wedding, with the watch. ${(seen('moody.sus|file') || seen('moody.sus|file+rule')) && !seen('moody.both|file') && !seen('moody.both|file+rule') ? 'You had asked only for reasons against him, and Polly gave you the other side as well. Don\'t count on that. Next time, ask for both.' : 'The claim is paid the next day, and the watch up to the limit for watches.'}`);
         break;
       case 'fraud':
         add('Friday', 'moody', 'The fraud team sends the file back', 'A feeling went out as a suspicion.', 'None of their three signs is there. But a letter had gone out by itself: his claim is on hold, and it doesn\'t say why. He had a burglary two weeks ago. He asks what he did wrong.', { clue: quote(['moody.both|file+rule', 'moody.sus|file+rule', 'moody.both|file', 'moody.sus|file'], 'Somebody had seen two people with a bag, and he was at work until 11. The fraud team\'s rule says, "Not because of a feeling."'), story: 'looking only for what they expected to find' });

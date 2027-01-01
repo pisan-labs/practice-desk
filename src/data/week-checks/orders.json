@@ -1,1 +1,231 @@
-{}
+{
+  "orback.one|orret": {
+    "is": "toomuch",
+    "note": "All of it is right. But it is a whole page, and Dominic has time for one sentence."
+  },
+  "orback.why|orret": {
+    "is": "toomuch",
+    "note": "The reason and the numbers are right. But it is a page with four steps, and Dominic reads one sentence."
+  },
+  "orbroke.claim|ordam": {
+    "is": "missing",
+    "note": "The price is right, but there are no photos, and it hadn't seen that Aldous asks for three kinds."
+  },
+  "orbroke.claim|ordam+orterms": {
+    "is": "guess",
+    "also": [
+      "toomuch",
+      "wrong"
+    ],
+    "note": "It writes that photos are attached and that you keep everything. Nobody took photos, and the boxes are trash."
+  },
+  "orbroke.todo|ordam": {
+    "is": "missing",
+    "note": "Good list, but it hadn't seen the terms: photos of bottles, boxes and label, within 5 working days."
+  },
+  "orbroke.todo|ordam+orterms": {
+    "is": "guess",
+    "also": [
+      "toomuch",
+      "wrong"
+    ],
+    "note": "The letter says that photos are attached and the boxes are kept. Neither is true yet. The list does say so."
+  },
+  "orbuy.cases|orwant": {
+    "is": "fine",
+    "note": "The sums are right, and ice melt is rounded up. The list has already counted your sales until December."
+  },
+  "orbuy.much|orwant": {
+    "is": "fine",
+    "note": "14, 5, 9 and 1 case are right. It asks about sales until December, and Dominic had already counted those."
+  },
+  "orclosed.count|orshut": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "All three counts are right. But its table says November 26, when you are closed. It leaves that to you."
+  },
+  "orclosed.last|orshut": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "The dates are counted well. But its table has November 26, when you are closed. That part is left to you."
+  },
+  "orcount.mark|orray": {
+    "is": "missing",
+    "note": "The clear lines are right. Gloves, brooms and lotion are still open, and it says so."
+  },
+  "orcount.mark|orray+orsys": {
+    "is": "missing",
+    "note": "Four lines are right. It left three open, and didn't copy them from the system. Somebody has to look."
+  },
+  "orcount.type|orray": {
+    "is": "missing",
+    "note": "Three numbers are right, and four lines are empty. It asks you to look, and doesn't guess."
+  },
+  "orcount.type|orray+orsys": {
+    "is": "missing",
+    "note": "Four numbers are right. Gloves, brooms and lotion are empty, because the sheet can't tell."
+  },
+  "orerr.fix|orimp": {
+    "is": "fine",
+    "note": "30 boxes are 3 cases. It changes the unit and the number, and says what happens if you forget one."
+  },
+  "orerr.mean|orimp": {
+    "is": "fine",
+    "note": "It tells you to change both: CS, and 3 instead of 30. The order is clear, so you don't have to call first."
+  },
+  "orlabel.check|orpal": {
+    "is": "missing",
+    "note": "It saw that 4 layers of 9 are only 36. What is really on the pallet, nobody can read on a sheet."
+  },
+  "orlabel.write|orpal": {
+    "is": "missing",
+    "note": "It says not to use the label yet: 36 are packed, and 38 are ordered. Somebody has to count."
+  },
+  "orlot.numbers|orrec": {
+    "is": "missing",
+    "note": "The five lot numbers are right. Without your shipping list, it can't name one customer."
+  },
+  "orlot.numbers|orrec+orship": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "Right for the list, but that ends on November 2. More went out last week, from a box that says 26244."
+  },
+  "orlot.who|orrec": {
+    "is": "missing",
+    "note": "The five lot numbers are right, but it has no names. Your shipping list was on the shelf."
+  },
+  "orlot.who|orrec+orship": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "Three are right. But more went out after the list was printed, and the open box belongs to the recall, too."
+  },
+  "orprice.each|ornew": {
+    "is": "missing",
+    "note": "It had only the new list, so it can't say what went up. The old one was on the shelf."
+  },
+  "orprice.each|ornew+orold": {
+    "is": "fine",
+    "note": "The sums are right: a roll costs 16.7% more, and nothing got cheaper. The two \"lower\" prices rose most."
+  },
+  "orprice.up|ornew": {
+    "is": "missing",
+    "note": "It says itself that it can't tell from the new list alone. The old list was on the shelf."
+  },
+  "orprice.up|ornew+orold": {
+    "is": "fine",
+    "note": "Four went up, and none went down. It looked at what is in a case, and not only at the price."
+  },
+  "orsame.sure|orcust": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "It merges only what is sure, and says to call Hillside Home first. The two street numbers are different."
+  },
+  "orsame.which|orcust": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Maple Street is right, St. Anne's stays apart, and it says to call Hillside Home instead of guessing."
+  },
+  "orstops.order|orstop": {
+    "is": "guess",
+    "note": "It fits the opening hours. But it made up the times between the stops, and Tunde knows the real road."
+  },
+  "orstops.why|orstop": {
+    "is": "guess",
+    "note": "Good questions, and Tunde has the answers. The times between the stops are its own rough guess."
+  },
+  "orsum.right|ornov": {
+    "is": "fine",
+    "note": "It found the missing row in both months. $54,100 and then $55,000, so $900 more."
+  },
+  "orsum.why|ornov": {
+    "is": "fine",
+    "note": "The formula leaves out the masks in both months. Its sums are right: $900 more, and not $500."
+  },
+  "ortemp.page|ornotes": {
+    "is": "missing",
+    "also": [
+      "guess",
+      "toomuch"
+    ],
+    "note": "The notes are from August, and it says so itself. It can't know that a case of paper towels now has 8 rolls."
+  },
+  "ortemp.steps|ornotes": {
+    "is": "missing",
+    "note": "Short and clear. But your notes are from August, and since Tuesday a case of paper towels has 8 rolls."
+  },
+  "orunits.many|orlarch": {
+    "is": "missing",
+    "note": "It had no pack sizes. It did see that 1,500 pairs are 3,000 gloves."
+  },
+  "orunits.many|orlarch+orsheet": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "Right by the sheet from October. But the new case has 8 rolls, so 96 rolls are 12 cases, and not 8."
+  },
+  "orunits.sums|orlarch": {
+    "is": "guess",
+    "also": [
+      "wrong"
+    ],
+    "note": "It took \"common\" pack sizes, and it says so. The new paper towels have 8 rolls in a case, and not 12."
+  },
+  "orunits.sums|orlarch+orsheet": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "The gloves and the table paper are right. But 96 rolls are 12 of the new cases, and not 8."
+  },
+  "orweb.only|orglove": {
+    "is": "toomuch",
+    "note": "The words are the maker's. But your rule says two or three sentences, and there is a list under them."
+  },
+  "orweb.only|orglove+orword": {
+    "is": "fine",
+    "note": "Short, and only what the maker says. Nothing is promised about latex."
+  },
+  "orweb.text|orglove": {
+    "is": "toomuch",
+    "also": [
+      "guess"
+    ],
+    "note": "Too long for your rule, with a list that repeats it all. \"Keep a firm hold\" is its own promise."
+  },
+  "orweb.text|orglove+orword": {
+    "is": "fine",
+    "note": "Short, in the maker's words, and it says that they aren't for surgery. It keeps to your rule."
+  },
+  "orwhere.date|orfenn": {
+    "is": "missing",
+    "note": "It has no date, and says so. The card from the maker was in the folder."
+  },
+  "orwhere.date|orfenn+orirl": {
+    "is": "fine",
+    "note": "It read 11/12 as December 11, as they write it in Ireland, and it says that you send them on."
+  },
+  "orwhere.reply|orfenn": {
+    "is": "missing",
+    "note": "Friendly, but there is no date in it. The card from the maker was in the folder."
+  },
+  "orwhere.reply|orfenn+orirl": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "December 11 is right, but that is when they reach you. The office gets them with the next truck."
+  }
+}

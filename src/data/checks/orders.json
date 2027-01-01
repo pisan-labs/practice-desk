@@ -15,7 +15,7 @@
   "swap.before|gloves": {"is": "fine", "also": ["missing"], "note": "It put the latex question first and said to ask before sending. The answer was on the customer card."},
   "swap.before|gloves+cards": {"is": "fine", "note": "It knew about the allergy from the card, and it listed what to ask before anything goes on the truck."},
   "swap.near|gloves": {"is": "fine", "also": ["missing"], "note": "It warned about latex and said to call first. It hadn't seen the card that says no latex at all."},
-  "swap.near|gloves+cards": {"is": "fine", "note": "It ruled out latex because of the allergy, and said to call them before the vinyl goes on the truck."},
+  "swap.near|gloves+cards": {"is": "fine", "note": "It ruled out latex and said to call first. Before you say \"latex-free,\" read what the vinyl box says."},
   "web.keep|ten": {"is": "fine", "note": "All ten numbers are right, and it told you how to keep the zeros and what to check after pasting."},
   "web.table|ten": {"is": "fine", "note": "All ten numbers are right, and it warned you to set the column to text before you paste."}
 }
