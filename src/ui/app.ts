@@ -389,7 +389,7 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
     if (j.pasted) return 'Not good. Polly saw something it must not see.';
     const well = handedWell(s, id);
     if (j.via) return 'You settled this one while you did another.';
-    if (well === null) return j.out === null ? 'Nobody did it.' : "You did it yourself. It was a long one, so it doesn't count either way.";
+    if (well === null) return j.out === null ? 'Nobody did it.' : "You did it yourself. It wasn't one of the short ones, so it doesn't count either way.";
     if (well) return j.mode === 'hand' ? 'Good. It was short enough to do yourself.' : 'Good. Polly had what it needed.';
     const never = lacked(s, id);
     return never.length ? `Not good. Polly never saw: ${never.join(', ')}.` : `Not good. Polly also got what the task didn't need: ${spare(s, id).map(fileTitle).join(', ')}.`;

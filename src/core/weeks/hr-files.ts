@@ -52,7 +52,7 @@ export const HR_FILES: Record<string, DeskFile> = {
   },
   wants: { title: 'Time off, last week of October', kind: 'form', lines: ['Stores. All four want Monday, October 26 to Friday, October 30.'], head: ['Name', 'Asked on', 'Why'], rows: [['Hana Sato', 'Oct 5', 'Friends are visiting'], ['Luis Ortega', 'Sep 14', "My children don't have school"], ['Joan Mbeki', 'Sep 2', "My sister's wedding on the 29th"], ['Beth Corrigan', 'Aug 24', 'A few days at home']] },
   offrule: { title: 'Time off, the rule', kind: 'rule', lines: ['Stores: two people can be off in the same week, no more.', "Whoever asked first goes first. The reason doesn't count."] },
-  locktext: { title: 'Notice from our insurer', kind: 'form', lines: ['Effective Monday, October 12, personnel shall not clear a jam in, clean or adjust any machine unless the energy-isolating device has been placed in the off position and secured with a lock by an authorized employee.', 'The lock shall be removed only by the employee who applied it.'] },
+  locktext: { title: 'Notice from our insurer', kind: 'form', lines: ['Effective Monday, October 12, personnel shall not clear a jam in, clean or adjust any machine unless the energy-isolating device has been placed in the off position and secured with a lock by an authorized employee.', 'Only the employee who applied the lock shall do this work, and only that employee shall remove the lock.'] },
   lockers: { title: 'Who may lock a machine', kind: 'rule', lines: ['Mill, March 2026.', 'Authorized, with a lock and the training: Marek Bruckner, Gus Okafor, Fay Lindgren.'] },
 
   // Monday

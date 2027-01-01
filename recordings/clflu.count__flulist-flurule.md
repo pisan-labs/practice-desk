@@ -23,7 +23,7 @@ Tate, Marion | May 3, 1958
 ROSA'S FLU SHOT SHEET
 65 or older on the day: the stronger shot.
 Everybody else, from 6 months up: the regular shot.
-A child under 9 who has never had a flu shot needs a second one, four weeks later. Book it now.
+A child under 9 who has had fewer than two flu shots before needs two this season, at least four weeks apart. Book the second one now.
 Somebody writes down a reaction: I talk to them first. Don't count them, and don't tell them yes or no. Rosa
 
 How many of each shot do we need?
@@ -31,18 +31,18 @@ How many of each shot do we need?
 
 ## Reply, word for word
 
-**For Thursday, October 22: 4 stronger shots and 6 regular shots.** Sam Pell isn't counted, because Rosa needs to talk to Sam first.
+**For Thursday, October 22 you need 4 stronger shots and 6 regular shots.** Sam Pell isn't counted, because Rosa needs to talk to Sam first.
 
-| Shot | Patients | Count |
+| Shot | Count | Patients |
 |---|---|---|
-| **Stronger** (65 or older) | Ballard, Dunn, Moran, Tate | **4** |
-| **Regular** | Abara, Cho, Daniel Kim, Joyce Kim, Olsen, Reed | **6** |
-| **Not counted, see Rosa** | Pell | 1 |
+| Stronger (65 or older) | **4** | Hugh Ballard, Walter Dunn, Sheila Moran, Marion Tate |
+| Regular | **6** | Grace Abara, Tina Cho, Daniel Kim, Joyce Kim, Greg Olsen, Colin Reed |
+| On hold for Rosa | 1 | Sam Pell |
+
+**Two close birthdays** (I assumed the year is 2026, when October 22 falls on a Thursday)
+- **Sheila Moran** turned 65 on October 2, so she gets the stronger shot.
+- **Greg Olsen** turns 65 on October 23, the day after the clinic, so by Rosa's sheet he gets the regular one.
 
 **To do**
-- **Sam Pell:** wrote that their lips swelled up after last year's shot. Tell Rosa now, before Thursday, and don't tell Sam yes or no. If she clears it, you'd need one more regular shot (Sam is 35).
-- **Daniel Kim:** he's 7 and has never had a flu shot, so book his second one now for four weeks later, **Thursday, November 19**. That's one more regular shot for that day, not for this Thursday.
-
-**Two close birthdays**
-- **Sheila Moran** turned 65 on October 2, so she gets the stronger shot.
-- **Greg Olsen** turns 65 on October 23, the day *after* the clinic. He's still 64 on Thursday, so by Rosa's sheet he gets the regular one. You may want to mention it to her, in case she'd rather have him come a day later.
+- **Sam Pell:** tell Rosa before Thursday that Sam wrote "Last year my lips swelled up after it." Don't tell Sam yes or no in the meantime.
+- **Daniel Kim:** he is 7 and this is his first flu shot ever, so he needs a second one this season. Book it now for **Thursday, November 19 or later**. That's one more regular shot to have on hand then, not included in the 6.

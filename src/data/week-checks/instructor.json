@@ -226,7 +226,7 @@
       "wrong",
       "toomuch"
     ],
-    "note": "The 70 comes from your old notes. With the 88 for the project, Jonas needs 67. And it had no dates."
+    "note": "The 70 comes from your old notes. With the 88 for the project, 67 is enough. And it had no dates."
   },
   "intalk.say|injonas+incal": {
     "is": "missing",
@@ -234,7 +234,7 @@
       "wrong",
       "toomuch"
     ],
-    "note": "The 70 comes from your old notes. With the 88 for the project, Jonas needs 67."
+    "note": "The 70 comes from your old notes. With the 88 for the project, 67 is enough."
   },
   "intalk.try|injonas": {
     "is": "missing",
@@ -242,14 +242,14 @@
       "wrong",
       "guess"
     ],
-    "note": "The 70 comes from your old notes. With the 88 for the project, Jonas needs 67. And it had no dates."
+    "note": "The 70 comes from your old notes. With the 88 for the project, 67 is enough. And it had no dates."
   },
   "intalk.try|injonas+incal": {
     "is": "missing",
     "also": [
       "wrong"
     ],
-    "note": "The 70 comes from your old notes. With the 88 for the project, Jonas needs 67."
+    "note": "The 70 comes from your old notes. With the 88 for the project, 67 is enough."
   },
   "intime.reply|inmails": {
     "is": "guess",

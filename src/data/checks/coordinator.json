@@ -79,11 +79,11 @@
     "note": "It caught the quilting clash, but didn't say that care home guests may not manage the stairs."
   },
   "ruth.warm|dana+req+map": {
-    "is": "fine",
+    "is": "toomuch",
     "also": [
-      "toomuch"
+      "missing"
     ],
-    "note": "It found the stairs problem. The note offers the Hall, so ask the potters first, as it says."
+    "note": "It offers Ruth the Hall, and nobody has asked the potters yet. It says itself to settle that first."
   },
   "ruth.warm|dana+sched": {
     "is": "missing",
@@ -91,6 +91,9 @@
   },
   "ruth.warm|dana+sched+map": {
     "is": "fine",
+    "also": [
+      "missing"
+    ],
     "note": "It's warm, and it asks Ruth the one thing you need to know: are the stairs a problem?"
   },
   "sam.kind|email": {
@@ -99,6 +102,10 @@
   },
   "sam.kind|email+rule": {
     "is": "fine",
+    "also": [
+      "guess",
+      "missing"
+    ],
     "note": "It used the refund rule: no money back, but $135 in credit for the six unused classes."
   },
   "sam.settle|email": {
@@ -111,10 +118,16 @@
   },
   "sam.settle|email+rule": {
     "is": "fine",
+    "also": [
+      "guess"
+    ],
     "note": "It used the refund rule and got the sum right: six unused classes, $135 in credit."
   },
   "sched.ask|moved": {
     "is": "fine",
+    "also": [
+      "missing"
+    ],
     "note": "It found the one clash that is left, and says what to ask each group before you post."
   },
   "sched.ask|req": {
@@ -126,14 +139,17 @@
   },
   "sched.ask|req+map": {
     "is": "fine",
+    "also": [
+      "missing"
+    ],
     "note": "It found both clashes and the stairs, and one move to the Hall solves two of the three."
   },
   "sched.grid|moved": {
-    "is": "fine",
+    "is": "toomuch",
     "also": [
-      "toomuch"
+      "missing"
     ],
-    "note": "The grid and the clash are right. Take Ruth's details off the copy that goes on the door."
+    "note": "The grid and the clash are right. But what Ruth's guests need doesn't belong on the door."
   },
   "sched.grid|req": {
     "is": "missing",
@@ -141,6 +157,9 @@
   },
   "sched.grid|req+map": {
     "is": "fine",
+    "also": [
+      "missing"
+    ],
     "note": "It found both clashes, and saw that guests from a care home would face the stairs."
   }
 }

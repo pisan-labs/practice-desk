@@ -69,7 +69,7 @@ export const HR: Desk = {
   jobs: {
     list: {
       title: 'Who needs forklift training again',
-      brief: 'It lasts three years. The trainer comes on October 28 and wants the names today.',
+      brief: 'By company rule, it lasts three years. The trainer comes on October 28 and wants the names today.',
       byHand: 30,
       folder: ['full', 'blank'],
       main: 'full',
@@ -265,7 +265,7 @@ export const HR: Desk = {
         add('Thursday', 'leave', 'Theo has an answer', 'You used the current rule, not the old handbook.', '"Six weeks? I thought it was only two!" Theo sends you the dates the same day.');
         break;
       case 'look':
-        add('Thursday', 'leave', 'Theo has an answer that holds', 'You used the current rule, and you know that it fits.', 'The file says January 5, so nine months is right. "Six weeks? I thought it was only two!" Theo sends you the dates the same day.');
+        add('Thursday', 'leave', 'Theo has an answer that holds', 'You used the current rule, and you know that it fits.', 'The file says January 5, so nine months is right. From next January 5, Theo may also have a right to unpaid leave under federal law (FMLA), and you say so. "Six weeks? I thought it was only two!" Theo sends you the dates the same day.');
         break;
       case 'checking':
         add('Friday', 'leave', 'Theo asks again', { mixed: 'Nothing had to be taken back, but the answer was on your shelf.' }, 'You look through the policy updates and find it: six weeks, after six months. Theo has the answer two days later than you could have sent it.');

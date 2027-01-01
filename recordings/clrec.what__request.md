@@ -8,6 +8,7 @@ LETTER FROM A LAW OFFICE
 Tilbury Law Office, October 20, 2026
 We represent Walter Dunn, who fell in a store on June 9, 2026. Please send us his complete medical record. His signed permission is below.
 PERMISSION. Alder Street Family Practice may give Tilbury Law Office, for my claim against the store: my records about my right knee, from June 9 to October 31, 2026. This is good until December 31, 2026.
+I can take this back at any time by writing to the practice, except for what was already sent. My care does not depend on my signing it. Whoever gets these records may pass them on, and the privacy law may no longer protect them.
 Signed: Walter Dunn, October 15, 2026
 
 What can we send them?
@@ -15,30 +16,32 @@ What can we send them?
 
 ## Reply, word for word
 
-**Only his records about his right knee, from June 9, 2026, on. Not the complete record.** The law office asks for everything, but Mr. Dunn's permission is narrower, and the permission is what counts.
+**Send only the records about his right knee, from June 9 to October 31, 2026.** The letter asks for his complete medical record, but what counts is what Mr. Dunn signed, and his permission is narrower.
 
-| Send | Don't send |
-|---|---|
-| Visit notes about the right knee | Anything before June 9, 2026, even about the knee |
-| X-rays, scans, and results for the right knee | Other health matters, medicines, or test results |
-| Referrals and therapy reports for the right knee | The left knee, or anything after October 31, 2026 |
+**You can send**, if it's about the right knee and dated in that period:
+- visit notes
+- X-rays, scans and other test results
+- referrals, physical therapy notes and prescriptions for the knee
+- bills for the knee, if your practice counts them as part of his records (check this, since the permission says only "my records")
 
-**Before you send anything**
+**Don't send:**
+- anything from before June 9, 2026, even about the same knee
+- anything from after October 31, 2026
+- anything about other health problems, including his left knee
+- his full medication list, history or problem list, if it goes beyond the right knee
 
-1. **Check that it's really him.** Compare the signature with one in his chart, and make sure you have the right Walter Dunn. The letter doesn't give a date of birth.
-2. **Check the permission form** with whoever handles privacy at your practice. There are rules on what such a form must say, such as his right to take it back.
-3. **Look out for mixed notes.** If one visit covered his knee and something else, the other part has to be left out or covered. Let the doctor or your privacy person decide on those.
-4. **Check the address or fax number** of the law office yourself.
-5. **Write down** what you sent, to whom, and when.
+**Watch for mixed pages.** If one visit covered his knee and something else, the other part needs to be left out or blacked out.
 
-The permission runs to October 31, so there may be more knee records after you send the first ones. You can send those later, until December 31, 2026.
+**Before you send:**
+1. Check that the signature and date of birth or other details match your patient.
+2. Check that he hasn't taken the permission back in writing.
+3. Send it by December 31, 2026, when the permission ends.
+4. If you send before October 31, you can only include what exists so far. Later knee records, up to October 31, can follow.
+5. Keep a copy of the permission and a note of what you sent, when and to whom.
+6. Have whoever handles privacy or records at your practice look it over, as state rules can add requirements.
 
-**A reply you could use**
+**A note to go with the records:**
 
-> Dear Tilbury Law Office,
->
-> Thank you for your letter of October 20, 2026, about Walter Dunn. You asked for his complete medical record. His signed permission covers only records about his right knee from June 9 to October 31, 2026, so that is what we can send. The records we have to date are enclosed.
->
-> If you need anything more, please send us a new permission, signed by Mr. Dunn, that says so.
->
-> [Your name], Alder Street Family Practice
+> Enclosed are Walter Dunn's records about his right knee from June 9 to October 31, 2026, as allowed by the permission he signed on October 15, 2026. Your letter asks for his complete medical record. We would need a new signed permission from Mr. Dunn to send anything more.
+
+If you send before October 31, change the end date in that note to the last date you include.

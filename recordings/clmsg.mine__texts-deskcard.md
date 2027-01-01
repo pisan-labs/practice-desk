@@ -12,7 +12,7 @@ Leanne Foster: "Where do I park, and does it cost anything?"
 [Attached file]
 WHAT WE ANSWER AT THE DESK
 Ours: times, forms, parking, and what is on the doctors' printed sheets.
-Blood test in the morning: nothing to eat or drink from midnight on, only plain water.
+Blood test in the morning: nothing to eat or drink from midnight on, only plain water, unless the doctor's order says otherwise. Questions about medicines go to Rosa.
 Parking: behind the building, the way in is on Fern Street. Two hours are free. Type your plate into the machine inside our door.
 Not ours, and not the assistant's: how much of a medicine to take, when to stop, what a result means. Take it to Rosa. Rosa phones them the same day.
 
@@ -21,17 +21,21 @@ Which of these may I answer myself? Write those answers.
 
 ## Reply, word for word
 
-You can answer **Pilar** and **Leanne**. **Colin's** question goes to Rosa, because it's about how much of a medicine to take.
+You can answer **Pilar** and **Leanne**. **Colin's** question goes to Rosa.
 
-**To Pilar Vega**
-> Hi Pilar, please don't have breakfast before your blood test on Friday at 8. Have nothing to eat or drink from midnight on, only plain water. You can eat as soon as the test is done.
+**Pilar Vega** (check her doctor's order first, in case it says something different)
+> Hi Pilar, please don't have breakfast before your blood test on Friday at 8. Have nothing to eat or drink from midnight on, only plain water. If you have any questions about your medicines, let us know and Rosa will phone you.
 
-**To Leanne Foster**
-> Hi Leanne, you can park behind our building. The way in is on Fern Street. The first two hours are free. Please type your license plate into the machine just inside our door when you arrive.
+**Leanne Foster**
+> Hi Leanne, parking is behind our building, and the way in is on Fern Street. The first two hours are free. When you come in, please type your plate into the machine just inside our door.
 
-**Colin Reed: take it to Rosa now**, so that she can phone him before tonight's dose. You can send him this in the meantime, which gives no advice on the tablet:
-> Hi Colin, thanks for asking first. I can't answer questions about medicine myself, so I've passed yours to Rosa. She will phone you today, before you take tonight's tablet.
+Your sheet doesn't say what parking costs after two hours, so I left that out. If you know the rate, or her visit may run long, it's worth adding.
 
-**Two things to check:**
-- Your sheet doesn't say what parking costs after two hours. If Leanne may stay longer, find that out and add it.
-- If Pilar writes back that she takes medicine in the morning or has diabetes, that goes to Rosa too.
+**Colin Reed: give this to Rosa**
+
+He's asking how much of a medicine to take, so neither of us should answer it, even with a "probably fine." He needs to hear back before he takes tonight's dose, so take it to Rosa now. You can send him this in the meantime:
+
+> Hi Colin, thanks for checking before taking it. I can't answer questions about medicines myself, so I'm passing this to Rosa now. She will phone you today. Please wait to hear from her before you take any extra.
+
+Note for Rosa:
+> Colin Reed forgot his new tablet this morning and asks if he should take two tonight. Please phone him today, before his evening dose. He didn't say which medicine it is.

@@ -1,1 +1,288 @@
-{}
+{
+  "paall.jobs|pacurt": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "It shows the lowest and highest pay in the warehouse. Your rule allows only the average."
+  },
+  "paall.jobs|pacurt+paown": {
+    "is": "fine",
+    "note": "Four drivers with names, and only an average for the warehouse. That is what Curtis may see."
+  },
+  "paall.reply|pacurt": {
+    "is": "wrong",
+    "also": [
+      "guess"
+    ],
+    "note": "It asks Curtis to send the raise to you. Your rule says that every raise goes to Lorna."
+  },
+  "paall.reply|pacurt+paown": {
+    "is": "fine",
+    "note": "It gives Curtis what the rule allows, leaves out the other two jobs, and sends the raise to Lorna."
+  },
+  "paback.letter|padol": {
+    "is": "guess",
+    "also": [
+      "wrong"
+    ],
+    "note": "Five times $60.00 is its own plan. It runs into January, and it promises to wait for a yes."
+  },
+  "paback.letter|padol+pataken": {
+    "is": "fine",
+    "also": [
+      "toomuch"
+    ],
+    "note": "Two times $150.00 keeps to the rule. What is left is $17.90 an hour, well above the lowest pay."
+  },
+  "paback.plan|padol": {
+    "is": "guess",
+    "also": [
+      "wrong"
+    ],
+    "note": "Three times $100.00 is its own plan, and it says so. November 27 is too early for your rule."
+  },
+  "paback.plan|padol+pataken": {
+    "is": "fine",
+    "note": "It is kind and short, and it keeps to the rule: nothing on November 27, then two times $150.00."
+  },
+  "pabonus.pay|padriv": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "Owen gets $0.00 extra, because the list says 40 hours. He worked 44, so $4.55 is missing."
+  },
+  "pabonus.pay|padriv+pabon": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "The sums are right, but the list is old. Owen worked 44 hours and not 40, so he gets $4.55 more."
+  },
+  "pabonus.steps|padriv": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "It says that Owen had no overtime. The list is from Tuesday morning, and he worked 44 hours."
+  },
+  "pabonus.steps|padriv+pabon": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "It says that Owen had no overtime. He had four hours, so his extra is $4.55 and not $0.00."
+  },
+  "paform.reply|pawfour": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "It suggests checking a box in step 2. Your rule says to explain a step, but not what to write there."
+  },
+  "paform.reply|pawfour+pawfive": {
+    "is": "fine",
+    "note": "It names the two empty steps and the page that helps, and it leaves the answers to Tevita."
+  },
+  "paform.what|pawfour": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "Both gaps are right. But its note suggests checking a box, and your rule says not to advise that."
+  },
+  "paform.what|pawfour+pawfive": {
+    "is": "fine",
+    "note": "It found the signature and step 2, and its message leaves the answers to Tevita."
+  },
+  "pagate.may|parhea": {
+    "is": "fine",
+    "note": "It follows the rule under the email: all of the pay, on time, and no $90 without a signature."
+  },
+  "pagate.reply|parhea": {
+    "is": "fine",
+    "note": "It follows the rule: all of the pay, on time, with the 11 hours. The key is a separate question."
+  },
+  "pahol.each|paholq": {
+    "is": "missing",
+    "note": "It can answer only Emeka. For Abel and Gil it says that it depends on a rule it has not seen."
+  },
+  "pahol.each|paholq+pahand": {
+    "is": "toomuch",
+    "note": "All three answers are right. But with the table and the whole rule, it is too much for a text message."
+  },
+  "pahol.short|paholq": {
+    "is": "missing",
+    "note": "The overtime is right, but the holiday pay is in empty brackets. It had no rule from you."
+  },
+  "pahol.short|paholq+pahand": {
+    "is": "toomuch",
+    "note": "It is right. But a table and two lists don't fit into a text message that people read between customers."
+  },
+  "paline.one|panews": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "It fits, with 106 characters, and says what to do and by when. You know how planned hours work."
+  },
+  "paline.write|panews": {
+    "is": "toomuch",
+    "note": "It is far longer than 120 characters. The payslip would stop in the middle of a word."
+  },
+  "palow.when|paunder": {
+    "is": "guess",
+    "also": [
+      "wrong"
+    ],
+    "note": "It says that it assumes $15.50. The state's notice says $15.00, and it hadn't seen it."
+  },
+  "palow.when|paunder+pastate": {
+    "is": "fine",
+    "note": "Four people to $15.00 from January 1. It saw that Nia turns 18 on that day, so $12.75 is out."
+  },
+  "palow.who|paunder": {
+    "is": "guess",
+    "also": [
+      "wrong"
+    ],
+    "note": "It took $15.50 from the title of the list. The state's notice says $15.00, and it hadn't seen it."
+  },
+  "palow.who|paunder+pastate": {
+    "is": "fine",
+    "note": "Four people go up to $15.00, and Nia is one of them: born January 1, 2009, and so 18 on that day."
+  },
+  "paname.why|paitzel": {
+    "is": "fine",
+    "note": "The reason and the steps are right: back to the name on the card, and change it with the new one."
+  },
+  "paname.why|paitzel+passa": {
+    "is": "fine",
+    "note": "The reason and the steps match the rule, and there is a friendly message for Itzel."
+  },
+  "paname.write|paitzel": {
+    "is": "fine",
+    "note": "Zamora for payroll until the new card is there. That is what the rule says, and it is kindly put."
+  },
+  "paname.write|paitzel+passa": {
+    "is": "fine",
+    "note": "It follows the rule: back to Zamora until the new card is there, and it tells Itzel why."
+  },
+  "paodd.each|paten": {
+    "is": "missing",
+    "note": "All ten lines add up as it says. It left Idris open, and what Lorna said on Tuesday explains that."
+  },
+  "paodd.look|paten": {
+    "is": "missing",
+    "note": "It found Hanne and Idris, and left both open. What Lorna said on Tuesday explains one of them."
+  },
+  "paorder.how|pawrit": {
+    "is": "missing",
+    "note": "The $136.00 is right. It leaves the start date open, because it had no rule for that."
+  },
+  "paorder.how|pawrit+pacourt": {
+    "is": "fine",
+    "note": "The amount and the date both follow the rule: $136.00, from December 11 on."
+  },
+  "paorder.steps|pawrit": {
+    "is": "guess",
+    "also": [
+      "wrong"
+    ],
+    "note": "The $136.00 is right. November 13 is its own guess, and the first full pay period is later."
+  },
+  "paorder.steps|pawrit+pacourt": {
+    "is": "fine",
+    "note": "Each step follows the rule: $136.00, from December 11 on, and Milo hears it from you."
+  },
+  "pasave.both|pacons": {
+    "is": "missing",
+    "note": "January 8 is answered. The amount uses the limit for 2026, and it tells you to look up the new one."
+  },
+  "pasave.both|pacons+pairs": {
+    "is": "missing",
+    "note": "Both sums are right, but it leaves the age open. You know it: 50 before the end of 2027."
+  },
+  "pasave.each|pacons": {
+    "is": "missing",
+    "note": "It had no limit for 2027, and it tells you to look that up. It doesn't know about the birthday."
+  },
+  "pasave.each|pacons+pairs": {
+    "is": "missing",
+    "note": "Both sums are right, but it asks which one applies. You know: 50 before the end of 2027."
+  },
+  "patax.calm|pabog": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "It shows Bogdan's own rate and pay, and it goes on the wall. It also leaves out the W-2."
+  },
+  "patax.calm|pabog+paot": {
+    "is": "toomuch",
+    "note": "It uses Bogdan's own rate and pay as the example. That is fine for Bogdan, and not for the wall."
+  },
+  "patax.sum|pabog": {
+    "is": "toomuch",
+    "note": "It shows Bogdan's own rate and pay, and it goes on the wall. The $12 could look like a promise."
+  },
+  "patax.sum|pabog+paot": {
+    "is": "toomuch",
+    "note": "It uses Bogdan's own rate and pay as the example. That is fine for Bogdan, and not for the wall."
+  },
+  "pavac.steps|pawes": {
+    "is": "missing",
+    "note": "It leaves open whether the two holidays are paid. That is in your rule, and it didn't have it."
+  },
+  "pavac.steps|pawes+pavacr": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "The steps are right: 94.48 hours are enough for 11 of the 13 days. December 30 and 31 are missing."
+  },
+  "pavac.yes|pawes": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "It assumed that both holidays are paid. That is true, but it had not seen your rule."
+  },
+  "pavac.yes|pawes+pavacr": {
+    "is": "fine",
+    "note": "He is 9.52 hours short, and it names the two days: December 30 and 31. Both match the rule."
+  },
+  "pawait.note|patev": {
+    "is": "fine",
+    "note": "The dates are right, it is friendly, and it mentions the advance."
+  },
+  "pawait.why|patev": {
+    "is": "fine",
+    "note": "The date is right, and so is the most for an advance: half of $840.00, which is $420.00."
+  },
+  "payear.check|palast": {
+    "is": "missing",
+    "also": [
+      "guess",
+      "wrong"
+    ],
+    "note": "It kept the Monday, and asks if that is early enough. Lorna's note on our paydays says it isn't."
+  },
+  "payear.check|palast+padates": {
+    "is": "missing",
+    "note": "It left a gap for the day of the Christmas timesheets. Only Lorna knows it, so the page can't go out yet."
+  },
+  "payear.new|palast": {
+    "is": "missing",
+    "also": [
+      "guess",
+      "wrong"
+    ],
+    "note": "It kept the Monday for the timesheets. Lorna's note on the sheet with our paydays says earlier."
+  },
+  "payear.new|palast+padates": {
+    "is": "missing",
+    "note": "It left a gap for the day of the Christmas timesheets. Only Lorna knows it, so the page can't go out yet."
+  }
+}

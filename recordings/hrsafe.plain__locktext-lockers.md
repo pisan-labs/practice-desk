@@ -6,7 +6,7 @@
 [Attached file]
 NOTICE FROM OUR INSURER
 Effective Monday, October 12, personnel shall not clear a jam in, clean or adjust any machine unless the energy-isolating device has been placed in the off position and secured with a lock by an authorized employee.
-The lock shall be removed only by the employee who applied it.
+Only the employee who applied the lock shall do this work, and only that employee shall remove the lock.
 
 [Attached file]
 WHO MAY LOCK A MACHINE
@@ -18,21 +18,32 @@ Say this in plain words.
 
 ## Reply, word for word
 
-**Jammed, dirty or out of adjustment? Lock it first.**
+Here's a version you can post or hand out:
 
-Starting Monday, October 12:
+> **New rule for all machines, starting Monday, October 12**
+>
+> **Before anyone clears a jam, cleans or adjusts a machine, its power must be switched off and locked off.**
+>
+> **Only these three people may do it:**
+> - Marek Bruckner
+> - Gus Okafor
+> - Fay Lindgren
+>
+> **If you're one of the three:**
+> 1. Turn the machine's main power switch to OFF.
+> 2. Put your own lock on it.
+> 3. Do the work yourself. Don't hand it to someone else.
+> 4. Take your own lock off when you're done. Nobody else may remove it.
+>
+> **If you're anyone else:**
+> - Don't clear jams, clean or adjust any machine, even for a quick fix.
+> - Stop and get Marek, Gus or Fay.
+> - Never remove someone else's lock.
 
-- **Don't** clear a jam, clean or adjust any machine until its power is switched off **and** locked off.
-- **Only these people in the Mill may put on the lock:** Marek Bruckner, Gus Okafor and Fay Lindgren.
-- **Not one of them?** Stop, keep your hands out, and get one of the three.
-- **Only the person who put the lock on may take it off.** Nobody else, even if the job is done.
+**A few things to know:**
 
-The switch to lock is the one that cuts the machine's power (the "energy-isolating device"). Pressing the stop button isn't enough.
-
----
-
-**Check before you share this**
-
-- The list of names is from March 2026. Make sure it's still right.
-- Make sure every shift has at least one of the three. Without one, nobody can clear a jam, and people will be tempted to do it anyway.
-- The notice doesn't say what happens if someone goes home with their lock still on. Ask your safety lead or the insurer.
+- **"Energy-isolating device"** is the part that physically cuts the machine off from its power, such as a main disconnect switch or a shut-off valve. The ordinary stop button doesn't count. If a machine also runs on air, hydraulics or steam, those need to be shut off and locked too. Marek, Gus or Fay should know the right points for each machine.
+- **The rule covers any machine and any jam, cleaning or adjustment.** The notice makes no exception for small jobs.
+- **The list of names is from March 2026.** Check that it's still right before you post this.
+- **Plan for cover.** If operators clear their own jams or clean their own machines now, that stops on October 12 unless they're authorized. Make sure one of the three is there on every shift, or ask about training more people.
+- **Ask your insurer or safety lead** what to do if someone goes home and leaves their lock on. The notice doesn't say.

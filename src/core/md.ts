@@ -29,7 +29,8 @@ const under = (line: string): Span[] => (/^\s+- /.test(line) ? [{ t: 'br', dot: 
 const cells = (line: string): Span[][] => line.trim().replace(/^\||\|$/g, '').split('|').map((c) => spans(c.trim()));
 
 export function parse(md: string): Block[] {
-  const lines = md.split('\n');
+  // Polly writes a hard space now and then. It is only there for the look.
+  const lines = md.replace(/&nbsp;/g, ' ').split('\n');
   const out: Block[] = [];
   const take = (re: RegExp, i: number): number => { while (i < lines.length && re.test(lines[i])) i++; return i; };
   for (let i = 0; i < lines.length; ) {

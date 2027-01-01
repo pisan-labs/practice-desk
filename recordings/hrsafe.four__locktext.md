@@ -6,25 +6,26 @@
 [Attached file]
 NOTICE FROM OUR INSURER
 Effective Monday, October 12, personnel shall not clear a jam in, clean or adjust any machine unless the energy-isolating device has been placed in the off position and secured with a lock by an authorized employee.
-The lock shall be removed only by the employee who applied it.
+Only the employee who applied the lock shall do this work, and only that employee shall remove the lock.
 
 Say this in four short lines for the wall, and say who to call.
 ````
 
 ## Reply, word for word
 
-> # JAMMED? CLEANING? ADJUSTING?
-> 1. **STOP.** Don't touch the machine yet.
-> 2. An **authorized employee** turns the power switch **OFF** and **LOCKS** it.
-> 3. **No lock, no work.** Every machine, every time.
-> 4. **Only the person who put the lock on takes it off.**
->
-> **Need a lock, or not sure? Call: ______________  Phone: ______________**
->
-> *From Monday, October 12*
+**STOP: BEFORE YOU CLEAR A JAM, CLEAN, OR ADJUST ANY MACHINE**
 
-**Who to call:** The notice doesn't name anyone, so I left that blank. It should be someone authorized to lock out machines, usually the shift supervisor, maintenance lead or safety manager. Put a name and number for each shift.
+1. **Switch the power off** at the machine's main shutoff.
+2. **Lock it off.** Only authorized employees may do this.
+3. **Only the person who put on the lock** does the work.
+4. **Only that same person** takes the lock off.
 
-**Check with your safety lead before you hang it:**
-- I wrote "power switch" to keep it simple. The notice says "energy-isolating device," which means the main disconnect, breaker or valve, not the stop button on the machine. If people could mix those up, use the name your shop uses, such as "main disconnect."
-- If a machine also runs on air, hydraulics or gas, those need to be shut off and locked too.
+**Not authorized, or not sure? Don't touch it. Call: ______________________**
+
+---
+
+**Who to call:** the notice doesn't give a name or number, so I left a blank. It should be one of your authorized employees, or the supervisor who can reach one on every shift. Ask your manager or safety lead who that is, and fill in the name and phone number before you post it.
+
+**Also worth checking:**
+- "Main shutoff" is my plain wording for "energy-isolating device." It means the device that actually cuts the power, such as a disconnect switch or breaker, **not the stop button**. If your machines also run on air, hydraulics, or steam, those need to be shut off and locked too, so have your safety lead check the wording.
+- The rule takes effect Monday, October 12. Have the sign up by then.

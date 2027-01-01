@@ -23,7 +23,7 @@ Tate, Marion | May 3, 1958
 ROSA'S FLU SHOT SHEET
 65 or older on the day: the stronger shot.
 Everybody else, from 6 months up: the regular shot.
-A child under 9 who has never had a flu shot needs a second one, four weeks later. Book it now.
+A child under 9 who has had fewer than two flu shots before needs two this season, at least four weeks apart. Book the second one now.
 Somebody writes down a reaction: I talk to them first. Don't count them, and don't tell them yes or no. Rosa
 
 Make a list for Rosa: who gets which flu shot, and who needs a second one.
@@ -33,39 +33,36 @@ Make a list for Rosa: who gets which flu shot, and who needs a second one.
 
 # Flu shots, Thursday, October 22, 4:30 to 7:00
 
-**Totals: 4 stronger, 6 regular, 1 for Rosa to talk to first** (11 patients)
+**Talk to first (not counted below)**
+- **Sam Pell** wrote: "Last year my lips swelled up after it." Nobody has told Sam yes or no.
 
-**Rosa talks to them first (not counted)**
+**Stronger shot (65 or older on the day): 4**
 
-| Patient | From the form |
-|---|---|
-| Pell, Sam | "Last year my lips swelled up after it" |
-
-**Stronger shot, 65 or older: 4**
-
-| Patient | Age on the day |
-|---|---|
-| Ballard, Hugh | 76 |
-| Dunn, Walter | 71 |
-| Moran, Sheila | 65 (since October 2) |
-| Tate, Marion | 68 |
+| Patient | Born | Age on Oct 22 |
+|---|---|---|
+| Ballard, Hugh | December 1, 1949 | 76 |
+| Dunn, Walter | January 14, 1955 | 71 |
+| Moran, Sheila | October 2, 1961 | 65 |
+| Tate, Marion | May 3, 1958 | 68 |
 
 **Regular shot: 6**
 
-| Patient | Age on the day | Note |
+| Patient | Born | Age on Oct 22 |
 |---|---|---|
-| Abara, Grace | 63 | |
-| Cho, Tina | 33 | |
-| Kim, Daniel | 7 | First flu shot ever, **needs a second one** |
-| Kim, Joyce | 42 | |
-| Olsen, Greg | 64 | **Turns 65 the next day, October 23** |
-| Reed, Colin | 55 | |
+| Abara, Grace | August 19, 1963 | 63 |
+| Cho, Tina | May 11, 1993 | 33 |
+| Kim, Daniel | June 30, 2019 | 7 |
+| Kim, Joyce | May 2, 1984 | 42 |
+| Olsen, Greg | October 23, 1961 | 64 |
+| Reed, Colin | March 12, 1971 | 55 |
 
-**Second shot to book now**
-- Daniel Kim: four weeks later is Thursday, November 19.
+**Needs a second shot: 1**
+- **Daniel Kim**, age 7, first flu shot ever. The second one can be on or after **Thursday, November 19** (four weeks later). It still needs to be booked.
 
-**For Rosa to look at**
-- **Greg Olsen** is one day short of 65, so by the sheet he gets the regular shot. If you'd rather he had the stronger one, he would need to come on or after Friday, October 23.
-- **Sam Pell** hasn't been told yes or no. It's best to phone before Thursday evening.
+**Total:** 10 shots (4 stronger, 6 regular), plus Sam Pell on hold.
 
-The list has no year on it. I worked out the ages for 2026, when October 22 is a Thursday.
+---
+
+**Worth checking**
+- **Greg Olsen turns 65 on October 23, the day after the clinic.** By the sheet he gets the regular shot on Thursday. If he came in a day or more later, he'd get the stronger one, so Rosa may want to decide that with him.
+- I worked out ages for 2026, the year October 22 falls on a Thursday.

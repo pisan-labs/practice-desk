@@ -31,16 +31,16 @@
     "note": "Its table counts overtime over 80. Here every week counts by itself, as it suspected below the table."
   },
   "hours.total|sheets+rules": {
-    "is": "fine",
-    "note": "It followed the pay rules instead of your 80 hours, said so, and asked about Fiona's 0."
+    "is": "missing",
+    "note": "It followed the pay rules instead of your 80 hours, and said so. But Fiona's 0 is still open."
   },
   "hours.week|sheets": {
-    "is": "fine",
-    "note": "It counted each week by itself, got the overtime right, and noticed the 0 on Fiona's timesheet."
+    "is": "missing",
+    "note": "Each week by itself, and the overtime is right. But Fiona's 0 is still open: ask her."
   },
   "hours.week|sheets+rules": {
-    "is": "fine",
-    "note": "The hours and overtime follow the pay rules, and it told you to ask Fiona about her 0."
+    "is": "missing",
+    "note": "The hours and the overtime follow the pay rules. But Fiona's 0 is still open: ask her."
   },
   "owen.do|curtis": {
     "is": "fine",
@@ -65,15 +65,15 @@
     "note": "The 80 is only what Owen usually works. Nobody has asked him about these two weeks."
   },
   "owen.guess|curtis+rules": {
-    "is": "fine",
+    "is": "guess",
     "also": [
-      "guess"
+      "missing"
     ],
-    "note": "It gave the estimate, but told you that the pay rules want you to ask Owen first."
+    "note": "The 80 is an estimate. It says itself that the pay rules want you to ask Owen first."
   },
   "raise.clear|rates": {
-    "is": "fine",
-    "note": "The rates are right, and it saw that the line about $24 has more than one meaning for Vera."
+    "is": "missing",
+    "note": "The sums are right. But Vera's rate is still open, because the line about $24 can mean more than one thing."
   },
   "raise.list|rates": {
     "is": "guess",

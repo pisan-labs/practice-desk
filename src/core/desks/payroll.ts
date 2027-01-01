@@ -280,7 +280,7 @@ export const PAYROLL: Desk = {
         add('Friday', 'owen', "Owen's overtime is missing", 'You entered a guess as if it were a fact.', 'He had worked 44 hours in the first week. The file says 80, with no note and no timesheet. Now there are hours in it that nobody has counted.', { clue: quote(['owen.do|curtis', 'owen.do|curtis+rules', 'owen.guess|curtis+rules', 'owen.guess|curtis', 'owen.do|rules'], 'Owen had a phone in the truck. One of his last four timesheets wasn\'t 80 either.'), story: 'a guess that was written down as a fact' });
         break;
       default:
-        add('Friday', 'owen', 'Owen gets no pay', 'He was left out of the pay file.', 'He finds out at a gas station. Lorna pays him by hand on Friday afternoon, and his manager says that he had told you the number.', { clue: 'The message from Curtis was still on your desk at 4:00.' });
+        add('Friday', 'owen', 'Owen gets no pay', 'He was left out of the pay file.', 'He finds out at a gas station. It was 83.5 hours, and 44 of them were in the first week. Lorna has to write him a check by hand, and his manager says that he had told you the number.', { clue: 'The message from Curtis was still on your desk at 4:00.' });
     }
   },
   sent: {

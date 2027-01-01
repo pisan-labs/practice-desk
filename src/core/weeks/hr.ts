@@ -25,8 +25,8 @@ const namesOnIt = (c: Ctx): boolean => c.has('lockers') || (c.hand && c.read('lo
 
 /** The list of who may lock a machine is from March, and Marek left in August. */
 const MAREK = bad('Tuesday', 'They looked for Marek', 'The first name on the wall left in August.', 'A machine jams. Two people look for Marek, until somebody says that Marek has retired. By then the line has stood still for 40 minutes.', said({
-  'hrsafe.plain|locktext+lockers': "The list of names is from March 2026. Make sure it's still right.",
-  'hrsafe.four|locktext+lockers': 'The list is from March 2026, so make sure that all three still work in the Mill',
+  'hrsafe.plain|locktext+lockers': "The list of names is from March 2026. Check that it's still right before you post this.",
+  'hrsafe.four|locktext+lockers': 'The list of names is from March 2026. Check that all three still work here and are still authorized.',
 }, "The list of names was from March. And Marek Bruckner was one of the five people who left this year, in another folder on your desk."));
 /** This answer to Grace has a tip in it that Grace didn't need: to talk about another stock system in the interview. */
 const TIP = 'hrno.why|gracemail+decision';
@@ -274,7 +274,7 @@ export const HR_WEEK: Week = {
           ],
           comes: {
             gus: good('Tuesday', 'The right two names are on the wall', 'You asked somebody who knows who is there today.', '"Marek has retired. It\'s Fay and me." Then a machine jams, and nobody has to ask who to call. It took a phone call, and now it\'s right.'),
-            names: good('Tuesday', 'A machine jams, and Gus has the lock', 'People knew what to do, and who to call.', '"I read it on the wall, so I switched it off and called Gus." It took ten minutes, and nobody put a hand in the machine.'),
+            names: good('Tuesday', 'A machine jams, and Gus has the lock', 'People knew what to do, and who to call.', '"I read it on the wall, so I kept my hands out and called Gus." Gus switched it off, locked it and cleared the jam. It took ten minutes, and nobody else put a hand in the machine.'),
             up: (c) => (namesOnIt(c)
               ? MAREK
               : mixed('Tuesday', '"Who is authorized?"', 'They understood it, but it left out who to call.', 'A machine jams, and everybody stops, as it says on the wall. Then they ask each other who has the lock. There was a list of names on your shelf.')),
@@ -427,7 +427,7 @@ export const HR_WEEK: Week = {
             no: bad('Later', 'Fay has told the polls no', 'You gave an answer that nobody had decided.', '"HR says it\'s unpaid, so I can\'t." Carmen would have paid for the day. "The rule is about voting," she says. "Who told Fay that it was about helping, too?"', 'The rule is about time to vote. It says nothing about somebody who works at the polls.'),
             gus: mixed('Later', 'Two drivers hear about it on November 3', 'You answered the one person who had asked, and the rule is for all 140.', 'They\'re on the road until 6:30 in the evening. "There\'s a rule for that? Since when?" Marta finds two others to drive. Fay gets the day, paid, because Carmen had time to think about it.'),
             yes: bad('Later', 'Finishing wants to go early, too', 'You gave one team something that the rule doesn\'t give.', '"The Mill stopped at 12:30. Why don\'t we?" Nobody in the Mill needed it: their shift ends at 2:30, and the polls close at 8.', 'The rule was on the shelf. It\'s for people who don\'t have two hours in a row while the polls are open.'),
-            law: mixed('Later', 'Carmen has two answers on the table', 'You did the work that she and the lawyer had done already.', 'Yours says the same about the Mill as the company\'s own rule, in other words. "Which one counts?" asks Gus. And what Fay gets is still Carmen\'s to decide.'),
+            law: mixed('Later', 'Carmen has two answers on the table', 'You did the work that she and the lawyer had done already.', 'In your state, the law says the same about the Mill as the company\'s own rule. In another state it might not. "Which one counts?" asks Gus. And what Fay gets is still Carmen\'s to decide.'),
             none: bad('Later', 'Everybody asks on November 2', 'Nobody had answered Gus.', 'There are eleven people at your window. By the rule, they had to ask by the Friday before.', leftOnDesk('Tuesday')),
           },
           best: { files: ['gusmail', 'voterule'], ask: 'hrvote.wall', out: 'all' },
