@@ -160,11 +160,11 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
   function start(): HTMLElement {
     const everyWeek = DESK_IDS.every((id) => DESKS[id].plan);
     return h('main', { class: 'page' },
-      title('Practice using AI at work'),
-      h('ol', { class: 'how' },
-        h('li', {}, ...rich('**Pick a job.** You get an afternoon of its work, or a whole week, and an AI assistant called Polly.')),
-        h('li', {}, ...rich('**Decide** what Polly does, what you check and what you do yourself.')),
-        h('li', {}, ...rich('**See what happens** in the days after.'))),
+      h('div', { class: 'opening' }, title('Practice using AI at work'), perch(),
+        h('ol', { class: 'how told' },
+          h('li', {}, ...rich('**Pick a job.** You get an afternoon of its work, or a whole week, and an AI assistant called Polly.')),
+          h('li', {}, ...rich('**Decide** what Polly does, what you check and what you do yourself.')),
+          h('li', {}, ...rich('**See what happens** in the days after.')))),
       pages.mine(),
       h('p', {}, ...rich(weeksLine())),
       h('div', { class: 'professions' }, ...GROUPS.map((g) => h('section', {}, h('h2', {}, g.title), ...g.ids.map((id) =>

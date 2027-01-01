@@ -26,6 +26,13 @@ it('the start page shows every job once, in three groups of four', () => {
   expect([...root.querySelectorAll('.profession > strong')].map((x) => x.textContent).sort()).toEqual(DESK_IDS.map((id) => DESKS[id].name).sort());
 });
 
+it('the front page shows Polly once, with words for somebody who can\'t see the picture', () => {
+  const shown = [...root.querySelectorAll('.opening .perch')];
+  expect(shown).toHaveLength(1);
+  expect(shown[0].getAttribute('role')).toBe('img');
+  expect(shown[0].getAttribute('aria-label')).toMatch(/^Polly, .*parrot/);
+});
+
 it('every job has its own picture: decoration beside its name, described on its first page', () => {
   const shown = [...root.querySelectorAll('.profession .picture')];
   expect(shown).toHaveLength(DESK_IDS.length);
