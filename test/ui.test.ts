@@ -47,7 +47,7 @@ describe('the start of an afternoon', () => {
     const d = DESKS[id];
     press(d.name);
     expect(root.querySelector('h1')!.textContent).toBe(`You are ${d.you}`);
-    for (const part of ['4:00', d.plan ? 'four or five tasks a day' : `${['', '', '', '', '', 'five', 'six'][d.jobIds.length]} tasks`, 'a new AI assistant, Polly', 'Good at', 'Bad at', 'you check everything']) expect(text()).toContain(part);
+    for (const part of ['4:00', d.plan ? 'about four tasks a day' : `${['', '', '', '', '', 'five', 'six'][d.jobIds.length]} tasks`, 'a new AI assistant, Polly', 'Good at', 'Bad at', 'you check everything']) expect(text()).toContain(part);
     press('See a quick example');
     press('Ask Polly');
     expect(text()).toContain(d.example.reply);

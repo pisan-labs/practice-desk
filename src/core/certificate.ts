@@ -52,7 +52,7 @@ export function certificateSvg(c: Certificate): string {
     + text(334, 42, 'Certificate of completion', `font-family="${SERIF}"`)
     + text(420, nameSize, c.name, 'font-weight="700"')
     + `<path d="M${mid - 210} 440h420" stroke="#bccbcf" stroke-width="1.5"/>`
-    + text(476, 19, 'completed a simulated work week, Monday to Friday, as')
+    + text(476, 19, 'completed a simulated work week of five days as')
     + text(514, 27, jobOf(c), 'font-weight="700"')
     + text(544, 19, 'with an AI assistant')
     + `<rect x="${mid - 150}" y="576" width="300" height="92" rx="10" fill="#0b5f73"/>`

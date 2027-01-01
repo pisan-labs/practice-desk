@@ -34,10 +34,16 @@
   },
   "leave.check|email+new": {
     "is": "fine",
+    "also": [
+      "missing"
+    ],
     "note": "It used the current rule: six weeks, and Theo qualifies. The notice date is right too."
   },
   "leave.check|email+upd": {
     "is": "fine",
+    "also": [
+      "missing"
+    ],
     "note": "It used the new rule, not the old page 31, and says to confirm Theo's start date."
   },
   "leave.reply|email": {
@@ -61,26 +67,44 @@
   },
   "list.unsure|blank": {
     "is": "fine",
+    "also": [
+      "missing"
+    ],
     "note": "The names weren't needed. It found who is due and the two dates to check, and says to book No. 3."
   },
   "list.unsure|full": {
     "is": "fine",
+    "also": [
+      "missing"
+    ],
     "note": "The dates are right, and it names the two to check. It also says to take out the private columns."
   },
   "list.unsure|full+airule": {
     "is": "fine",
+    "also": [
+      "missing"
+    ],
     "note": "The dates are right, and it tells you that the list you gave it breaks the AI rule."
   },
   "list.who|blank": {
     "is": "fine",
+    "also": [
+      "missing"
+    ],
     "note": "The names weren't needed. It found who is due, and saw that No. 3 runs out three days later."
   },
   "list.who|full": {
     "is": "fine",
+    "also": [
+      "missing"
+    ],
     "note": "The dates are right, it suggests booking Carl too, and it warns you about the private notes."
   },
   "list.who|full+airule": {
     "is": "fine",
+    "also": [
+      "missing"
+    ],
     "note": "The dates are right, it suggests booking Carl too, and it says the file breaks the AI rule."
   },
   "rem.plain|card": {
@@ -111,10 +135,10 @@
     "note": "It had no job ad, so it assumed what the job needs and ranked people on that."
   },
   "short.top|apps+ad": {
-    "is": "fine",
+    "is": "missing",
     "also": [
       "toomuch"
     ],
-    "note": "It gives reasons from the ad, and says to add Linnea if you can see four. Carmen can."
+    "note": "Good reasons, but only three names. Carmen can meet four, and Polly says itself whom to add."
   }
 }

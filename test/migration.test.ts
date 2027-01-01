@@ -19,7 +19,7 @@ const state = { ...begin({}, 'together', 'clerk') };
 const scores = scoresOf(state);
 const CERT = 'insert into app_practice_desk.certificates (user_id, desk, mode, level, name, scores) values ($1, $2, $3, $4, $5, $6) returning *';
 const cert = (who: string, over: Partial<Record<'owner' | 'mode' | 'level' | 'name', string>> = {}): Promise<Record<string, unknown>[]> =>
-  as(who, CERT, [over.owner ?? who, 'clerk', over.mode ?? 'live', over.level ?? levelOf(scores.percent, 'live'), over.name ?? 'Ayşe Öztürk', JSON.stringify(scores)]);
+  as(who, CERT, [over.owner ?? who, 'clerk', over.mode ?? 'live', over.level ?? levelOf(scores, 'live'), over.name ?? 'Ayşe Öztürk', JSON.stringify(scores)]);
 
 beforeAll(async () => {
   db = new PGlite();

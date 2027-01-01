@@ -9,7 +9,12 @@ export type Block =
   | { t: 'pre'; v: string }
   | { t: 'hr' };
 
+/** A star that stands for itself, as in the line that explains one. */
+const STAR = '\uE000';
 export function spans(text: string): Span[] {
+  return pieces(text.replaceAll('\\*', STAR)).map((s) => ('v' in s ? { ...s, v: s.v.replaceAll(STAR, '*') } : s));
+}
+function pieces(text: string): Span[] {
   return text.split(/(`[^`]+`|\*\*.+?\*\*(?!\*)|\*[^*\s][^*]*\*|<br>)/).filter(Boolean).map((v): Span => {
     if (v === '<br>') return { t: 'br' };
     if (/^`[^`]+`$/.test(v)) return { t: 'code', v: v.slice(1, -1) };

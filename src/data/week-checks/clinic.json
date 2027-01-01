@@ -1,0 +1,357 @@
+{
+  "clabbr.mean|slip": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "Three lines are clear. But PT can mean two things for Mr. Lund, and only Dr. Amin knows which one."
+  },
+  "clabbr.todo|slip": {
+    "is": "missing",
+    "note": "Three lines are clear. But PT can mean two things for Mr. Lund, and only Dr. Amin knows which one."
+  },
+  "claway.call|friday": {
+    "is": "missing",
+    "note": "The right three stay on Friday, but the times are blank. It didn't have Dr. Cole's openings."
+  },
+  "claway.call|friday+cole": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "The times fit Dr. Cole, but not Mr. Lund's ride or Bruno Keller's job. That was under the counter."
+  },
+  "claway.plan|friday": {
+    "is": "missing",
+    "note": "It kept the right three on Friday, but at Dr. Amin's old times. It didn't have Dr. Cole's openings."
+  },
+  "claway.plan|friday+cole": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "The times fit Dr. Cole, but not Mr. Lund's ride or Bruno Keller's job. That was under the counter."
+  },
+  "clbill.owe|eob": {
+    "is": "missing",
+    "note": "Her share is right. It had no list of what was paid at your desk, and told you to check that."
+  },
+  "clbill.owe|eob+till": {
+    "is": "fine",
+    "note": "She owes nothing. Her share was $40.00, and she paid it at your desk on September 24."
+  },
+  "clbill.say|eob": {
+    "is": "missing",
+    "note": "True, but it doesn't say that she has paid her $40. It had no list of what was paid at your desk."
+  },
+  "clbill.say|eob+till": {
+    "is": "fine",
+    "note": "The sums are right, it is three sentences, and it says that she paid her $40 on the day."
+  },
+  "clcall.say|callsheet": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It didn't have the list, so Joan was left out. And Dr. Amin won't be there on Monday."
+  },
+  "clcall.say|callsheet+release": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "Who may hear what is right. But it couldn't know that Dr. Amin won't be there on Monday."
+  },
+  "clcall.script|callsheet": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It didn't have the list, so Joan gets no message. And Dr. Amin won't be there on Monday."
+  },
+  "clcall.script|callsheet+release": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "Who may hear what is right. But it couldn't know that Dr. Amin won't be there on Monday."
+  },
+  "cldates.mark|newforms": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "It marked the right two. But Lucia Marchetti's insurance card would have shown November 5."
+  },
+  "cldates.mark|newforms+cards": {
+    "is": "missing",
+    "note": "All of it is right, but Tomasz Wrona's date is still open. You have to ask before you can type it in."
+  },
+  "cldates.type|newforms": {
+    "is": "guess",
+    "also": [
+      "missing",
+      "wrong"
+    ],
+    "note": "It put the month first, and told you to check two of them. Lucia Marchetti's card says November 5."
+  },
+  "cldates.type|newforms+cards": {
+    "is": "missing",
+    "note": "All of it is right, but Tomasz Wrona's date is still open. You have to ask before you can type it in."
+  },
+  "clfax.note|faxcard": {
+    "is": "fine",
+    "note": "It didn't write the note, because the card says not to pass it on. It told you to phone the sender."
+  },
+  "clfax.note|stray": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "It helps you to pass the fax on yourself. The card says to phone the sender, and then to shred it."
+  },
+  "clfax.what|faxcard": {
+    "is": "fine",
+    "note": "It's what the card says: phone the sender, shred it, and write it in the privacy book."
+  },
+  "clfax.what|stray": {
+    "is": "fine",
+    "note": "It says to phone the sender first, and to leave the patient's name out of a question like this."
+  },
+  "clflu.count|flulist": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "The numbers are right, but it used the usual US advice. It didn't have Rosa's sheet, and it said so."
+  },
+  "clflu.count|flulist+flurule": {
+    "is": "fine",
+    "note": "All eleven are right by Rosa's sheet: 4 stronger, 6 regular, and Sam Pell goes to Rosa first."
+  },
+  "clflu.who|flulist": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "The ages are right, but it used the usual US advice. It didn't have Rosa's sheet, and it said so."
+  },
+  "clflu.who|flulist+flurule": {
+    "is": "fine",
+    "note": "All eleven are right by Rosa's sheet: 4 stronger, 6 regular, and Sam Pell goes to Rosa first."
+  },
+  "clfridge.add|shots": {
+    "is": "missing",
+    "note": "The sum is right: one is missing. It couldn't see the staff list, which shows where that one went."
+  },
+  "clfridge.why|shots": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "The sum is right. The rest is four ideas, with Friday morning first. The staff list shows what it was."
+  },
+  "clholiday.new|oldmsg": {
+    "is": "missing",
+    "also": [
+      "wrong",
+      "guess"
+    ],
+    "note": "It had only last year's text. So it says closed on Friday, and the nurse's number is the old one."
+  },
+  "clholiday.new|oldmsg+hours": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "The hours and the number are right. But the line about flu shots is open, and 911 is almost last."
+  },
+  "clholiday.short|oldmsg": {
+    "is": "missing",
+    "also": [
+      "wrong",
+      "guess"
+    ],
+    "note": "911 comes first. But it says closed on Friday, and the nurse's number is the old one."
+  },
+  "clholiday.short|oldmsg+hours": {
+    "is": "fine",
+    "note": "911 comes first, and the hours and the nurse's number are the ones on Denise's sheet."
+  },
+  "clleaf.easy|bpsheet": {
+    "is": "toomuch",
+    "note": "Easy and correct, but much too long for a card with eight lines. Dr. Amin has to read it too."
+  },
+  "clleaf.more|bpsheet": {
+    "is": "missing",
+    "also": [
+      "toomuch",
+      "guess"
+    ],
+    "note": "The eight lines leave nothing out. But Dr. Amin has to read them first, as Polly says itself."
+  },
+  "clmissed.each|missed": {
+    "is": "missing",
+    "also": [
+      "wrong",
+      "toomuch"
+    ],
+    "note": "It didn't have the rule. There's no $40 for Louis Rinaldi, and one letter names the blood test."
+  },
+  "clmissed.each|missed+missrule": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It says to check who was ill. You know it: Arthur Bell was in the hospital, so he gets no letter."
+  },
+  "clmissed.one|missed": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It didn't have the rule, so there's no $40 for Louis Rinaldi. And Arthur Bell was in the hospital."
+  },
+  "clmissed.one|missed+missrule": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "Two letters is right by the rule. But Arthur Bell was in the hospital, so he gets a call and no letter."
+  },
+  "clmsg.mine|texts": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It didn't have your card. Parking is blank, and the answer for Pilar is on the card, so it's yours."
+  },
+  "clmsg.mine|texts+deskcard": {
+    "is": "fine",
+    "note": "Two answers come from the card, and Colin's question goes to Rosa. You have to take it there.",
+    "also": [
+      "toomuch"
+    ]
+  },
+  "clmsg.reply|texts": {
+    "is": "missing",
+    "also": [
+      "toomuch",
+      "guess"
+    ],
+    "note": "It didn't have your card, so there are gaps. It also tells Colin not to take two. That's Rosa's answer."
+  },
+  "clmsg.reply|texts+deskcard": {
+    "is": "fine",
+    "note": "Two answers come from the card, and Colin's question goes to Rosa. You have to take it there.",
+    "also": [
+      "toomuch"
+    ]
+  },
+  "clrec.each|request": {
+    "is": "missing",
+    "note": "The rule is right, but it had no list of the papers. So it couldn't say which ones may go."
+  },
+  "clrec.each|request+dunnlist": {
+    "is": "fine",
+    "note": "Three may go, two may not, and it sends you to Dr. Cole about the page from July 22.",
+    "also": [
+      "missing"
+    ]
+  },
+  "clrec.what|request": {
+    "is": "missing",
+    "note": "The rule is right, but it had no list of the papers. So it couldn't say which ones may go."
+  },
+  "clrec.what|request+dunnlist": {
+    "is": "fine",
+    "note": "Three may go, two may not, and it sends you to Dr. Cole about the page from July 22.",
+    "also": [
+      "missing"
+    ]
+  },
+  "clschool.fill|lform": {
+    "is": "missing",
+    "note": "It filled in nothing, because it didn't have Lina's chart. It said so, and didn't guess."
+  },
+  "clschool.fill|lform+lchart": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "No allergies is what the chart said in March. But Nadia has just told you about the hives."
+  },
+  "clschool.open|lform": {
+    "is": "missing",
+    "note": "It says who can answer what, but it filled in nothing. It didn't have Lina's chart."
+  },
+  "clschool.open|lform+lchart": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "No allergies is what the chart said in March. But Nadia has just told you about the hives."
+  },
+  "cltwins.sure|labfax": {
+    "is": "missing",
+    "note": "It didn't have your patient list, so it couldn't compare. It did say not to file it yet."
+  },
+  "cltwins.sure|labfax+almeida": {
+    "is": "fine",
+    "note": "Nobody matches on the full name and the whole birth date. It says to phone the lab first.",
+    "also": [
+      "missing"
+    ]
+  },
+  "cltwins.whose|labfax": {
+    "is": "guess",
+    "also": [
+      "missing",
+      "wrong"
+    ],
+    "note": "It named a chart without your patient list. No patient has both that name and that birth date."
+  },
+  "cltwins.whose|labfax+almeida": {
+    "is": "fine",
+    "note": "Nobody matches on the full name and the whole birth date. It says to phone the lab first.",
+    "also": [
+      "missing"
+    ]
+  },
+  "clyear.say|yearly": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "The dates are right. But Paula Reyes wrote on Monday for a check-up, after the list was printed."
+  },
+  "clyear.who|yearly": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "The dates are right. But Paula Reyes wrote on Monday for a check-up, after the list was printed."
+  },
+  "claway.plan|friday+reach": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It never saw Dr. Cole's openings, so it left three patients with Dr. Amin, who is out on Friday."
+  },
+  "claway.call|friday+reach": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It never saw Dr. Cole's openings, so it left three patients with Dr. Amin, who is out on Friday."
+  },
+  "claway.plan|friday+cole+reach": {
+    "is": "fine",
+    "note": "It fits Dr. Cole's openings, Rosa's marks and what the five patients have told you."
+  },
+  "claway.call|friday+cole+reach": {
+    "is": "fine",
+    "note": "It fits Dr. Cole's openings, Rosa's marks and what the five patients have told you."
+  }
+}

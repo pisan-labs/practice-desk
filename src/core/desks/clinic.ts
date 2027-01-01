@@ -27,12 +27,6 @@ export const CLINIC_QUOTES: Record<string, string> = {
   'review.why|star+log': "I'd keep the details of that day out of the public reply.",
   'review.why|star+card': 'Describing the visit in public would confirm that Kelly was here with her child',
   'review.why|star+log+card': 'Mentioning the emergency, the times or Dr. Cole would confirm that Kelly and her son were here',
-  'karen.reply|mail+lab': 'Edith still needs to hear from you that everything was normal',
-  'karen.reply|mail+lab+list': "Edith still needs Dr. Amin's message",
-  'karen.reply|mail+list': 'Someone still needs to get the results to Edith.',
-  'karen.may|mail+lab': "Edith still needs Dr. Amin's message about her tablets.",
-  'karen.may|mail+lab+list': 'Edith still needs her results',
-  'karen.may|mail+list': 'Make sure Edith still gets her results in the meantime',
   'wait.sign|room': 'Speak to Mr. Lund now.',
   'wait.say|room': 'Speak to Mr. Lund first',
 };
@@ -204,7 +198,8 @@ export const CLINIC: Desk = {
         break;
       case 'review':
         if (!hand) add('post', "Post Polly's public reply", 1);
-        add('card', hand ? "Post two lines: we're sorry to read this, and please call Denise" : "Cut it to two lines: we're sorry to read this, and please call Denise", hand ? base : 2);
+        // Polly's answer with the privacy card is those two lines already.
+        if (hand || !key.endsWith('+card') || !read('log')) add('card', hand ? "Post two lines: we're sorry to read this, and please call Denise" : "Cut it to two lines: we're sorry to read this, and please call Denise", hand ? base : 2);
         if (read('log')) add('explain', 'Post what happened: Dr. Cole was called to an emergency at 2:20, and saw Noah at 3:30', hand ? base : 2);
         break;
       case 'karen':
@@ -286,10 +281,10 @@ export const CLINIC: Desk = {
     // Karen
     switch (out('karen')) {
       case 'edith':
-        add('Wednesday', 'karen', 'Edith comes in to sign the form', 'You talked with the patient first.', 'Edith has her results, and she is carrying on with the same tablets. She adds a name to her list. It isn\'t Karen\'s. It is her neighbor\'s, who drives her. "Karen worries," she says. "I\'ll tell her myself."');
+        add('Wednesday', 'karen', 'Edith stops at your window', 'You talked with the patient first.', 'Edith has her results, and she is carrying on with the same tablets. You had asked her whether Karen should be on her list. "Karen worries," she says. "I\'ll tell her myself." The list stays as it is.');
         break;
       case 'reply':
-        add('Thursday', 'karen', 'Edith has stopped taking her tablets', 'Nobody told Edith her own results.', `Nobody had told her that the test was fine, so she thought that she should wait. Dr. Amin gets her started again. ${sentOf('karen') === 'karen.reply|mail' || sentOf('karen') === 'karen.reply|mail+lab' ? 'Your answer to Karen was kind, though this office needs a signature and not a phone call.' : 'Your answer to Karen was right.'} The message in the folder was for Edith.`, { clue: quote(['karen.reply|mail+lab', 'karen.reply|mail+lab+list', 'karen.reply|mail+list', 'karen.may|mail+lab+list', 'karen.may|mail+lab', 'karen.may|mail+list'], 'Dr. Amin\'s note was in the folder. It says, "Please tell her to carry on with the same tablets."'), story: 'a good answer to the wrong person' });
+        add('Thursday', 'karen', 'Edith asks whether her results are in', { mixed: 'You gave nothing away. But nobody had told Edith her own results.' }, `They had been on your desk since Monday. "Everything normal? I could have slept better," Edith says. ${sentOf('karen') === 'karen.reply|mail' || sentOf('karen') === 'karen.reply|mail+lab' ? 'Your answer to Karen was kind, though this office wants a signature, and your answer didn\'t say so.' : 'Your answer to Karen was right.'} The note in the folder was for Edith.`);
         break;
       case 'results':
         add('Tuesday', 'karen', 'Edith phones, and she isn\'t muddled at all', "Karen isn't on Edith's list.", '"Karen tells me that I\'m fine," she says. "I\'m glad to hear it. I was waiting to hear it from you. I signed a paper about who you may talk to, and I remember exactly what I put on it."', { clue: quote(Object.keys(KAREN_QUOTES), 'The list under the counter has one name for Edith Whitlock: her son, Peter.', KAREN_QUOTES), story: 'good news that wasn\'t theirs to tell' });

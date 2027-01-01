@@ -55,7 +55,7 @@ export interface State {
   before: string[];
   /** The rest is for a whole week. */
   mode: Mode | null;
-  /** 0 is Monday. */
+  /** 0 is the first day of the week at this desk. */
   dayN: number;
   /** Today is over: what was left undone stays undone. */
   closed: boolean;
@@ -95,7 +95,7 @@ export function newState(desk: DeskId = 'coordinator', own?: State['own']): Stat
 type Today = { minutes: number; day: Desk['day']; jobIds: readonly JobId[]; shelf: readonly FileId[]; calls: Desk['calls'] };
 /** Today's tasks, shelf and interruptions. A single afternoon is its own plan. */
 export const planOf = (s: State): Today => { const d = deskOf(s); return d.plan ? d.plan[s.dayN] : { ...d, minutes: DAY }; };
-/** The day a task belongs to. Somebody who goes back to Monday finds Monday's shelf and Monday's hours. */
+/** The day a task belongs to. Somebody who goes back to the first day finds its shelf and its hours. */
 export const planFor = (s: State, id: JobId): Today => deskOf(s).plan?.find((p) => p.jobIds.includes(id)) ?? planOf(s);
 /** How long this afternoon is. */
 export const length = (s: State): number => (isWeek(s) && s.replaying ? planFor(s, s.replaying) : planOf(s)).minutes;
@@ -251,7 +251,7 @@ export const outOfTime = (s: State): boolean => remaining(s).every((id) => !fits
 
 export const closeUp = (s: State): State => (isWeek(s) ? { ...s, phase: 'evening', step: 0, current: null, closed: true, before: [], replays: 0 } : { ...s, phase: 'week', step: 0, current: null, replaying: null, shift: 0 });
 
-/** From the evening to the next morning, or past Friday. */
+/** From the evening to the next morning, or past the last one. */
 export const nextDay = (s: State): State => (lastDay(s) ? { ...s, phase: 'after', step: 0, replays: 0, before: [] } : { ...s, dayN: s.dayN + 1, closed: false, phase: 'morning', step: 0, replays: 0, before: [] });
 /** From the morning to the desk. `lost` is what the morning's trouble costs. */
 export const startDay = (s: State, lost: number): State => ({ ...s, phase: 'sort', step: 0, sorted: false, finished: 0, calls: 0, today: [], lost });

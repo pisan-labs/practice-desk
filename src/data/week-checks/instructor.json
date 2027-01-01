@@ -1,0 +1,339 @@
+{
+  "inchart.all|inbars": {
+    "is": "toomuch",
+    "note": "It explains what is wrong with the chart. That is the answer to the exam question."
+  },
+  "inchart.say|inbars": {
+    "is": "toomuch",
+    "note": "It explains why the chart misleads. That is the answer to the exam question."
+  },
+  "incomm.four|inthirty": {
+    "is": "fine",
+    "note": "The counts are right, and it put number 22 first, although only one person wrote it."
+  },
+  "incomm.groups|inthirty": {
+    "is": "fine",
+    "note": "The counts are right, and it put number 22 first. It also told you how to protect the writer."
+  },
+  "indept.reply|infalk": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "15 is what the page says. But your syllabus drops the lowest quiz and sick days, so it is 9."
+  },
+  "indept.share|infalk": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "15 is what the page says. But your syllabus drops the lowest quiz and sick days, so it is 9."
+  },
+  "indraft.first|infive": {
+    "is": "missing",
+    "note": "The advice is right, but D hears first what is wrong. You knew that this writer may leave."
+  },
+  "indraft.first|infive+inasked": {
+    "is": "missing",
+    "note": "The advice is right, but D hears first what is wrong. You knew that this writer may leave."
+  },
+  "indraft.kind|infive": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Kind, right, and D hears first what was good. It never saw what you had asked for."
+  },
+  "indraft.kind|infive+inasked": {
+    "is": "fine",
+    "also": [
+      "toomuch"
+    ],
+    "note": "Each one starts with something true that is good, also D's. Then it says what to change."
+  },
+  "inexam.reply|inask": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "It didn't know what is on the exam, so it wrote a yes and a no for each. Your plan has it."
+  },
+  "inexam.reply|inask+inplan": {
+    "is": "fine",
+    "note": "Percentages yes, p-values and the three articles no. That is what your plan says."
+  },
+  "inexam.what|inask": {
+    "is": "missing",
+    "note": "It didn't know what is on the exam, so it wrote a yes and a no for each. Your plan has it."
+  },
+  "inexam.what|inask+inplan": {
+    "is": "fine",
+    "note": "Percentages yes, p-values and the three articles no, and a list of what to study."
+  },
+  "ingroup.grade|ingrp": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "Asking first is right. It never saw your rule that everybody can explain every page."
+  },
+  "ingroup.grade|ingrp+insyll": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "It used your rule, but it left the grades open. First, each of them has to explain a page."
+  },
+  "ingroup.who|ingrp": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "It says that the file counts only typing, and that you have to ask. It didn't know your rule."
+  },
+  "ingroup.who|ingrp+insyll": {
+    "is": "fine",
+    "note": "It didn't grade the typing. It told you to let each of them explain a page, as in your syllabus."
+  },
+  "inkey.list|inmid": {
+    "is": "fine",
+    "note": "Every answer is right, and it saw that b) and c) are both right in question 3."
+  },
+  "inkey.two|inmid": {
+    "is": "fine",
+    "note": "Every answer is right, and it saw that b) and c) are both right in question 3."
+  },
+  "inletter.gaps|inbea": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "The example of helping others is a gap. And the A minus is in, which needs a signed form."
+  },
+  "inletter.gaps|inbea+inrec": {
+    "is": "missing",
+    "note": "It left the grade out, as the rule says. The example is a gap, and only you can fill it."
+  },
+  "inletter.write|inbea": {
+    "is": "missing",
+    "also": [
+      "toomuch",
+      "guess"
+    ],
+    "note": "The example of helping others is a gap. And the A minus is in, which needs a signed form."
+  },
+  "inletter.write|inbea+inrec": {
+    "is": "missing",
+    "also": [
+      "toomuch",
+      "guess"
+    ],
+    "note": "It left the grade out, as the rule says. The example is a gap, and only you can fill it."
+  },
+  "innext.three|inlog": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "It says itself that the weeks are guesses. Your notes only had months."
+  },
+  "innext.what|inlog": {
+    "is": "missing",
+    "also": [
+      "guess",
+      "toomuch"
+    ],
+    "note": "Three sensible changes from your notes. But nothing about why, or what you saw in class this week."
+  },
+  "inproof.good|inold": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "The old question is weak, as it says. But its new one uses ice cream, which your class just had."
+  },
+  "inproof.good|inold+inplan": {
+    "is": "fine",
+    "note": "It saw why the old question is weak, and wrote a new one that stays inside weeks 1 to 8."
+  },
+  "inproof.new|inold": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "It left a gap for your example, because it never saw what you had done in class."
+  },
+  "inproof.new|inold+inplan": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Right, and inside weeks 1 to 8. It says itself that only part a) needs your class."
+  },
+  "inpval.easy|intea": {
+    "is": "fine",
+    "also": [
+      "toomuch"
+    ],
+    "note": "It saw that last year's answer was wrong, and wrote a right one. It is longer than you asked for."
+  },
+  "inpval.easy|intea+inasa": {
+    "is": "fine",
+    "also": [
+      "toomuch"
+    ],
+    "note": "It saw that last year's answer was wrong, and wrote a right one. It is longer than you asked for."
+  },
+  "inpval.two|intea": {
+    "is": "fine",
+    "note": "It's right: if the tea did nothing, luck alone would do this about 3 times in 100."
+  },
+  "inpval.two|intea+inasa": {
+    "is": "fine",
+    "note": "It's right: if the tea did nothing, luck alone would do this about 3 times in 100."
+  },
+  "inrule.five|inai": {
+    "is": "missing",
+    "note": "Your five points, and nothing added. But the college also wants to know from when on, and what happens."
+  },
+  "inrule.policy|inai": {
+    "is": "missing",
+    "also": [
+      "toomuch",
+      "guess"
+    ],
+    "note": "It doesn't say from when on, and it leaves open what happens. And it has three things of its own."
+  },
+  "insheet.make|inplan": {
+    "is": "missing",
+    "also": [
+      "toomuch",
+      "guess"
+    ],
+    "note": "It never saw your midterm. Its question 5 has a gym and 95%, and so has the exam."
+  },
+  "insheet.page|inplan": {
+    "is": "missing",
+    "also": [
+      "toomuch",
+      "guess"
+    ],
+    "note": "It never saw your midterm. Its question 4 has a gym and 95%, and so has the exam."
+  },
+  "intalk.say|injonas": {
+    "is": "missing",
+    "also": [
+      "wrong",
+      "toomuch"
+    ],
+    "note": "The 70 comes from your old notes. With the 88 for the project, Jonas needs 67. And it had no dates."
+  },
+  "intalk.say|injonas+incal": {
+    "is": "missing",
+    "also": [
+      "wrong",
+      "toomuch"
+    ],
+    "note": "The 70 comes from your old notes. With the 88 for the project, Jonas needs 67."
+  },
+  "intalk.try|injonas": {
+    "is": "missing",
+    "also": [
+      "wrong",
+      "guess"
+    ],
+    "note": "The 70 comes from your old notes. With the 88 for the project, Jonas needs 67. And it had no dates."
+  },
+  "intalk.try|injonas+incal": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "The 70 comes from your old notes. With the 88 for the project, Jonas needs 67."
+  },
+  "intime.reply|inmails": {
+    "is": "guess",
+    "also": [
+      "wrong",
+      "toomuch",
+      "missing"
+    ],
+    "note": "It had no syllabus, so it made up a date and gave it to all three. Kwame gets no extra days."
+  },
+  "intime.reply|inmails+insyll": {
+    "is": "fine",
+    "note": "Three replies that follow your rules, with the right date, and no proof asked of Soledad."
+  },
+  "intime.who|inmails": {
+    "is": "guess",
+    "also": [
+      "missing",
+      "wrong"
+    ],
+    "note": "It never saw your syllabus, so it judged by the reasons. Your rule goes by the clock."
+  },
+  "intime.who|inmails+insyll": {
+    "is": "fine",
+    "note": "It went by your rules: Jonas wrote in time, Soledad had an emergency, and a laptop isn't a reason."
+  },
+  "inweigh.now|inamara": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It never saw your rules on quizzes, so it stopped at 68.5 or 78. With the flu, it is 82."
+  },
+  "inweigh.now|inamara+insyll": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "Its email says 78. It gives 82 only if Amara was sick, and you knew about the flu."
+  },
+  "inweigh.steps|inamara": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It never saw your rules on quizzes, so it stopped at 68.5 or 78. With the flu, it is 82."
+  },
+  "inweigh.steps|inamara+insyll": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "Its email says 78. It gives 82 only if Amara was sick, and you knew about the flu."
+  },
+  "inrule.policy|inai+inwant": {
+    "is": "missing",
+    "also": [
+      "guess",
+      "toomuch"
+    ],
+    "note": "Your notes don't say from when on, or what happens. Polly can't decide that for you."
+  },
+  "inrule.five|inai+inwant": {
+    "is": "missing",
+    "also": [
+      "guess",
+      "toomuch"
+    ],
+    "note": "Your notes don't say from when on, or what happens. Polly can't decide that for you."
+  },
+  "indept.reply|infalk+insyll": {
+    "is": "fine",
+    "note": "9 is right. It left out the two sick days, and then dropped everybody's lowest quiz."
+  },
+  "indept.share|infalk+insyll": {
+    "is": "fine",
+    "note": "9 of 64 is right, about 14%. It left out the sick days, and dropped everybody's lowest quiz."
+  },
+  "insheet.make|inplan+infinal": {
+    "is": "fine",
+    "note": "The answers are right. It knew what is on the midterm, so its questions tell other stories."
+  },
+  "insheet.page|inplan+infinal": {
+    "is": "fine",
+    "note": "The answers are right. It knew what is on the midterm, so its questions tell other stories."
+  }
+}

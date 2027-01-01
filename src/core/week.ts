@@ -24,8 +24,10 @@ export function busyDays(s: State): readonly string[] {
 
 /** Every problem that comes back takes this long to sort out that day. */
 export const MESS = 10;
+/** A bad day leaves less time for the next one, but never so little that it can't go better. */
+export const MOST_MESS = 30;
 export const onDay = (s: State, day: Day): WeekEvent[] => week(s).filter((e) => e.day === day);
-export const lostOn = (s: State, day: Day): number => MESS * onDay(s, day).filter((e) => e.trouble).length;
+export const lostOn = (s: State, day: Day): number => Math.min(MOST_MESS, MESS * onDay(s, day).filter((e) => e.trouble).length);
 
 /** One line per job for the last table. */
 export function cameBack(s: State, id: JobId): { text: string; trouble: boolean; verdict: Verdict } {

@@ -48,23 +48,27 @@ What you type about your own work stays in your browser. Your place is kept if y
 
 ## A whole week
 
-The clerk's desk is the first with a whole week. The other eleven have one afternoon.
+The clerk's desk was the first with a whole week. The others get theirs two or three at a time, and
+have one afternoon until then. `docs/weeks.md` says what each one teaches and how a week is written.
 
 - **Two modes.** In a *learning week* people go back and fix any task. In a *real week* they
   live with what they did, and the score card lists it.
-- **Monday is open to everybody.** From Tuesday on the player is signed in with HintWise's
+- **Five working days in a row,** starting on the day the job already had.
+- **The first day is open to everybody.** From the second on the player is signed in with HintWise's
   shared sign-in (Google or an emailed code). The week is saved and goes on in any browser.
-- **What goes wrong comes back** on a later day, and takes ten minutes of that afternoon.
-- **The score** (`src/core/score.ts`): half is how the tasks went, a quarter is what Polly was
-  given, and a quarter is how well the answers were judged. Skilled starts at 65. Expert starts
-  at 85, and only in a real week.
+- **What goes wrong comes back** on a later day, and takes ten minutes of that afternoon,
+  thirty at the most.
+- **The score** (`src/core/score.ts`): half is how the tasks went, 15 points are for what Polly was
+  given, and 35 for how well the answers were judged. Skilled starts at 65. Expert starts
+  at 90, with three in four of Polly's answers judged right, and only in a real week.
 - **The certificate** is drawn from what the account keeps, as a PDF or a picture. There is one
   for every finished week, with the date of the database. It names the mode, and says that it is
   practice and not a professional qualification.
 - **How far to trust it:** the scores are worked out in the player's browser, and nobody checks
   who played. Somebody who knows how can store any score. Don't use it as proof of anything.
 
-Each day of a week is one entry in `plan` (`src/core/desks/clerk-week.ts`).
+Each day of a week is one entry in `plan`: the clerk's in `src/core/desks/clerk-week.ts`, the others'
+made by `src/core/later.ts` from the data in `src/core/weeks/`.
 
 ## Online
 
@@ -94,7 +98,10 @@ Supabase project, schema `app_practice_desk`. Its public address and key are in 
   74 on 31 December (support, medical office, instructor and two for HR), and 116 on
   1 January 2027 (payroll, claims, orders, paralegal, property and sales), and 57 the same day for
   the clerk's Tuesday to Friday. Those 57 came from helpers that each answered 7 or 8 unrelated
-  requests in one sitting. The date on the Sorrel Bakery bill was changed afterwards, in the scan and in the
+  requests in one sitting. The later days of the other weeks came the same way, with about 25
+  requests from several jobs in one sitting, and no variant of the same task next to another where
+  that could be helped. Polly sometimes guesses "he" or "she" from a name there, and that stays as
+  it was written. The date on the Sorrel Bakery bill was changed afterwards, in the scan and in the
   8 replies that list it (October 6 became October 2). `recordings/`
   holds each prompt with its reply, and a test compares them with what the page shows.
   Seventeen of the last 116 replaced a first recording, because a file had changed. The model reworded two of the HR replies
@@ -173,7 +180,7 @@ Node 22.18 or later.
 
     npm ci
     npm run dev         # local server
-    npm run check       # lint, 653 tests, types and the build: before every commit
+    npm run check       # lint, the tests, types and the build: before every commit
     npm run single      # writes dist/practice-desk.html, one file that opens from disk
 
 `src/core/` is the scenarios and their rules, with no page code. `desks/` holds one
@@ -188,7 +195,8 @@ The pictures are SVG files in `src/img/jobs`, 160 by 120, in the `--pic-` colors
 their descriptions.
 
 To record a reply again, give a model the prompt in the matching file in
-`recordings/`, replace the reply there and in `src/data/replies.json`, and read
+`recordings/`, replace the reply there and in `src/data/replies.json` (later days:
+`src/data/week-replies/`, by `scripts/take-in.ts`), and read
 the desk's file: it quotes some replies.
 
 When updating packages, use versions at least two weeks old
@@ -197,7 +205,7 @@ newer one broke the first Netlify build of another app.
 
 ## Tested
 
-- 653 automated tests, including 1,000 random afternoons at each desk that all end by
+- Automated tests, including 1,000 random afternoons at each desk that all end by
   4:00 with a complete set of days after, and that between them reach every choice, and
   1,500 random presses on the drawn page at each desk.
 - A different model than the one that wrote it played the first six desks as somebody who skims

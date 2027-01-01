@@ -6,7 +6,7 @@ export type DeskId = 'coordinator' | 'clerk' | 'hr' | 'support' | 'clinic' | 'in
 export type JobId = string;
 export type FileId = string;
 export type Tray = 'hand' | 'together' | 'keep';
-export type Day = 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Next week';
+export type Day = 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Next week' | 'Later';
 /** A learning week lets people go back and fix. In a real week they live with what they did. */
 export type Mode = 'fix' | 'live';
 

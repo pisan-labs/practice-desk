@@ -39,3 +39,7 @@
 2027-01-01 [note] Another model played the week in both modes, 50 findings. Afternoons are shorter now, and a task done again has its own day's shelf.
 2027-01-01 [decision] The owner says "Put Polly online now", and a minute later "Put the whole week o line as well" (online).
 2027-01-01 [code] Polly and the five choices are online (#4). The tables are made, the sign-in and the account deletion know Practice Desk, and the clerk's whole week goes online with #5.
+2027-01-01 [scope] The owner says "Start the other 11": a whole week for the eleven other jobs, each with a lesson of its own (docs/weeks.md).
+2027-01-01 [decision] Each week starts on the weekday its job already had, so that the first afternoons stay as they are. Later days are data, read by one engine (src/core/later.ts).
+2027-01-01 [decision] Expert was too easy: now 90 points, three in four checks right, a real week. Checking counts 35, handing over 15, and a file that the task doesn't need costs the point.
+2027-01-01 [scope] The owner says "Keep putting them online as they are finished, 2-3 at a time".
