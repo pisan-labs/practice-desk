@@ -25,7 +25,7 @@ Type these into a table: supplier, invoice number, date, amount. Add up the amou
 | Corvin Party Rentals | R-2206 | Oct 2, 2026 | $2,400.00 |
 | Mott Equipment Repair | 1093 | Oct 2, 2026 | $245.00 |
 | Bexley Paper Goods (credit note) | CN-0412 | Oct 1, 2026 | -$86.40 |
-| Sorrel Bakery | 6038 | Oct 6, 2026 | $702.75 |
+| Sorrel Bakery | 6038 | Oct 2, 2026 | $702.75 |
 | Lowmoor Pest Control | 55-118 | Oct 1, 2026 | $165.00 |
 | Ollerton Coffee | 9917 | Oct 5, 2026 | $534.90 |
 | **Total** | | | **$10,794.90** |

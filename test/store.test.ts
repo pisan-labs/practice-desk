@@ -11,7 +11,7 @@ it('brings back the afternoon that was saved, at its own desk', () => {
 });
 it("keeps an afternoon saved before there were more desks: it was the coordinator's", () => {
   localStorage.setItem('practice-desk', JSON.stringify({ ...newState(), phase: 'desk', v: 1, desk: undefined }));
-  expect(load()).toMatchObject({ v: 3, desk: 'coordinator', phase: 'desk' });
+  expect(load()).toMatchObject({ v: 4, desk: 'coordinator', phase: 'desk' });
 });
 it('turns an open line of text from before into a check that is still to be made', () => {
   const old = JSON.parse(JSON.stringify(newState('hr')));
@@ -19,8 +19,13 @@ it('turns an open line of text from before into a check that is still to be made
   localStorage.setItem('practice-desk', JSON.stringify({ ...old, v: 2, phase: 'desk' }));
   expect(Object.values(load()!.jobs).every((j) => j.check === null && !('predict' in j))).toBe(true);
 });
+it("starts the clerk again when the saved afternoon is from before there was a week, and keeps the learner's own words", () => {
+  const old = newState('clerk', { ...newState().own, task: 'a summary' });
+  localStorage.setItem('practice-desk', JSON.stringify({ ...old, v: 3, phase: 'review' }));
+  expect(load()).toMatchObject({ v: 4, desk: 'clerk', phase: 'start', dayN: 0, mode: null, own: { task: 'a summary' } });
+});
 it('starts over when what was saved makes no sense', () => {
-  for (const bad of ['{', '{"v":9}', '{"v":2,"desk":"pilot"}', JSON.stringify({ ...newState('clerk'), desk: 'hr' })]) {
+  for (const bad of ['{', '{"v":9}', '{"v":2,"desk":"pilot"}', JSON.stringify({ ...newState('support'), desk: 'hr' })]) {
     localStorage.setItem('practice-desk', bad);
     expect(load()).toBeNull();
   }

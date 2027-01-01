@@ -8,8 +8,9 @@ Twelve desks, in three groups on the start page:
 
 - **Office coordinator:** six jobs at a community center. It can only use what you
   give it, and you have to know what to give.
-- **Accounts payable clerk:** five jobs before the payment run leaves. It types in
-  fourteen scans without a mistake. It can't know what was already paid.
+- **Accounts payable clerk:** a whole week, twenty-one jobs from Monday to Friday. It types
+  in fourteen scans without a mistake. It can't know what was already paid. Later in the week:
+  three papers that don't agree, a number nobody has yet, and a letter that is real this time.
 - **HR assistant:** five jobs, one of them a note under the door. What must not be
   typed in, which rule is current, and who decides.
 - **Customer support rep:** five jobs in a shared inbox. A pattern across nine polite
@@ -42,14 +43,40 @@ Each desk opens with who you are, what is due by 4:00, and what Polly is good an
 at. A small example shows the pattern (you ask, Polly answers, you check). Afterwards
 every result says whether it went well, was mixed or went wrong, and why.
 
-What you type stays in your browser. Your place is kept if you reload. "Start
-over" clears it.
+What you type about your own work stays in your browser. Your place is kept if you reload.
+"Start over" clears it.
+
+## A whole week
+
+The clerk's desk is the first with a whole week. The other eleven have one afternoon.
+
+- **Two modes.** In a *learning week* people go back and fix any task. In a *real week* they
+  live with what they did, and the score card lists it.
+- **Monday is open to everybody.** From Tuesday on the player is signed in with HintWise's
+  shared sign-in (Google or an emailed code). The week is saved and goes on in any browser.
+- **What goes wrong comes back** on a later day, and takes ten minutes of that afternoon.
+- **The score** (`src/core/score.ts`): half is how the tasks went, a quarter is what Polly was
+  given, and a quarter is how well the answers were judged. Skilled starts at 65. Expert starts
+  at 85, and only in a real week.
+- **The certificate** is drawn from what the account keeps, as a PDF or a picture. There is one
+  for every finished week, with the date of the database. It names the mode, and says that it is
+  practice and not a professional qualification.
+- **How far to trust it:** the scores are worked out in the player's browser, and nobody checks
+  who played. Somebody who knows how can store any score. Don't use it as proof of anything.
+
+Each day of a week is one entry in `plan` (`src/core/desks/clerk-week.ts`).
 
 ## Online
 
-It is a static page: no server, database, keys or environment variables, so it
-runs on Netlify alone, with neither Render nor Supabase.
+A static page on Netlify. The sign-in, the weeks and the certificates are in HintWise's shared
+Supabase project, schema `app_practice_desk`. Its public address and key are in `netlify.toml`.
 
+- **Database:** `supabase/migrations/0001_init.sql`, the same bytes as in claude-built-apps
+  under `practice-desk/`, where "Supabase admin" applies it. People reach only their own rows.
+  "Delete my account" removes them with the account.
+- **Without the two `VITE_SUPABASE_` values** the page works, and the week ends after Monday.
+- **One file to try out:** `npm run single` makes `dist-single/practice-desk.html`. It opens from
+  disk and only pretends to sign people in.
 - **Site:** `practice-jobs-with-ai` in Netlify, which builds `main` with the
   settings in `netlify.toml`. Its own `netlify.app` address moves to the official one.
 - **Address:** set with "Attach custom domain" in claude-built-apps.
@@ -65,7 +92,10 @@ runs on Netlify alone, with neither Render nor Supabase.
   Claude model wrote, one try for each combination of request and files that
   matters: 29 on 26 December 2026 (coordinator), 46 on 29 December (clerk and HR) and
   74 on 31 December (support, medical office, instructor and two for HR), and 116 on
-  1 January 2027 (payroll, claims, orders, paralegal, property and sales). `recordings/`
+  1 January 2027 (payroll, claims, orders, paralegal, property and sales), and 57 the same day for
+  the clerk's Tuesday to Friday. Those 57 came from helpers that each answered 7 or 8 unrelated
+  requests in one sitting. The date on the Sorrel Bakery bill was changed afterwards, in the scan and in the
+  8 replies that list it (October 6 became October 2). `recordings/`
   holds each prompt with its reply, and a test compares them with what the page shows.
   Seventeen of the last 116 replaced a first recording, because a file had changed. The model reworded two of the HR replies
   (`list.who|full`, `short.top|apps`) before it finished, to take out pronouns it had

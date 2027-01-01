@@ -1,11 +1,14 @@
 /** What a desk is made of. Each profession fills this in; the engine and the page know nothing else about it. */
+import type { Truth } from './checks';
 import type { State } from './state';
 
 export type DeskId = 'coordinator' | 'clerk' | 'hr' | 'support' | 'clinic' | 'instructor' | 'payroll' | 'claims' | 'orders' | 'paralegal' | 'property' | 'sales';
 export type JobId = string;
 export type FileId = string;
 export type Tray = 'hand' | 'together' | 'keep';
-export type Day = 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday';
+export type Day = 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Next week';
+/** A learning week lets people go back and fix. In a real week they live with what they did. */
+export type Mode = 'fix' | 'live';
 
 export interface DeskFile {
   title: string;
@@ -37,7 +40,25 @@ export interface Job {
   /** What the assistant starts from when the job is handed over. */
   main: FileId;
   asks: readonly Ask[];
+  /** What the assistant needs to see to get it right. The main file, unless it says more here. */
+  needs?: readonly FileId[];
+  /** So short that doing it by hand is a good choice too. */
+  quick?: boolean;
 }
+
+/** One day of a whole week at a desk. */
+export interface DayPlan {
+  day: Day;
+  date: string;
+  /** Minutes until 4:00 when the afternoon begins. */
+  minutes: number;
+  /** What is special about today, in one short line. */
+  opens: string;
+  jobIds: readonly JobId[];
+  shelf: readonly FileId[];
+  calls: readonly Call[];
+}
+export interface Call { after: number; minutes: number; text: string }
 
 export interface Option {
   id: string;
@@ -93,7 +114,11 @@ export interface Desk {
   fileNow?: (s: State, f: FileId) => DeskFile;
   /** Files that turn up in a folder later. */
   extra?: (s: State, id: JobId) => FileId[];
-  calls: readonly { after: number; minutes: number; text: string }[];
+  calls: readonly Call[];
+  /** Desks with a whole week. The others have one afternoon and the days after. */
+  plan?: readonly DayPlan[];
+  /** When what happened this week changes what was the matter with a reply. */
+  truth?: (s: State, key: string) => Truth | null;
   /** Which recording answers this request with these files, or NOTHING. */
   replyKey: (s: State, id: JobId, ask: string, has: (f: FileId) => boolean) => string;
   /** What must not go into the assistant. */

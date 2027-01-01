@@ -35,12 +35,22 @@ at work simulator: design".
   sounds sure of everything. Every desk opens with
   "You are ...", what is due, and what Polly is good and bad at.
 - **Written for people who skim** (the owner, 31 December): short, bullets, bold.
-- **No points, but a plain verdict.** Each result says "Went well", "Mixed" or "Went
+- **A plain verdict first.** Each result says "Went well", "Mixed" or "Went
   wrong" and why, because testers couldn't tell.
 - **The check is a choice, not an open question** (the owner, 1 January 2027: "What do you think of
   Polly's answers: wrong fact, looks fine, ..."). The result says whether the choice was right, and
   what exactly was the matter.
 - **A task done again starts the afternoon,** so the right answer is never too late.
+- **A whole week, at the clerk's desk first** (the owner, 1 January 2027). The other eleven follow
+  once the owner has played it.
+- **Two modes, and both earn a certificate.** Only the one without going back can reach Expert.
+- **Three levels,** Beginner, Skilled and Expert, from what people hand over, what they check and
+  how it went, and never from speed.
+- **From Tuesday on with a sign-in** (the owner). Certificates are kept in the account, dated, and
+  never overwritten. The name comes from Google when it can, and can be changed. This replaces the
+  earlier decision to have no accounts.
+- **Afternoons of 80 to 120 minutes.** A tester finished every 150-minute day by three, so the
+  clock meant nothing.
 - **Story slots stay empty** until people who do the job fill them, and hidden until then.
 - **Official address: practice-desk.hintwise.org** (the owner, 28 December 2026).
   With the shared footer and visit counter, open to search engines.
@@ -50,5 +60,6 @@ not to use AI, and the name Practice Desk.
 
 ## Non-goals
 
-- No accounts, stored results or tracking.
+- No tracking, and nothing stored about people who aren't signed in.
+- No proof of skill: nobody checks who played.
 - No invented stories passed off as real ones.

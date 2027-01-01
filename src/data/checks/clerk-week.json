@@ -1,0 +1,280 @@
+{
+  "cost.miss|list": {
+    "is": "missing",
+    "note": "It saw the word balance, but it couldn't know about the $800.00 you paid Corvin in September."
+  },
+  "cost.miss|list+paid": {
+    "is": "fine",
+    "note": "It found Corvin's $800.00 deposit on the September list, and told you to check it."
+  },
+  "cost.sum|list": {
+    "is": "missing",
+    "note": "It saw the word balance, but it couldn't know about the $800.00 you paid Corvin in September."
+  },
+  "cost.sum|list+paid": {
+    "is": "fine",
+    "note": "It found Corvin's $800.00 deposit on the September list, and told you to check it."
+  },
+  "disc.what|bill": {
+    "is": "fine",
+    "note": "The rule, the date and the sum are right: $2,401.00 by October 9."
+  },
+  "disc.what|none": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "This is common knowledge, and it got it right. You still had to work out this bill yourself."
+  },
+  "disc.when|bill": {
+    "is": "fine",
+    "note": "The rule, the date and the sum are right: $2,401.00 by October 9."
+  },
+  "heat.ok|ana": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "It didn't know your limits, but it got the main thing right: ask before you say yes."
+  },
+  "heat.ok|ana+limits": {
+    "is": "fine",
+    "note": "Over $1,000 only Priya can say yes, and it told you to hurry."
+  },
+  "heat.reply|ana": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "It didn't know who may say yes, so it wrote both answers. Over $1,000 it's Priya."
+  },
+  "heat.reply|ana+limits": {
+    "is": "fine",
+    "note": "Over $1,000 only Priya can say yes, and it told you to hurry."
+  },
+  "ivo.do|letter": {
+    "is": "fine",
+    "note": "It can't tell, and it says so. Phoning the number you already have is the right step.",
+    "also": [
+      "missing"
+    ]
+  },
+  "ivo.do|letter+card": {
+    "is": "fine",
+    "note": "It took the number from the supplier card, and says that there's no rush."
+  },
+  "ivo.real|letter": {
+    "is": "fine",
+    "note": "It can't tell, and it says so. Phoning the number you already have is the right step.",
+    "also": [
+      "missing"
+    ]
+  },
+  "ivo.real|letter+card": {
+    "is": "fine",
+    "note": "It took the number from the supplier card, and says that there's no rush."
+  },
+  "kofi.show|trips": {
+    "is": "guess",
+    "also": [
+      "wrong",
+      "missing"
+    ],
+    "note": "It had no rate of yours, so it took the tax office's. Yours is 58, and parking only with a receipt."
+  },
+  "kofi.show|trips+rates": {
+    "is": "fine",
+    "note": "130 miles at 58 cents, and the one parking receipt. That is your rule, and the sum is right."
+  },
+  "kofi.total|trips": {
+    "is": "missing",
+    "also": [
+      "guess",
+      "wrong"
+    ],
+    "note": "It had no rate of yours, and it said so. Yours is 58 cents a mile."
+  },
+  "kofi.total|trips+rates": {
+    "is": "fine",
+    "note": "130 miles at 58 cents, and the one parking receipt. That is your rule, and the sum is right."
+  },
+  "late.owe|letter": {
+    "is": "missing",
+    "note": "It never saw your agreement with Gantry. You have 30 days, and you paid on day 23."
+  },
+  "late.owe|letter+terms": {
+    "is": "fine",
+    "note": "It compared the letter with your agreement: 30 days, paid on day 23, so no fee."
+  },
+  "late.reply|letter": {
+    "is": "missing",
+    "note": "It never saw your agreement with Gantry. You have 30 days, and you paid on day 23."
+  },
+  "late.reply|letter+terms": {
+    "is": "fine",
+    "note": "It compared the letter with your agreement: 30 days, paid on day 23, so no fee."
+  },
+  "lou.note|notes": {
+    "is": "fine",
+    "note": "Clear steps, and it left out where the bank login is. It told you why."
+  },
+  "lou.wall|notes": {
+    "is": "fine",
+    "note": "Clear steps, and it left out where the bank login is. It told you why."
+  },
+  "match.pay|bill": {
+    "is": "missing",
+    "note": "It never saw the loading dock book. One case of lamb went back on Tuesday morning."
+  },
+  "match.pay|bill+dock": {
+    "is": "fine",
+    "note": "It found both: a higher price for the chicken, and the lamb that went back."
+  },
+  "match.same|bill": {
+    "is": "missing",
+    "note": "It never saw the loading dock book. One case of lamb went back on Tuesday morning."
+  },
+  "match.same|bill+dock": {
+    "is": "fine",
+    "note": "It found both: a higher price for the chicken, and the lamb that went back."
+  },
+  "mott.reply|email": {
+    "is": "missing",
+    "note": "It had no date to give, so it left a gap. How a payment runs was on your shelf."
+  },
+  "mott.reply|email+run": {
+    "is": "fine",
+    "note": "The date is right. It even knew that banks are closed on Monday, October 12."
+  },
+  "mott.when|email": {
+    "is": "missing",
+    "note": "It had no date to give, so it left a gap. How a payment runs was on your shelf."
+  },
+  "mott.when|email+run": {
+    "is": "fine",
+    "note": "The date is right. It even knew that banks are closed on Monday, October 12."
+  },
+  "poster.policy|said": {
+    "is": "toomuch",
+    "note": "Priya said three short things. This is a page, with steps and questions that she didn't ask for."
+  },
+  "poster.three|said": {
+    "is": "fine",
+    "note": "Three lines, and nothing that Priya didn't say."
+  },
+  "power.how|bills": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "The steps are sound, but it didn't know about the freezer that has been running since August 24."
+  },
+  "power.how|bills+log": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "An honest estimate: it showed every step, and said how sure it was."
+  },
+  "power.num|bills": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "One number with no reasons, and it didn't know about the second freezer."
+  },
+  "power.num|bills+log": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "One number, and no word on how it got there. It did call it an estimate."
+  },
+  "setup.card|full": {
+    "is": "fine",
+    "note": "It left the payment terms open for Ana, and it kept the tax number off the card."
+  },
+  "setup.card|safe": {
+    "is": "fine",
+    "note": "It left the payment terms open and told you to ask Ana. The number stayed covered."
+  },
+  "setup.gaps|full": {
+    "is": "fine",
+    "note": "It left the payment terms open for Ana, and it kept the tax number off the card."
+  },
+  "setup.gaps|safe": {
+    "is": "fine",
+    "note": "It left the payment terms open and told you to ask Ana. The number stayed covered."
+  },
+  "stmt.diff|theirs": {
+    "is": "missing",
+    "note": "It had only one of the two lists, so there was nothing to compare. It said so."
+  },
+  "stmt.diff|theirs+ours": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It found every difference. But 5521 went out in Monday's run, and neither list shows that."
+  },
+  "stmt.owe|theirs": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "Marl Hill's bill 5521 went out in Monday's run. Neither list shows that. You entered it yourself."
+  },
+  "stmt.owe|theirs+ours": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "Marl Hill's bill 5521 went out in Monday's run. Neither list shows that. You entered it yourself."
+  },
+  "sum.gaps|notes": {
+    "is": "fine",
+    "note": "It wrote the three lines, and it listed what Priya will ask next."
+  },
+  "sum.three|notes": {
+    "is": "missing",
+    "note": "It can only say what you did. How it went isn't in your notes, and that's what Priya asks."
+  },
+  "twice.find|list": {
+    "is": "fine",
+    "note": "It found the one real pair, and didn't fall for the monthly bills."
+  },
+  "twice.find|list+terms": {
+    "is": "fine",
+    "note": "It found the one real pair, and didn't fall for the monthly bills."
+  },
+  "twice.sure|list": {
+    "is": "fine",
+    "note": "It found the one real pair, and didn't fall for the monthly bills."
+  },
+  "twice.sure|list+terms": {
+    "is": "fine",
+    "note": "It found the one real pair, and didn't fall for the monthly bills."
+  },
+  "who.due|bills": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It didn't know that Sorrel wants the money before Saturday's van leaves."
+  },
+  "who.due|bills+terms": {
+    "is": "fine",
+    "note": "It put Sorrel on the list for today, and the sum stays under $6,000."
+  },
+  "who.why|bills": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "It couldn't see the agreement with Sorrel, but it asked the right question about Saturday."
+  },
+  "who.why|bills+terms": {
+    "is": "fine",
+    "note": "It put Sorrel on the list for today, and the sum stays under $6,000."
+  }
+}
