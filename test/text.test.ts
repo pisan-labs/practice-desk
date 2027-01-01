@@ -8,9 +8,9 @@ import { SUPPORT_QUOTES } from '../src/core/desks/support';
 import { CLINIC_QUOTES, KAREN_QUOTES } from '../src/core/desks/clinic';
 import { INSTRUCTOR_QUOTES, SCORE_QUOTES } from '../src/core/desks/instructor';
 import { PAYROLL_QUOTES } from '../src/core/desks/payroll';
-import { CLAIMS_QUOTES } from '../src/core/desks/claims';
-import { ORDERS_QUOTES } from '../src/core/desks/orders';
-import { PARALEGAL_QUOTES } from '../src/core/desks/paralegal';
+import { CLAIMS_QUOTES, LIMIT_QUOTES, MAY_QUOTES } from '../src/core/desks/claims';
+import { ORDERS_QUOTES, TEXT_QUOTES } from '../src/core/desks/orders';
+import { DELETE_QUOTES, PARALEGAL_QUOTES } from '../src/core/desks/paralegal';
 import { PROPERTY_QUOTES } from '../src/core/desks/property';
 import { SALES_QUOTES } from '../src/core/desks/sales';
 import { parse, type Block, type Span } from '../src/core/md';
@@ -45,7 +45,7 @@ describe('the recorded replies', () => {
   });
   it('contain every warning that the week quotes', () => {
     const flat = (t: string): string => t.replace(/\*\*/g, '');
-    for (const quotes of [ACCESS_WARNING, CLERK_QUOTES, HR_QUOTES, SUPPORT_QUOTES, CLINIC_QUOTES, KAREN_QUOTES, INSTRUCTOR_QUOTES, SCORE_QUOTES, PAYROLL_QUOTES, CLAIMS_QUOTES, ORDERS_QUOTES, PARALEGAL_QUOTES, PROPERTY_QUOTES, SALES_QUOTES]) for (const [k, line] of Object.entries(quotes)) expect(flat(replyText(k)), k).toContain(line);
+    for (const quotes of [ACCESS_WARNING, CLERK_QUOTES, HR_QUOTES, SUPPORT_QUOTES, CLINIC_QUOTES, KAREN_QUOTES, INSTRUCTOR_QUOTES, SCORE_QUOTES, PAYROLL_QUOTES, CLAIMS_QUOTES, ORDERS_QUOTES, PARALEGAL_QUOTES, PROPERTY_QUOTES, SALES_QUOTES, MAY_QUOTES, LIMIT_QUOTES, DELETE_QUOTES, TEXT_QUOTES]) for (const [k, line] of Object.entries(quotes)) expect(flat(replyText(k)), k).toContain(line);
     expect(flat(replyText('ana.what|note+airule'))).toContain("Don't raise it with him yet");
     expect(flat(replyText('ana.what|note'))).toContain("Don't confront Rob first.");
     expect(flat(replyText('ana.reply|note+airule'))).toContain("Don't raise it with Rob until you've spoken to her and checked with HR how to handle it.");

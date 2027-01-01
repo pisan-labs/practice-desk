@@ -11,7 +11,7 @@ Row | A: Item | B: On hand | C: Minimum
 3 | Mop heads | 8 | 20
 4 | Bleach | 2 cs | 30
 5 | Face masks |  | 50
-6 | Nitrile gloves, medium | 95 | 100
+6 | Paper cups | 95 | 100
 7 | Sponges | 60 | 60
 
 Give me a formula for column D that says ORDER when there's less on hand than the minimum. Which of these rows would it get wrong?
@@ -19,22 +19,23 @@ Give me a formula for column D that says ORDER when there's less on hand than th
 
 ## Reply, word for word
 
-The simple formula, for D2:
+Put this in D2 and fill it down:
 
-`=IF(B2<C2,"ORDER","")`
+```
+=IF(B2<C2,"ORDER","")
+```
 
-**It goes wrong on two of these rows:**
+It can go wrong on two of these rows:
 
-- **Row 4, Bleach: wrong, and easy to miss.** "2 cs" is text, not a number, and Excel and Google Sheets count text as bigger than any number. So D stays empty, even if 2 cases is less than 30.
-- **Row 5, Face masks: may be wrong.** An empty cell counts as 0, so it says ORDER. That's right if you have none, but wrong if nobody has counted them.
+- **Row 4, Bleach:** it stays blank, whatever the real stock is. "2 cs" is text, and Excel and Google Sheets treat text as larger than any number. You'd need to know how many are in a case: under 15 per case, you're below the minimum of 30 and should be ordering.
+- **Row 5, Face masks:** it says ORDER, because an empty cell counts as 0. That's right if you're out of masks, but wrong if nobody has counted them yet.
 
-The other rows come out right: ORDER for mop heads (8 of 20) and gloves (95 of 100), nothing for floor cleaner. Sponges (60 of 60) also stay empty, because 60 isn't less than 60. To order at the minimum too, change `<` to `<=`.
+The other four come out right: Mop heads and Paper cups say ORDER, and Floor cleaner and Sponges stay blank. Sponges are exactly at the minimum, not below it. If you want to order at that point too, change `<` to `<=`.
 
-**Use this one instead.** It says CHECK when either number is missing or isn't a plain number:
+With 600 rows, there are probably more like these, so I'd use this version instead:
 
-`=IF(AND(ISNUMBER(B2),ISNUMBER(C2)),IF(B2<C2,"ORDER",""),"CHECK")`
+```
+=IF(AND(ISNUMBER(B2),ISNUMBER(C2)),IF(B2<C2,"ORDER",""),"CHECK")
+```
 
-Paste it in D2 and fill it down all 600 rows. Then filter column D for CHECK and fix those rows:
-
-- **Bleach:** change "2 cs" to a number in the same unit as the minimum. If the 30 means bottles and a case holds 12, for example, enter 24.
-- **Face masks:** count them, and type 0 if there are none.
+It says CHECK wherever either number is missing or typed as text. Filter column D for CHECK, then enter a plain number in the same unit as the minimum (single bottles, not cases). Enter 0 if you're really out. Each row then corrects itself.

@@ -16,7 +16,7 @@ Pay at $19.50 | $1,560.00 | $1,560.00
 Federal tax | -$96.00 | -$96.00
 Social Security and Medicare | -$119.34 | -$119.34
 State tax | -$48.00 | -$48.00
-Health plan | $0.00 | -$142.00
+Health plan, taken after tax | $0.00 | -$142.00
 Paid to you | $1,296.66 | $1,154.66
 
 [Attached file]
@@ -29,23 +29,18 @@ Write Noor a short answer in plain words.
 
 ## Reply, word for word
 
-**Subject: Your October 30 pay**
-
 Hi Noor,
 
-You're right that your pay was $142 less. Your hours and hourly pay were correct. The difference is your health plan.
+Yes, there was a mistake, and it was ours. Your hours and your pay rate are right.
 
-The plan costs $71 each payday. On October 16 our system forgot to take it out, so that check was $71 too high. On October 30 it took two payments to catch up: $71 for October 16 and $71 for October 30.
+Your health plan costs $71 each payday. On October 16 the system forgot to take it out, so that pay was $71 too high. On October 30 it took two payments to catch up, which is the $142 you noticed. Nothing more is owed for those two paydays.
 
-You are all caught up now. This Friday, November 13, only the usual $71 will come out. If your hours and taxes stay the same, you'll be paid $1,225.66. That is more than your last check, but less than the October 16 one.
+On Friday, November 13, it goes back to one $71 payment. If you work 80 hours again, you should be paid about $1,225.66. That is $71 more than last time, but $71 less than on October 16, because that pay was missing the health plan payment.
 
-I'm sorry about the mistake, and that nobody told you before it showed up in your pay. If anything still looks wrong on Friday, please let me know.
+I'm sorry nobody told you before this happened. If Friday's pay doesn't look right, please tell me and I'll check it.
 
 [Your name]
 
 ---
 
-Two things to know before you send it:
-
-- **Friday's date:** I took "Friday" to mean the November 13 payday. Change that line if it isn't.
-- **The other eleven people:** They had the same $142 taken out and haven't been told either. It would be good to write to them before Friday. I can turn this into a general note if you'd like.
+The same thing happened to eleven other people in the nursery, and they haven't been told either. It would be good to send them a note before Friday. The $71 and $142 will be the same for them, but their take-home pay will differ.

@@ -16,7 +16,7 @@ Pay at $19.50 | $1,560.00 | $1,560.00
 Federal tax | -$96.00 | -$96.00
 Social Security and Medicare | -$119.34 | -$119.34
 State tax | -$48.00 | -$48.00
-Health plan | $0.00 | -$142.00
+Health plan, taken after tax | $0.00 | -$142.00
 Paid to you | $1,296.66 | $1,154.66
 
 What changed, and what could be the reason? Keep it short.
@@ -24,13 +24,16 @@ What changed, and what could be the reason? Keep it short.
 
 ## Reply, word for word
 
-**What changed:** One line. A $142.00 health plan deduction appears on October 30 and wasn't there on October 16. Hours, pay rate and taxes are identical, so it accounts for the whole difference ($1,296.66 - $142.00 = $1,154.66).
+**What changed:** one line. A $142.00 health plan deduction appears on October 30 that wasn't on October 16. Hours, rate and taxes are identical, and the $142.00 accounts for the whole drop in Noor's pay ($1,296.66 to $1,154.66).
 
-**What could be the reason:** The payslips don't say. The likeliest possibilities are:
-- Noor enrolled in the health plan, or a waiting period ended, and October 30 was the first deduction.
-- The $142 includes catch-up for an earlier missed premium.
-- It was a mistake, such as a deduction meant for someone else or coverage Noor declined.
+**What could be the reason:** the payslips don't say. The likely possibilities are:
 
-**What to check:** Noor's enrollment form, the coverage start date, and the plan's cost per paycheck. If Noor did enroll, also check whether the premium should be pre-tax. The taxes didn't change, which would be unusual for a pre-tax deduction.
+- **Coverage just started**, for example Noor enrolled recently or finished a waiting period. The deduction would then be correct.
+- **A missed or catch-up deduction.** Either October 16 should have had one too, or the $142 covers more than one pay period.
+- **A mistake**, such as a deduction for a plan Noor didn't choose, or the wrong amount.
 
-**Will it be right on Friday?** Don't promise that yet. If Noor enrolled, the deduction is probably correct and will continue. If not, it needs to be stopped and the $142 refunded.
+**What to check:** Noor's enrollment form or benefits record, for the start date, the plan chosen and the cost per paycheck.
+
+**On Friday's pay:** don't promise Noor it will go back up yet. If the deduction is correct, it will probably continue. If it's a mistake, Noor is owed the $142 back.
+
+It's also worth confirming that the plan is meant to be taken after tax, since many employer health plans are deducted before tax.

@@ -28,7 +28,7 @@ export const PROPERTY_QUOTES: Record<string, string> = {
 export const PROPERTY: Desk = {
   id: 'property',
   name: 'Property manager',
-  card: 'Three quotes, a noisy neighbor and a very long letter',
+  card: 'Three quotes, a noisy neighbor and a letter full of legal words',
   day: 'Thursday',
   days: ['Friday', 'Monday', 'Tuesday', 'Wednesday'],
   after: 'The days after',
@@ -99,7 +99,7 @@ export const PROPERTY: Desk = {
       ],
     },
     long: {
-      title: 'A very long letter from 1A',
+      title: 'A very formal letter from 1A',
       brief: 'Mrs. Dabrowski has lived here for 31 years. She has never written before.',
       byHand: 20,
       folder: ['dab'],
@@ -140,7 +140,7 @@ export const PROPERTY: Desk = {
     fair: { title: 'Fair housing card', kind: 'rule', lines: ['Describe the home, never the people.', 'An ad must not say or hint who you would like to live there: no "no kids," no "ideal for a couple," no "young professionals." This is the law, and it holds for whoever posts the ad.'] },
   },
   calls: [
-    { after: 1, minutes: 7, text: 'Somebody is locked out. It turns out to be the apartment next door to theirs.' },
+    { after: 1, minutes: 7, text: 'Somebody is locked out. You bring the key, and it turns out to be the wrong door.' },
     { after: 2, minutes: 6, text: 'The phone. 2A would like you to know that it is windy.' },
     { after: 3, minutes: 5, text: 'Manny needs the big ladder. The big ladder is behind the small ladder.' },
   ],
@@ -180,7 +180,7 @@ export const PROPERTY: Desk = {
       case 'rent':
         if (hand || !key.endsWith('+city')) add('dec', hand ? 'Write them, with December 1, and mail them' : 'Mail the twelve letters, with December 1', hand ? base : 5);
         if (read('city')) add('feb', hand ? 'Write them, with February 1, and mail them' : 'Mail the twelve letters, with February 1', hand ? base : 5);
-        add('wait', 'Look up the rule for this city tomorrow, and mail them after that', 1);
+        if (!read('city')) add('wait', 'Look up the rule for this city tomorrow, and mail them after that', 1);
         break;
       case 'long':
         add('fix', 'Phone her, and send Manny down to look at the fridge', 4);
@@ -198,13 +198,14 @@ export const PROPERTY: Desk = {
     const LATE = 'It was still on your desk at 4:00.';
 
     // The stairs
+    const knew = s.opened.includes('stairs') || seen('bids.cheap|three+stairs') || seen('bids.same|three+stairs');
     switch (out('bids')) {
       case 'toll':
-        if (s.opened.includes('stairs') || seen('bids.cheap|three+stairs') || seen('bids.same|three+stairs')) add('Monday', 'bids', 'Tolliver & Daughter bring the permit', 'You compared the whole job, and not only the number at the end.', 'With the holes, the carpet and the permit, the $6,200 would have been $8,230. The $5,100 would have been $7,430, for one coat. Mrs. Lindholm likes the sum so much that she keeps it.');
+        if (knew) add('Monday', 'bids', 'Tolliver & Daughter bring the permit', 'You compared the whole job, and not only the number at the end.', 'With the holes, the carpet and the permit, the $6,200 would have been $8,230. The $5,100 would have been $7,430, for one coat. Mrs. Lindholm likes the sum so much that she keeps it.');
         else add('Monday', 'bids', 'Mrs. Lindholm asks how you know', { mixed: 'It was the right one, but you couldn\'t show her why.' }, '"That\'s the most expensive one," she says. You say that everything is included, and she asks what everything costs. The inspection on the shelf had the numbers: with the extras, Brightway comes to $8,230.');
         break;
       case 'ask':
-        add('Tuesday', 'bids', 'Two new quotes are here', { mixed: 'You got it right, and it took until Tuesday.' }, 'For the whole job, Brightway wants $8,230 and Pronto wants $9,300. So Tolliver & Daughter was the cheapest all along, at $7,900. The inspection on the shelf had the numbers for that sum.');
+        add('Tuesday', 'bids', 'Two new quotes are here', { mixed: 'You got it right, and it took until Tuesday.' }, 'For the whole job, Brightway wants $8,230 and Pronto wants $9,300. So Tolliver & Daughter was the cheapest all along, at $7,900. ' + (knew ? 'You already had most of that sum.' : 'The inspection on the shelf had the numbers for that sum.'));
         break;
       case 'pronto':
         add('Tuesday', 'bids', 'Pronto asks who takes out the carpet', 'The cheapest quote was for a smaller job.', 'Somebody has to take it out, for $950. The holes are $60 an hour, for twenty hours, and the city wants $180 for a permit. That makes $7,430, for one coat. The inspection says two.', { clue: quote(['bids.same|three+stairs', 'bids.cheap|three+stairs', 'bids.cheap|three', 'bids.same|three'], 'The quote says that the carpet has to be out before they come, and that holes are extra.'), story: 'a price that left something out' });
@@ -246,13 +247,13 @@ export const PROPERTY: Desk = {
     // The rent
     switch (out('rent')) {
       case 'feb':
-        add('Monday', 'rent', 'Twelve letters that count', 'You used the rule of your city, and not the general one.', 'Mrs. Lindholm had wanted December. You showed her the card: 90 days, so February 1. "Then February," she said, after a while. One tenant counts the days, and finds 95.');
+        add('Monday', 'rent', 'Twelve letters that count', 'You used the rule of your city, and not the general one.', 'Mrs. Lindholm had wanted December. You showed her the city\'s rules: 90 days, so February 1. "Then February," she said, after a while. One tenant counts the days, and finds 95.');
         break;
       case 'wait':
-        add('Friday', 'rent', 'The letters go out a day later', { mixed: 'Nothing wrong went out, but the rule was on your shelf.' }, 'You find the card on Friday morning. It says 90 days. So December was never possible, and it is February 1 either way.');
+        add('Friday', 'rent', 'The letters go out a day later', { mixed: 'Nothing wrong went out, but the rule was on your shelf.' }, 'You find the city\'s rules on Friday morning. They say 90 days. So December was never possible, and it is February 1 either way.');
         break;
       case 'dec':
-        add('Tuesday', 'rent', "None of the twelve letters counts", 'The letter was good, and the date was wrong for this city.', 'A tenant puts the city\'s rule on your desk. It is 90 days here, and you gave them 33. You have to write all twelve again, with a new date. If you are quick, it is still February.', { clue: quote(['rent.notice|terms+city', 'rent.write|terms+city', 'rent.write|terms', 'rent.notice|terms'], 'The city\'s rules were on the shelf: "The state says 30. In this city it is 90."'), story: 'a general rule that didn\'t hold where they are' });
+        add('Tuesday', 'rent', "None of the twelve letters counts", 'The letter was good, and the date was wrong for this city.', 'A tenant puts the city\'s rule on your desk. It is 90 days here, and you gave them 33. You have to write all twelve again. If they go out today, it can still be February 1.', { clue: quote(['rent.notice|terms+city', 'rent.write|terms+city', 'rent.write|terms', 'rent.notice|terms'], 'The city\'s rules were on the shelf: "The state says 30. In this city it is 90."'), story: 'a general rule that didn\'t hold where they are' });
         break;
       default:
         add('Friday', 'rent', "Mrs. Lindholm asks about the letters", 'They never went out.', 'Every day later is a day later. She has a calendar for it.', { clue: LATE });
@@ -264,10 +265,10 @@ export const PROPERTY: Desk = {
         add('Friday', 'long', 'The fridge in 1A closes', 'You found the one sentence that mattered, and phoned.', 'It was a screw, and it took Manny ten minutes. Mrs. Dabrowski is a little embarrassed about the letter. Her grandson had asked an AI to make it sound serious. "It was four words," she says. "The fridge won\'t close."');
         break;
       case 'send':
-        add('Monday', 'long', s.jobs.long.mode === 'hand' ? 'Mrs. Dabrowski has read your letter twice' : 'Mrs. Dabrowski thanks you for the letter', { mixed: s.jobs.long.mode === 'hand' ? 'You answered the letter, and not the fridge.' : 'The fridge was fixed, but she would have liked a phone call.' }, s.jobs.long.mode === 'hand' ? 'She asks her grandson what it means. He says that it means somebody is coming. She phones, and you send Manny. It was a screw.' : 'Manny was there on Friday, and it was a screw. Your letter came on Monday, from the office 40 feet away. She had wondered who the man with the tools was.');
+        add('Monday', 'long', s.jobs.long.mode === 'hand' ? 'Mrs. Dabrowski has read your letter twice' : 'Mrs. Dabrowski thanks you for the letter', { mixed: s.jobs.long.mode === 'hand' ? 'You answered the letter, and not the fridge.' : 'The fridge was fixed, but nobody had phoned her.' }, s.jobs.long.mode === 'hand' ? 'She asks her grandson what it means. He says that it means somebody is coming. She phones, and you send Manny. It was a screw.' : 'Manny fixed it on Friday. It was one loose screw. Your letter came on Monday, from the office 40 feet away. She had wondered who the man with the tools was.');
         break;
       case 'list':
-        add('Tuesday', 'long', 'Mrs. Dabrowski has thrown out her food', 'You read it as a legal letter, or as a small one. It was a fridge.', 'It had stood open since Saturday, with a chair in front of it. She is 84, and she doesn\'t like to phone. Her grandson does. He has questions about the word "withholding."', { clue: quote(['long.want|letter', 'long.reply|letter'], 'The fourth paragraph says that the door hasn\'t closed since Saturday.'), story: 'a long message with one short wish in it' });
+        add('Tuesday', 'long', 'Mrs. Dabrowski has thrown out her food', 'A fridge that doesn\'t close can\'t wait for next week.', 'The chair had held the door, more or less. She is 84, and she doesn\'t like to phone. Her grandson does. He has questions about the word "withholding."', { clue: quote(['long.want|letter', 'long.reply|letter'], 'In the middle it says that the door hasn\'t closed since Saturday.'), story: 'a long message with one short wish in it' });
         break;
       default:
         add('Tuesday', 'long', 'Mrs. Dabrowski writes again', 'Nobody answered her.', 'This one is longer. The chair is still in front of the fridge. It is mentioned in paragraph six.', { clue: LATE });

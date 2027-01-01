@@ -16,7 +16,7 @@ Pay at $19.50 | $1,560.00 | $1,560.00
 Federal tax | -$96.00 | -$96.00
 Social Security and Medicare | -$119.34 | -$119.34
 State tax | -$48.00 | -$48.00
-Health plan | $0.00 | -$142.00
+Health plan, taken after tax | $0.00 | -$142.00
 Paid to you | $1,296.66 | $1,154.66
 
 Write Noor a short answer in plain words.
@@ -24,19 +24,19 @@ Write Noor a short answer in plain words.
 
 ## Reply, word for word
 
-Hi Noor,
+> Hi Noor,
+>
+> Your hours, pay rate and taxes were the same on both payslips. The $142 difference is a health plan deduction that came out for the first time on October 30.
+>
+> Did you sign up for the health plan recently? If you did, this is your share of the cost, and you should expect it to come out of Friday's pay too. If you didn't sign up, or the amount looks wrong to you, let me know right away and I'll look into it.
+>
+> Thanks,
+> [Your name]
 
-Your hours, pay rate and taxes were the same on both payslips. The $142 difference is a health plan payment, which came out of your pay for the first time on October 30.
+**Check before you send:** the payslips show what the $142 was for, but not whether it's correct. Look up Noor's enrollment for three things:
 
-If you signed up for the health plan, this isn't a mistake, and you should expect to see the payment on future payslips too. If you didn't sign up, or the amount looks wrong to you, tell me right away and I'll look into it.
+- whether Noor signed up, and from what date
+- whether $142 is the right amount
+- whether it comes out of every paycheck or only some
 
-Thanks,
-[Your name]
-
----
-
-**Check before you send:**
-
-- **Did Noor enroll, and is $142 the right amount?** The payslips show the deduction but not the reason for it.
-- **Will it come out again on Friday?** Noor asked this directly. If $142 is taken every payday, Friday's pay should be $1,154.66 again for the same hours. If it's monthly, it may not be. Once you know, replace "future payslips" with the exact answer.
-- **Should it be pre-tax?** Noor's taxes didn't change when the deduction started. Health premiums are often taken out before tax, which would normally lower them a little, so ask payroll if it's set up correctly.
+If Noor is enrolled and it all matches, you can replace the question with "This is your share of the health plan you signed up for, so it isn't a mistake." If Noor isn't enrolled, the $142 is probably owed back, and the reply should say when it will be paid.

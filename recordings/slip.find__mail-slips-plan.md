@@ -16,7 +16,7 @@ Pay at $19.50 | $1,560.00 | $1,560.00
 Federal tax | -$96.00 | -$96.00
 Social Security and Medicare | -$119.34 | -$119.34
 State tax | -$48.00 | -$48.00
-Health plan | $0.00 | -$142.00
+Health plan, taken after tax | $0.00 | -$142.00
 Paid to you | $1,296.66 | $1,154.66
 
 [Attached file]
@@ -29,12 +29,10 @@ What changed, and what could be the reason? Keep it short.
 
 ## Reply, word for word
 
-**What changed:** Only the health plan line. It went from $0.00 on October 16 to $142.00 on October 30, which is the whole $142 difference. Noor's hours, pay and taxes were the same on both payslips.
+**What changed:** Only the health plan line. It went from $0.00 on October 16 to $142.00 on October 30, which is the whole $142 drop. Hours, pay rate and taxes were the same.
 
-**Why:** The health plan costs $71.00 each payday. The system missed it on October 16, then took two payments (2 × $71.00) on October 30 to catch up. Noor's payslips fit that exactly, though it's worth confirming Noor is one of the twelve people affected.
+**Why:** The plan costs $71.00 each payday. The system missed it on October 16, then took two payments on October 30 to catch up (2 × $71 = $142). So there was a mistake, but it was on the October 16 payslip, which paid Noor $71 too much. Across the two paydays, the right total was taken.
 
-**So, to answer Noor:**
-- **Was there a mistake?** Yes, on October 16, when the payment was missed. The October 30 pay was lower because it corrected that, so no money is owed back.
-- **Will it be right on Friday?** If Friday is the November 13 payday, yes: one $71.00 payment. With the same hours and taxes, Noor would be paid **$1,225.66**. That is $71.00 more than October 30, but also $71.00 less than October 16, so it's worth telling Noor now.
+**What to expect on Friday:** If Friday is the November 13 payday, the deduction goes back to $71.00. With the same hours and taxes, Noor should be paid **$1,225.66**. That is $71 more than October 30, but $71 less than October 16, so tell Noor not to expect $1,296.66 again.
 
-The other people affected haven't been told either, so they may have the same question. I can draft a reply to Noor and a short note to all twelve if you'd like.
+The same thing happened to eleven other people in the nursery, and nobody has told them yet. It's worth sending all twelve a short note before Friday.

@@ -99,7 +99,7 @@ export function mountApp(root: HTMLElement): void {
       h('ul', {},
         h('li', {}, h('strong', {}, 'Paulie: '), 'a made-up name for the assistant. Some files on the desks just say "the assistant."'),
         h('li', {}, h('strong', {}, 'Recorded: '), "Paulie's long replies. They are word for word what a Claude model wrote in December 2026 and January 2027, one try for each combination of files and request."),
-        h('li', {}, h('strong', {}, 'Drawn: '), 'the fourteen scans on the clerk\'s desk. Paulie was given the same pictures, and read all of them.'),
+        h('li', {}, h('strong', {}, 'Drawn: '), 'the fourteen scans on the accounts payable desk. Paulie was given the same pictures, and read all of them.'),
         h('li', {}, h('strong', {}, 'Put there on purpose: '), 'the words that the clinic\'s phone misheard, the white line in Craig\'s email, and the names under the paralegal\'s black boxes. Paulie\'s own replies have no planted mistakes.'),
         h('li', {}, h('strong', {}, 'Real: '), 'the articles on the instructor\'s reading list. Each was looked up afterwards, and they all exist. The Social Security limits on the payroll desk are real too, and so are the court days that the paralegal counts.'),
         h('li', {}, h('strong', {}, 'Written for this page: '), 'the people and the companies, the short example at the start, the one-line answer when you attach nothing, and everything that happens in the days after.'),
@@ -280,7 +280,7 @@ export function mountApp(root: HTMLElement): void {
         h('div', { class: 'files guesses' }, ...(hand ? ['A rule I should look up', 'A person I should ask', 'Nothing comes to mind'] : ['A fact is wrong', 'Something is missing', 'A rule I should look up', 'Looks fine to me']).map((g) => button(g, () => { input.value = g; s = S.setPredict(s, id, g); save(s); gate(); }, 'file'))),
         input,
         h('p', { class: 'quiet' }, 'Tap one or write your own. It doesn\'t change the result, and you\'ll see it again next to it.')),
-      h('div', { class: 'options' }, h('h2', {}, hand ? 'What do you do?' : 'What do you do with it?'), S.canUnlock(s, id) && h('p', { class: 'quiet' }, 'There may be more choices. Look at the other files.'), hint, ...buttons),
+      h('div', { class: 'options' }, h('h2', {}, hand ? 'What do you do?' : 'What do you do with it?'), S.canUnlock(s, id) && h('p', { class: 'quiet' }, 'There may be more choices. Look at the files you haven\'t opened, on the shelf too.'), hint, ...buttons),
     ];
   }
 
@@ -343,9 +343,9 @@ export function mountApp(root: HTMLElement): void {
             h('dt', {}, 'Your check'), h('dd', {}, j.predict.trim() || '(none)'),
             h('dt', {}, 'What you did'), h('dd', {}, sentLabel(id)),
             h('dt', {}, 'Result'), h('dd', { class: 'came' }, tag(c.verdict), ' ', c.text)),
-          button('Do this one again', () => { undo = s; go(S.replay(s, id, signature(s))); }, 'plain'));
+          button('Do this one again', () => { undo = s; go(S.replay(s, id, signature(s))); }, 'plain', { 'aria-label': `Do this one again: ${d.jobs[id].title}` }));
       })),
-      h('p', {}, ...rich(S.remaining(s).length ? `You closed up at ${S.clock(S.used(s))} with tasks left over.` : spare >= 20 && count('good') < d.jobIds.length ? `**You were done at ${S.clock(S.used(s))}, with ${spare} minutes to spare.** That was time to read and check more.` : `You were done at ${S.clock(S.used(s))}.`)),
+      h('p', {}, ...rich(S.remaining(s).length ? `You closed up at ${S.clock(S.used(s))} with tasks left over.` : spare >= 20 && count('bad') > 0 ? `**You were done at ${S.clock(S.used(s))}, with ${spare} minutes to spare.** That was time to read and check more.` : `You were done at ${S.clock(S.used(s))}.`)),
       button('Now try it on your own work', () => go({ ...s, phase: 'own' }), 'go'));
   }
 

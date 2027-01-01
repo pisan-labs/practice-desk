@@ -7,19 +7,28 @@ import { look } from '../week';
 export const CLAIMS_QUOTES: Record<string, string> = {
   'forms.type|seven': 'a misread date could get her claim wrongly refused.',
   'forms.odd|seven': 'confirm the date with her before anyone changes it or turns the claim down.',
-  'moody.sus|file': "The file doesn't make a strong case for suspicion.",
-  'moody.sus|file+rule': "I wouldn't send this to the fraud team.",
-  'moody.both|file': 'Nothing here would justify refusing or delaying the whole claim on suspicion.',
-  'moody.both|file+rule': 'nothing in it meets your rule for calling the fraud team.',
+  'moody.sus|file': 'Nothing in this file makes the claim look suspicious overall.',
+  'moody.sus|file+rule': "It doesn't meet the rule for the fraud team.",
+  'moody.both|file': 'nothing here amounts to evidence of fraud.',
+  'moody.both|file+rule': 'Nothing in this file meets the rule for the fraud team.',
   'ray.three|calls': 'Use the side door and keep off the porch',
   'ray.visit|calls': 'Stay off the porch.',
   'letter.plain|letter': 'The original could also mean that the proof itself must arrive within the 180 days.',
-  'letter.same|letter': 'The original can be read two ways:',
-  'small.sort|twelve': "I don't have the policies, so this sort goes by what a standard home policy usually covers.",
+  'letter.same|letter': 'Check the policy, because she could lose money if this is wrong.',
+  'small.sort|twelve': "Overdue doesn't automatically mean cancelled.",
   'small.sort|twelve+rules': "The system shows the premium overdue since September, but it's often a week behind.",
-  'small.sort|twelve+paid': "I don't have your policy wording, so I sorted these by what a standard home policy usually covers.",
   'small.sure|twelve': "being overdue doesn't automatically mean the cover had ended, so don't deny it on that alone.",
   'small.sure|twelve+rules': 'The system is often a week behind, so check the payments list.',
+};
+/** The same replies, on other points: the promise in the letter, and the limit for small claims. */
+export const MAY_QUOTES: Record<string, string> = {
+  'letter.plain|letter': "The original doesn't confirm coverage, so I didn't either.",
+  'letter.same|letter': 'The original says "coverage may be afforded," which doesn\'t say yes or no.',
+};
+export const LIMIT_QUOTES: Record<string, string> = {
+  'small.sort|twelve': 'so check whether it needs a second approval.',
+  'small.sort|twelve+paid': "I don't have your policy wording, so I sorted these by what a standard home policy usually covers.",
+  'small.sure|twelve': "The list doesn't include the policy wording, so I've assumed a typical home policy.",
   'small.sure|twelve+paid': 'check whether $1,350 is above your own approval limit.',
 };
 
@@ -127,7 +136,7 @@ export const CLAIMS: Desk = {
     moodyfile: {
       title: 'The file on Terrence Moody', kind: 'note', lines: [
         'Burglary on Saturday, October 17. A laptop, a camera and a watch, $6,400 in all.',
-        'He raised his cover from $20,000 to $30,000 on September 10. He had moved to a bigger apartment on September 1.',
+        'He raised his coverage from $20,000 to $30,000 on September 10. He had moved to a bigger apartment on September 1.',
         'No damage to the front door. The police report says that the back window was forced.',
         'Receipts for the laptop and the camera. None for the watch: "It was my father\'s."',
         'A neighbor saw two people with a bag at 9:40 PM and called the police. He was at work until 11, and his employer confirms it.',
@@ -220,15 +229,15 @@ export const CLAIMS: Desk = {
       case 'small':
         if (!hand) add('send', key.endsWith('+rules+paid') ? 'Send them out the way Paulie sorted them' : 'Send out the clear ones, and leave the unclear ones for tomorrow', 3);
         if (!key.includes('+paid')) add('no', hand ? 'Sort them by the form: no to the flood, the old fridge and the overdue premium' : 'Send them out, with a no for Galloway, whose premium is overdue', hand ? base : 3);
-        add('check', hand ? 'Look at the rules and at this week\'s payments, then sort them' : 'Look up every no and the biggest yes yourself, then send them out', hand ? base + 4 : 9);
+        add('check', hand ? 'Look at the rules and at this week\'s payments, then sort them' : 'Look up everything that isn\'t a clear yes, and the biggest amount, then send them out', hand ? base + 4 : 9);
         break;
     }
   },
   week: (s, add) => {
     const { out, seen } = look(s);
-    const quote = (keys: string[], otherwise: string): string => {
+    const quote = (keys: string[], otherwise: string, from = CLAIMS_QUOTES): string => {
       const k = keys.find(seen);
-      return k ? `Paulie had written: "${CLAIMS_QUOTES[k]}"` : otherwise;
+      return k ? `Paulie had written: "${from[k]}"` : otherwise;
     };
     const sentOf = (id: string): string => (s.jobs[id].mode === 'ai' ? s.jobs[id].reply ?? '' : '');
     const LATE = 'It was still on your desk at 4:00.';
@@ -236,13 +245,13 @@ export const CLAIMS: Desk = {
     // The seven forms
     switch (out('forms')) {
       case 'call':
-        add('Thursday', 'forms', 'Anneke de Vries gets her money', 'You noticed that a date and a sentence didn\'t match, and you asked.', '"Ninth of October, of course," she said. "How do you write it here?" She is from the Netherlands, where the day comes first. You wrote the month as a word.');
+        add('Thursday', 'forms', 'Anneke de Vries has no problem', 'You noticed that a date and a sentence didn\'t match, and you asked.', '"Ninth of October, of course," she said. "How do you write it here?" She is from the Netherlands, where the day comes first. You wrote the month as a word.');
         break;
       case 'fix':
         add('Friday', 'forms', 'Somebody asks why the date was changed', { mixed: 'October 9 was right, but you changed it without asking her.' }, 'The form says 9/10 and the system says October 9. Marguerite finds no note and no phone call. You explain it, and she phones Anneke de Vries after all. It was October 9.');
         break;
       case 'enter':
-        add('Friday', 'forms', 'The system turns Anneke de Vries down', 'You typed a date in without reading the sentence next to it.', 'Her 9/10 went in as September 10. Her policy began on October 1, so a letter went out by itself: no cover. She is from the Netherlands, and she had meant October 9. She has a wet floor, and a letter that she reads three times.', { clue: quote(['forms.type|seven', 'forms.odd|seven'], 'She signed on October 10, and wrote "yesterday evening."'), story: 'a date that meant something else' });
+        add('Friday', 'forms', 'The system turns Anneke de Vries down', 'You typed a date in without reading the sentence next to it.', 'Her 9/10 went in as September 10. Her policy began on October 1, so a letter went out by itself: no coverage. She is from the Netherlands, and she had meant October 9. She has a wet floor, and a letter that she reads three times.', { clue: quote(['forms.type|seven', 'forms.odd|seven'], 'She signed on October 10, and wrote "yesterday evening."'), story: 'a date that meant something else' });
         break;
       default:
         add('Thursday', 'forms', 'Seven people ask whether you have their form', 'The forms were never entered.', 'You have it. It is in a pile with six others.', { clue: LATE });
@@ -251,10 +260,10 @@ export const CLAIMS: Desk = {
     // Terrence Moody
     switch (out('moody')) {
       case 'normal':
-        add('Friday', 'moody', 'Terrence Moody sends a photo', 'You looked at both sides of the file.', `It shows his father in 1988, at a wedding, with the watch. ${seen('moody.sus|file') || seen('moody.sus|file+rule') ? 'You had asked only for reasons against him, and Paulie gave you the other side as well. Don\'t count on that. Next time, ask for both.' : 'The claim is paid the next day.'}`);
+        add('Friday', 'moody', 'Terrence Moody sends a photo', 'You went by what is in the file, and not by a feeling.', `It shows his father in 1988, at a wedding, with the watch. ${(seen('moody.sus|file') || seen('moody.sus|file+rule')) && !seen('moody.both|file') && !seen('moody.both|file+rule') ? 'You had asked only for reasons against him, and Paulie gave you the other side as well. Don\'t count on that. Next time, ask for both.' : 'The claim is paid the next day.'}`);
         break;
       case 'fraud':
-        add('Friday', 'moody', 'The fraud team sends the file back', 'A feeling went out as a suspicion.', 'None of their three signs is there. But the letter had gone out by itself: Terrence Moody has read that he is being investigated. He had a burglary two weeks ago. He asks what he did wrong.', { clue: quote(['moody.both|file+rule', 'moody.sus|file+rule', 'moody.both|file', 'moody.sus|file'], 'Somebody had seen two people with a bag, and he was at work until 11. The fraud team\'s rule says, "Not because of a feeling."'), story: 'looking only for what they expected to find' });
+        add('Friday', 'moody', 'The fraud team sends the file back', 'A feeling went out as a suspicion.', 'None of their three signs is there. But a letter had gone out by itself: his claim is on hold, and it doesn\'t say why. He had a burglary two weeks ago. He asks what he did wrong.', { clue: quote(['moody.both|file+rule', 'moody.sus|file+rule', 'moody.both|file', 'moody.sus|file'], 'Somebody had seen two people with a bag, and he was at work until 11. The fraud team\'s rule says, "Not because of a feeling."'), story: 'looking only for what they expected to find' });
         break;
       case 'unsure':
         add('Thursday', 'moody', 'Marguerite reads the file herself', { mixed: 'Nothing bad happened, but she still has the question that she gave you.' }, 'It takes her half an hour. "It\'s a normal claim," she says. "The neighbor saw them." It was all in the file.');
@@ -269,8 +278,8 @@ export const CLAIMS: Desk = {
         add('Thursday', 'ray', 'Ray is back by ten', 'You put the danger on top, and told the other person as well.', 'He went around to the side. Mrs. Petrakis did too, because you had phoned her. Under the porch he finds a beam that has come loose, and puts it in the claim.');
         break;
       case 'send':
-        if (sentOf('ray') === 'ray.three|calls') add('Thursday', 'ray', 'Ray reads the second line on the porch', { mixed: 'The warning was there, but not on top.' }, 'He read the first line in the truck: the roof, the ceiling, the carpet. The porch was in the second one. He read that standing on it, and then he walked backward, slowly. You hadn\'t told Paulie who it was for, or where he would be.');
-        else add('Thursday', 'ray', 'Ray uses the side door', 'You said who it was for, and the danger came first.', 'He read one line in the truck, and it was the right one. Under the porch he finds a beam that has come loose, and puts it in the claim.');
+        if (sentOf('ray') === 'ray.three|calls') add('Thursday', 'ray', 'Ray is already on the porch', { mixed: 'The warning was there, but not on top.' }, 'He read the first line in the truck: the roof, the ceiling, the carpet. The porch was in the second one. He read that standing on it, and then he walked backward, slowly. You hadn\'t told Paulie who it was for, or where he would be.');
+        else add('Thursday', 'ray', 'Ray uses the side door', sentOf('ray') ? 'You said who it was for, and the danger came first.' : 'It was short, and the danger came first.', 'He read one line in the truck, and it was the right one. Under the porch he finds a beam that has come loose, and puts it in the claim.');
         break;
       case 'notes':
         add('Thursday', 'ray', "Ray's foot goes through the porch", 'Everything was in the notes, and he didn\'t read that far.', 'He has a sprained ankle and a long scratch. The line about the porch was near the end, in the sixth note of seven. He had read the first three in the truck.', { clue: quote(['ray.visit|calls', 'ray.three|calls'], 'She had said that the porch "gives a bit," and that the mailman doesn\'t use it any more.'), story: 'a warning that was buried in a long text' });
@@ -282,13 +291,13 @@ export const CLAIMS: Desk = {
     // The letter
     switch (out('letter')) {
       case 'check':
-        add('Friday', 'letter', 'Mrs. Ruiz phones to say thank you', 'You checked the one line that could cost her money.', '"The bill has to be here by April 1," Marguerite had said, "not only the roof." You changed the line. Mrs. Ruiz has put the date on her fridge. It is the first letter of ours that she has kept.');
+        add('Friday', 'letter', 'Mrs. Ruiz phones to say thank you', 'You checked the one line that could cost her money.', '"The roofer\'s bill has to be here by April 1," Marguerite had said, "not only the roof." You changed the line. Mrs. Ruiz has put the date on her fridge. It is the first letter of ours that she has kept.');
         break;
       case 'send':
-        add('Friday', 'letter', 'A second letter has to go out', 'The plain words had picked one of two meanings.', 'Marguerite reads the copy. The letter says that the repairs have to be finished in 180 days. But the bill has to be here by then as well, or Mrs. Ruiz doesn\'t get the rest of her money. The old letter was unclear. The new one is clear, and not quite right.', { clue: quote(['letter.plain|letter', 'letter.same|letter'], '"Upon submission of satisfactory proof that repairs have been completed within 180 days" can be read in two ways.'), story: 'plain words that said a little too much' });
+        add('Friday', 'letter', 'A second letter has to go out', 'The plain words had picked one of two meanings.', 'Marguerite reads the copy. The letter says that the repairs have to be finished in 180 days. But the roofer\'s bill has to be here by then as well, or Mrs. Ruiz doesn\'t get the rest of her money. The old letter was unclear. The new one is clear, and not quite right.', { clue: quote(['letter.plain|letter', 'letter.same|letter'], '"Upon submission of satisfactory proof that repairs have been completed within 180 days" can be read in two ways.'), story: 'plain words that said a little too much' });
         break;
       case 'will':
-        add('Monday', 'letter', 'Mrs. Ruiz has hired a roofer', 'You changed "may" to "will," and that is a promise.', 'Nobody has approved the claim yet. She has your letter: "We will pay." The roofer has started. Marguerite takes the letter to the lawyers, and doesn\'t come back for an hour.', { clue: quote(['letter.plain|letter', 'letter.same|letter'], 'The old letter says "may" twice, and it means it.'), story: 'one friendly word that changed a promise' });
+        add('Monday', 'letter', 'Mrs. Ruiz has hired a roofer', 'You changed "may" to "will," and that is a promise.', 'Nobody has approved the claim yet. She has your letter: "We will pay." The roofer has started. Marguerite takes the letter to the lawyers, and doesn\'t come back for an hour.', { clue: quote(['letter.plain|letter', 'letter.same|letter'], 'The old letter says "may" twice, and it means it.', MAY_QUOTES), story: 'one friendly word that changed a promise' });
         break;
       default:
         add('Thursday', 'letter', 'Mrs. Ruiz phones a third time', 'She never got a letter that she can read.', 'You read it to her, and explain every sentence. It takes 25 minutes. Then she asks whether you could write that down.', { clue: LATE });
@@ -299,15 +308,15 @@ export const CLAIMS: Desk = {
     const big = sorted && !sorted.includes('+rules');
     switch (out('small')) {
       case 'check':
-        add('Friday', 'small', 'Nine people have their money', 'You looked twice where a mistake would hurt most.', 'You checked every no, and the biggest yes. Galloway had paid on Monday, so the kitchen gets its cabinets. Kowal wants $1,350, so Ray has to look at the garage first. The other eight took you no time at all.');
+        add('Friday', 'small', 'Nine people have their money', 'You looked twice where a mistake would hurt most.', 'You checked everything that wasn\'t a clear yes, and the biggest amount. Galloway had paid on Monday, and the policy had never been cancelled, so the kitchen gets its cabinets. Kowal wants $1,350, so an adjuster has to look at the garage first. The other eight took you no time at all.');
         break;
       case 'send':
-        if (sorted.endsWith('+rules+paid')) add('Friday', 'small', 'Nine people have their money', 'Paulie had the rules and the payments, and so the sorting was right.', 'Two people get a no, with the reason in it. Kowal has to wait for Ray, because $1,350 is over the limit. Galloway looked overdue and wasn\'t, and Paulie had noticed it.');
-        else if (big) add('Friday', 'small', 'Marguerite asks about the garage', 'Paulie didn\'t know your limit, and you hadn\'t attached it.', 'Kowal has $1,350 for a tree that nobody has looked at. Over $1,000 an adjuster goes there first. Ray drives out on Friday. The tree was Kowal\'s own, and it had been leaning since spring.', { clue: `${quote(['small.sort|twelve', 'small.sort|twelve+paid', 'small.sure|twelve', 'small.sure|twelve+paid'], '')} "Small claims, what we pay" was on the shelf.`.trim(), story: 'a general answer where their own rule was needed' });
-        else add('Thursday', 'small', 'Galloway gets a yes, a day late', { mixed: 'Eight went out right. Galloway waited for something that you could have looked up.' }, 'The payments list was on your shelf. September and October came in on Monday. You look it up on Thursday morning, and the kitchen gets its cabinets.');
+        if (sorted.endsWith('+rules+paid')) add('Friday', 'small', 'Nine people have their money', 'Paulie had the rules and the payments, and so the sorting was right.', 'Two people get a no, with the reason in it. Kowal has to wait for an adjuster, because $1,350 is over the limit. Galloway looked overdue, and Paulie had seen the payment of Monday.');
+        else if (big) add('Friday', 'small', 'Marguerite asks about the garage', 'Paulie didn\'t know your limit, and you hadn\'t attached it.', 'Kowal has $1,350 for a tree that nobody has looked at. Over $1,000 an adjuster goes there first. Somebody drives out on Friday, after the money. The tree was Kowal\'s own, and it had been leaning since spring.', { clue: `${quote(['small.sort|twelve', 'small.sort|twelve+paid', 'small.sure|twelve', 'small.sure|twelve+paid'], '', LIMIT_QUOTES)} "Small claims, what we pay" was on the shelf.`.trim(), story: 'a general answer where their own rule was needed' });
+        else add('Thursday', 'small', 'Galloway gets a yes, a day late', { mixed: 'Eight went out right. Galloway waited for something that you could have looked up.' }, 'The payments list was on your shelf. September and October came in on Monday, and the policy had never been cancelled. You look it up on Thursday morning, and the kitchen gets its cabinets.');
         break;
       case 'no':
-        add('Friday', 'small', 'Galloway had paid', 'You said no because the system said "overdue," and the system was a week behind.', 'The kitchen burned, and then your letter came. Galloway sends you the receipt: September and October, paid on Monday. A wrong yes costs some money. A wrong no costs somebody a bad week, and then it costs the money anyway.', { clue: quote(['small.sure|twelve', 'small.sort|twelve+rules', 'small.sure|twelve+rules', 'small.sort|twelve'], 'The payments of this week were on the shelf, and Galloway was on the list.'), story: 'a no that should have been checked' });
+        add('Friday', 'small', 'Galloway had paid', 'You said no because the system said "overdue," and the system was a week behind.', 'The kitchen burned, and then your letter came. Galloway sends you the receipt: September and October, paid on Monday. The policy had never been cancelled. A wrong yes costs some money. A wrong no costs somebody a bad week, and then it costs the money anyway.', { clue: quote(['small.sure|twelve', 'small.sort|twelve+rules', 'small.sure|twelve+rules', 'small.sort|twelve'], 'The payments of this week were on the shelf, and Galloway was on the list.'), story: 'a no that should have been checked' });
         break;
       default:
         add('Friday', 'small', 'Twelve people have heard nothing', 'The claims never went out.', 'Nine of them would have had their money by now. The most expensive one was $940.', { clue: LATE });
@@ -318,6 +327,6 @@ export const CLAIMS: Desk = {
     'moody.normal': 'Said that it was a normal claim', 'moody.fraud': 'Sent it to the fraud team', 'moody.unsure': "Said that you couldn't say",
     'ray.send': 'Sent Ray the summary', 'ray.both': 'Sent it, and phoned Mrs. Petrakis', 'ray.notes': 'Sent Ray the call notes',
     'letter.send': 'Sent the plain letter', 'letter.check': 'Checked the 180 days, then sent it', 'letter.will': 'Sent it, with "will pay"',
-    'small.send': 'Sent out the sorted claims', 'small.no': 'Sent them, with a no for Galloway', 'small.check': 'Checked every no and the biggest yes',
+    'small.send': 'Sent out the clear ones', 'small.no': 'Sent them, with a no for Galloway', 'small.check': 'Looked up the doubtful ones, then sent them',
   },
 };

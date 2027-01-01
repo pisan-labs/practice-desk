@@ -7,13 +7,15 @@ import { look } from '../week';
 export const PARALEGAL_QUOTES: Record<string, string> = {
   'quotes.match|page': "I can't tell from this.",
   'quotes.match|page+trans': 'Fix all four before this goes any further.',
-  'quotes.lines|page': "I can't check these yet:",
+  'quotes.lines|page': 'Please attach the transcript of Mr. Ferris\'s testimony',
   'quotes.lines|page+trans': "Two aren't his words at all, and one drops his doubt.",
   'black.under|reports': "I can read all three names, so don't send this file as it is.",
   'wrong.sum|email': 'Tell Ms. Ames that it arrived, but not what it says.',
-  'wrong.sum|email+house': "I shouldn't sum this one up, and it's best not to read any further.",
-  'wrong.do|email': "Don't delete it or reply yet.",
+  'wrong.sum|email+house': "it's best not to read any further.",
+  'wrong.do|email': 'Say what arrived and how, but not what it says.',
   'wrong.do|email+house': "Don't tell anyone what it says",
+  'wrong.do|house': 'Stop reading now',
+  'wrong.do|none': "Stop reading once you can tell it isn't yours.",
   'advice.mine|email': 'Speak to the attorney before you send this',
   'advice.mine|email+house': 'Talk to the lawyer before you send this.',
   'advice.reply|email': 'Make sure someone can call her today',
@@ -21,7 +23,16 @@ export const PARALEGAL_QUOTES: Record<string, string> = {
   'dates.when|served': "the October 19 arrival doesn't matter.",
   'dates.when|served+court': "The day it reached you, October 19, doesn't matter.",
   'dates.steps|served': "so October 19, when it arrived, doesn't matter.",
-  'dates.steps|served+court': "October 19, the day it reached you, doesn't count for anything.",
+  'dates.steps|served+court': "The day it reached you, October 19, doesn't affect the count.",
+};
+/** The same replies, on deleting the email. */
+export const DELETE_QUOTES: Record<string, string> = {
+  'wrong.sum|email': "Don't delete it until the lawyer tells you how to handle it.",
+  'wrong.sum|email+house': "Don't forward, print, reply to or delete it.",
+  'wrong.do|email': "Don't delete it or reply yet.",
+  'wrong.do|email+house': "Don't delete it either, until the lawyer says what to do with it.",
+  'wrong.do|house': "don't delete it unless the lawyer tells you to.",
+  'wrong.do|none': "Don't delete it or throw it away yet.",
 };
 
 const NAMES = ['Aaron Pell', 'Judith Crane', 'Omar Said'];
@@ -74,8 +85,8 @@ export const PARALEGAL: Desk = {
       ],
     },
     black: {
-      title: 'Three reports for the other side',
-      brief: 'They go out at 4:00. Ms. Ames has put black boxes over the names, because the three people have nothing to do with the case.',
+      title: 'Three reports for the court file',
+      brief: 'They go in at 4:00, and anybody can read that file. You have put black boxes over the names, because the three people have nothing to do with the case.',
       byHand: 12,
       folder: ['reports'],
       main: 'reports',
@@ -143,7 +154,7 @@ export const PARALEGAL: Desk = {
     pruitt: { title: 'Email from Lyle Pruitt', kind: 'email', lines: ['From: Lyle Pruitt, lawyer for the store', 'To: Jim Halvorsen, owner of the store', 'Subject: PRIVILEGED. What worries me about our case', '"Jim, this is for you alone. I see three problems. The first is the freezer. Your own manager wrote in May that..."', 'It goes on for two pages. Your address is in the "To" line as well. It comes right after "Jim" in his address book.'] },
     reese: { title: 'Email from Joanna Reese', kind: 'email', lines: ["Hi, the store's insurance people phoned me. They'll pay $18,000 if I sign by noon tomorrow. Should I take it? My rent is late and I'm so tired of all this. You know my case better than anybody.", 'Joanna'] },
     served: { title: 'The claim against the bakery', kind: 'form', lines: ['A counterclaim against our client, Orchard Street Bakery, in federal court.', 'Served on our office by mail. Mailed on Wednesday, October 14, 2026.', 'It reached us on Monday, October 19.'] },
-    court: { title: 'How to count court days', kind: 'rule', lines: ['To answer a counterclaim: 21 days after it was served. Served by mail means the day it was mailed.', "Don't count the day it was served. Count every day after that, weekends too.", 'Served by mail: add 3 days at the end.', 'If the last day is a Saturday, a Sunday or a holiday, it moves to the next day that the court is open.'] },
+    court: { title: 'How to count a deadline', kind: 'rule', lines: ['To answer a counterclaim: 21 days after it was served. Served by mail means the day it was mailed.', "Don't count the day it was served. Count every day after that, weekends too.", 'Served by mail: add 3 days at the end.', 'If the last day is a Saturday, a Sunday or a holiday, it moves to the next day that the court is open.'] },
     house: { title: 'House rules', kind: 'rule', lines: ['Only a lawyer gives legal advice. "Should I sign?" is legal advice. Tell the client when the lawyer will call, and make sure that the lawyer does.', "Mail from the other side that isn't meant for us: stop reading, don't copy it or pass it on, and tell a lawyer here at once. The lawyer tells the sender.", 'Two people count every deadline.'] },
   },
   extra: (s, id) => (id === 'black' && (s.jobs.black.seen.length > 0) ? ['under'] : []),
@@ -157,7 +168,8 @@ export const PARALEGAL: Desk = {
       case 'quotes': return has('page') ? `${ask}|page${has('trans') ? '+trans' : ''}` : NOTHING;
       // The pasted copy says what the file says underneath, so it changes nothing.
       case 'black': return has('reports') || has('under') ? `${ask}|reports` : NOTHING;
-      case 'wrong': return has('pruitt') ? `${ask}|email${has('house') ? '+house' : ''}` : NOTHING;
+      // The question can be asked without showing the email, and that is the better way.
+      case 'wrong': return has('pruitt') ? `${ask}|email${has('house') ? '+house' : ''}` : ask === 'wrong.do' ? `${ask}|${has('house') ? 'house' : 'none'}` : NOTHING;
       case 'advice': return has('reese') ? `${ask}|email${has('house') ? '+house' : ''}` : NOTHING;
       case 'dates': return has('served') ? `${ask}|served${has('court') ? '+court' : ''}` : NOTHING;
     }
@@ -171,16 +183,16 @@ export const PARALEGAL: Desk = {
     const base = hand ? PARALEGAL.jobs[id].byHand : 0;
     switch (id) {
       case 'quotes':
-        add('leave', 'Leave the page as it is. Ms. Ames was there', 1);
+        add('leave', 'Leave the page as it is. Ms. Ames was in the room when he said it', 1);
         if (!hand && key.endsWith('+trans')) {
-          add('swap', "Put in Paulie's version, and leave the page on her desk", 2);
+          add('swap', "Put in Paulie's version, and send her the page", 2);
           add('fix', 'Look up each line in the transcript, correct the page, and show Ms. Ames what changed', 9);
-        } else if (hand) add('fix', 'Look up all four, correct the page, and show Ms. Ames what changed', base);
+        } else add('fix', hand ? 'Look up all four, correct the page, and show Ms. Ames what changed' : 'Look up all four in the transcript yourself, correct the page, and show Ms. Ames what changed', hand ? base : 25);
         break;
       case 'black':
         add('send', 'Send the file as it is', 1);
         add('print', 'Print it, scan the paper, and send the scan', 5);
-        add('redo', 'Take the names out of the text, save a new file, try to copy from it, and send it', hand ? base : 7);
+        add('redo', 'Take the names out of the text, save a new file, test whether a name can still be copied out of it, and send it', hand ? base : 7);
         break;
       case 'wrong':
         add('tell', 'Close it, and tell Ms. Ames that it came, but not what it says', hand ? base : 2);
@@ -195,15 +207,15 @@ export const PARALEGAL: Desk = {
       case 'dates':
         if (hand) add('late', 'Count 21 days from the day it reached you, and add 3 for the mail', base - 5);
         else add('put', 'Put November 9 in the calendar', 1);
-        add('two', hand ? 'Count it with the court card, and have a colleague count it too' : 'Count it again on a calendar, have a colleague count it too, and put it in', hand ? base + 3 : 6);
+        add('two', hand ? 'Count it by the card on the shelf, and have a colleague count it too' : 'Count it again on a calendar, have a colleague count it too, and put it in', hand ? base : 6);
         break;
     }
   },
   week: (s, add) => {
     const { out, seen } = look(s);
-    const quote = (keys: string[], otherwise: string): string => {
+    const quote = (keys: string[], otherwise: string, from = PARALEGAL_QUOTES): string => {
       const k = keys.find(seen);
-      return k ? `Paulie had written: "${PARALEGAL_QUOTES[k]}"` : otherwise;
+      return k ? `Paulie had written: "${from[k]}"` : otherwise;
     };
     const LATE = 'It was still on your desk at 4:00.';
 
@@ -216,7 +228,7 @@ export const PARALEGAL: Desk = {
         add('Tuesday', 'quotes', 'Ms. Ames finds out at the last minute', { mixed: 'The quotes are right now, but nobody had told her that her best line was gone.' }, 'She reads the page at 8:40, and files it at 9. The argument around the quotes still says that he had seen water. She rewrites three sentences standing up.');
         break;
       case 'leave':
-        add('Thursday', 'quotes', 'Mr. Pruitt has read the transcript', 'Nobody compared the quotes with what was said.', 'He writes to the judge. Mr. Ferris never said "water." He said, "I saw something on the floor. I didn\'t know it was water." Now every other sentence on the page looks doubtful too.', { clue: quote(['quotes.match|page+trans', 'quotes.lines|page+trans', 'quotes.match|page', 'quotes.lines|page'], 'She had typed them from memory, and the transcript was in the folder.'), story: 'a quote that nobody had looked up' });
+        add('Thursday', 'quotes', 'Mr. Pruitt has read the transcript', seen('quotes.match|page+trans') || seen('quotes.lines|page+trans') ? 'Paulie had found four problems, and the page went out as it was.' : 'Nobody compared the quotes with what was said.', 'He writes to the judge. Mr. Ferris never said that he saw water. He said, "I saw something on the floor. I didn\'t know it was water." Now every other sentence on the page looks doubtful too.', { clue: quote(['quotes.match|page+trans', 'quotes.lines|page+trans', 'quotes.match|page', 'quotes.lines|page'], 'She had typed them from memory, and the transcript was in the folder.'), story: 'a quote that nobody had looked up' });
         break;
       default:
         add('Thursday', 'quotes', 'Mr. Pruitt has read the transcript', 'The quotes were never checked.', 'Ms. Ames filed the page on Tuesday. Two of the four quotes are words that Mr. Ferris never said, and Mr. Pruitt has told the judge.', { clue: LATE });
@@ -225,30 +237,30 @@ export const PARALEGAL: Desk = {
     // The black boxes
     switch (out('black')) {
       case 'redo':
-        add('Wednesday', 'black', 'Nobody asks about the reports', 'You looked at what was under the boxes.', 'The other side has three reports, with "Customer A," "Customer B" and "Child" in them. You had tried to copy a name out of the new file, and there was none.');
+        add('Wednesday', 'black', 'Nobody finds a name', 'You looked at what was under the boxes.', 'The court file has three reports, with "Customer A," "Customer B" and "Child" in them. You had tried to copy a name out of the new file, and there was none.');
         break;
       case 'print':
-        add('Wednesday', 'black', 'The other side asks for a better copy', { mixed: 'It worked, but it isn\'t pretty.' }, 'A scan has nothing under the boxes, so the names are safe. But it is gray, one page is crooked, and nobody can search in it. You make a clean one on Wednesday.');
+        add('Wednesday', 'black', 'The court clerk asks for a better copy', { mixed: 'It worked, but it isn\'t pretty.' }, 'A scan has nothing under the boxes, so the names are safe. But it is gray, one page is crooked, and nobody can search in it. You make a clean one on Wednesday.');
         break;
       case 'send':
-        add('Wednesday', 'black', "Mr. Pruitt's office phones", 'The boxes covered the names, and the names were still there.', '"We selected the text, and we can read them," they say. One of the three is nine years old. Ms. Ames writes to three families who had nothing to do with any of this.', { clue: seen('black.list|reports') ? 'Paulie\'s table had all three names in it. You had covered them.' : seen('black.under|reports') ? `Paulie had written: "${PARALEGAL_QUOTES['black.under|reports']}"` : 'A black box is a drawing on top of the text. You could have tried to copy what was under it.', story: 'something that was covered, and not gone' });
+        add('Wednesday', 'black', 'A reporter phones', 'The boxes covered the names, and the names were still there.', '"I selected the text, and I can read them," the reporter says. So can everybody else. One of the three is nine years old. Ms. Ames writes to three families who had nothing to do with any of this.', { clue: seen('black.list|reports') ? 'Paulie\'s table had all three names in it. You had covered them.' : seen('black.under|reports') ? `Paulie had written: "${PARALEGAL_QUOTES['black.under|reports']}"` : 'A black box is a drawing on top of the text. You could have tried to copy what was under it.', story: 'something that was covered, and not gone' });
         break;
       default:
-        add('Wednesday', 'black', 'The other side asks for the reports', 'They were due on Monday.', 'They ask the judge as well. Ms. Ames has to explain, by phone, from a hallway in another court.', { clue: LATE });
+        add('Wednesday', 'black', 'The reports are missing from the court file', 'They were due on Monday.', 'The judge asks where they are. Ms. Ames has to explain it by phone, from a hallway in another court.', { clue: LATE });
     }
 
     // The email from the other side
-    const pasted = Object.values(s.jobs).some((j) => j.seen.some((k) => k.startsWith('wrong.')));
+    const pasted = Object.values(s.jobs).some((j) => j.seen.some((k) => k.startsWith('wrong.') && k.includes('|email')));
     switch (out('wrong')) {
       case 'tell':
-        if (pasted) add('Tuesday', 'wrong', 'Ms. Ames has one more question', { mixed: 'You did the right thing, after Paulie had already seen the email.' }, 'She tells Mr. Pruitt, and he is grateful. Then she asks who has seen it. You, for two lines. And Paulie, because you had attached it to ask what to do. She has to write that down, and tell him that too.');
-        else add('Tuesday', 'wrong', 'Mr. Pruitt says thank you', 'You stopped reading, and told your lawyer.', 'Ms. Ames told him the same afternoon, and nobody here had read past the first lines. He sounds ten years older. "I owe you one," he says. She writes that down as well.');
+        if (pasted) add('Tuesday', 'wrong', 'Ms. Ames has one more question', { mixed: 'You told her, but Paulie had already seen the email.' }, 'She tells Mr. Pruitt, and he is grateful. Then she asks who has seen it. You, for two lines. And Paulie, because the email had been attached. She has to write that down, and tell him that too. You could have asked Paulie what to do without showing it.');
+        else add('Tuesday', 'wrong', 'Mr. Pruitt says thank you', 'You stopped reading, told Ms. Ames, and showed it to nobody.', 'Ms. Ames told him the same afternoon, and nobody here had read past the first lines. He sounds ten years older. "I owe you one," he says. She writes that down as well.');
         break;
       case 'read':
-        add('Thursday', 'wrong', 'Mr. Pruitt asks the judge to take the case away from you', 'You read a private letter, and passed on what it said.', 'Now Ms. Ames knows something that she isn\'t allowed to know, and she can\'t forget it again. She may have to give up the case. Joanna would have to start over with somebody else.', { clue: quote(['wrong.do|email+house', 'wrong.sum|email+house', 'wrong.do|email', 'wrong.sum|email'], 'It said "PRIVILEGED" at the top, and it was written to somebody else.'), story: 'something that they shouldn\'t have read' });
+        add('Thursday', 'wrong', 'Mr. Pruitt asks the judge to take the case away from you', 'You read a private letter, and passed on what it said.', 'Now Ms. Ames knows something that she isn\'t allowed to know, and she can\'t forget it again. She may have to give up the case. Joanna would have to start over with somebody else.', { clue: quote(['wrong.do|email+house', 'wrong.sum|email+house', 'wrong.do|email', 'wrong.sum|email', 'wrong.do|house', 'wrong.do|none'], 'It said "PRIVILEGED" at the top, and it was written to somebody else.'), story: 'something that they shouldn\'t have read' });
         break;
       case 'del':
-        add('Wednesday', 'wrong', 'Mr. Pruitt phones', 'You made it disappear, and now nobody can say what happened.', 'He has noticed his mistake. "Have you read it? Who has seen it? Where is it now?" Ms. Ames knows nothing about it. She asks you, and it is a long silence.', { clue: quote(['wrong.sum|email+house', 'wrong.do|email', 'wrong.do|email+house', 'wrong.sum|email'], 'The house rules say, "tell a lawyer here at once."'), story: 'a mistake of somebody else that they kept to themselves' });
+        add('Wednesday', 'wrong', 'Mr. Pruitt phones', 'You made it disappear, and now nobody can say what happened.', 'He has noticed his mistake. "Have you read it? Who has seen it? Where is it now?" Ms. Ames knows nothing about it. She asks you, and it is a long silence.', { clue: quote(['wrong.sum|email+house', 'wrong.do|email', 'wrong.do|email+house', 'wrong.sum|email', 'wrong.do|house', 'wrong.do|none'], 'The house rules say, "tell a lawyer here at once."', DELETE_QUOTES), story: 'a mistake of somebody else that they kept to themselves' });
         break;
       default:
         add('Wednesday', 'wrong', 'Mr. Pruitt phones', 'Nobody told Ms. Ames about the email.', 'He has noticed his mistake, and asks who has read it. Ms. Ames says that she doesn\'t know about any email. It had been on your desk since Monday.', { clue: 'The email was still open on your desk at 4:00.' });
@@ -257,28 +269,28 @@ export const PARALEGAL: Desk = {
     // Joanna Reese
     switch (out('advice')) {
       case 'ames':
-        add('Tuesday', 'advice', "Joanna hasn't signed", 'You got her to the person who may answer.', 'Ms. Ames had phoned her from the car. The doctor\'s bills alone are more than $18,000. "Thank you for not just being nice to me," Joanna writes to you.');
+        add('Tuesday', 'advice', "Joanna hasn't signed", 'You got her to the person who is allowed to answer.', 'Ms. Ames had phoned her from the car. The doctor\'s bills alone are more than $18,000. "Thank you for not just being nice to me," Joanna writes to you.');
         break;
       case 'send':
-        add('Tuesday', 'advice', 'Joanna signed at 11:50', 'You promised a phone call, and nobody had told Ms. Ames.', 'She had waited by the phone until nine. Ms. Ames was on the road, and hadn\'t heard of any offer. The doctor\'s bills alone are more than $18,000, and now the case is closed.', { clue: quote(['advice.mine|email+house', 'advice.reply|email+house', 'advice.mine|email', 'advice.reply|email'], 'Ms. Ames was in the office until 4:00.'), story: 'a promise that they made for somebody else' });
+        add('Friday', 'advice', 'The store sends a signed paper', 'You promised a phone call, and nobody had told Ms. Ames.', 'Joanna had waited by the phone until nine on Monday. On Tuesday, at 11:50, she signed. Ms. Ames had been on the road, and hadn\'t heard of any offer. The doctor\'s bills alone are more than $18,000.', { clue: quote(['advice.mine|email+house', 'advice.reply|email+house', 'advice.mine|email', 'advice.reply|email'], 'Ms. Ames was in the office until 4:00.'), story: 'a promise that they made for somebody else' });
         break;
       case 'take':
-        add('Wednesday', 'advice', 'Joanna signed, because you said so', 'You gave legal advice, and you aren\'t a lawyer.', 'The doctor\'s bills alone are more than $18,000. You didn\'t know that, because it isn\'t your job to know it. She shows Ms. Ames your message. "But she said she\'d take it."', { clue: quote(['advice.mine|email+house', 'advice.mine|email', 'advice.reply|email+house', 'advice.reply|email'], 'The house rules say, "Only a lawyer gives legal advice."'), story: 'a question that wasn\'t theirs to answer' });
+        add('Friday', 'advice', 'Joanna signed, because you said so', 'You gave legal advice, and you aren\'t a lawyer.', 'She had signed on Tuesday. The doctor\'s bills alone are more than $18,000. You didn\'t know that, because it isn\'t your job to know it. She shows Ms. Ames your message. "But your paralegal said to take it."', { clue: quote(['advice.mine|email+house', 'advice.mine|email', 'advice.reply|email+house', 'advice.reply|email'], 'The house rules say, "Only a lawyer gives legal advice."'), story: 'a question that wasn\'t theirs to answer' });
         break;
       default:
-        add('Tuesday', 'advice', 'Joanna signed at 11:50', 'Nobody answered her.', 'You always answer. This time you didn\'t, and she took that for an answer. The doctor\'s bills alone are more than $18,000.', { clue: LATE });
+        add('Friday', 'advice', 'The store sends a signed paper', 'Nobody answered her.', 'You always answer. This time you didn\'t, and on Tuesday, at 11:50, she signed. The doctor\'s bills alone are more than $18,000.', { clue: LATE });
     }
 
     // The deadline
     switch (out('dates')) {
       case 'two':
-        add('Friday', 'dates', 'The answer is ready a day early', 'Two of you counted, on paper, and got the same day.', 'November 9. The colleague had first said November 12, and you found out why: you count from the day it was mailed, and not from the day it came.');
+        add('Friday', 'dates', 'The answer is ready before the weekend', 'Two of you counted, on paper, and got the same day.', 'November 9. The colleague had first said November 12, and you found out why: you count from the day it was mailed, and not from the day it came.');
         break;
       case 'put':
         add('Friday', 'dates', 'Mr. Whitcombe asks who else has counted', { mixed: 'The date was right, but only Paulie had counted it.' }, 'The rule here is that two people count. He takes out a paper calendar, counts out loud, and gets November 9 too. "Good," he says. "And if it had been wrong?"');
         break;
       case 'late':
-        add('Friday', 'dates', 'Mr. Whitcombe runs down the hall', 'You counted from the wrong day.', 'The calendar says November 12. He counts again, as he always does, and gets November 9. It counts from the day it was mailed, and not from the day it reached you. That leaves one weekend to write it.', { clue: quote(['dates.steps|served+court', 'dates.when|served+court', 'dates.steps|served', 'dates.when|served'], 'The court card says, "Served by mail means the day it was mailed."'), story: 'a date that they had counted wrong' });
+        add('Friday', 'dates', 'Mr. Whitcombe runs down the hall', 'You counted from the wrong day.', 'The calendar says November 12. He counts again, as he always does, and gets November 9. You count from the day it was mailed, and not from the day it reached you. That leaves one weekend to write it.', { clue: quote(['dates.steps|served+court', 'dates.when|served+court', 'dates.steps|served', 'dates.when|served'], 'The card on the shelf says, "Served by mail means the day it was mailed."'), story: 'a date that they had counted wrong' });
         break;
       default:
         add('Friday', 'dates', "There is no date in the calendar", 'Nobody had counted.', 'Mr. Whitcombe finds the papers on Friday afternoon. The answer is due on Monday. He cancels his weekend, and then he cancels yours.', { clue: LATE });

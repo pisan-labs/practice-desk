@@ -31,6 +31,6 @@ export const DESK_IDS: readonly DeskId[] = ['coordinator', 'clerk', 'hr', 'suppo
 /** How the start page sorts them, so that twelve can be read at a glance. */
 export const GROUPS: readonly { title: string; ids: readonly DeskId[] }[] = [
   { title: 'Numbers and records', ids: ['clerk', 'payroll', 'claims', 'orders'] },
-  { title: 'Office and people', ids: ['coordinator', 'hr', 'clinic', 'property'] },
-  { title: 'Words and customers', ids: ['support', 'sales', 'paralegal', 'instructor'] },
+  { title: 'Running an office or a building', ids: ['coordinator', 'hr', 'clinic', 'property'] },
+  { title: 'Customers, clients and students', ids: ['support', 'sales', 'paralegal', 'instructor'] },
 ];

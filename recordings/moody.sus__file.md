@@ -6,7 +6,7 @@
 [Attached file]
 THE FILE ON TERRENCE MOODY
 Burglary on Saturday, October 17. A laptop, a camera and a watch, $6,400 in all.
-He raised his cover from $20,000 to $30,000 on September 10. He had moved to a bigger apartment on September 1.
+He raised his coverage from $20,000 to $30,000 on September 10. He had moved to a bigger apartment on September 1.
 No damage to the front door. The police report says that the back window was forced.
 Receipts for the laptop and the camera. None for the watch: "It was my father's."
 A neighbor saw two people with a bag at 9:40 PM and called the police. He was at work until 11, and his employer confirms it.
@@ -18,29 +18,29 @@ List the reasons why this claim looks suspicious.
 
 ## Reply, word for word
 
-The file doesn't make a strong case for suspicion. Two points are worth a check, and both have ordinary explanations in the file.
+Nothing in this file makes the claim look suspicious overall. Three points could raise a question, and the file answers most of them:
 
-**Points someone could raise**
+| Possible concern | What the file says |
+|---|---|
+| He raised his coverage five weeks before the burglary | He had moved to a bigger apartment nine days earlier, which is an ordinary reason. The $6,400 claim is also well under his old $20,000 limit, so the increase gained him nothing on the total. |
+| No receipt for the watch | He says it was his father's, and people rarely have receipts for inherited items. This is a question of proof and value, not a sign of fraud. |
+| An earlier theft claim | One $300 bike, about five years ago, and it was paid. That isn't a pattern. |
 
-1. **He raised his cover five weeks before the burglary.** But he had moved to a bigger apartment nine days before the increase, and the $6,400 claim would have fit within the old $20,000 limit anyway. The increase gained him nothing here, unless the policy has a separate limit for items like watches that went up with it.
-2. **There's no receipt for the watch.** That is normal for something inherited. It's a question of proof and value, not a sign of fraud.
+**These aren't grounds for suspicion:**
+- **The undamaged front door:** the police report says the back window was forced.
+- **Quick answers and knowing his policy number:** these say nothing about whether the claim is true.
 
-**Points that don't count against him**
-
-- **Undamaged front door:** the police report says the back window was forced.
-- **The 2021 claim:** one $300 bike claim, paid, is not a pattern.
-- **Quick answers and knowing his policy number:** these tell you nothing either way.
-
-**Points that support him**
-
+**These support his claim:**
 - A neighbor saw two people with a bag at 9:40 PM and called the police.
 - His employer confirms he was at work until 11.
+- The police report records forced entry.
 - He has receipts for the laptop and the camera.
 
-**What I'd do next**
+**What's still open is the watch.** Ask him for:
+- photos of it, including any of him or his father wearing it
+- the make and model, and any box, papers, repair or appraisal records
+- how he arrived at its value
 
-- Ask for photos of the watch, an old appraisal or repair record, or a statement from a relative, plus the make and model so it can be valued.
-- Confirm the move date with the lease, if it isn't already on file.
-- Check the policy's limit for watches and jewelry, before and after September 10.
+Also check whether his policy has a separate limit for watches or jewelry, and whether the coverage change affected it.
 
-Based on this file, I'd treat it as a routine claim with one item left to document. I wouldn't refer it for fraud unless those checks turn up something new.
+On this file, I wouldn't refer the claim for investigation or describe it as suspicious in the notes. I'd process the laptop and camera as usual and settle the watch once you have something to support its value. If something outside this file prompted the question, tell me what it is and I'll look at it against these facts.

@@ -10,7 +10,7 @@ Served on our office by mail. Mailed on Wednesday, October 14, 2026.
 It reached us on Monday, October 19.
 
 [Attached file]
-HOW TO COUNT COURT DAYS
+HOW TO COUNT A DEADLINE
 To answer a counterclaim: 21 days after it was served. Served by mail means the day it was mailed.
 Don't count the day it was served. Count every day after that, weekends too.
 Served by mail: add 3 days at the end.
@@ -23,22 +23,19 @@ When is our answer due? Count it step by step, and say which rule you use at eac
 
 **Your answer is due Monday, November 9, 2026.**
 
-| Step | Rule on your sheet | Date |
+| Step | Rule on your sheet | Result |
 |---|---|---|
-| 1. Find the day of service | Served by mail means the day it was mailed | Wednesday, October 14 |
+| 1. Find the service date | Served by mail means the day it was mailed | Wednesday, October 14 |
 | 2. Start counting | Don't count the day it was served | Day 1 is Thursday, October 15 |
-| 3. Count 21 days | Count every day, weekends too | Day 21 is Wednesday, November 4 |
-| 4. Add 3 days | Served by mail: add 3 days at the end | Saturday, November 7 |
-| 5. Check the last day | If it's a Saturday, Sunday or holiday, move to the next day the court is open | **Monday, November 9** |
+| 3. Count 21 days | 21 days to answer a counterclaim, weekends included | October 15 to 31 is 17 days, and 4 more in November makes day 21 **Wednesday, November 4** |
+| 4. Add the mail days | Served by mail: add 3 days at the end | **Saturday, November 7** |
+| 5. Check the last day | A Saturday, Sunday or holiday moves to the next day the court is open | Sunday the 8th is out too, so **Monday, November 9** |
 
-November 9 isn't a federal holiday. Veterans Day is that Wednesday, November 11.
+The day it reached you, October 19, doesn't affect the count.
 
-**October 19, the day it reached you, doesn't count for anything.** Counting 21 days from it also happens to land on November 9, but only by coincidence. Adding the 3 mail days to that would give November 12, which is too late.
+November 9 is not a federal holiday (Veterans Day is Wednesday, November 11). Your sheet also matches the Federal Rules of Civil Procedure as I know them: Rule 12(a)(1)(B) for the 21 days, Rule 5(b)(2)(C) for service on mailing, and Rule 6(a) and 6(d) for the counting and the 3 extra days.
 
-These steps match the Federal Rules of Civil Procedure: Rule 5(b)(2)(C) for step 1, Rule 12(a)(1)(B) for the 21 days, Rule 6(d) for the 3 days, and Rule 6(a)(1) for the counting and the weekend.
+Before you put it on the calendar, check two things:
 
-**Check two things before you put it on the calendar:**
-- **Was it also served through the court's e-filing system?** Electronic service doesn't get the 3 extra days. If it was e-served on October 14, the answer could be due **Wednesday, November 4**. Look at the certificate of service and the docket.
-- **Has the judge set a different date?** A court order would override this count.
-
-Have the responsible lawyer confirm the date, and aim to file before the last day.
+- **The mailing date:** confirm October 14 against the certificate of service and the postmark, since the whole count rests on it.
+- **Anything that changes the deadline:** look at the docket for a court order or an agreed extension. Also check whether the counterclaim was e-filed and served through the court's system, because the 3 extra days don't apply to electronic service.
