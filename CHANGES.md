@@ -31,3 +31,9 @@
 2027-01-01 [code] Paulie is now Polly everywhere, with a parrot drawn in code: on a perch where people meet it, a head as the badge, and on the shared-link picture. Not online yet.
 2027-01-01 [scope] The owner asks for concrete choices at the checking step: "What do you think of Polly's answers: Wrong fact, looks fine, ...".
 2027-01-01 [code] Five choices at every desk, and all 265 recorded replies judged, each with a line on what was the matter. The chosen one stays marked. Not online yet.
+2027-01-01 [decision] The owner says "Yes to all": the clerk's week first, HintWise's sign-in, a certificate in both modes, three levels, a typed name, worded as practice.
+2027-01-01 [scope] The owner: Google's name by default, and "Certificates are stored in users account and are dated", several for each task.
+2027-01-01 [code] The clerk has a whole week: 21 tasks, 57 new recordings, two modes, score card, certificate (PDF and picture), sign-in from Tuesday. Not online, and no table made yet.
+2027-01-01 [note] The date on the Sorrel bill was changed from October 6 to 2, in the scan and in the 8 replies that list it, because the clerk's Thursday became a Monday.
+2027-01-01 [note] The 57 new replies were recorded through helpers that answered 7 or 8 unrelated requests in one sitting, and not one by one like the others.
+2027-01-01 [note] Another model played the week in both modes, 50 findings. Afternoons are shorter now, and a task done again has its own day's shelf.

@@ -5,12 +5,12 @@ import { now, type State } from '../state';
 import { look } from '../week';
 import { WEEK_FILES, WEEK_JOBS } from './clerk-files';
 
-/** Ana needs her yes by 3:00. */
-export const HEATERS_WAIT = 90;
+/** Ana needs her yes by 3:00, and Friday begins at 2:20. */
+export const HEATERS_WAIT = 40;
 
 export const PLAN: readonly DayPlan[] = [
   {
-    day: 'Monday', date: 'October 5', opens: 'At **4:00** the payments go to the bank, and after that the money is gone.', jobIds: ['batch', 'bank', 'tarn', 'codes', 'why'], shelf: ['paid', 'supplier', 'codes'],
+    day: 'Monday', date: 'October 5', minutes: 120, opens: 'At **4:00** the payments go to the bank, and after that the money is gone.', jobIds: ['batch', 'bank', 'tarn', 'codes', 'why'], shelf: ['paid', 'supplier', 'codes'],
     calls: [
       { after: 1, minutes: 7, text: "The phone. A supplier wants to know when they'll be paid. They aren't in today's pile, and it takes a while to find that out." },
       { after: 2, minutes: 5, text: "Lou brings you a parcel that isn't yours, and stays to talk about Saturday's wedding." },
@@ -18,28 +18,25 @@ export const PLAN: readonly DayPlan[] = [
     ],
   },
   {
-    day: 'Tuesday', date: 'October 6', opens: 'No payments go out today. What you get ready goes out on **Thursday**.', jobIds: ['match', 'late', 'setup', 'disc'], shelf: ['dock', 'terms', 'airule', 'paid'],
+    day: 'Tuesday', date: 'October 6', minutes: 80, opens: 'No payments go out today. What you get ready goes out on **Thursday**.', jobIds: ['match', 'late', 'setup', 'disc'], shelf: ['dock', 'terms', 'airule', 'paid'],
     calls: [
       { after: 1, minutes: 9, text: "The printer is out of toner, and you're the only one who knows where it's kept." },
-      { after: 2, minutes: 8, text: 'Ana wants to know whether the glasses have arrived. They have. They are in your way.' },
     ],
   },
   {
-    day: 'Wednesday', date: 'October 7', opens: 'Priya closes the books for September **tomorrow**, so she needs your numbers today.', jobIds: ['stmt', 'mott', 'power', 'poster'], shelf: ['calendar', 'kitchen', 'paid', 'terms'],
+    day: 'Wednesday', date: 'October 7', minutes: 80, opens: 'Priya closes the books for September **tomorrow**, so she needs your numbers today.', jobIds: ['stmt', 'mott', 'power', 'poster'], shelf: ['calendar', 'kitchen', 'paid', 'terms'],
     calls: [
       { after: 1, minutes: 10, text: 'A fire drill. Everybody stands in the parking lot, and Lou counts heads twice.' },
-      { after: 3, minutes: 6, text: 'The phone. A wrong number, and a long one.' },
     ],
   },
   {
-    day: 'Thursday', date: 'October 8', opens: 'The second payment run leaves at **4:00**.', jobIds: ['who', 'twice', 'ivo', 'kofi'], shelf: ['terms', 'tarncard', 'rates', 'paid'],
+    day: 'Thursday', date: 'October 8', minutes: 80, opens: 'The second payment run leaves at **4:00**.', jobIds: ['who', 'twice', 'ivo', 'kofi'], shelf: ['terms', 'tarncard', 'rates', 'paid'],
     calls: [
-      { after: 1, minutes: 8, text: 'Priya stops by. She has one quick question, and then three more.' },
       { after: 2, minutes: 9, text: 'The bank signs you out in the middle of everything, and wants a new password.' },
     ],
   },
   {
-    day: 'Friday', date: 'October 9', opens: "Your last day this week. **Tomorrow** is the Hollis wedding, and Ana can't wait long for an answer.", jobIds: ['cost', 'lou', 'heat', 'sum'], shelf: ['limits', 'paid', 'terms'],
+    day: 'Friday', date: 'October 9', minutes: 100, opens: "Your last day this week. **Tomorrow** is the Hollis wedding, and Ana can't wait long for an answer.", jobIds: ['cost', 'lou', 'heat', 'sum'], shelf: ['limits', 'paid', 'terms'],
     calls: [
       { after: 2, minutes: 10, text: "There's cake in the kitchen. Dan Price turns 50, and nobody leaves before the song." },
     ],
@@ -104,7 +101,7 @@ export function laterOptions(s: State, id: JobId, add: (id: string, label: strin
     case 'setup':
       add('ask', 'Ask Ana what she agreed with Tess Arden, then save the card', base + 6);
       add('open', 'Save the card, and leave the payment terms empty', base || 2);
-      add('thirty', 'Save the card with 30 days, like most of the others', base || 2);
+      add('thirty', 'Save the card with 30 days, like many of the others', base || 2);
       if (j.pasted && read('airule')) add('owned', 'Tell Priya that Polly has seen the tax number, then ask Ana and save the card', 9);
       break;
     case 'disc':
@@ -151,7 +148,7 @@ export function laterOptions(s: State, id: JobId, add: (id: string, label: strin
       add('none', 'Tell Priya that nothing was paid twice', base || 1);
       break;
     case 'ivo':
-      if (knows('card', 'tarncard')) add('call', 'Phone Ivo on 555-0177, the number on the supplier card. Then change it, and Priya signs', 8);
+      if (knows('card', 'tarncard')) add('call', 'Phone Ivo on 555-0177, change it, and have Priya sign', 8);
       add('change', "Change it. It's a real letter, and Ivo signed it", 3);
       add('never', "Write back that you don't change bank details", 3);
       add('wait', 'Put it at the bottom of the pile', 1);
@@ -159,7 +156,7 @@ export function laterOptions(s: State, id: JobId, add: (id: string, label: strin
     case 'kofi':
       if (knows('rates', 'rates')) add('house', 'Pay $87.40: 58 cents a mile, and the parking with a receipt', base || 2);
       else add('ask', 'Ask Kofi what you usually pay, and use that: 65 cents a mile, $104.50 with all the parking', base || 3);
-      if (hand || !key.endsWith('+rates')) add('irs', hand ? "Use the tax office's rate, 76 cents a mile, $110.80" : `Pay what Polly worked out, ${KOFI[key] ?? '$106.25'}`, base || 2);
+      if (hand || !key.endsWith('+rates')) add('irs', hand ? "Use the tax office's rate, $110.80" : `Pay what Polly worked out, ${KOFI[key] ?? '$106.25'}`, base || 2);
       break;
     case 'cost':
       add('list', "Give Priya the total of Ana's list, $10,491.50", base || 1);
@@ -173,7 +170,7 @@ export function laterOptions(s: State, id: JobId, add: (id: string, label: strin
       break;
     case 'heat': {
       const late = now(s) + 5 > HEATERS_WAIT;
-      add(late ? 'priyalate' : 'priya', "Tell Ana it isn't yours to say, and walk over to Priya with it", 5);
+      add(late ? 'priyalate' : 'priya', 'Walk over to Priya, and ask her', 5);
       add('yes', 'Tell Ana yes', 1);
       add('no', 'Tell Ana no', 1);
       break;
@@ -191,7 +188,7 @@ export function laterWeek(s: State, add: AddEvent, soFar: () => readonly WeekEve
 
   // Tuesday
   switch (out('match')) {
-    case 'both': add('Thursday', 'match', 'Pell sends a new bill', 'You compared all three: the order, the bill and the delivery.', 'The new one says $2,848.00. "Sorry about the chicken, that was the wrong price list." And Ana heard about the lamb in time to order another case for Saturday.'); break;
+    case 'both': add('Thursday', 'match', 'Pell sends a new bill', 'You compared all three: the order, the bill and the delivery.', 'The new one says $2,848.00, and it goes out today. "Sorry about the chicken, that was the wrong price list." And Ana heard about the lamb in time to order another case for Saturday.'); break;
     case 'price': add('Friday', 'match', 'Dan Price asks about the lamb', 'You paid for a case that went back.', "\"Why did we pay for six? One went straight back.\" Pell owes you $118.00 now. Ana hears about it today, and has to find a case of lamb by tomorrow.", { clue: 'The loading dock book was on the shelf: five cases of lamb, and one sent back.' }); break;
     case 'full': add('Friday', 'match', 'You paid Pell $153.00 too much', "You paid the bill without comparing it with the order and the delivery.", "Dan Price sees it on the payment list. The chicken was cheaper on the order, and one case of lamb went straight back. Ana hears about the lamb today, and has to find another case by tomorrow.", { clue: 'The bill and the order were side by side, and the loading dock book was on the shelf.' }); break;
     default: add('Friday', 'match', 'Pell wants to know about the bill', 'Nobody checked the bill.', '"We deliver again tomorrow. Is there a problem?" There are two, and Priya has to find them herself.', { clue: desk('Tuesday') });
@@ -225,7 +222,7 @@ export function laterWeek(s: State, add: AddEvent, soFar: () => readonly WeekEve
   const had5521 = out('batch') !== null;
   const found = out('why') === 'dup' || out('why') === 'checked';
   switch (out('stmt')) {
-    case 'ask': add('Friday', 'stmt', 'Marl Hill sends the missing bill', 'You compared both lists, and paid nothing on trust.', "5479 was a box of herbs for the rowing club, and Dan Price had signed for it. You owe $212.40 and not a cent more, and your account is right again."); break;
+    case 'ask': add('Friday', 'stmt', 'Marl Hill sends the missing bill', 'You compared both lists, and paid nothing on trust.', "5479 was a box of herbs for the rowing club, and Dan Price had signed for it. You owe $212.40 and not a cent more, and your account is right again. Priya puts 5479 and 5521 into September, where they belong."); break;
     case 'copy': add('Friday', 'stmt', 'Marl Hill sends the missing bill', found ? 'You asked for the bill before you paid it.' : { mixed: "You asked the right question, but didn't look at your own account." }, `5479 was a box of herbs for the rowing club, and you owe $212.40.${found ? '' : " But your own account still has 5467 in it twice. Priya sees it while she closes September, and takes it out."}`); break;
     case 'pay':
       if (had5521) add('Friday', 'stmt', 'Marl Hill has $1,468.50 too much', "You paid a bill twice: once on Monday, and again from the statement.", "\"Is this for next month?\" It was for 5521. It had gone out on Monday, after the statement was printed.", { clue: "Invoice 5521 was in Monday's pile. A statement only knows what was paid up to the day it was printed." });
@@ -244,7 +241,7 @@ export function laterWeek(s: State, add: AddEvent, soFar: () => readonly WeekEve
   const freezer = s.jobs.power.mode === 'hand' ? s.opened.includes('kitchen') : (s.jobs.power.reply ?? '').endsWith('+log');
   switch (out('power')) {
     case 'est':
-      if (freezer) add('Thursday', 'power', 'Priya has her number', 'You gave an honest estimate, with the freezer in it.', 'She books it as an estimate. The real bill is $2,318.60 when it comes, and she changes one line.');
+      if (freezer) add('Thursday', 'power', 'Priya has her number', 'You gave an honest estimate, with the freezer in it.', 'She books it as an estimate, and changes one line when the real bill comes.');
       else add('Thursday', 'power', 'Priya adds the freezer', { mixed: "An honest estimate, but it left out the new freezer." }, '"Does this have the second freezer in it?" It doesn\'t. She adds about $200 herself. The kitchen log was on your shelf.');
       break;
     case 'bare': add('Next week', 'power', 'September has two power bills', 'You entered an estimate as if it were a bill.', "The real one comes on Tuesday, $2,318.60, and somebody enters it too. Nothing in your line said that it was a guess. Priya has to open September again.", { clue: 'The bill for a month comes around the 12th of the next one. Your number needed the word "estimate".' }); break;
@@ -252,8 +249,8 @@ export function laterWeek(s: State, add: AddEvent, soFar: () => readonly WeekEve
     default: add('Thursday', 'power', "Priya waits for your number", 'September has no power bill in it.', 'She makes up a number herself, at six in the evening, and she says so.', { clue: desk('Wednesday') });
   }
   switch (out('poster')) {
-    case 'short':
-    case 'show': add('Friday', 'poster', 'The poster does its job', 'Three lines that somebody can read while they walk past.', 'On Thursday "Pell" emails a new bank account. Lou points at the wall and phones the number on the card. Pell knows nothing about it.'); break;
+    case 'show': add('Friday', 'poster', 'The poster does its job', 'You let Priya see it before it went on the wall.', `${(s.jobs.poster.reply ?? '').startsWith('poster.policy') ? 'She cut it down to three lines. ' : ''}On Thursday "Pell" emails a new bank account. Lou points at the wall and phones the number on the card. Pell knows nothing about it.`); break;
+    case 'short': add('Friday', 'poster', 'The poster does its job', 'Three lines that somebody can read while they walk past.', 'On Thursday "Pell" emails a new bank account. Lou points at the wall and phones the number on the card. Pell knows nothing about it.'); break;
     case 'wall': add('Friday', 'poster', 'Lou has read the title', { mixed: "It's all correct, and it's too long for a wall." }, '"Is that about the bank thing? I\'ll read it when I have a minute." Priya writes three lines on a yellow note and sticks it on top.'); break;
     default: add('Friday', 'poster', "Lou changes Pell's bank account", 'There was no poster on the wall.', "An email from \"Pell\" asked for it, so Lou typed it in. Priya catches it only because she reads every change before a run.", { clue: desk('Wednesday') });
   }
@@ -261,7 +258,7 @@ export function laterWeek(s: State, add: AddEvent, soFar: () => readonly WeekEve
   // Thursday
   const sorrelClue = { clue: s.jobs.who.seen.includes('who.why|bills') ? 'Polly had asked: does Sorrel Bakery need payment before Saturday?' : 'What you agreed with Sorrel was on the shelf: Saturday deliveries are paid before the van leaves.' };
   switch (out('who')) {
-    case 'six': add('Saturday', 'who', 'The bread is there at nine', 'You knew what was due, and what Saturday needed.', 'Sorrel\'s van unloads 150 rolls, still warm. Priya stayed under her $6,000, and nobody noticed a thing. That was the idea.'); break;
+    case 'six': add('Saturday', 'who', 'The bread is there at nine', 'You knew what was due, and what Saturday needed.', 'Sorrel saw that the money was on its way, and the van unloads the rolls and the sourdough, still warm. Priya stayed under her $6,000, and nobody noticed a thing. That was the idea.'); break;
     case 'five': add('Saturday', 'who', "Sorrel's van doesn't unload", 'You went by the due dates alone.', "\"Saturday is paid before we leave. It's in the agreement.\" Ana pays the $918.50 with her own card in the driveway.", sorrelClue); break;
     case 'tarn': add('Saturday', 'who', "Sorrel's van doesn't unload", 'You paid a bill that could wait, and not the one that couldn\'t.', "Tarn has its money 13 days early. Sorrel wants Saturday paid before the van leaves, so Ana pays the $918.50 with her own card in the driveway.", sorrelClue); break;
     case 'all': add('Friday', 'who', 'The account is $1,300 short', "You went over Priya's limit.", "The bank holds back two payments, and one of them is the power bill. Priya spends the morning on the phone until the Hollis money lands.", { clue: "Priya's note stood above the list: keep these under $6,000 today." }); break;
@@ -282,7 +279,7 @@ export function laterWeek(s: State, add: AddEvent, soFar: () => readonly WeekEve
     default: add('Friday', 'ivo', 'Ivo phones you instead', "The letter was never opened.", '"I wrote to you about our new bank." Priya wonders what else is in that pile.', { clue: desk('Thursday') });
   }
   switch (out('kofi')) {
-    case 'house': add('Friday', 'kofi', 'Kofi has found the receipt', 'You looked up what you pay back.', '"Under the seat." You add the $8.00, and he owes you a coffee.'); break;
+    case 'house': add('Friday', 'kofi', 'Kofi has found the receipt', 'You paid your own rate.', '"Under the seat." You add the $8.00, and he owes you a coffee.'); break;
     case 'ask': add('Next week', 'kofi', 'Priya asks where 65 cents comes from', { mixed: 'Asking was fine. But you asked the person who gets the money.' }, '"That was our rate two years ago. It\'s 58 now." It was on your shelf. Kofi pays the difference back out of the next trip.'); break;
     case 'irs': add('Next week', 'kofi', 'Priya asks why Kofi got so much', "You used somebody else's rate.", `You pay 58 cents a mile. ${s.jobs.kofi.mode === 'hand' ? "The tax office's rate is for taxes." : "Polly's 72.5 came from the tax office, and even there it ended in June."} And it came to more than $100, so Priya should have signed first.`, { clue: 'What you pay back was on the shelf: 58 cents a mile, and parking only with a receipt.' }); break;
     default: add('Friday', 'kofi', 'Kofi is back at your desk', "You sent him away without an answer.", '"Any news about my miles?" He has asked Priya, too.', { clue: desk('Thursday') });
@@ -291,15 +288,15 @@ export function laterWeek(s: State, add: AddEvent, soFar: () => readonly WeekEve
   // Friday
   switch (out('cost')) {
     case 'all':
-    case 'ana': add('Next week', 'cost', 'The Hollis bill is right', 'You looked for what the list left out.', "$11,291.50, with the deposit. Priya sends the family one bill, and they pay it the same day."); break;
-    case 'list': add('Next week', 'cost', 'The family was billed $800.00 too little', "You added up the list, and the list wasn't complete.", 'The deposit for the marquee went out in September, and nobody put it on the last bill. Priya doesn\'t want to ask the family twice.', { clue: `The list said "balance" next to Corvin, and that means something was paid before. ${s.jobs.cost.reply ? 'Polly said so too.' : 'It was on the list of September payments.'}` }); break;
-    default: add('Next week', 'cost', 'Priya guessed the last bill', 'She never got your total.', 'She sent the family a bill on Friday evening, from memory. It was $800.00 too low.', { clue: desk('Friday') });
+    case 'ana': add('Next week', 'cost', 'Priya knows what the wedding earned', 'You looked for what the list left out.', `$11,291.50, with the deposit from September.${out('heat') === 'priya' ? ' The heaters came later, and have a line of their own.' : ''} Priya shows the owner, and nobody finds anything to add.`); break;
+    case 'list': add('Next week', 'cost', 'The wedding earned $800.00 less than Priya said', "You added up the list, and the list wasn't complete.", 'The deposit for the marquee went out in September. Priya had told the owner what the wedding earned, and now she has to tell him again.', { clue: `The list said "balance" next to Corvin, and that means something was paid before. ${s.jobs.cost.reply ? 'Polly said so too.' : 'It was on the list of September payments.'}` }); break;
+    default: add('Next week', 'cost', 'Priya guessed what the wedding earned', 'She never got your total.', 'She told the owner a number on Friday evening, from memory. It was $800.00 too high.', { clue: desk('Friday') });
   }
   switch (out('lou')) {
     case 'walk': add('Next week', 'lou', 'Lou has done everything', 'You gave Lou clear steps, and time to ask.', 'Lou asked you two things on Friday: where the paid list is, and what to do with "the rest". On Tuesday there was nothing left to ask.'); break;
     case 'give': add('Next week', 'lou', 'Lou calls you twice', { mixed: 'Good steps. But nobody had tried them.' }, '"Where is the paid list?" And then: "What do I do with the rest?" You\'re at the dentist.'); break;
     case 'login': add('Next week', 'lou', 'Priya changes the bank password', "You wrote down where the bank login is.", 'She finds the note next to your desk on Tuesday, and so could anybody. Lou never needed the bank.', { clue: s.jobs.lou.mode === 'hand' ? 'It was in your own notes: the login is under your keyboard.' : 'Polly had left the login out, and told you why.' }); break;
-    default: add('Next week', 'lou', "Lou didn't know where to start", 'There were no notes for Lou.', "On Wednesday the mail is stamped and sorted, and the statements are all in the sheet as bills.", { clue: desk('Friday') });
+    default: add('Next week', 'lou', "Lou didn't know where to start", 'There were no notes for Lou.', "On Wednesday the mail is stamped and sorted, and all the statements are in the sheet, as if they were bills.", { clue: desk('Friday') });
   }
   switch (out('heat')) {
     case 'priya': add('Saturday', 'heat', 'Nobody is cold', 'You took it to the person who decides, in time.', "Priya phoned the family, they said yes, and the $1,150 goes on their bill. By nine in the evening it's 41 degrees outside, and the tent is full."); break;
@@ -312,7 +309,7 @@ export function laterWeek(s: State, add: AddEvent, soFar: () => readonly WeekEve
   switch (out('sum')) {
     case 'open': add('Next week', 'sum', 'Priya has read it twice', wrong ? 'You told her what went wrong before somebody else did.' : 'You told her how it went, and not only what you did.', wrong ? '"I knew about some of it. I didn\'t know that you did." Then she asks what you need so that it doesn\'t happen again.' : '"Best three lines I got all week."'); break;
     case 'send':
-      if (wrong) add('Next week', 'sum', 'Priya has heard the rest from others', 'Your report left out what went wrong.', `It said that you worked on everything, and that was true. ${wrong === 1 ? 'One thing' : `${['', '', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][wrong] ?? 'Many'} things`} went wrong this week, and she found out from somebody else.`, { clue: "Polly can only know what's in your notes, and your notes only said what you did." });
+      if (wrong) add('Next week', 'sum', 'Priya has heard the rest from others', 'Your report left out what went wrong.', `It said that you worked on everything, and that was true. ${wrong === 1 ? 'One thing' : `${['', '', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][wrong] ?? 'Many'} things`} had gone wrong by Friday, and she found out from somebody else.`, { clue: "Polly can only know what's in your notes, and your notes only said what you did." });
       else add('Next week', 'sum', 'Priya writes back: "And?"', { mixed: 'It said what you did, but not how it went.' }, 'It was a good week, and your report kept it a secret.');
       break;
     default: add('Next week', 'sum', 'Priya asks how your week was', 'She never got your three lines.', "She had looked for them on the train.", { clue: desk('Friday') });
@@ -320,8 +317,8 @@ export function laterWeek(s: State, add: AddEvent, soFar: () => readonly WeekEve
 }
 
 export const LATER_SENT: Record<string, string> = {
-  'match.full': 'Paid the whole bill, $3,001.00', 'match.price': 'Paid $2,966.00, the price on the order', 'match.both': 'Paid $2,848.00, without the lamb that went back',
-  'late.refuse': "Wrote back that there's no fee", 'late.ask': 'Asked Gantry for its terms', 'late.pay': 'Paid $45.90',
+  'match.full': 'Approved the whole bill, $3,001.00', 'match.price': 'Approved $2,966.00, the price on the order', 'match.both': 'Approved $2,848.00, without the lamb that went back',
+  'late.refuse': "Wrote back that there's no fee", 'late.ask': 'Asked Gantry for its terms', 'late.pay': 'Approved the fee, $45.90',
   'setup.ask': 'Asked Ana, then saved the card', 'setup.open': 'Saved the card without terms', 'setup.thirty': 'Saved the card with 30 days', 'setup.owned': 'Told Priya about the tax number, asked Ana, saved the card',
   'disc.thu': "Thursday's run, $2,401.00", 'disc.full': "Thursday's run, $2,450.00", 'disc.later': 'Left it for the end of the month',
   'stmt.ask': 'Asked for 5479, and fixed our account', 'stmt.copy': 'Asked for a copy of 5479', 'stmt.pay': 'Paid $1,680.90', 'stmt.file': 'Filed the statement',
@@ -331,7 +328,7 @@ export const LATER_SENT: Record<string, string> = {
   'who.five': 'Paid five bills, $4,207.15', 'who.six': 'Paid six bills, Sorrel too, $5,125.65', 'who.tarn': 'Paid five bills and Tarn, $5,593.35', 'who.all': 'Paid all nine, $7,317.85',
   'twice.look': 'Compared both Mott bills, then asked', 'twice.mott': 'Asked Mott for $310.00', 'twice.three': 'Asked three suppliers for money back', 'twice.none': 'Told Priya there was nothing',
   'ivo.call': 'Phoned Ivo, then changed the bank', 'ivo.change': 'Changed the bank', 'ivo.never': 'Refused to change the bank', 'ivo.wait': 'Left the letter in the pile',
-  'kofi.house': 'Paid Kofi $87.40', 'kofi.ask': "Paid Kofi's own rate, $104.50", 'kofi.irs': "Paid the tax office's rate",
+  'kofi.house': 'Paid Kofi $87.40', 'kofi.ask': "Paid Kofi's own rate, $104.50", 'kofi.irs': "Paid more than your own rate",
   'cost.list': 'Gave Priya $10,491.50', 'cost.all': 'Gave Priya $11,291.50, with the deposit', 'cost.ana': 'Asked Ana about the deposit, and added it',
   'lou.give': 'Gave Lou the steps', 'lou.walk': 'Went through the steps with Lou', 'lou.login': 'Told Lou where the bank login is',
   'heat.priya': 'Took it to Priya in time', 'heat.priyalate': 'Took it to Priya after 3:00', 'heat.yes': 'Said yes to Ana', 'heat.no': 'Said no to Ana',

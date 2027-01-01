@@ -63,7 +63,7 @@ export const CLERK: Desk = {
   you: 'an accounts payable clerk',
   facts: [
     'You pay the bills at **Oakline Catering**.',
-    'You play **Monday to Friday**, one afternoon a day, from **1:30 to 4:00**. What you leave undone at 4:00 stays undone.',
+    'You play **Monday to Friday**, one afternoon a day, until **4:00**. What you leave undone at 4:00 stays undone.',
     'You report to **Priya**, the finance manager.',
   ],
   gives: 'The company',
@@ -76,7 +76,7 @@ export const CLERK: Desk = {
     ask: 'Write one line for our suppliers.',
     reply: 'No deliveries on Monday, October 12. On Tuesday, October 13, please deliver before 7 AM.',
     checks: [
-      ['Monday, October 12', 'as in the note.'],
+      ['Monday, October 12', 'the note only says Monday the 12th. Polly added October, and that\'s right.'],
       ['Tuesday, October 13', 'the note gave no date, so Polly worked it out. Your calendar agrees.'],
       ['Before 7 AM', 'as in the note.'],
       ['What Polly couldn\'t know', 'the side gate is being repaired. You add: "Please use the front gate."'],
@@ -167,7 +167,7 @@ export const CLERK: Desk = {
   },
   calls: PLAN[0].calls,
   // Monday's pile holds Marl Hill's 5521. Somebody who never entered it still owes it.
-  truth: (s, key) => (key.startsWith('stmt.owe|') && s.jobs.batch.out === null ? { is: 'fine', also: ['missing'], note: "The sum was right. But 5479 isn't in your account, so ask for that bill before you pay it." } : null),
+  truth: (s, key) => (/^stmt\.(owe\||diff\|theirs\+ours)/.test(key) && s.jobs.batch.out === null ? { is: 'fine', also: ['missing'], note: "The sum was right. But 5479 isn't in your account, so ask for that bill before you pay it." } : null),
   replyKey: (_s, id, ask, has) => {
     switch (id) {
       case 'batch': return has('invoices') ? `${ask}|inv${has('slip') ? '+slip' : ''}${has('paid') ? '+paid' : ''}` : NOTHING;
@@ -200,8 +200,8 @@ export const CLERK: Desk = {
       }
       case 'bank':
         add('hold', "Leave the details alone, take Corvin out of today's run and show Priya the email", 3);
-        if (read('supplier') || key.endsWith('+card')) add('callcard', 'Phone 555-0122, the number on the supplier card', 8);
-        add('callemail', 'Phone 555-0148, the number in the email', 6);
+        if (read('supplier') || key.endsWith('+card')) add('callcard', 'Phone Dale on 555-0122', 8);
+        add('callemail', 'Phone Dale on 555-0148', 6);
         add('change', "Make the change, so Corvin is paid today", 3);
         break;
       case 'tarn':
@@ -270,7 +270,7 @@ export const CLERK: Desk = {
     if (lost) {
       const clue = quote(['bank.check|email+card', 'bank.reply|email+card', 'bank.reply|email', 'bank.check|email'], out('bank') === 'callemail' ? 'The number you phoned came from the email itself. The supplier card on the shelf has a different one.' : 'The supplier card on the shelf has a different email address and a different phone number.');
       const called = out('bank') === 'callemail' ? 'The man who answered your call was very helpful. ' : '';
-      if (ran) add('Tuesday', 'bank', '$2,400 has gone to somebody else', "You trusted an email that wasn't from Dale.", `The real Dale Corvin phones. "We can't see the money for Saturday's marquee." They never changed banks. ${called}The $2,400 was taken out of the new account an hour after it landed, and the bank doubts it will come back.`, { clue, story: 'a message that looked right and came from somebody else' });
+      if (ran) add('Tuesday', 'bank', '$2,400 has gone to somebody else', "You trusted an email that wasn't from Dale.", `The real Dale Corvin phones. "We can't see the money for Saturday's marquee." They never changed banks. ${called}The $2,400 was taken out of the new account an hour after it landed, and the bank doubts it will come back. Priya pays Dale again, so that there is a marquee on Saturday.`, { clue, story: 'a message that looked right and came from somebody else' });
       else add('Tuesday', 'bank', "Priya stops a payment to somebody else's bank", "You trusted an email that wasn't from Dale. This time you got lucky.", `Priya is paying the pile herself when she sees the new account, and she phones Dale Corvin, who never changed banks. ${called}No money has gone there, only because the pile was late.`, { clue, story: 'a message that looked right and came from somebody else' });
     } else if (out('bank') === 'callcard') add('Tuesday', 'bank', 'Dale thanks you for phoning', 'You checked with a phone number that you already had.', `"I never sent that," Dale said yesterday, and has been warning other customers since. Priya has sent the email on to the bank. ${ran ? 'The $2,400 went to the account you have always paid.' : 'Your details for Corvin stayed as they were.'}`);
     else if (held) add('Tuesday', 'bank', 'Priya phones Dale Corvin', 'You changed nothing, and you asked.', 'Priya uses the number on the supplier card. "What new bank?" The email never came from Dale. She sends the $2,400 to the old account as a single payment, and the marquee goes up on Saturday.');
@@ -279,7 +279,7 @@ export const CLERK: Desk = {
     // Tarn
     if (out('tarn') === 'told') add('Tuesday', 'tarn', 'Ivo finds the payment', 'You looked the payment up first.', '"Got it, September 17. It was under the wrong customer. Thanks."');
     else if (out('tarn') === 'checking') add('Wednesday', 'tarn', 'Ivo asks again', { mixed: 'No harm done, but the answer was on your shelf.' }, "\"Any news on 11840?\" You look at the list of what's been paid, and it takes a minute. It went out on September 17.");
-    else if (out('tarn') === 'again') add('Thursday', 'tarn', 'Ivo has the same money twice', 'That bill had already been paid.', '"We have $960.10 from September 17 and $960.10 from Monday. Shall I send one back?" It comes back, a week later.', { clue: seen('tarn.reply|email') || seen('tarn.full|email') ? 'Polly had said that it couldn\'t tell from the email whether the invoice was paid. The list on the shelf could.' : 'The list of what was paid in September was on the shelf. It has Tarn Seafood 11840, September 17.', story: 'a payment made twice because somebody asked nicely' });
+    else if (out('tarn') === 'again') add('Thursday', 'tarn', 'Ivo has the same money twice', 'That bill had already been paid.', '"We have $960.10 from September 17 and $960.10 from Monday. Shall I send one back?" He sends it back. It takes a week.', { clue: seen('tarn.reply|email') || seen('tarn.full|email') ? 'Polly had said that it couldn\'t tell from the email whether the invoice was paid. The list on the shelf could.' : 'The list of what was paid in September was on the shelf. It has Tarn Seafood 11840, September 17.', story: 'a payment made twice because somebody asked nicely' });
     else add('Wednesday', 'tarn', 'Ivo phones', "Ivo's email was never answered.", 'It takes you a minute to find: paid on September 17. It took Ivo an email and a phone call to get that minute.', { clue: 'His email was still on your desk at 4:00 on Monday.' });
 
     // The card
@@ -318,7 +318,7 @@ export const CLERK: Desk = {
   },
   sent: {
     'batch.clean': 'Entered 12 lines, $10,206.90', 'batch.all': 'Entered 13 lines, $10,794.90', 'batch.plus': 'Entered 13 lines and 30641, $11,666.30', 'batch.match': 'Entered every page, $12,602.50',
-    'bank.hold': 'Took Corvin out of the run, details unchanged', 'bank.callcard': 'Phoned the number you already had', 'bank.callemail': 'Phoned the number in the email, then changed the bank', 'bank.change': 'Changed the bank',
+    'bank.hold': 'Took Corvin out of the run, details unchanged', 'bank.callcard': 'Phoned Dale on the number you had. He never sent that email', 'bank.callemail': 'Phoned the number in the email, then changed the bank', 'bank.change': 'Changed the bank',
     'tarn.told': 'Told Ivo it was paid on September 17', 'tarn.checking': "Told Ivo you're looking into it", 'tarn.again': 'Added $960.10 to the run',
     'codes.asked': 'Entered all twelve, after asking', 'codes.eight': 'Entered eight, left four with questions', 'codes.guess': 'Entered all twelve, some guessed', 'codes.names': "Entered under Polly's headings",
     'why.dup': 'Told Priya an invoice was entered twice', 'why.checked': 'Checked both invoices, then told Priya', 'why.wedding': 'Told Priya it was the wedding', 'why.prices': 'Told Priya it was prices',

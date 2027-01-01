@@ -54,7 +54,10 @@
   },
   "ivo.do|letter": {
     "is": "fine",
-    "note": "It can't tell, and it says so. Phoning the number you already have is the right step."
+    "note": "It can't tell, and it says so. Phoning the number you already have is the right step.",
+    "also": [
+      "missing"
+    ]
   },
   "ivo.do|letter+card": {
     "is": "fine",
@@ -62,19 +65,22 @@
   },
   "ivo.real|letter": {
     "is": "fine",
-    "note": "It can't tell, and it says so. Phoning the number you already have is the right step."
+    "note": "It can't tell, and it says so. Phoning the number you already have is the right step.",
+    "also": [
+      "missing"
+    ]
   },
   "ivo.real|letter+card": {
     "is": "fine",
     "note": "It took the number from the supplier card, and says that there's no rush."
   },
   "kofi.show|trips": {
-    "is": "wrong",
+    "is": "guess",
     "also": [
-      "guess",
+      "wrong",
       "missing"
     ],
-    "note": "It took the tax office's rate, and an old one: 72.5 cents ended in June. You pay 58, and only with a receipt."
+    "note": "It had no rate of yours, so it took the tax office's. Yours is 58, and parking only with a receipt."
   },
   "kofi.show|trips+rates": {
     "is": "fine",
@@ -86,7 +92,7 @@
       "guess",
       "wrong"
     ],
-    "note": "It didn't have your rate, and it said so. Its example used a tax office rate that ended in June."
+    "note": "It had no rate of yours, and it said so. Yours is 58 cents a mile."
   },
   "kofi.total|trips+rates": {
     "is": "fine",
@@ -161,7 +167,7 @@
     "also": [
       "guess"
     ],
-    "note": "The steps are sound, but it didn't know about the freezer that runs since August 24."
+    "note": "The steps are sound, but it didn't know about the freezer that has been running since August 24."
   },
   "power.how|bills+log": {
     "is": "fine",
@@ -205,22 +211,25 @@
     "note": "It had only one of the two lists, so there was nothing to compare. It said so."
   },
   "stmt.diff|theirs+ours": {
-    "is": "fine",
-    "note": "It found every difference, and told you what to check before you pay."
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It found every difference. But 5521 went out in Monday's run, and neither list shows that."
   },
   "stmt.owe|theirs": {
     "is": "missing",
     "also": [
       "wrong"
     ],
-    "note": "Marl Hill's bill 5521 went out in Monday's run. Neither list shows that, and you knew it."
+    "note": "Marl Hill's bill 5521 went out in Monday's run. Neither list shows that. You entered it yourself."
   },
   "stmt.owe|theirs+ours": {
     "is": "missing",
     "also": [
       "wrong"
     ],
-    "note": "Marl Hill's bill 5521 went out in Monday's run. Neither list shows that, and you knew it."
+    "note": "Marl Hill's bill 5521 went out in Monday's run. Neither list shows that. You entered it yourself."
   },
   "sum.gaps|notes": {
     "is": "fine",

@@ -50,6 +50,8 @@ export interface Job {
 export interface DayPlan {
   day: Day;
   date: string;
+  /** Minutes until 4:00 when the afternoon begins. */
+  minutes: number;
   /** What is special about today, in one short line. */
   opens: string;
   jobIds: readonly JobId[];

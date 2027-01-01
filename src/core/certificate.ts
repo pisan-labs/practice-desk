@@ -10,6 +10,8 @@ export const MODES: Record<Mode, { name: string; line: string }> = {
 };
 export const WIDTH = 816;
 export const HEIGHT = 1056;
+/** How often somebody went back is part of the truth. */
+const modeLine = (c: Certificate): string => (c.mode === 'fix' && Number.isInteger(c.scores.again) ? `${c.scores.again === 0 ? 'No task was' : c.scores.again === 1 ? 'One task was' : `${c.scores.again} tasks were`} done again.` : MODES[c.mode].line);
 /** The name as it is printed. Long ones get smaller, and no name is longer than this. */
 export const NAME_MAX = 60;
 export const cleanName = (x: string): string => x.normalize('NFC').replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, NAME_MAX).trim();
@@ -20,7 +22,7 @@ export const jobOf = (c: Certificate): string => DESKS[c.desk]?.name ?? 'Practic
 export const fileName = (c: Certificate, type: string): string => `practice-desk-${c.desk}-${c.level}-${c.done.slice(0, 10)}.${type}`.toLowerCase();
 
 /** The certificate in words, for a screen reader and for the list. */
-export const describe = (c: Certificate): string => `Certificate of completion. ${c.name}, one week as ${jobOf(c).toLowerCase()} with an AI assistant. Level: ${c.level}. ${MODES[c.mode].name}. ${dateOf(c.done)}.`;
+export const describe = (c: Certificate): string => `Certificate of completion. ${c.name}, one week as ${jobOf(c).toLowerCase()} with an AI assistant. Level: ${c.level}, ${c.scores.percent} of 100. ${MODES[c.mode].name}. ${modeLine(c)} ${dateOf(c.done)}.`;
 
 /** The parrot in its daytime colours. A picture can't read them from the page. */
 const INK: Record<string, string> = { wall: '#d8e5e8', desk: '#8fb0b8', edge: '#6f949d', paper: '#ffffff', ink: '#15272d', soft: '#9fb4ba', acc: '#0b5f73', acc2: '#5aa3b3', yel: '#f2d65c', org: '#d9843b' };
@@ -55,7 +57,7 @@ export function certificateSvg(c: Certificate): string {
     + text(544, 19, 'with an AI assistant')
     + `<rect x="${mid - 150}" y="576" width="300" height="92" rx="10" fill="#0b5f73"/>`
     + text(606, 15, 'LEVEL', 'fill="#d8e5e8" letter-spacing="3"') + text(650, 40, c.level, 'fill="#fff" font-weight="700"')
-    + text(704, 17, `${MODES[c.mode].name}. ${MODES[c.mode].line}`, 'fill="#15272d"')
+    + text(704, 17, `${MODES[c.mode].name}. ${modeLine(c)}`, 'fill="#15272d"')
     + rows.map(([a, b], i) => `<text x="${mid - 190}" y="${758 + i * 31}" font-size="18">${xml(a)}</text><text x="${mid + 190}" y="${758 + i * 31}" font-size="18" font-weight="700" text-anchor="end">${xml(b)}</text>${i < rows.length - 1 ? `<path d="M${mid - 190} ${767 + i * 31}h380" stroke="#d8e5e8" stroke-width="1.5"/>` : ''}`).join('')
     + text(904, 19, dateOf(c.done), 'font-weight="700"')
     + `<g fill="#4b5f66">${text(944, 14, 'A practice exercise by HintWise, and not a professional qualification.')}${text(964, 14, 'HintWise did not check who played. The three levels are Beginner, Skilled and Expert.')}${text(984, 14, 'practice-desk.hintwise.org')}</g>`

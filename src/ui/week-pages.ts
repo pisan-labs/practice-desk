@@ -79,12 +79,14 @@ export function weekPages(c: Ctx) {
     return h('main', { class: 'page' },
       title(`${day(s)} is done`),
       h('p', { class: 'lead' }, ...rich(fix
-        ? `**You can still change today.** ${undone ? `${undone === 1 ? 'One task is' : `${undone} tasks are`} not done. ` : ''}Later in the week you can go back too, once you see what came of it.`
-        : `**What's done is done.** You'll find out what comes of it as the week goes on.${undone ? ` You left ${count(undone, 'task', 'tasks')} undone.` : ''}`)),
+        ? `**You can still change today.** ${undone ? `${undone === 1 ? 'One task is' : `${undone} tasks are`} not done. ` : ''}${last ? 'You can go back later too, once you see what comes of it.' : 'Later in the week you can go back too, once you see what came of it.'}`
+        : `**What's done is done.** You'll find out what comes of it${last ? ' now' : ' as the week goes on'}.${undone ? ` You left ${count(undone, 'task', 'tasks')} undone.` : ''}`)),
+      fixedLine(s),
       h('ul', { class: 'evening' }, ...ids.map((id) => {
         const line = fix ? c.checkLine(id) : null;
         const out = s.jobs[id].out !== null;
         return h('li', {}, h('h2', {}, c.d().jobs[id].title), h('p', {}, c.sentLabel(id)), line && h('p', { class: 'wrote' }, ...line),
+          fix && s.jobs[id].pasted && h('p', { class: 'problem' }, 'But Polly has seen something that it must not see. Look at the rule on the shelf.'),
           fix && button(out ? 'Do it again' : 'Do it now', () => c.again(id), 'plain', { 'aria-label': `${out ? 'Do it again' : 'Do it now'}: ${c.d().jobs[id].title}` }));
       })),
       !session.person && !last ? gate()
@@ -95,7 +97,10 @@ export function weekPages(c: Ctx) {
 
   const fixButton = (e: WeekEvent): Child => c.s().mode === 'fix' && !c.s().cert && (e.trouble || e.mixed) && h('p', { class: 'back' }, button('Go back and fix it', () => c.again(e.job), 'plain', { 'aria-label': `Go back and fix it: ${c.d().jobs[e.job].title}` }));
   /** Shown on the page that somebody comes back to after fixing something. */
-  const fixedLine = (s: S.State): Child => s.replays > 0 && s.before.length > 0 && h('p', { class: 'note-box', role: 'status' }, ...rich(`**Done again: ${c.d().jobs[s.fixed[s.fixed.length - 1]]?.title ?? 'one task'}.** This page shows how it went this time.`));
+  function fixedLine(s: S.State): Child {
+    const id = s.fixed[s.fixed.length - 1];
+    return s.replays > 0 && s.before.length > 0 && Boolean(id) && h('p', { class: 'note-box', role: 'status' }, ...rich(`**Changed: ${c.d().jobs[id].title}.** Now: ${c.sentLabel(id)}.`));
+  }
 
   function morning(): HTMLElement {
     const s = c.s();
@@ -108,7 +113,7 @@ export function weekPages(c: Ctx) {
       fixedLine(s),
       h('h2', {}, events.length ? 'What came back this morning' : 'Nothing came back this morning'),
       h('section', { class: 'day' }, ...events.map((e) => c.eventCard(e, quoted, fixButton(e)))),
-      lost > 0 && h('p', {}, ...rich(`**Sorting ${events.filter((e) => e.trouble).length === 1 ? 'this' : 'these'} out takes ${lost} minutes** of your afternoon.${s.mode === 'fix' ? ' Fix it, and you get them back.' : ''}`)),
+      lost > 0 && h('p', {}, ...rich(`**Sorting ${events.filter((e) => e.trouble).length === 1 ? 'this' : 'these'} out takes ${lost} minutes** of your afternoon.${s.mode === 'fix' ? ' Go back and fix it, and you get the minutes back.' : ''}`)),
       button(`Start ${day(s)}`, () => c.go(S.startDay(s, lost)), 'go'));
   }
 
@@ -128,9 +133,9 @@ export function weekPages(c: Ctx) {
     const all = good + mixed + bad;
     const row = (what: string, hint: string, n: number, of: number, said = `${n} of ${of}`): HTMLElement => h('li', {}, h('div', {}, h('strong', {}, what), h('span', { class: 'quiet' }, hint)), h('span', { class: 'num' }, said), h('span', { class: 'bar', 'aria-hidden': 'true' }, h('span', { style: `width:${Math.round((n / of) * 100)}%` })));
     return h('ul', { class: 'marks' },
-      row('Handed over well', 'Polly got what the task needed and nothing it must not see, or you did a short one yourself.', x.handed[0], x.handed[1]),
-      row('Checked well', "You said rightly what Polly's answer was like.", x.checked[0], x.checked[1]),
-      row('Went well', `${mixed} more went half right, and ${bad} went wrong.`, good + mixed / 2, all, `${good} of ${all}`));
+      row('Handed over well', 'Polly got what the task needed and nothing private, or you did a short one yourself. The list below says which.', x.handed[0], x.handed[1]),
+      row('Checked well', "You judged Polly's answer correctly.", x.checked[0], x.checked[1]),
+      row('Went well', `Half right: ${mixed}, and each counts half. Went wrong: ${bad}.`, good + mixed / 2, all, `${good} of ${all}`));
   }
 
   let making = false;
@@ -164,8 +169,8 @@ export function weekPages(c: Ctx) {
     };
     return h('main', { class: 'page wide' },
       h('div', { class: 'page' },
-        title('Your score card'),
-        h('div', { class: 'result' }, badge(level), h('div', {}, h('p', {}, ...rich(`**${x.percent} of 100.** ${MODES[m].name} as ${c.d().you}.`)), h('p', { class: 'quiet' }, 'How the tasks went is half of it. Handing over and checking are a quarter each. Skilled starts at 65, and Expert at 85 in a real week.'))),
+        title('Your score card'), fixedLine(s),
+        h('div', { class: 'result' }, badge(level), h('div', {}, h('p', {}, ...rich(`**${x.percent} of 100.** ${MODES[m].name} as ${c.d().you}.`)), h('p', { class: 'quiet' }, 'How the tasks went is half of it. Handing over and checking are a quarter each. Skilled starts at 65, and Expert at 85. Expert needs a real week.'))),
         marks(x),
         made ? h('section', { class: 'gate' }, h('h2', {}, 'Your certificate'), certificateImage(made), downloads(made), h('p', { class: 'quiet' }, `Kept in your account since ${dateOf(made.done)}.`), button('All my certificates', () => c.openCertificates(), 'link'))
           : s.cert ? h('p', {}, 'Your certificate for this week is made. ', button('All my certificates', () => c.openCertificates(), 'link'))
@@ -173,8 +178,8 @@ export function weekPages(c: Ctx) {
               h('div', { class: 'field' }, h('label', { for: 'cert-name' }, 'The name on it'), input),
               h('p', { class: 'quiet' }, `It shows your name, the job, your level, your scores, the ${MODES[m].name.toLowerCase()} and today's date. It's kept in your account.${m === 'fix' ? ' After that, this week can no longer be changed.' : ''}`),
               button(making ? 'One moment' : 'Make my certificate', () => { void make(); }, 'go', { disabled: making }), problem ? h('p', { class: 'problem', role: 'alert' }, problem) : null),
-        m === 'live' ? h('section', { class: 'lived' }, h('h2', {}, wrong.length ? 'What you lived with' : 'Nothing went wrong'), h('ul', {}, ...wrong.map((e) => h('li', {}, h('strong', {}, `${e.day}: ${e.title}. `), e.why))))
-          : h('section', { class: 'lived' }, h('h2', {}, s.fixed.length ? 'What you went back to fix' : "You didn't go back to anything"), h('ul', {}, ...s.fixed.map((id) => h('li', {}, c.d().jobs[id].title))), level === 'Skilled' && x.percent >= 85 && h('p', {}, ...rich('**That would be Expert in a real week.** Try one, without going back.')))),
+        m === 'live' ? h('section', { class: 'lived' }, h('h2', {}, wrong.length ? 'What you lived with' : 'Nothing went wrong'), h('ul', {}, ...wrong.map((e) => h('li', {}, h('strong', {}, `${e.day}: ${e.title}${e.title.endsWith('?') ? '' : '.'} `), e.why))))
+          : h('section', { class: 'lived' }, h('h2', {}, s.fixed.length ? 'What you went back to fix' : "You didn't go back to anything"), h('ul', {}, ...s.fixed.map((id) => h('li', {}, c.d().jobs[id].title))), level === 'Skilled' && x.percent >= 85 && h('p', {}, ...rich('**That many points make an Expert in a real week.** Try one, without going back.')))),
       h('details', { class: 'every' }, h('summary', {}, 'Every task of the week, one by one'), c.reviewList()),
       h('div', { class: 'row' }, button('Now try it on your own work', () => c.go({ ...s, phase: 'own' }), 'go'), button('Play another week', () => c.go({ ...S.newState(s.desk, s.own), phase: 'mode' }), 'plain', { disabled: !s.cert }), !s.cert && h('span', { class: 'quiet' }, 'Make your certificate first, or this week is gone.')));
   }

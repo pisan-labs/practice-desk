@@ -21,7 +21,7 @@ export function move(s: S.State, id: JobId, m: Move): S.State {
     s = S.setCheck(s, id, (S.deskOf(s).truth?.(s, key) ?? truthOf(key)).is);
   }
   const next = S.send(s, id, m.out);
-  if (next.jobs[id].out !== m.out) throw new Error(`${id}: ${m.out} did not go out at ${S.clock(S.used(s))}. Open: ${S.options(s, id).map((o) => `${o.id} ${o.minutes}`).join(', ')}`);
+  if (next.jobs[id].out !== m.out) throw new Error(`${id}: ${m.out} did not go out at ${S.clock(s)}. Open: ${S.options(s, id).map((o) => `${o.id} ${o.minutes}`).join(', ')}`);
   return next;
 }
 export function play(desk: DeskId, mode: Mode, days: Record<JobId, Move>[]): S.State {

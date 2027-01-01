@@ -68,6 +68,8 @@ export interface State {
   fixed: JobId[];
   /** The certificate of this week, once it has been made. */
   cert: string | null;
+  /** What a task was like before it was taken back, for somebody who changes their mind. */
+  was: JobState | null;
   /** When it was last changed, to tell which of two copies is newer. */
   at?: number;
   own: { task: string; reader: string; tell: string; check: string; against: string; hold: string };
@@ -84,15 +86,19 @@ export function newState(desk: DeskId = 'coordinator', own?: State['own']): Stat
   const d = DESKS[desk];
   return {
     v: 4, desk, phase: 'start', step: 0, current: null, opened: [], sorted: false, finished: 0, calls: 0, replays: 0, replaying: null, before: [],
-    mode: null, dayN: 0, closed: false, today: [], lost: 0, back: null, fixed: [], cert: null,
+    mode: null, dayN: 0, closed: false, today: [], lost: 0, back: null, fixed: [], cert: null, was: null,
     jobs: Object.fromEntries(d.jobIds.map((id) => [id, freshJob(d, id)])),
     own: own ?? { task: '', reader: '', tell: '', check: '', against: '', hold: '' },
   };
 }
 
-type Today = { day: Desk['day']; jobIds: readonly JobId[]; shelf: readonly FileId[]; calls: Desk['calls'] };
+type Today = { minutes: number; day: Desk['day']; jobIds: readonly JobId[]; shelf: readonly FileId[]; calls: Desk['calls'] };
 /** Today's tasks, shelf and interruptions. A single afternoon is its own plan. */
-export const planOf = (s: State): Today => { const d = deskOf(s); return d.plan ? d.plan[s.dayN] : d; };
+export const planOf = (s: State): Today => { const d = deskOf(s); return d.plan ? d.plan[s.dayN] : { ...d, minutes: DAY }; };
+/** The day a task belongs to. Somebody who goes back to Monday finds Monday's shelf and Monday's hours. */
+export const planFor = (s: State, id: JobId): Today => deskOf(s).plan?.find((p) => p.jobIds.includes(id)) ?? planOf(s);
+/** How long this afternoon is. */
+export const length = (s: State): number => (isWeek(s) && s.replaying ? planFor(s, s.replaying) : planOf(s)).minutes;
 export const isWeek = (s: State): boolean => Boolean(deskOf(s).plan);
 export const lastDay = (s: State): boolean => s.dayN >= (deskOf(s).plan?.length ?? 1) - 1;
 /** Whether the day of this job is over. Until then nothing comes of it. */
@@ -116,18 +122,18 @@ export function used(s: State): number {
 }
 /** What the clock on the wall says. Some things can only be done before a certain time. */
 export const now = (s: State): number => used(s) - (s.shift ?? 0);
-export const left = (s: State): number => Math.max(0, DAY - used(s));
-export const fits = (s: State, minutes: number): boolean => used(s) + minutes <= DAY;
+export const left = (s: State): number => Math.max(0, length(s) - used(s));
+export const fits = (s: State, minutes: number): boolean => used(s) + minutes <= length(s);
 
-export function clock(minutesUsed: number): string {
-  const t = 13 * 60 + 30 + Math.min(minutesUsed, DAY);
+export function clock(s: State, minutesUsed = used(s)): string {
+  const t = 16 * 60 - length(s) + Math.min(minutesUsed, length(s));
   return `${Math.floor(t / 60) - 12}:${String(t % 60).padStart(2, '0')}`;
 }
 
 /** Files that can be attached or opened for a job. */
 export function filesFor(s: State, id: JobId): FileId[] {
   const d = deskOf(s);
-  return [...d.jobs[id].folder, ...(d.extra?.(s, id) ?? []), ...planOf(s).shelf];
+  return [...d.jobs[id].folder, ...(d.extra?.(s, id) ?? []), ...planFor(s, id).shelf];
 }
 export const fileOf = (s: State, f: FileId): DeskFile => deskOf(s).fileNow?.(s, f) ?? deskOf(s).files[f];
 
@@ -213,7 +219,7 @@ export function send(s: State, id: JobId, optionId: string): State {
   if (!o || !fits(s, o.minutes) || !canSend(s, id)) return s;
   let next = withJob(s, id, { out: o.id, cost: s.jobs[id].cost + o.minutes });
   next = deskOf(s).afterSend?.(s, next, id, o.id) ?? next;
-  if (s.replaying && s.back) return { ...next, phase: s.back, current: null, replaying: null, back: null, fixed: s.fixed.includes(id) ? s.fixed : [...s.fixed, id] };
+  if (s.replaying && s.back) return { ...next, phase: s.back, current: null, replaying: null, back: null, was: null, fixed: [...s.fixed.filter((x) => x !== id), id] };
   if (s.replaying) return { ...next, phase: 'week', step: 0, current: null, replaying: null, shift: 0 };
   next = { ...next, finished: s.finished + 1, current: null, phase: 'desk' };
   const call = planOf(s).calls[next.calls];
@@ -243,17 +249,20 @@ export function doneBy(s: State, id: JobId): string {
 }
 export const outOfTime = (s: State): boolean => remaining(s).every((id) => !fits(s, quickest(s, id)));
 
-export const closeUp = (s: State): State => (isWeek(s) ? { ...s, phase: 'evening', step: 0, current: null, closed: true } : { ...s, phase: 'week', step: 0, current: null, replaying: null, shift: 0 });
+export const closeUp = (s: State): State => (isWeek(s) ? { ...s, phase: 'evening', step: 0, current: null, closed: true, before: [], replays: 0 } : { ...s, phase: 'week', step: 0, current: null, replaying: null, shift: 0 });
 
 /** From the evening to the next morning, or past Friday. */
-export const nextDay = (s: State): State => (lastDay(s) ? { ...s, phase: 'after', step: 0 } : { ...s, dayN: s.dayN + 1, closed: false, phase: 'morning', step: 0, replays: 0, before: [] });
+export const nextDay = (s: State): State => (lastDay(s) ? { ...s, phase: 'after', step: 0, replays: 0, before: [] } : { ...s, dayN: s.dayN + 1, closed: false, phase: 'morning', step: 0, replays: 0, before: [] });
 /** From the morning to the desk. `lost` is what the morning's trouble costs. */
 export const startDay = (s: State, lost: number): State => ({ ...s, phase: 'sort', step: 0, sorted: false, finished: 0, calls: 0, today: [], lost });
+
+/** Out of a task that was taken back, with everything as it was. */
+export const leaveIt = (s: State): State => ({ ...withJob(s, s.replaying!, s.was ?? {}), phase: s.back!, current: null, replaying: null, back: null, was: null, replays: s.replays - 1 });
 
 /** Do one job again on the same afternoon. Everything else stays as it was. */
 export function replay(s: State, id: JobId, before: string[]): State {
   let next = withJob(s, id, freshJob(deskOf(s), id, s.jobs[id].tray));
   next = deskOf(s).beforeReplay?.(s, next, id) ?? next;
-  if (isWeek(s)) return { ...startJob({ ...next, today: [], replaying: id, back: s.phase }, id), replays: s.replays + 1, before };
+  if (isWeek(s)) return { ...startJob({ ...next, today: [], replaying: id, back: s.phase, was: s.jobs[id] }, id), replays: s.replays + 1, before };
   return { ...startJob({ ...next, replaying: id, shift: Math.max(0, used(next) - SORT_COST) }, id), replays: s.replays + 1, before };
 }

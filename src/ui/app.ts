@@ -11,7 +11,7 @@ import { busyDays, cameBack, signature, verdictOf, week, type Verdict } from '..
 import { ownRequest } from '../core/own';
 import { load, save, wipe } from '../core/store';
 import type { Account } from '../core/account';
-import type { Certificate } from '../core/score';
+import { handedWell, lacked, type Certificate } from '../core/score';
 import { Session } from './session';
 import { weekPages } from './week-pages';
 
@@ -70,7 +70,7 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
   const signInBox = h('div', { class: 'signin' });
   const again = (id: JobId): void => { undo = s; go(S.replay(s, id, signature(s))); };
   /** In a week the shelf changes from day to day. */
-  const shelfNow = (): readonly FileId[] => S.planOf(s).shelf;
+  const shelfNow = (): readonly FileId[] => (s.current ? S.planFor(s, s.current) : S.planOf(s)).shelf;
   const today = (): readonly JobId[] => S.planOf(s).jobIds;
   const openCertificates = (show?: Certificate): void => { certs = show ?? 'list'; file = null; about = null; draw(true); };
 
@@ -82,9 +82,9 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
     return h('header', { class: 'top' },
       h('p', { class: 'name' }, 'Practice Desk'),
       timed && h('div', { class: `clock${S.left(s) < 30 ? ' late' : ''}` },
-        h('span', { class: 'time' }, S.isWeek(s) && !s.replaying && h('span', { class: 'weekday' }, S.planOf(s).day.slice(0, 3), ' '), S.clock(u)),
-        h('span', { class: 'bar', 'aria-hidden': 'true' }, h('span', { style: `width:${(u / S.DAY) * 100}%` })),
-        h('span', { class: 'left' }, s.replaying ? 'doing one task again' : S.left(s) ? `${S.left(s)} min to 4:00` : 'closing time')),
+        h('span', { class: 'time' }, S.isWeek(s) && !s.replaying && h('span', { class: 'weekday' }, S.planOf(s).day.slice(0, 3), ' '), S.clock(s, u)),
+        h('span', { class: 'bar', 'aria-hidden': 'true' }, h('span', { style: `width:${(u / S.length(s)) * 100}%` })),
+        h('span', { class: 'left' }, s.replaying ? (S.isWeek(s) ? `a task from ${S.planFor(s, s.replaying).day}` : 'doing one task again') : S.left(s) ? `${S.left(s)} min to 4:00` : 'closing time')),
       !timed && session.person !== null && certs === null && button('My certificates', () => openCertificates(), 'link certs-link'),
       // The gate after Monday has the sign-in in the middle of the page instead.
       !timed && session.account && !signInBox.dataset.taken && signInBox,
@@ -124,20 +124,24 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
     return h('section', { class: 'about', 'aria-labelledby': 'about-h' }, h('h2', { id: 'about-h', tabindex: '-1' }, badge(), 'Polly, your AI assistant'), polly(), button('Close', () => { about = null; draw(false); }, 'plain'));
   }
   function aboutBox(): HTMLElement {
+    // On the start page every desk is meant. Later only the one somebody sits at.
+    const at = (...ids: DeskId[]): boolean => s.phase === 'start' || ids.includes(s.desk);
+    const line = (what: string, text: string): HTMLElement => h('li', {}, h('strong', {}, `${what}: `), text);
+    const list = (...x: [boolean, string][]): string => x.filter(([on]) => on).map(([, t]) => t).join(' ');
+    const real = list([at('instructor'), "Every article on the instructor's reading list was looked up afterwards, and they all exist."], [at('payroll'), 'The Social Security limits on the payroll desk are the real ones.'], [at('paralegal'), 'The court days that the paralegal counts are real.']);
+    const planted = list([at('clinic'), "The words that the clinic's phone misheard."], [at('support'), "The white line in Craig's email."], [at('paralegal'), "The names under the paralegal's black boxes."], [at('clerk'), 'The bill in the pile that was already paid, the two emails about a new bank, and the other traps in the files.']);
     return h('section', { class: 'about', 'aria-labelledby': 'about-h' },
       h('h2', { id: 'about-h', tabindex: '-1' }, 'What is real here, and what is a guess'),
       h('ul', {},
-        h('li', {}, h('strong', {}, 'Polly: '), 'a made-up parrot. Some files on the desks just say "the assistant."'),
-        h('li', {}, h('strong', {}, 'Recorded: '), "Polly's long replies. They are word for word what a Claude model wrote in December 2026 and January 2027, one try for each combination of files and request. A file that has nothing to do with the request doesn't change the reply."),
-        h('li', {}, h('strong', {}, 'Drawn: '), 'Polly, the picture of each job, and the fourteen scans on the accounts payable desk. Polly was given the same pictures, and read all of them.'),
-        h('li', {}, h('strong', {}, 'Put there on purpose: '), 'the words that the clinic\'s phone misheard, the white line in Craig\'s email, and the names under the paralegal\'s black boxes. Polly\'s own replies have no planted mistakes. When Polly is wrong, a real model was wrong.'),
-        h('li', {}, h('strong', {}, 'Real: '), 'the articles on the instructor\'s reading list. Each was looked up afterwards, and they all exist. The Social Security limits on the payroll desk are real too, and so are the court days that the paralegal counts.'),
-        h('li', {}, h('strong', {}, 'Written for this page: '), 'the people and the companies, the short example at the start, the one-line answer when you attach nothing, and everything that happens in the days after.'),
-        h('li', {}, h('strong', {}, 'Guessed: '), 'how long each task takes by hand. Nobody who does any of these jobs has checked them yet. Public sources back up the kinds of mistakes, but not the minutes.'),
-        h('li', {}, h('strong', {}, 'Only true here: '), 'the refund rules, the leave policy, the clinic\'s cards, the marking guide, the city\'s 90 days, what the insurer pays and the rules about AI. Yours will be different.'),
-        h('li', {}, h('strong', {}, 'Judged by hand: '), 'what was right or wrong with each of Polly\'s answers. A model suggested it, answer by answer, from the files on the desk. Some are a close call, so a second choice often counts as right too.'),
-        h('li', {}, h('strong', {}, 'The certificate: '), 'practice, and not a professional qualification. The scores are worked out in your browser and nobody checks who played, so it shows what you practiced and proves nothing to an employer.'),
-        h('li', {}, h('strong', {}, 'Yours: '), 'what you type about your own work at the end stays in this browser. If you sign in, your HintWise account keeps your email address, the week you have under way and your certificates with the name you typed. Only you can see them here. You can delete each certificate, or everything with "Delete my account": press your email address at the top. Visits are counted, without cookies.')),
+        line('Recorded', `Polly's long replies, word for word what a Claude model wrote in December 2026 and January 2027, one try for each combination of files and request. When Polly is wrong, a real model was wrong.${at('clerk') ? ' One thing was changed later: the date on the Sorrel Bakery bill, in the scan and in the replies that list it.' : ''}`),
+        line('Judged by a model', "what was right or wrong with each of Polly's answers, from the files on the desk. No person has gone through them all. Some are a close call, so a second choice often counts as right too."),
+        line('Guessed', 'how long each task takes by hand. Nobody who does these jobs has checked that yet.'),
+        line('Made up', "Polly, the people, the companies, their rules, the short example at the start and everything that happens afterwards. Your workplace's rules will be different."),
+        planted && line('Put there on purpose', planted),
+        real && line('Real', real),
+        line('Drawn', `Polly and the picture of each job.${at('clerk') ? ' The fourteen scans too: Polly was given the same pictures, and read all of them.' : ''}`),
+        line('The certificate', 'practice, and not a professional qualification. The scores are worked out in your browser and nobody checks who played, so it proves nothing to an employer.'),
+        line('Yours', 'what you type about your own work at the end stays in this browser. If you sign in, your HintWise account keeps your email address, the week you have under way, and your certificates with the name you typed. Other players can\'t see them. You can delete each certificate, or everything with "Delete my account": press your email address at the top. Visits are counted, without cookies.')),
       button('Close', () => { about = null; draw(false); }, 'plain'));
   }
   function viewer(): HTMLElement | null {
@@ -213,7 +217,7 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
       bullets(['**Choose for each one.** You can still switch inside each task.', `**Watch the clock.** Everything is due at 4:00. Making this plan takes ${S.SORT_COST} minutes. Opening a file takes 1.`]),
       h('dl', { class: 'tray-key' }, ...(Object.keys(TRAYS) as Tray[]).flatMap((t) => [h('dt', {}, TRAYS[t].label), h('dd', {}, TRAYS[t].note)])),
       h('ul', { class: 'jobs' }, ...today().map(row)),
-      h('p', { role: 'status' }, ...rich(`**${ready ? 'Your plan' : 'So far'}: about ${S.planned(s)} of your ${S.DAY} minutes.**${!ready ? '' : S.planned(s) > S.DAY - 20 ? " That's tight, because people will interrupt you." : ' Use the rest to read and check. People will interrupt you too.'}`)),
+      h('p', { role: 'status' }, ...rich(`**${ready ? 'Your plan' : 'So far'}: about ${S.planned(s)} of your ${S.length(s)} minutes.**${!ready ? '' : S.planned(s) > S.length(s) - 20 ? " That's tight, because people will interrupt you." : ' Use the rest to read and check. People will interrupt you too.'}`)),
       button('Start the afternoon', () => go(S.finishSort(s)), 'go', { disabled: !ready }),
       !ready && h('p', { class: 'quiet' }, `${S.remaining(s).filter((id) => s.jobs[id].tray === null).length} still to choose.`),
     ], [shelf()]);
@@ -234,7 +238,7 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
       stuck && h('p', {}, `It's nearly 4:00 and ${todo.length === 1 ? 'one task is' : `${todo.length} tasks are`} not done: ${todo.map((id) => d.jobs[id].title).join('; ')}.`),
       done.length > 0 && h('section', { class: 'done' }, h('h2', {}, 'Done'), h('ul', {}, ...done.map((id) => h('li', {}, h('strong', {}, d.jobs[id].title), h('span', {}, sentLabel(id)))))),
       todo.length === 0
-        ? h('div', {}, h('p', {}, `It's ${S.clock(S.used(s))}, and nothing on your screen tells you whether any of it was right.`), button(S.isWeek(s) ? 'Go home' : 'See what happens next', () => go(S.closeUp(s)), 'go'))
+        ? h('div', {}, h('p', {}, `It's ${S.clock(s)}, and nothing on your screen tells you whether any of it was right.`), button(S.isWeek(s) ? 'Go home' : 'See what happens next', () => go(S.closeUp(s)), 'go'))
         : stuck ? button(S.isWeek(s) ? 'Go home' : 'Close up, and see what happens', () => go(S.closeUp(s)), 'go')
           : leaving ? h('p', { class: 'sure leave' }, `Leave ${todo.length === 1 ? 'one task' : `${NUMBERS[todo.length]} tasks`} undone?`, button('Yes, close up', () => go(S.closeUp(s)), 'link'), button('No', () => { leaving = false; draw(false); }, 'link'))
             : button('Close up and leave the rest', () => { leaving = true; draw(false); root.querySelector<HTMLElement>('.leave button')?.focus(); }, 'link'),
@@ -251,8 +255,8 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
     const J = d.jobs[id];
     const files = S.filesFor(s, id);
     const body: Child[] = [
-      s.replaying ? h('p', { class: 'tag' }, S.isWeek(s) ? 'Again, with an afternoon to itself. Everything else stays as you left it.' : `Again, as your first task on ${d.day}. Everything else stays as you left it.`) : button('Back to the desk', () => go({ ...s, phase: 'desk', current: null }), 'link'),
-      s.replaying && undo && button('Leave it as it was', () => go(undo!), 'link'),
+      s.replaying ? h('p', { class: 'tag' }, S.isWeek(s) ? `From ${S.planFor(s, id).day}, with an afternoon to itself. Everything else stays as you left it.` : `Again, as your first task on ${d.day}. Everything else stays as you left it.`) : button('Back to the desk', () => go({ ...s, phase: 'desk', current: null }), 'link'),
+      s.replaying && (S.isWeek(s) || undo) && button('Leave it as it was', () => go(S.isWeek(s) ? S.leaveIt(s) : undo!), 'link'),
       title(J.title), h('p', { class: 'lead' }, J.brief),
     ];
     const stuck = j.mode === 'hand' && S.options(s, id).every((o) => !S.fits(s, o.minutes));
@@ -269,7 +273,7 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
         button('Ask Polly something else', () => { choosing = true; go(S.askAgain(s, id)); }, useless ? 'go' : 'plain', { disabled: !S.fits(s, S.NEXT_ASK) }),
         button('Do it yourself instead', () => go(S.setMode(s, id, 'hand')), 'plain')));
     }
-    if (s.replaying && S.options(s, id).every((o) => !S.fits(s, o.minutes)) && !S.fits(s, S.askCost(s, id))) body.push(h('p', {}, S.isWeek(s) ? 'The afternoon is used up.' : `There's no time left for it on this ${d.day}.`), button(S.isWeek(s) ? 'Leave it undone' : 'Leave it, and see what happens', () => go(S.isWeek(s) ? { ...s, phase: s.back!, back: null, replaying: null, current: null } : S.closeUp(s)), 'go'));
+    if (s.replaying && S.options(s, id).every((o) => !S.fits(s, o.minutes)) && !S.fits(s, S.askCost(s, id))) body.push(h('p', {}, S.isWeek(s) ? 'The afternoon is used up.' : `There's no time left for it on this ${d.day}.`), button(S.isWeek(s) ? 'Leave it as it was' : 'Leave it, and see what happens', () => go(S.isWeek(s) ? S.leaveIt(s) : S.closeUp(s)), 'go'));
     return withSide(body, [h('section', { class: 'shelf' }, h('h2', {}, 'In the folder'), h('div', { class: 'files' }, ...files.filter((f) => !shelfNow().includes(f)).map(fileButton))), shelf()]);
   }
 
@@ -311,7 +315,7 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
         h('legend', {}, "What do you think of Polly's answer?"),
         s.finished === 0 && !s.replaying && bullets(["**Compare** it with your files. Each takes 1 minute to open.", "**Think** about what Polly couldn't know."]),
         ...(Object.keys(PICKS) as Pick[]).map((p) => h('label', { class: 'pick' }, h('input', { type: 'radio', name: 'judge', value: p, checked: j.check === p, onchange: () => { s = S.setCheck(s, id, p); save(s); gate(); } }), h('span', {}, h('strong', {}, PICKS[p].label), h('span', { class: 'quiet' }, `: ${PICKS[p].hint}`))))),
-      h('div', { class: 'options' }, h('h2', {}, hand ? 'What do you do?' : 'What do you do with it?'), S.canUnlock(s, id) && h('p', { class: 'quiet' }, 'There may be more choices. Look at the files you haven\'t opened, on the shelf too.'), hint, ...buttons),
+      h('div', { class: 'options' }, h('h2', {}, hand ? 'What do you do?' : 'What do you do with it?'), S.canUnlock(s, id) && h('p', {}, ...rich('**There may be more choices.** Look at the files you haven\'t opened, on the shelf too.')), hint, ...buttons),
     ];
   }
 
@@ -322,7 +326,7 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
 
   const VERDICTS: Record<Verdict, string> = { good: 'Went well', mixed: 'Mixed', bad: 'Went wrong' };
   const tag = (v: Verdict): HTMLElement => h('span', { class: `verdict ${v}` }, VERDICTS[v]);
-  const isNew = (e: WeekEvent): boolean => s.replays > 0 && s.before.length > 0 && !s.before.includes(`${e.job}: ${e.title}: ${e.text}`);
+  const isNew = (e: WeekEvent): boolean => s.replays > 0 && s.before.length > 0 && (!S.isWeek(s) || e.job === s.fixed[s.fixed.length - 1]) && !s.before.includes(`${e.job}: ${e.title}: ${e.text}`);
   function eventCard(e: WeekEvent, quoted: Set<JobId>, more: Child = null): HTMLElement {
     const said = quoted.has(e.job) ? null : S.judged(s, e.job);
     if (said) quoted.add(e.job);
@@ -336,7 +340,7 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
 
   /** What they said about Polly's answer, and what it was. */
   const checkLine = (c: NonNullable<ReturnType<typeof S.judged>>): (Node | string)[] =>
-    rich(`You said about Polly's answer: **${PICKS[c.pick].label}.** ${c.right ? 'You were right.' : `It was: **${PICKS[c.truth.is].label}.**`} ${c.truth.note}`);
+    rich(`You said about Polly's answer: **${PICKS[c.pick].label}.** ${c.right ? 'You were right about that.' : `It was: **${PICKS[c.truth.is].label}.**`} ${c.truth.note}`);
 
   function weekView(): HTMLElement {
     const events = week(s);
@@ -369,8 +373,17 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
       title('How your afternoon went'),
       h('p', { class: 'lead' }, ...rich(`**${tally}.**${checks.length ? ` You judged ${checks.filter((c) => c.right).length} of ${checks.length} of Polly's answers right.` : ''} Do any of them again, differently, and see what changes.`)),
       reviewList(),
-      h('p', {}, ...rich(S.remaining(s).length ? `You closed up at ${S.clock(S.used(s))} with tasks left over.` : spare >= 20 && count('bad') > 0 ? `**You were done at ${S.clock(S.used(s))}, with ${spare} minutes to spare.** That was time to read and check more.` : `You were done at ${S.clock(S.used(s))}.`)),
+      h('p', {}, ...rich(S.remaining(s).length ? `You closed up at ${S.clock(s)} with tasks left over.` : spare >= 20 && count('bad') > 0 ? `**You were done at ${S.clock(s)}, with ${spare} minutes to spare.** That was time to read and check more.` : `You were done at ${S.clock(s)}.`)),
       button('Now try it on your own work', () => go({ ...s, phase: 'own' }), 'go'));
+  }
+  /** Whether Polly got the right things, in one line. */
+  function handing(id: JobId): string {
+    const j = s.jobs[id];
+    if (j.pasted) return 'Not good. Polly saw something it must not see.';
+    const well = handedWell(s, id);
+    if (well === null) return j.out === null ? 'Nobody did it.' : "You did it yourself. It was a long one, so it doesn't count either way.";
+    if (well) return j.mode === 'hand' ? 'Good. It was short enough to do yourself.' : 'Good. Polly had what it needed.';
+    return `Not good. Polly never saw: ${lacked(s, id).join(', ')}.`;
   }
   function reviewList(): HTMLElement {
     return h('ul', { class: 'review' }, ...d.jobIds.map((id) => {
@@ -381,6 +394,7 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
           h('dl', {},
             h('dt', {}, 'Who did it'), h('dd', {}, S.doneBy(s, id)),
             said && h('dt', {}, 'Your check'), said && h('dd', {}, ...rich(`**${PICKS[said.pick].label}.** ${said.right ? 'Right.' : `It was: **${PICKS[said.truth.is].label}.**`} ${said.truth.note}`)),
+            S.isWeek(s) && h('dt', {}, 'Handing over'), S.isWeek(s) && h('dd', {}, handing(id)),
             h('dt', {}, 'What you did'), h('dd', {}, sentLabel(id)),
             h('dt', {}, 'Result'), h('dd', { class: 'came' }, tag(c.verdict), ' ', c.text)),
           // In a real week there is no going back, and a certificate closes a learning week.

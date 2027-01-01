@@ -376,10 +376,11 @@ code { overflow-wrap: anywhere; }
 .level span { display: block; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; }
 .level strong { font-size: 32px; line-height: 1.15; }
 .marks { list-style: none; padding: 0; margin: 20px 0; }
-.marks li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--line); margin: 0; }
+.marks li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--line); margin: 0; }
 .marks .quiet { display: block; }
 .marks .num { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.marks .bar { grid-column: 1 / -1; }
+.marks li > div { flex: 1; min-width: 0; }
+.marks .bar { flex: 1 0 100%; }
 .certificate { display: block; width: 100%; max-width: 460px; height: auto; border: 1px solid var(--line); margin: 10px 0; }
 .problem { color: var(--trouble); font-weight: 600; margin: 10px 0 0; }
 .lived li { margin-bottom: 8px; }

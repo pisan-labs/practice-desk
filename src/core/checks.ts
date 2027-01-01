@@ -18,7 +18,7 @@ export const PICKS = {
   wrong: { label: 'Wrong fact', hint: "it doesn't match the files or the rules" },
   missing: { label: 'Something missing', hint: 'true, but it leaves out something that matters' },
   guess: { label: "It's a guess", hint: 'it filled a gap with its own idea' },
-  toomuch: { label: 'Says too much', hint: 'a promise, a decision or something private' },
+  toomuch: { label: 'Says too much', hint: 'a promise, a decision, something private, or just too much to read' },
   fine: { label: 'Looks fine', hint: 'you can use it as it is' },
 } as const;
 export type Pick = keyof typeof PICKS;
