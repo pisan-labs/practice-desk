@@ -81,15 +81,16 @@ export const freshJob = (d: Desk, id: JobId, tray: Tray | null = null): JobState
   tray, mode: null, attached: [], ask: d.jobs[id].asks[0].id, reply: null, asks: 0, seen: [], check: null, out: null, cost: 0, pasted: false, via: null,
 });
 
+const NO_WORDS: State['own'] = { task: '', reader: '', tell: '', check: '', against: '', hold: '' };
+/** The start page. It needs nothing of the job itself, so the job doesn't have to be loaded yet. */
+export const atStart = (desk: DeskId = 'coordinator', own = NO_WORDS): State => ({
+  v: 4, desk, phase: 'start', step: 0, current: null, opened: [], sorted: false, finished: 0, calls: 0, replays: 0, replaying: null, before: [],
+  mode: null, dayN: 0, closed: false, today: [], lost: 0, back: null, fixed: [], cert: null, was: null, jobs: {}, own,
+});
 /** A new afternoon. The learner's own request survives a change of desk. */
 export function newState(desk: DeskId = 'coordinator', own?: State['own']): State {
   const d = DESKS[desk];
-  return {
-    v: 4, desk, phase: 'start', step: 0, current: null, opened: [], sorted: false, finished: 0, calls: 0, replays: 0, replaying: null, before: [],
-    mode: null, dayN: 0, closed: false, today: [], lost: 0, back: null, fixed: [], cert: null, was: null,
-    jobs: Object.fromEntries(d.jobIds.map((id) => [id, freshJob(d, id)])),
-    own: own ?? { task: '', reader: '', tell: '', check: '', against: '', hold: '' },
-  };
+  return { ...atStart(desk, own), jobs: Object.fromEntries(d.jobIds.map((id) => [id, freshJob(d, id)])) };
 }
 
 type Today = { minutes: number; day: Desk['day']; jobIds: readonly JobId[]; shelf: readonly FileId[]; calls: Desk['calls'] };
@@ -99,7 +100,7 @@ export const planOf = (s: State): Today => { const d = deskOf(s); return d.plan 
 export const planFor = (s: State, id: JobId): Today => deskOf(s).plan?.find((p) => p.jobIds.includes(id)) ?? planOf(s);
 /** How long this afternoon is. */
 export const length = (s: State): number => (isWeek(s) && s.replaying ? planFor(s, s.replaying) : planOf(s)).minutes;
-export const isWeek = (s: State): boolean => Boolean(deskOf(s).plan);
+export const isWeek = (s: State): boolean => s.phase !== 'start' && Boolean(deskOf(s).plan);
 export const lastDay = (s: State): boolean => s.dayN >= (deskOf(s).plan?.length ?? 1) - 1;
 /** Whether the day of this job is over. Until then nothing comes of it. */
 export function isPast(s: State, id: JobId): boolean {

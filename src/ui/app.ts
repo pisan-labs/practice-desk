@@ -2,7 +2,7 @@ import { h } from './dom';
 import { drawFile } from './file';
 import { renderMd, rich } from './md';
 import { ALT, badge, perch, picture } from './pictures';
-import { DESKS, DESK_IDS, GROUPS } from '../core/desks';
+import { CARDS, GROUPS, isLoaded, loadDesk } from '../core/desks';
 import { TRAYS, type Desk, type DeskId, type FileId, type JobId, type Tray, type WeekEvent } from '../core/types';
 import { PICKS, type Pick } from '../core/checks';
 import { NOTHING, replyText } from '../core/reply';
@@ -13,13 +13,14 @@ import { load, save, wipe } from '../core/store';
 import type { Account } from '../core/account';
 import { handedWell, lacked, spare, type Certificate } from '../core/score';
 import { Session } from './session';
+import { couldNotLoad, reloadOnce } from './reload';
 import { weekPages } from './week-pages';
 
 type Child = Node | string | null | false;
 /** What the entry tells the page once the sign-in has loaded, or hasn't. */
 export interface Mounted { attach: (a: Account) => void; failed: () => void }
 export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
-  let s: S.State = load() ?? S.newState();
+  let s: S.State = load() ?? S.atStart();
   let file: FileId | null = null;
   let choosing = false;
   let about: 'real' | 'polly' | null = null;
@@ -29,7 +30,9 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
   let undo: S.State | null = null;
   /** The certificates, which are not part of any week: the list, or one of them. */
   let certs: 'list' | Certificate | null = null;
-  /** The desk this afternoon is played at. */
+  /** A job that somebody has picked and that is on its way, or that didn't arrive. */
+  let coming: { id: DeskId; failed: boolean } | null = null;
+  /** The desk this afternoon is played at. On the start page it isn't there yet. */
   let d: Desk = S.deskOf(s);
 
   const go = (next: S.State, focus = true): void => {
@@ -77,8 +80,8 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
   // ---- the frame ----
 
   function header(): HTMLElement {
-    const timed = !certs && !pages.locked() && ['sort', 'desk', 'job', 'call'].includes(s.phase);
-    const u = S.now(s);
+    const timed = ['sort', 'desk', 'job', 'call'].includes(s.phase) && !certs && !pages.locked();
+    const u = timed ? S.now(s) : 0;
     return h('header', { class: 'top' },
       h('p', { class: 'name' }, 'Practice Desk'),
       timed && h('div', { class: `clock${S.left(s) < 30 ? ' late' : ''}` },
@@ -94,7 +97,7 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
   function fresh(desk: DeskId, own?: S.State['own']): void {
     if (s.mode && !s.cert) session.drop(s.desk);
     wipe();
-    go(S.newState(desk, own));
+    go(S.atStart(desk, own));
     draw(true);
   }
   function footer(): HTMLElement {
@@ -157,8 +160,16 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
 
   // ---- screens ----
 
+  /** Sits down at a desk. The first time, the job has to be loaded, which takes a moment. */
+  function sit(id: DeskId): void {
+    if (isLoaded(id)) { coming = null; go({ ...S.newState(id, s.own), phase: 'example' }); return; }
+    coming = { id, failed: false };
+    draw(false);
+    loadDesk(id).then(
+      () => { if (s.phase === 'start' && coming?.id === id) { if (certs) coming = null; else sit(id); } },
+      () => { if (coming?.id === id && !reloadOnce()) { coming = { id, failed: true }; draw(false); } });
+  }
   function start(): HTMLElement {
-    const everyWeek = DESK_IDS.every((id) => DESKS[id].plan);
     return h('main', { class: 'page' },
       h('div', { class: 'opening' }, title('Practice using AI at work'), perch(),
         h('ol', { class: 'how told' },
@@ -166,16 +177,11 @@ export function mountApp(root: HTMLElement, offersSignIn = false): Mounted {
           h('li', {}, ...rich('**Decide** what Polly does, what you check and what you do yourself.')),
           h('li', {}, ...rich('**See what happens** in the days after.')))),
       pages.mine(),
-      h('p', {}, ...rich(weeksLine())),
+      h('p', {}, ...rich('An afternoon takes about 20 minutes to play. **Every job has a whole week**, with a certificate at the end.')),
+      coming?.failed && couldNotLoad(),
       h('div', { class: 'professions' }, ...GROUPS.map((g) => h('section', {}, h('h2', {}, g.title), ...g.ids.map((id) =>
-        h('button', { type: 'button', class: 'profession', onclick: () => go({ ...S.newState(id, s.own), phase: 'example' }) },
-          picture(id), h('strong', {}, DESKS[id].name), h('span', {}, DESKS[id].plan && !everyWeek && h('strong', { class: 'whole' }, 'A whole week. '), DESKS[id].card)))))));
-  }
-
-  function weeksLine(): string {
-    const weeks = DESK_IDS.filter((id) => DESKS[id].plan);
-    const names = weeks.map((id) => `**${DESKS[id].name.toLowerCase().replace(/^hr/, 'HR')}**`);
-    return `An afternoon takes about 20 minutes to play. ${weeks.length === DESK_IDS.length ? '**Every job has a whole week**' : names.length > 3 ? '**Some jobs have a whole week**' : `The ${names.join(names.length === 2 ? ' and the ' : ', the ')} ${names.length > 1 ? 'have' : 'has'} a whole week`}, with a certificate at the end.`;
+        h('button', { type: 'button', class: 'profession', onclick: () => { sit(id); } },
+          picture(id), h('strong', {}, CARDS[id].name), h('span', { role: coming?.id === id ? 'status' : undefined }, coming?.id === id && !coming.failed ? 'One moment.' : CARDS[id].card)))))));
   }
 
   const NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];

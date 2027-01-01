@@ -1,6 +1,6 @@
 /** The pages that only a whole week has: the choice of mode, mornings, evenings, the score card and the certificates. */
 import { MODES, NAME_MAX, cleanName, dateOf, jobOf } from '../core/certificate';
-import { DESKS } from '../core/desks';
+import { CARDS } from '../core/desks';
 import { EXPERT, expertly, levelOf, SKILLED, scoresOf, type Certificate, type Level, type Scores } from '../core/score';
 import * as S from '../core/state';
 import type { Day, Desk, JobId, Mode, WeekEvent } from '../core/types';
@@ -207,7 +207,7 @@ export function weekPages(c: Ctx) {
   /** On the first page, for somebody who is signed in. */
   function mine(): HTMLElement | null {
     if (!session.person || !session.weeks.length) return null;
-    return h('section', { class: 'note-box' }, h('h2', {}, 'Your week so far'), ...session.weeks.map((w) => h('div', { class: 'row' }, h('span', {}, h('strong', {}, DESKS[w.desk].name), `, ${day(w)}`), button('Go on', () => c.go(w), 'go', { 'aria-label': `Go on: ${DESKS[w.desk].name}, ${day(w)}` }))));
+    return h('section', { class: 'note-box' }, h('h2', {}, 'Your week so far'), ...session.weeks.map((w) => h('div', { class: 'row' }, h('span', {}, h('strong', {}, CARDS[w.desk].name), `, ${day(w)}`), button('Go on', () => c.go(w), 'go', { 'aria-label': `Go on: ${CARDS[w.desk].name}, ${day(w)}` }))));
   }
   return { mode, evening, morning, after, score, certificates, locked, lockedPage, mine };
 }

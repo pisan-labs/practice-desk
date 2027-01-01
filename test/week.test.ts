@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { DESKS, DESK_IDS } from '../src/core/desks';
+import { DESKS, DESK_IDS, WEEKS as WRITTEN } from '../src/core/desks';
 import * as S from '../src/core/state';
 import { NOTHING, replyText } from '../src/core/reply';
 import { truthOf } from '../src/core/checks';
 import { lostOn, week } from '../src/core/week';
 import { levelOf, scoresOf } from '../src/core/score';
 import { SKILLED } from '../src/core/score';
-import { WEEKS as WRITTEN } from '../src/core/weeks';
 import { ENDS } from './ends';
 import { BEST, begin, bestOf, move, play } from './weeks';
 
@@ -107,19 +106,20 @@ if (DATA.length) describe.each(DATA)('a good week of %s', (desk) => {
   const d = DESKS[desk];
   const best = bestOf(desk);
   const later = WRITTEN[desk]!.days.flatMap((x) => Object.entries(x.tasks));
+  const before = WRITTEN[desk]!.first ? 1 : 0;
   it('goes right, all of it, inside the five afternoons', () => {
     const s = play(desk, 'live', best);
     expect(week(s).filter((e) => e.trouble || e.mixed).map((e) => e.title)).toEqual([]);
     expect(scoresOf(s)).toMatchObject({ results: [d.jobIds.length, 0, 0], percent: 100 });
   });
   it('leaves somebody who reads everything a few minutes on each later day, and no more', () => {
-    for (const [i, p] of d.plan!.entries()) if (i) {
+    for (const [i, p] of d.plan!.entries()) if (i || !before) {
       let s: S.State = { ...play(desk, 'live', best.slice(0, i)), phase: 'sort', dayN: i, sorted: false, finished: 0, calls: 0, today: [], lost: 0 };
       s = S.finishSort(p.jobIds.reduce((x, id) => S.setTray(x, id, 'together'), s));
       for (const f of new Set([...p.jobIds.flatMap((id) => d.jobs[id].folder), ...p.shelf])) s = S.openFile(s, f);
       for (const [id, m] of Object.entries(best[i])) s = move(s, id, m);
       expect(S.left(s), p.day).toBeGreaterThanOrEqual(3);
-      expect(S.left(s), p.day).toBeLessThanOrEqual(22);
+      expect(S.left(s), p.day).toBeLessThanOrEqual(i ? 22 : 45);
     }
   });
   it.each(['wrong', 'missing', 'guess', 'toomuch', 'fine'] as const)('is no Expert\'s week when every answer from Polly was called "%s", even if all the rest was right', (pick) => {
@@ -150,7 +150,7 @@ if (DATA.length) describe.each(DATA)('a good week of %s', (desk) => {
   it("doesn't give the best choice away by its place, its length or its minutes", () => {
     const n = { first: 0, last: 0, longest: 0, 'most minutes': 0 };
     for (const [id, t] of later) {
-      const i = WRITTEN[desk]!.days.findIndex((x) => id in x.tasks) + 1;
+      const i = WRITTEN[desk]!.days.findIndex((x) => id in x.tasks) + before;
       let s: S.State = { ...play(desk, 'live', best.slice(0, i)), phase: 'desk', dayN: i, calls: 9, lost: 0, today: [] };
       s = S.startJob(s, id);
       for (const f of [...(t.best.read ?? []), ...(t.best.files ?? [])]) s = { ...s, opened: [...s.opened, f] };

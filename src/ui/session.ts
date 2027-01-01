@@ -29,6 +29,8 @@ export class Session {
   /** The lists above could not be read. */
   unread = false;
   private records: Records | null = null;
+  /** The week in this browser was already this person's own, so the account's copy can only be an older one of it. */
+  private own = false;
   private timer: ReturnType<typeof setTimeout> | undefined;
 
   constructor(private page: Page, offered: boolean) { this.status = offered ? 'loading' : 'none'; }
@@ -51,7 +53,7 @@ export class Session {
       return;
     }
     const records = this.account!.records(p);
-    Object.assign(this, { person: p, records, other: null });
+    Object.assign(this, { person: p, records, other: null, own: had === p.id });
     if (had && had !== p.id && isWeek(s) && s.mode) this.page.show(null);
     await this.read();
     if (this.person?.id !== p.id) return;
@@ -60,7 +62,8 @@ export class Session {
     const mine = this.page.now();
     const kept = this.weeks.find((w) => w.desk === mine.desk);
     if (underWay(mine)) {
-      if (!kept) this.save(mine);
+      // Save looks again first, when the account couldn't be read.
+      if (!kept || this.unread) this.save(mine);
       else if (had !== p.id) this.other = kept;
       else if ((kept.at ?? 0) > (mine.at ?? 0)) return this.page.show(kept);
       else this.save(mine);
@@ -83,8 +86,17 @@ export class Session {
     clearTimeout(this.timer);
     const { records } = this;
     this.timer = setTimeout(() => {
-      records.saveWeek(s).then(() => { this.saving = 'saved'; }, () => { this.saving = 'failed'; }).then(() => { if (this.page.now().phase === 'evening') this.page.draw(); });
+      (this.unread ? this.lookFirst(s, records) : records.saveWeek(s)).then(() => { this.saving = 'saved'; }, () => { this.saving = 'failed'; }).then(() => { if (this.page.now().phase === 'evening') this.page.draw(); });
     }, SOON);
+  }
+  /** What the account has must be known before anything is written over it. */
+  private async lookFirst(s: State, records: Records): Promise<void> {
+    await this.read();
+    if (this.unread) throw new Error('The account could not be read');
+    const kept = this.weeks.find((w) => w.desk === s.desk);
+    if (kept && !this.own) { this.other = kept; this.page.draw(); return; }
+    this.weeks = [...this.weeks.filter((w) => w.desk !== s.desk), s];
+    await records.saveWeek(s);
   }
   /** Of two weeks at one desk, the one to go on with. */
   choose(theirs: boolean): void {

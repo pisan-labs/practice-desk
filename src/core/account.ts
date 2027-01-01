@@ -1,7 +1,7 @@
 /** What the page needs from a sign-in. The real one is in src/signin-boot.ts, a pretended one in src/lib/demo-account.ts. */
 import { LEVELS, type Certificate } from './score';
 import type { State } from './state';
-import { revive } from './store';
+import { readyFor, revive } from './store';
 
 export interface Person {
   id: string;
@@ -42,4 +42,9 @@ export function asCertificate(x: unknown): Certificate | null {
   if (!s || !pair(s.handed, 2) || !pair(s.checked, 2) || !pair(s.results, 3) || !Number.isFinite(s.percent)) return null;
   return { id: c.id, desk: c.desk, mode: c.mode, level: c.level, name: c.name, done: c.done, scores: s };
 }
-export const asWeek = (x: unknown): State | null => { const s = revive(x); return s?.mode ? s : null; };
+const asWeek = (x: unknown): State | null => { const s = revive(x); return s?.mode ? s : null; };
+/** The weeks of an account, as they were stored. Each needs its job loaded, and it throws when that fails: better no list than half of one. */
+export async function asWeeks(rows: readonly unknown[]): Promise<State[]> {
+  await Promise.all(rows.map(readyFor));
+  return rows.map(asWeek).filter((s) => s !== null);
+}

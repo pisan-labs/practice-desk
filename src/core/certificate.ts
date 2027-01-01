@@ -1,6 +1,6 @@
 /** The certificate as a drawing: one page, letter size, always on white, made from what the account keeps. */
 import perch from '../img/polly-perch.svg?raw';
-import { DESKS } from './desks';
+import { CARDS } from './desks';
 import type { Certificate } from './score';
 import type { Mode } from './types';
 
@@ -18,7 +18,7 @@ export const cleanName = (x: string): string => x.normalize('NFC').replace(/[\p{
 
 const xml = (x: string): string => x.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 export const dateOf = (iso: string): string => new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-export const jobOf = (c: Certificate): string => DESKS[c.desk]?.name ?? 'Practice Desk';
+export const jobOf = (c: Certificate): string => (CARDS as Partial<typeof CARDS>)[c.desk]?.name ?? 'Practice Desk';
 export const fileName = (c: Certificate, type: string): string => `practice-desk-${c.desk}-${c.level}-${c.done.slice(0, 10)}.${type}`.toLowerCase();
 
 /** The certificate in words, for a screen reader and for the list. */

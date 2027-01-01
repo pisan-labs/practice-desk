@@ -1,7 +1,7 @@
 /** Playing whole weeks: one move for each task, and the best week there is for the clerk. */
 import { truthOf } from '../src/core/checks';
 import * as S from '../src/core/state';
-import { WEEKS } from '../src/core/weeks';
+import { WEEKS } from '../src/core/desks';
 import type { DeskId, FileId, JobId, Mode } from '../src/core/types';
 import { lostOn } from '../src/core/week';
 
@@ -74,5 +74,5 @@ export const BEST: Record<JobId, Move>[] = [
 export function bestOf(desk: DeskId): readonly Record<JobId, Move>[] {
   if (desk === 'clerk') return BEST;
   const w = WEEKS[desk]!;
-  return [Object.fromEntries(w.first.best), ...w.days.map((d) => Object.fromEntries(Object.entries(d.tasks).map(([id, t]) => [id, t.best])))];
+  return [...(w.first ? [Object.fromEntries(w.first.best)] : []), ...w.days.map((d) => Object.fromEntries(Object.entries(d.tasks).map(([id, t]) => [id, t.best])))];
 }

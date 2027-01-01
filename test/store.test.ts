@@ -25,7 +25,7 @@ it("starts the clerk again when the saved afternoon is from before there was a w
   expect(load()).toMatchObject({ v: 4, desk: 'clerk', phase: 'start', dayN: 0, mode: null, own: { task: 'a summary' } });
 });
 it('starts over when what was saved makes no sense', () => {
-  for (const bad of ['{', '{"v":9}', '{"v":2,"desk":"pilot"}', JSON.stringify({ ...newState('support'), desk: 'hr' })]) {
+  for (const bad of ['{', '{"v":9}', '{"v":2,"desk":"pilot"}', JSON.stringify({ ...newState('support'), phase: 'sort', desk: 'hr' })]) {
     localStorage.setItem('practice-desk', bad);
     expect(load()).toBeNull();
   }

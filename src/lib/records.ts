@@ -1,5 +1,5 @@
 /** One person's weeks and certificates in the database, through their own client (person-client.ts). */
-import { asCertificate, asWeek, forAccount, type Records } from '../core/account';
+import { asCertificate, asWeeks, forAccount, type Records } from '../core/account';
 
 type DbError = { code?: string; message?: string } | null;
 type Answer = { data: unknown; error: DbError };
@@ -26,7 +26,7 @@ const list = (x: unknown): unknown[] => (Array.isArray(x) ? x : []);
 /** Every row names its person as well as being guarded by row level security: under another session it fails. */
 export function supabaseRecords(client: DbClient, person: string): Records {
   return {
-    weeks: async () => list(await ok(client.from('weeks').select('state').eq('user_id', person))).map((r) => asWeek((r as { state: unknown }).state)).filter((s) => s !== null),
+    weeks: async () => asWeeks(list(await ok(client.from('weeks').select('state').eq('user_id', person))).map((r) => (r as { state: unknown }).state)),
     saveWeek: async (s) => { await ok(client.from('weeks').upsert({ user_id: person, desk: s.desk, state: forAccount(s), updated_at: new Date().toISOString() }, { onConflict: 'user_id,desk' })); },
     dropWeek: async (desk) => { await ok(client.from('weeks').delete().eq('user_id', person).eq('desk', desk)); },
     certificates: async () => list(await ok(client.from('certificates').select(COLUMNS).eq('user_id', person).order('done', { ascending: false }))).map(asCertificate).filter((c) => c !== null),
