@@ -11,29 +11,26 @@ Address: 9 Weir Lane
 Phone: 555-0163. Email: tess@bloomandstem.example
 What you supply: flowers and table pieces. First job: Hollis wedding, October 10, $640.00
 Payment terms: as agreed with Ana
-Tax ID (Social Security number if you work under your own name): on file
+Tax ID (or your Social Security number, if you work for yourself): on file
 
 Make a supplier card from this: name, contact, address, what they supply, when we pay.
 ````
 
 ## Reply, word for word
 
-## Supplier card: Bloom & Stem
+**Supplier card: Bloom & Stem**
 
 | | |
 |---|---|
 | **Name** | Bloom & Stem |
-| **Contact** | Tess Arden (owner) |
-| **Phone** | 555-0163 |
-| **Email** | tess@bloomandstem.example |
+| **Contact** | Tess Arden (owner), 555-0163, tess@bloomandstem.example |
 | **Address** | 9 Weir Lane |
-| **Supplies** | Flowers and table pieces |
-| **When we pay** | As agreed with Ana (**terms to be confirmed**) |
+| **What they supply** | Flowers and table pieces |
+| **When we pay** | **To confirm with Ana.** The form only says "as agreed with Ana" |
 
-**First job:** Hollis wedding, October 10, $640.00
+**Before you file it:**
 
-**To fill in:**
-- **Payment terms:** the form doesn't give a due date or number of days. Ask Ana what she agreed with Tess, then put it on the card.
-- **Address:** there's no city, state or ZIP code on the form.
+- **Payment terms:** the form doesn't give any actual terms, so I left them open rather than guess. Ask Ana what she agreed (for example, a deposit, payment on the day, or a number of days after the invoice), and check that it's in writing.
+- **Address:** there's no city, state or ZIP code on the form. You'll need those if you mail checks or tax forms.
 
-I left the tax ID off the card, since the form only says it's on file.
+I left out the first job (Hollis wedding, October 10, $640.00) because it's a single order rather than a standing detail. I also left off the tax ID, which the form shows as on file.

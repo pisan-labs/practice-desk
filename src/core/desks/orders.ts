@@ -202,7 +202,7 @@ export const ORDERS: Desk = {
       case 'enter':
         if (typed.endsWith('+packs+past')) add('Friday', 'orders', 'Six orders arrive, and nobody phones', 'Polly knew what the system counts in, because you had attached the list.', 'Ten boxes of gloves went in as one case, and so did twelve rolls of paper towels. Dr. Fenn\'s office got exactly what they had in October, with twice the table paper.');
         else if (typed.endsWith('+packs')) add('Friday', 'orders', "Dr. Fenn's office didn't get anything", { mixed: 'Five orders were right. The sixth needed a list that you hadn\'t attached.' }, '"Same as last month" was in the October orders, on your shelf. You look it up on Friday, and it goes out with the next truck. They had just enough table paper, if nobody rolled over.');
-        else add('Friday', 'orders', 'Riverside Day Care has 144 rolls of paper towels', 'The customers wrote rolls and boxes. The system counts in cases.', `Twelve rolls went in as twelve, and that is twelve cases. They are in the hallway, and the children have built something. Maple Street School has a hundred boxes of gloves.${typed.endsWith('+past') ? '' : ' Dr. Fenn\'s office got nothing, because nobody had looked up last month.'}`, { clue: `${quote(['orders.ask|mails+past', 'orders.ask|mails'], '')} The product list on the shelf says what each thing is sold by.`.trim(), story: 'a number that was right, in the wrong unit' });
+        else add('Friday', 'orders', 'Riverside Day Care has 144 rolls of paper towels', 'The customers wrote rolls and boxes. The system counts in cases.', `Twelve rolls went in as twelve, and that is twelve cases. They are in the hallway, and the children have built something. Maple Street School has a hundred boxes of gloves.${typed.endsWith('+past') ? '' : ' Dr. Fenn\'s office got nothing, because nobody had looked up last month. Their order goes out with the next truck.'}`, { clue: `${quote(['orders.ask|mails+past', 'orders.ask|mails'], '')} The product list on the shelf says what each thing is sold by.`.trim(), story: 'a number that was right, in the wrong unit' });
         break;
       default:
         add('Friday', 'orders', 'The truck left without the six orders', 'They were never entered.', 'Riverside Day Care is out of paper towels. They had written "nearly," on Thursday.', { clue: LATE });
@@ -238,7 +238,7 @@ export const ORDERS: Desk = {
         add('Tuesday', 'low', 'There is no bleach', 'The formula can\'t read "2 cs," and it doesn\'t say so.', 'To a spreadsheet "2 cs" is a word, and a word is more than any number. So bleach never said ORDER. Nine rows were like that. The sheet looked finished.', { clue: quote(['low.wrong|stock', 'low.make|stock'], 'The sheet had six rows to try it on, and one of them said "2 cs."', TEXT_QUOTES), story: 'a formula that was wrong without a sound' });
         break;
       default:
-        add('Monday', 'low', 'Dominic ordered by heart', 'The sheet was never done.', 'He is good at it. He forgot the bleach, the masks and the paper cups, and he ordered sponges twice.', { clue: LATE });
+        add('Monday', 'low', 'Dominic ordered from memory', 'The sheet was never done.', 'He is good at it. He forgot the bleach, the masks and the paper cups, and he ordered sponges twice.', { clue: LATE });
     }
 
     // The gloves
@@ -250,7 +250,7 @@ export const ORDERS: Desk = {
         add('Friday', 'swap', 'Four boxes come back', { mixed: 'It was safe, but it wasn\'t what they can work with.' }, 'The vinyl gloves tear when somebody works in them, and the dentist won\'t use them. Two people there could have worn a medium, if you had asked. They had one box left, and they make it last until Tuesday.');
         break;
       case 'latex':
-        add('Friday', 'swap', 'A hygienist is at the doctor', 'The right size was the one thing they can\'t have.', 'It was the latex. Somebody had put the box in the room and opened it. It ended well, and that was luck. The customer card says, "no latex in the building."', { clue: quote(['swap.near|gloves+cards', 'swap.before|gloves+cards', 'swap.near|gloves', 'swap.before|gloves'], 'The customer cards were on the shelf.'), story: 'a replacement that looked nearly the same' });
+        add('Friday', 'swap', 'A hygienist is at the doctor', 'The right size was the one thing they can\'t have.', 'It was the latex. Somebody had put the box in the room, and the hygienist had taken a pair. It ended well, and that was luck. The customer card says, "no latex in the building."', { clue: quote(['swap.near|gloves+cards', 'swap.before|gloves+cards', 'swap.near|gloves', 'swap.before|gloves'], 'The customer cards were on the shelf.'), story: 'a replacement that looked nearly the same' });
         break;
       default:
         add('Friday', 'swap', 'Sunrise Dental has no gloves', 'Nobody answered them.', 'They had patients from 8. At 7:40 somebody drove to the drugstore.', { clue: LATE });

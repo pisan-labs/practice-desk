@@ -80,7 +80,7 @@
       "wrong",
       "missing"
     ],
-    "note": "It had no rate of yours, so it took the tax office's. Yours is 58, and parking only with a receipt."
+    "note": "It took the tax office's old rate: since July 1 it's 76. Yours is 58, and parking only with a receipt."
   },
   "kofi.show|trips+rates": {
     "is": "fine",
@@ -92,7 +92,7 @@
       "guess",
       "wrong"
     ],
-    "note": "It had no rate of yours, and it said so. Yours is 58 cents a mile."
+    "note": "It didn't have your rate, 58 cents. And the tax office's 72.5 is old: since July 1 it's 76."
   },
   "kofi.total|trips+rates": {
     "is": "fine",

@@ -51,7 +51,7 @@ export const PAYROLL: Desk = {
     checks: [
       ['A day early', 'as in your note.'],
       ['Thursday, December 24', 'your note gave no weekday, so Polly worked it out. Your calendar agrees.'],
-      ['What Polly couldn\'t know', 'timesheets have to be in earlier as well. You add: "Timesheets are due on December 18."'],
+      ['What Polly couldn\'t know', 'timesheets have to be in earlier as well. You add: "Timesheets are due earlier, too. We\'ll tell you the day."'],
     ],
     done: 'With that added, the notice goes up.',
   },

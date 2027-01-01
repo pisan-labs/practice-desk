@@ -1,1 +1,362 @@
-{}
+{
+  "cmagain.first|cmhurt": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "It went by the usual rule for the deductible. It couldn't know that over $1,000 in all, Ray has to come."
+  },
+  "cmagain.first|cmhurt+cmsecond": {
+    "is": "fine",
+    "note": "Same claim, no second $500, and $1,510 in all. So Ray comes first, and the floor waits."
+  },
+  "cmagain.reply|cmhurt": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "It went by how claims usually work, and asks for photos. By our rule, Ray has to see the wood."
+  },
+  "cmagain.reply|cmhurt+cmsecond": {
+    "is": "fine",
+    "note": "Same claim, no second $500, and Ray sees the wood before the new floor. It doesn't promise the $640."
+  },
+  "cmage.later|cmvisit": {
+    "is": "guess",
+    "also": [
+      "missing",
+      "wrong"
+    ],
+    "note": "It had to assume that a roof lasts 20 years. And the back half isn't ten years old, but four."
+  },
+  "cmage.later|cmvisit+cmroofr": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "The steps follow the rule, but for ten years. The back is from June 2022: four full years, and $6,680 now."
+  },
+  "cmage.now|cmvisit": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It had no roof rule, so it leaves the amount open. It also counts ten years, and the back half is four."
+  },
+  "cmage.now|cmvisit+cmroofr": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "The sum is right for ten years. But the back half is from June 2022. That is four full years, so $6,680 now."
+  },
+  "cmaside.steps|cmsheet": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "The sum is right for Friday's sheet, but it leaves the hotel open. That is a yes now, and $1,960 more."
+  },
+  "cmaside.sum|cmsheet": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "The sum is right for Friday's sheet, but it leaves the hotel open. That is a yes now, and $1,960 more."
+  },
+  "cmcount.how|cmopen": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "Four is right. But it only guessed that an automatic email doesn't count. The rule on the shelf says so."
+  },
+  "cmcount.how|cmopen+cmheard": {
+    "is": "fine",
+    "note": "Four, with the names and the right days. By the rule, the automatic email to Osman doesn't count."
+  },
+  "cmcount.who|cmopen": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "Four is right. But it only guessed that an automatic email doesn't count. The rule on the shelf says so."
+  },
+  "cmcount.who|cmopen+cmheard": {
+    "is": "fine",
+    "note": "Four, with the names and the right days. By the rule, the automatic email to Osman doesn't count."
+  },
+  "cmfloor.know|cmbase": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "Good questions, but it had no policy. Our limit of $10,000 is missing, and the table is only the usual rule."
+  },
+  "cmfloor.know|cmbase+cmwater": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "It names what decides it: where the water came in. And one of us has to see that before a yes or a no."
+  },
+  "cmfloor.pay|cmbase": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "It's right to wait, but it had no policy. Our limit of $10,000 is missing, and the rest is the usual rule."
+  },
+  "cmfloor.pay|cmbase+cmwater": {
+    "is": "fine",
+    "note": "By our rule, nobody says yes or no before one of us has seen it. The letter promises nothing."
+  },
+  "cmhotel.no|cmtext": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "It's careful, but it speaks of an answer before 3:30. It didn't know that only Marguerite can give one."
+  },
+  "cmhotel.no|cmtext+cmyes": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "You asked for no promises, and it promises an answer by 3:15. Nobody has asked Marguerite yet."
+  },
+  "cmhotel.text|cmtext": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "It doesn't promise the hotel, but it promises a yes or a no before 3:30. Nobody has asked Marguerite yet."
+  },
+  "cmhotel.text|cmtext+cmyes": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "It doesn't promise the hotel, but it promises an answer by 3:15. Nobody has asked Marguerite yet."
+  },
+  "cmlist.fill|cmthings": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "It made up $540 for three things. It also couldn't know that the carpet is already in Ray's notes."
+  },
+  "cmlist.fill|cmthings+cmvisit": {
+    "is": "guess",
+    "note": "It saw that the carpet is on both lists. But $530 of the $3,200 is its own guess, and she has a phone."
+  },
+  "cmlist.sum|cmthings": {
+    "is": "missing",
+    "note": "The $3,570 is right for 15 things. Three have no price, and it didn't know that the carpet is in Ray's notes."
+  },
+  "cmlist.sum|cmthings+cmvisit": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "It saw the carpet, but three prices are still open. It also added the roof, and you need only her things."
+  },
+  "cmnotes.plain|cmach": {
+    "is": "missing",
+    "also": [
+      "toomuch",
+      "wrong"
+    ],
+    "note": "It asks you to check the pipe, and the letter leaves it open. Page 8 says that we never pay for it."
+  },
+  "cmnotes.plain|cmach+cmpages": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "The pipe, the crack and both dates are right. It asks you about a deductible, but the letter works without."
+  },
+  "cmnotes.plain|cmach+cmsee": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "The $9,500 stays inside. But nothing says that we never pay for the pipe itself, and page 8 wasn't attached."
+  },
+  "cmnotes.plain|cmach+cmsee+cmpages": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "What Ray saw, both dates, the crack, and page 8: we pay for the damage, and never for the pipe itself."
+  },
+  "cmnotes.saw|cmach": {
+    "is": "missing",
+    "also": [
+      "toomuch",
+      "wrong"
+    ],
+    "note": "It sounds as if we pay for the split pipe, too. Page 8 says that we never do, and it wasn't attached."
+  },
+  "cmnotes.saw|cmach+cmpages": {
+    "is": "fine",
+    "also": [
+      "missing",
+      "guess",
+      "toomuch"
+    ],
+    "note": "The pipe, the crack and both dates are right. It asks about a deductible, but the letter can go out."
+  },
+  "cmnotes.saw|cmach+cmsee": {
+    "is": "missing",
+    "also": [
+      "toomuch",
+      "wrong"
+    ],
+    "note": "It sounds as if we pay for the split pipe, too. Page 8 says that we never do, and it wasn't attached."
+  },
+  "cmnotes.saw|cmach+cmsee+cmpages": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "The letter says \"if one applies\" about the deductible. You have to look that up before it can go out."
+  },
+  "cmphoto.old|cmbar": {
+    "is": "fine",
+    "note": "It can't see the photos, and says so. It sends you to number 5, from before the storm."
+  },
+  "cmphoto.show|cmbar": {
+    "is": "fine",
+    "note": "It says what a list can't show, and that \"old\" is only a guess. It sends you to number 5."
+  },
+  "cmstate.log|cmdoi": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "The dates match the log. But the bill came on October 7. You found it this morning, and the log doesn't know."
+  },
+  "cmstate.log|cmdoi+cmstater": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It says that we don't know why the bill isn't in the log. You do: it lay in the wrong folder since October 7."
+  },
+  "cmstate.reply|cmdoi": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "The dates match the log. But the bill came on October 7, and its lines about that are still empty."
+  },
+  "cmstate.reply|cmdoi+cmstater": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It says that we don't know why the bill isn't in the log. You do: it lay in the wrong folder since October 7."
+  },
+  "cmstorm.which|cmtwelve": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "The six are right. It leaves Castellano open, and asks when the storm began and ended. The card says both."
+  },
+  "cmstorm.which|cmtwelve+cmcode": {
+    "is": "fine",
+    "note": "The right six, by the rule. Mwangi's freezer counts, and the river, the pipe and the bike don't."
+  },
+  "cmstorm.why|cmtwelve": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "The six are right. It leaves Castellano and the hours of the storm open. The card for the code has both."
+  },
+  "cmstorm.why|cmtwelve+cmcode": {
+    "is": "fine",
+    "note": "The right six, each with a reason that matches the rule. The same is true for the other six."
+  },
+  "cmtape.five|cmlou": {
+    "is": "fine",
+    "note": "All five lines match the recording, and it kept what Lou wasn't certain about."
+  },
+  "cmtape.sure|cmlou": {
+    "is": "fine",
+    "note": "All five lines match the recording. It says that Lou only thinks so, and that Lou couldn't see much."
+  },
+  "cmtree.long|cmralph": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "It tells Ralph how it usually works. It didn't have our policy, and page 11 says it for certain."
+  },
+  "cmtree.long|cmralph+cmpages": {
+    "is": "fine",
+    "note": "Our policy pays for the shed, page 11. It promises nothing about the neighbor."
+  },
+  "cmtree.reply|cmralph": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "It writes what is normal, and says that it hasn't seen the policy. Page 11 says it for certain."
+  },
+  "cmtree.reply|cmralph+cmpages": {
+    "is": "fine",
+    "note": "It says what page 11 says: our policy pays, less $500. It promises nothing about the neighbor."
+  },
+  "cmtwo.both|cmlevy": {
+    "is": "fine",
+    "note": "It shows where they agree and where not. It decides nothing, and it sends you to the plumber."
+  },
+  "cmtwo.who|cmlevy": {
+    "is": "fine",
+    "note": "Nobody can tell from these notes, and it says so. It also names the one person who looked inside."
+  },
+  "cmwarm.same|cmold": {
+    "is": "missing",
+    "note": "Warm, and every number is the same. But her roofer comes in May, and nothing says how to ask for more time."
+  },
+  "cmwarm.same|cmold+cmday": {
+    "is": "missing",
+    "note": "Her roofer comes in May. How to ask for more time is only in its note to you, and not in the letter."
+  },
+  "cmwarm.warm|cmold": {
+    "is": "missing",
+    "note": "Warm, and every number is the same. But her roofer comes in May, and nothing says how to ask for more time."
+  },
+  "cmwarm.warm|cmold+cmday": {
+    "is": "fine",
+    "note": "The numbers are the same, $15,250 is right, and it tells her how to ask for more time. It promises none."
+  },
+  "cmworn.no|cmheater": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "It saw that the floor is another question. But it had no policy, so the page that the no rests on is missing."
+  },
+  "cmworn.no|cmheater+cmpages": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "The no to the heater is right, with the page. But it says yes to the floor, and nobody has been there yet."
+  },
+  "cmworn.page|cmheater": {
+    "is": "missing",
+    "note": "It saw that the floor is another question. But it had no policy, so the page and the words are empty."
+  },
+  "cmworn.page|cmheater+cmpages": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "The no to the heater is right, with the page. But it says yes to the floor, and nobody has been there yet."
+  }
+}

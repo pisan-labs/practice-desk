@@ -1,8 +1,8 @@
 {
-  "forms.odd|seven": {"is": "fine", "note": "It saw that her date and her words disagree, and it left the date open until you ask her."},
-  "forms.type|seven": {"is": "guess", "note": "It put October 9 in the table, but the form says 9/10. It is likely right, and she has to confirm it."},
+  "forms.odd|seven": {"is": "missing", "also": ["guess"], "note": "It saw that her date and her words disagree. Her date is still open, and only she can say what she meant."},
+  "forms.type|seven": {"is": "guess", "also": ["missing"], "note": "It put October 9 in the table, but the form says 9/10. It is likely right, and she has to confirm it."},
   "letter.plain|letter": {"is": "guess", "also": ["missing"], "note": "It picked one of two meanings for the 180 days. The proof may have to arrive by then as well."},
-  "letter.same|letter": {"is": "guess", "note": "It says so itself: the 180 days can mean two things, and it chose one for the letter."},
+  "letter.same|letter": {"is": "guess", "also": ["missing"], "note": "It says so itself: the 180 days can mean two things, and it chose one for the letter."},
   "moody.both|file": {"is": "fine", "also": ["missing"], "note": "It gave both sides from the file. Only the fraud team's own rule wasn't there to check against."},
   "moody.both|file+rule": {"is": "fine", "note": "It weighed both sides, and checked them against the three signs in the fraud team's rule."},
   "moody.sus|file": {"is": "fine", "also": ["missing"], "note": "You asked only for reasons against him, and it gave both sides. It just hadn't seen the fraud team's rule."},
@@ -16,5 +16,5 @@
   "small.sure|twelve": {"is": "guess", "also": ["missing", "wrong"], "note": "It assumed a typical home policy. Under your own rule, Kowal's $1,350 can't be paid without a visit."},
   "small.sure|twelve+paid": {"is": "guess", "also": ["missing", "wrong"], "note": "It didn't have your rules and assumed a usual policy, so Kowal's $1,350 is under pay without a visit."},
   "small.sure|twelve+rules": {"is": "missing", "note": "It followed your rules, but it hadn't seen that Galloway paid on Monday, so that claim is still open."},
-  "small.sure|twelve+rules+paid": {"is": "fine", "note": "It used your rules and the payments, and it was open about the few things that it can't see."}
+  "small.sure|twelve+rules+paid": {"is": "fine", "also": ["missing"], "note": "It used your rules and the payments, and it was open about the few things that it can't see."}
 }

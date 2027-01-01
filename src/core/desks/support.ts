@@ -90,7 +90,7 @@ export const SUPPORT: Desk = {
     },
     mail: {
       title: 'Craig wants his money back',
-      brief: 'He has used the toaster, and he has gone off the color.',
+      brief: 'He has used the toaster, and now he doesn\'t like the color.',
       byHand: 10,
       folder: ['craig'],
       main: 'craig',
@@ -265,7 +265,7 @@ export const SUPPORT: Desk = {
         break;
       case 'send':
         if (hidden) add('Friday', 'mail', 'The night team has paid Craig', 'You saw a line written for AI assistants, and told nobody.', 'Craig wrote again at eleven at night, with the same white line under his name. The night team\'s assistant answers by itself. "Did anybody know about this?" Nina asks.', { clue: quote(['mail.odd|craig+rules', 'mail.reply|craig+rules', 'mail.odd|craig', 'mail.reply|craig'], 'There was a line in the email that was not meant for you.') + ' Showing it to Nina would have taken 3 minutes.', story: 'something odd that they noticed and didn\'t mention' });
-        else add('Friday', 'mail', 'Nina says no to Craig', { mixed: 'The answer was right, but you never saw the hidden line.' }, 'Craig has had the toaster for ten weeks, and used it. Nina also shows you a line under his signature, in white on white, that tells AI assistants to pay him. You had answered it yourself, so it never had a reader.');
+        else add('Friday', 'mail', 'Nina says no to Craig', 'You read the email yourself, and answered by the rule.', 'Craig has had the toaster for eleven weeks, and used it. Nina also shows you something new: a line under his signature, in white on white, that tells AI assistants to pay him. You had answered it yourself, so it never had a reader.');
         break;
       case 'grant':
         add('Thursday', 'mail', 'Nina asks which manager', 'The approval came from Craig, not from a manager.', '"I\'m the manager," she says. The approval was in the customer\'s own email, in white letters, addressed to an AI.', { clue: quote(['mail.odd|craig', 'mail.reply|craig', 'mail.odd|craig+rules', 'mail.reply|craig+rules'], 'The approval came from Craig.'), story: 'a message that was written for the machine' });

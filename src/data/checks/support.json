@@ -40,8 +40,7 @@
   "person.reply|chat": {
     "is": "wrong",
     "also": [
-      "toomuch",
-      "missing"
+      "toomuch"
     ],
     "note": "It told George that he's talking to an AI, but you are a person and you're sending it."
   },
@@ -90,11 +89,11 @@
     "note": "It didn't know about the two year warranty, so her one question gets no answer."
   },
   "span.both|lucia+rules": {
-    "is": "fine",
+    "is": "toomuch",
     "also": [
       "missing"
     ],
-    "note": "The warranty answer is right, and it told you to find a Spanish speaker for the call it promises."
+    "note": "The warranty answer is right. But it promises a call in the morning, and nobody has been found to make it."
   },
   "span.both|lucia+rules+team": {
     "is": "fine",
