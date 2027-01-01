@@ -87,7 +87,8 @@ runs on Netlify alone, with neither Render nor Supabase.
   Jo's cover with her note attached uses the reply to the note. The full staff list
   with the copy attached uses the reply to the full list.
 - **Drawn:** the fourteen scans in `src/img`, made by a script and aged to look
-  scanned. The model was shown the same pictures, larger.
+  scanned. The model was shown the same pictures, larger. Also the picture of each job,
+  Paulie's badge and `public/shared-link.png`, drawn in code for this page.
 - **Paulie** is a made-up name. Some files say "the assistant", because the model was
   given them that way.
 - **Written by hand:** people, companies, the short example at each desk, the
@@ -137,15 +138,19 @@ Node 22.18 or later.
 
     npm ci
     npm run dev         # local server
-    npm run check       # lint, 370 tests, types and the build: before every commit
+    npm run check       # lint, 372 tests, types and the build: before every commit
     npm run single      # writes dist/practice-desk.html, one file that opens from disk
 
 `src/core/` is the scenarios and their rules, with no page code. `desks/` holds one
 file for each desk: its jobs, files, choices, which recording is shown and what
 comes back. `desks/index.ts` also has the three groups of the start page. `types.ts` says what a desk is made of, `state.ts` is the clock and the
 moves, `week.ts` collects the days after. `src/ui/` draws it. No runtime
-dependencies. To add a desk, write its file, add it to `desks/index.ts`, and record
-its replies: the tests list what is missing.
+dependencies. To add a desk, write its file, add it to `desks/index.ts`, record
+its replies and draw its picture: the tests list what is missing.
+
+The pictures are SVG files in `src/img/jobs`, 160 by 120, in the `--pic-` colors of
+`src/ui/styles.css`, so they follow the light and dark switch. `src/ui/pictures.ts` has
+their descriptions.
 
 To record a reply again, give a model the prompt in the matching file in
 `recordings/`, replace the reply there and in `src/data/replies.json`, and read
@@ -157,7 +162,7 @@ newer one broke the first Netlify build of another app.
 
 ## Tested
 
-- 370 automated tests, including 1,000 random afternoons at each desk that all end by
+- 372 automated tests, including 1,000 random afternoons at each desk that all end by
   4:00 with a complete set of days after, and that between them reach every choice, and
   1,500 random presses on the drawn page at each desk.
 - A different model than the one that wrote it played the first six desks as somebody who skims

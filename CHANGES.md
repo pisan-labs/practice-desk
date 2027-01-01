@@ -25,3 +25,5 @@
 2027-01-01 [code] The start page sorts the twelve jobs into three groups of four, with one short line each.
 2027-01-01 [code] Replies can show a formula or a table to copy, and a list inside a list.
 2027-01-01 [code] Another model played the six new desks twice, and a reader looked for contradictions: about 80 points fixed, 17 replies recorded again because a file had changed.
+2027-01-01 [code] A drawing of each job's desk, a badge on what Paulie writes, and a picture for shared links. SVG in the page, so it follows the dark switch.
+2027-01-01 [decision] The owner says "Put both online": the six new jobs and the pictures.

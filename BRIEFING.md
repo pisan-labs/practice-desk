@@ -24,6 +24,9 @@ at work simulator: design".
   at all; your own rule before the general one; practice as a use for AI.
 - **Three groups on the start page,** four jobs each with one short line, so that twelve
   can be read at a glance.
+- **A picture of each job's desk, and no people** (the owner, 1 January 2027), so that no
+  job looks like it belongs to one kind of person. A picture never hints at a right answer.
+  Paulie gets a badge and no face, because the lesson is to check what Paulie says.
 - **No planted errors.** The replies are what the model really wrote. Where it was
   simply right, the scenario says so.
 - **Scripted, not live.** Real replies recorded ahead of time, so everyone gets
