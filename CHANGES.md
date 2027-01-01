@@ -58,3 +58,4 @@
 2027-01-02 [note] Online (PR 11): the medical biller, the loan processor and the truck dispatcher, and the lighter page. A week begun before the update still opened.
 2027-01-02 [code] The last three of the six: school secretary, city permit clerk, marketing assistant. 208 more recorded replies. Eighteen jobs, six in each group, and a new picture for shared links.
 2027-01-02 [note] Facts of these three checked against public pages (about 115, 7 corrected). Another model played each week carefully and carelessly, and what it found is fixed.
+2027-01-02 [note] PR 11 left the start page with rows for four jobs in a group, so on a wide screen some cards lay on top of others for a few minutes. Now there are rows for six, and a test counts them.
