@@ -1,9 +1,10 @@
 import { h } from './dom';
 import { drawFile } from './file';
 import { renderMd, rich } from './md';
-import { ALT, badge, picture } from './pictures';
+import { ALT, badge, perch, picture } from './pictures';
 import { DESKS, GROUPS } from '../core/desks';
 import { TRAYS, type Desk, type DeskId, type FileId, type JobId, type Tray, type WeekEvent } from '../core/types';
+import { PICKS, type Pick } from '../core/checks';
 import { NOTHING, replyText } from '../core/reply';
 import * as S from '../core/state';
 import { busyDays, cameBack, signature, verdictOf, week, type Verdict } from '../core/week';
@@ -15,7 +16,7 @@ export function mountApp(root: HTMLElement): void {
   let s: S.State = load() ?? S.newState();
   let file: FileId | null = null;
   let choosing = false;
-  let about: 'real' | 'paulie' | null = null;
+  let about: 'real' | 'polly' | null = null;
   let sure = false;
   let leaving = false;
   /** The afternoon before a task was taken back, for somebody who changes their mind. */
@@ -70,13 +71,13 @@ export function mountApp(root: HTMLElement): void {
   }
   function footer(): HTMLElement {
     return h('footer', {},
-      s.phase !== 'start' && !(s.phase === 'example' && s.step === 0) && button('About Paulie', () => { openAbout('paulie'); }, 'link'),
+      s.phase !== 'start' && !(s.phase === 'example' && s.step === 0) && button('About Polly', () => { openAbout('polly'); }, 'link'),
       button('What is real here, and what is a guess', () => { openAbout('real'); }, 'link'),
       s.phase !== 'start' && (sure
         ? h('span', { class: 'sure' }, 'Lose this afternoon?', button('Yes, start over', () => { fresh(s.desk); }, 'link'), button('No', () => { sure = false; draw(false); }, 'link'))
         : button('Start over', () => { sure = true; draw(false); root.querySelector<HTMLElement>('.sure button')?.focus(); }, 'link')));
   }
-  function openAbout(which: 'real' | 'paulie'): void {
+  function openAbout(which: 'real' | 'polly'): void {
     about = which;
     draw(false);
     const el = root.querySelector<HTMLElement>('.about h2');
@@ -85,28 +86,29 @@ export function mountApp(root: HTMLElement): void {
   }
   const bullets = (lines: readonly string[]): HTMLElement => h('ul', {}, ...lines.map((l) => h('li', {}, ...rich(l))));
   /** What the assistant can and can't do. Shown before the first task, and again from the foot of every page. */
-  function paulie(): HTMLElement {
-    return h('div', { class: 'paulie' },
+  function polly(): HTMLElement {
+    return h('div', { class: 'polly' },
       d.sees && h('p', {}, ...rich(d.sees)),
       h('section', {}, h('h3', {}, 'Good at'), bullets(['**Reading** a pile of pages in seconds', '**Writing** drafts, lists and replies', '**Spotting** odd things, if you ask'])),
-      h('section', {}, h('h3', {}, 'Bad at'), bullets(['**Knowing your workplace.** Paulie sees only the files you attach', '**Filling gaps.** With facts missing, Paulie may guess and still sound sure', '**Acting.** Paulie can\'t phone, look things up or decide'])));
+      h('section', {}, h('h3', {}, 'Bad at'), bullets(['**Knowing your workplace.** Polly sees only the files you attach', '**Filling gaps.** With facts missing, Polly may guess and still sound sure', '**Acting.** Polly can\'t phone, look things up or decide'])));
   }
-  function aboutPaulie(): HTMLElement {
-    return h('section', { class: 'about', 'aria-labelledby': 'about-h' }, h('h2', { id: 'about-h', tabindex: '-1' }, badge(), 'Paulie, your AI assistant'), paulie(), button('Close', () => { about = null; draw(false); }, 'plain'));
+  function aboutPolly(): HTMLElement {
+    return h('section', { class: 'about', 'aria-labelledby': 'about-h' }, h('h2', { id: 'about-h', tabindex: '-1' }, badge(), 'Polly, your AI assistant'), polly(), button('Close', () => { about = null; draw(false); }, 'plain'));
   }
   function aboutBox(): HTMLElement {
     return h('section', { class: 'about', 'aria-labelledby': 'about-h' },
       h('h2', { id: 'about-h', tabindex: '-1' }, 'What is real here, and what is a guess'),
       h('ul', {},
-        h('li', {}, h('strong', {}, 'Paulie: '), 'a made-up name for the assistant. Some files on the desks just say "the assistant."'),
-        h('li', {}, h('strong', {}, 'Recorded: '), "Paulie's long replies. They are word for word what a Claude model wrote in December 2026 and January 2027, one try for each combination of files and request. A file that has nothing to do with the request doesn't change the reply."),
-        h('li', {}, h('strong', {}, 'Drawn: '), 'the picture of each job, and the fourteen scans on the accounts payable desk. Paulie was given the same pictures, and read all of them.'),
-        h('li', {}, h('strong', {}, 'Put there on purpose: '), 'the words that the clinic\'s phone misheard, the white line in Craig\'s email, and the names under the paralegal\'s black boxes. Paulie\'s own replies have no planted mistakes.'),
+        h('li', {}, h('strong', {}, 'Polly: '), 'a made-up parrot. Some files on the desks just say "the assistant."'),
+        h('li', {}, h('strong', {}, 'Recorded: '), "Polly's long replies. They are word for word what a Claude model wrote in December 2026 and January 2027, one try for each combination of files and request. A file that has nothing to do with the request doesn't change the reply."),
+        h('li', {}, h('strong', {}, 'Drawn: '), 'Polly, the picture of each job, and the fourteen scans on the accounts payable desk. Polly was given the same pictures, and read all of them.'),
+        h('li', {}, h('strong', {}, 'Put there on purpose: '), 'the words that the clinic\'s phone misheard, the white line in Craig\'s email, and the names under the paralegal\'s black boxes. Polly\'s own replies have no planted mistakes.'),
         h('li', {}, h('strong', {}, 'Real: '), 'the articles on the instructor\'s reading list. Each was looked up afterwards, and they all exist. The Social Security limits on the payroll desk are real too, and so are the court days that the paralegal counts.'),
         h('li', {}, h('strong', {}, 'Written for this page: '), 'the people and the companies, the short example at the start, the one-line answer when you attach nothing, and everything that happens in the days after.'),
         h('li', {}, h('strong', {}, 'Guessed: '), 'how long each task takes by hand. Nobody who does any of these jobs has checked them yet. Public sources back up the kinds of mistakes, but not the minutes.'),
         h('li', {}, h('strong', {}, 'Only true here: '), 'the refund rules, the leave policy, the clinic\'s cards, the marking guide, the city\'s 90 days, what the insurer pays and the rules about AI. Yours will be different.'),
-        h('li', {}, h('strong', {}, 'Not judged: '), 'anything you type. It stays in this browser and nothing reads it. Visits are counted, without cookies.')),
+        h('li', {}, h('strong', {}, 'Judged by a model: '), 'what was right or wrong with each of Polly\'s answers, from the files on the desk. No person has gone through them all. Some are a close call, so a second choice often counts as right too.'),
+        h('li', {}, h('strong', {}, 'Yours: '), 'what you type about your own work at the end stays in this browser. Visits are counted, without cookies.')),
       button('Close', () => { about = null; draw(false); }, 'plain'));
   }
   function viewer(): HTMLElement | null {
@@ -116,7 +118,7 @@ export function mountApp(root: HTMLElement): void {
       h('div', { class: 'viewer-top' }, h('h2', { tabindex: '-1' }, fileTitle(f)), button('Close', () => { file = null; draw(false); }, 'link')),
       drawFile(S.fileOf(s, f)));
   }
-  const shelf = (): HTMLElement => h('section', { class: 'shelf' }, h('h2', {}, d.shelfName), h('p', { class: 'quiet' }, 'Rules and lists. Paulie sees them only if you attach them.'), h('div', { class: 'files' }, ...d.shelf.map(fileButton)));
+  const shelf = (): HTMLElement => h('section', { class: 'shelf' }, h('h2', {}, d.shelfName), h('p', { class: 'quiet' }, 'Rules and lists. Polly sees them only if you attach them.'), h('div', { class: 'files' }, ...d.shelf.map(fileButton)));
   const withSide = (main: Child[], side: Child[]): HTMLElement =>
     h('main', { class: 'desk' }, h('div', { class: 'work' }, ...main), h('aside', {}, viewer(), ...side));
 
@@ -126,8 +128,8 @@ export function mountApp(root: HTMLElement): void {
     return h('main', { class: 'page' },
       title('Practice using AI at work'),
       h('ol', { class: 'how' },
-        h('li', {}, ...rich('**Pick a job.** You get one afternoon of its work, and an AI assistant called Paulie.')),
-        h('li', {}, ...rich('**Decide** what Paulie does, what you check and what you do yourself.')),
+        h('li', {}, ...rich('**Pick a job.** You get one afternoon of its work, and an AI assistant called Polly.')),
+        h('li', {}, ...rich('**Decide** what Polly does, what you check and what you do yourself.')),
         h('li', {}, ...rich('**See what happens** in the days after.'))),
       h('p', {}, 'Each job takes about 20 minutes to play. Start with the one closest to yours.'),
       h('div', { class: 'professions' }, ...GROUPS.map((g) => h('section', {}, h('h2', {}, g.title), ...g.ids.map((id) =>
@@ -138,32 +140,32 @@ export function mountApp(root: HTMLElement): void {
   const NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
   const toDesk = (label: string, cls: string): HTMLButtonElement => button(label, () => go({ ...s, phase: 'sort', step: 0 }), cls);
 
-  /** Who you are, what is due and who Paulie is. Then one small task, all the way through. */
+  /** Who you are, what is due and who Polly is. Then one small task, all the way through. */
   function example(): HTMLElement {
     if (s.step === 0) {
       return h('main', { class: 'page' },
         h('div', { class: 'opening' }, title(`You are ${d.you}`), picture(d.id, ALT[d.id]),
           h('div', { class: 'told' },
             bullets([...d.facts, `You have **${NUMBERS[d.jobIds.length]} tasks** to finish by then.`]),
-            h('p', { class: 'lead' }, ...rich(`${d.gives} has given you a new AI assistant, **Paulie**. Make the best use of it to finish on time, and get it right.`)))),
-        h('h2', {}, badge(), 'Meet Paulie'), paulie(),
-        h('p', {}, ...rich('**That\'s why you check everything** before it goes out.')),
+            h('p', { class: 'lead' }, ...rich(`${d.gives} has given you a new AI assistant, **Polly**. Make the best use of it to finish on time, and get it right.`)))),
+        h('div', { class: 'meet' }, perch(), h('div', {}, h('h2', {}, 'Meet Polly'), h('p', {}, ...rich('Like any parrot, Polly **sounds sure of everything**, right or wrong. **That\'s why you check everything** before it goes out.')))),
+        polly(),
         h('div', { class: 'row' }, button('See a quick example', () => go({ ...s, step: 1 }), 'go'), toDesk('Skip to my tasks', 'link')));
     }
     const n = s.step;
     const x = d.example;
-    const steps = ['You ask', 'Paulie answers', 'You check'];
+    const steps = ['You ask', 'Polly answers', 'You check'];
     return h('main', { class: 'page' },
       title(`Example: ${x.title}`),
       h('p', {}, x.scene),
       h('ol', { class: 'steps', 'aria-label': 'Steps' }, ...steps.map((t, i) => h('li', { class: i < n ? 'on' : '', 'aria-current': i === n - 1 ? 'step' : undefined }, t))),
       h('div', { class: 'chat' },
-        h('div', { class: 'you' }, h('p', { class: 'who' }, `You attach ${x.attaches}`), h('div', { class: 'paper email' }, h('p', {}, x.file)), h('p', { class: 'who' }, 'You ask Paulie'), h('p', {}, h('strong', {}, x.ask))),
-        n > 1 && h('div', { class: 'it' }, h('p', { class: 'who' }, badge(), 'Paulie answers'), h('p', {}, h('strong', {}, x.reply))),
+        h('div', { class: 'you' }, h('p', { class: 'who' }, `You attach ${x.attaches}`), h('div', { class: 'paper email' }, h('p', {}, x.file)), h('p', { class: 'who' }, 'You ask Polly'), h('p', {}, h('strong', {}, x.ask))),
+        n > 1 && h('div', { class: 'it' }, h('p', { class: 'who' }, badge(), 'Polly answers'), h('p', {}, h('strong', {}, x.reply))),
         n > 2 && h('div', { class: 'you check' }, h('p', { class: 'who' }, `You check the answer against ${x.attaches}`),
           h('ul', {}, ...x.checks.map(([what, found]) => h('li', {}, h('strong', {}, `${what}: `), found))), h('p', {}, x.done))),
-      n > 2 && h('p', {}, ...rich('**Do the same with every answer from Paulie.**')),
-      h('div', { class: 'row' }, n < 3 ? button(n === 1 ? 'Ask Paulie' : 'Check the answer', () => { go({ ...s, step: n + 1 }, false); (root.querySelector('.chat > :last-child') as HTMLElement | null)?.scrollIntoView?.({ block: 'nearest' }); }, 'go') : toDesk('Start my tasks', 'go'), n < 3 && toDesk('Skip to my tasks', 'link')));
+      n > 2 && h('p', {}, ...rich('**Do the same with every answer from Polly.**')),
+      h('div', { class: 'row' }, n < 3 ? button(n === 1 ? 'Ask Polly' : 'Check the answer', () => { go({ ...s, step: n + 1 }, false); (root.querySelector('.chat > :last-child') as HTMLElement | null)?.scrollIntoView?.({ block: 'nearest' }); }, 'go') : toDesk('Start my tasks', 'go'), n < 3 && toDesk('Skip to my tasks', 'link')));
   }
 
   function sort(): HTMLElement {
@@ -223,17 +225,17 @@ export function mountApp(root: HTMLElement): void {
       title(J.title), h('p', { class: 'lead' }, J.brief),
     ];
     const stuck = j.mode === 'hand' && S.options(s, id).every((o) => !S.fits(s, o.minutes));
-    if (stuck && S.fits(s, S.askCost(s, id))) body.push(h('p', {}, ...rich(`**There isn't enough time left to do this by hand.** Paulie can draft it in ${S.askCost(s, id)} minutes.`)), button('Use Paulie', () => go(S.setMode(s, id, 'ai')), 'go'));
-    else if (j.mode === 'hand') body.push(h('p', {}, ...rich("**You're doing this one yourself.** The minutes are next to each choice.")), ...decide(id), button('Use Paulie after all', () => go(S.setMode(s, id, 'ai')), 'link'));
+    if (stuck && S.fits(s, S.askCost(s, id))) body.push(h('p', {}, ...rich(`**There isn't enough time left to do this by hand.** Polly can draft it in ${S.askCost(s, id)} minutes.`)), button('Use Polly', () => go(S.setMode(s, id, 'ai')), 'go'));
+    else if (j.mode === 'hand') body.push(h('p', {}, ...rich("**You're doing this one yourself.** The minutes are next to each choice.")), ...decide(id), button('Use Polly after all', () => go(S.setMode(s, id, 'ai')), 'link'));
     else if (j.reply === null) body.push(...compose(id, files));
     else {
       const useless = j.reply === NOTHING;
       body.push(h('div', { class: 'chat' },
-        h('div', { class: 'you' }, h('p', { class: 'who' }, 'You ask Paulie'), j.attached.length > 0 && h('p', { class: 'chips' }, ...j.attached.map((f) => h('span', { class: 'chip' }, fileTitle(f)))), h('p', {}, J.asks.find((a) => a.id === j.ask)!.text)),
-        h('div', { class: 'it' }, h('p', { class: 'who' }, badge(), 'Paulie answers'), ...renderMd(replyText(j.reply)))));
+        h('div', { class: 'you' }, h('p', { class: 'who' }, 'You ask Polly'), j.attached.length > 0 && h('p', { class: 'chips' }, ...j.attached.map((f) => h('span', { class: 'chip' }, fileTitle(f)))), h('p', {}, J.asks.find((a) => a.id === j.ask)!.text)),
+        h('div', { class: 'it' }, h('p', { class: 'who' }, badge(), 'Polly answers'), ...renderMd(replyText(j.reply)))));
       if (!useless) body.push(...decide(id));
       body.push(h('div', { class: 'row' },
-        button('Ask Paulie something else', () => { choosing = true; go(S.askAgain(s, id)); }, useless ? 'go' : 'plain', { disabled: !S.fits(s, S.NEXT_ASK) }),
+        button('Ask Polly something else', () => { choosing = true; go(S.askAgain(s, id)); }, useless ? 'go' : 'plain', { disabled: !S.fits(s, S.NEXT_ASK) }),
         button('Do it yourself instead', () => go(S.setMode(s, id, 'hand')), 'plain')));
     }
     if (s.replaying && S.options(s, id).every((o) => !S.fits(s, o.minutes)) && !S.fits(s, S.askCost(s, id))) body.push(h('p', {}, `There's no time left for it on this ${d.day}.`), button('Leave it, and see what happens', () => go(S.closeUp(s)), 'go'));
@@ -243,15 +245,15 @@ export function mountApp(root: HTMLElement): void {
   function compose(id: JobId, files: FileId[]): Child[] {
     const j = s.jobs[id];
     const cost = S.askTotal(s, id);
-    const send = button(j.asks ? 'Ask again' : j.tray === 'hand' && !choosing ? 'Get Paulie\'s draft' : 'Ask Paulie', () => { go(S.ask(s, id), false); root.querySelector('.chat')?.scrollIntoView({ block: 'start' }); }, 'go', { disabled: !S.fits(s, cost) }, ' ', mins(cost));
+    const send = button(j.asks ? 'Ask again' : j.tray === 'hand' && !choosing ? 'Get Polly\'s draft' : 'Ask Polly', () => { go(S.ask(s, id), false); root.querySelector('.chat')?.scrollIntoView({ block: 'start' }); }, 'go', { disabled: !S.fits(s, cost) }, ' ', mins(cost));
     const self = button('Do it yourself instead', () => go(S.setMode(s, id, 'hand')), 'link');
     if (j.tray === 'hand' && !choosing && !j.asks) {
-      return [h('div', { class: 'handover' }, h('p', {}, h('strong', {}, 'Paulie sees: '), j.attached.map(fileTitle).join(', ')), h('p', {}, h('strong', {}, 'You ask: '), J_ask(id)), h('p', { class: 'quiet' }, 'This is the quick version. You can change what Paulie sees and what you ask.')),
-        h('div', { class: 'row' }, send, button('Ask Paulie something else', () => { choosing = true; draw(false); }, 'plain')), self];
+      return [h('div', { class: 'handover' }, h('p', {}, h('strong', {}, 'Polly sees: '), j.attached.map(fileTitle).join(', ')), h('p', {}, h('strong', {}, 'You ask: '), J_ask(id)), h('p', { class: 'quiet' }, 'This is the quick version. You can change what Polly sees and what you ask.')),
+        h('div', { class: 'row' }, send, button('Ask Polly something else', () => { choosing = true; draw(false); }, 'plain')), self];
     }
     return [
-      h('fieldset', {}, h('legend', {}, 'What does Paulie get to see?'),
-        h('p', { class: 'quiet' }, j.attached.length ? 'Paulie sees only what you tick.' : 'Nothing ticked: Paulie gets only your question.'), d.shelf.includes('airule') && h('p', { class: 'quiet' }, ...rich(d.sees!)),
+      h('fieldset', {}, h('legend', {}, 'What does Polly get to see?'),
+        h('p', { class: 'quiet' }, j.attached.length ? 'Polly sees only what you tick.' : 'Nothing ticked: Polly gets only your question.'), d.shelf.includes('airule') && h('p', { class: 'quiet' }, ...rich(d.sees!)),
         ...files.map((f) => h('div', { class: 'pick' }, h('label', {}, h('input', { type: 'checkbox', checked: j.attached.includes(f), onchange: () => { choosing = true; go(S.toggleFile(s, id, f)); refocus(`[data-pick="${f}"]`); }, 'data-pick': f }), h('span', {}, fileTitle(f), Boolean(d.files[f].prep) && !s.opened.includes(f) && h('span', { class: 'quiet' }, `, ${minutes(d.files[f].prep!)} ${d.files[f].prepWord ?? 'to make'}`))), button(d.files[f].prepWord === 'to hear' ? 'Listen' : 'Read', () => view(f), 'link', { 'aria-label': `${d.files[f].prepWord === 'to hear' ? 'Listen to' : 'Read'} ${fileTitle(f)}` })))),
       h('fieldset', {}, h('legend', {}, 'What do you ask?'),
         ...(d.jobIds.indexOf(id) % 2 ? [...d.jobs[id].asks].reverse() : d.jobs[id].asks).map((a) => h('label', { class: 'pick' }, h('input', { type: 'radio', name: 'ask', checked: j.ask === a.id, onchange: () => { choosing = true; go(S.setAsk(s, id, a.id)); refocus(`[data-ask="${a.id}"]`); }, 'data-ask': a.id }), h('span', {}, a.text)))),
@@ -270,18 +272,14 @@ export function mountApp(root: HTMLElement): void {
       b.dataset.fits = String(fits);
       return b;
     });
-    const hint = h('p', { class: 'quiet' }, 'Answer the question above first.');
-    const gate = (): void => { hint.hidden = Boolean(s.jobs[id].predict.trim()); for (const b of buttons) b.disabled = b.dataset.fits === 'false' || !s.jobs[id].predict.trim(); };
-    const input = h('input', { type: 'text', id: 'predict', autocomplete: 'off', maxlength: '140', oninput: (e) => { s = S.setPredict(s, id, (e.target as HTMLInputElement).value); save(s); gate(); } });
-    input.value = j.predict;
+    const hint = h('p', { class: 'quiet' }, 'First say what you think of the answer.');
+    const gate = (): void => { const ok = S.canSend(s, id); hint.hidden = ok; for (const b of buttons) b.disabled = b.dataset.fits === 'false' || !ok; };
     gate();
     return [
-      h('div', { class: 'predict' }, h('h2', {}, hand ? 'Before you act' : 'You check it'),
-        s.finished === 0 && !s.replaying && bullets(hand ? ['**Read the files.** Each takes 1 minute to open.'] : ['**Compare** Paulie\'s answer with your files. Each takes 1 minute to open.', '**Think** about what Paulie couldn\'t know.']),
-        h('label', { for: 'predict' }, hand ? 'What should you watch out for?' : 'What could be wrong or missing?'),
-        h('div', { class: 'files guesses' }, ...(hand ? ['A rule I should look up', 'A person I should ask', 'Nothing comes to mind'] : ['A fact is wrong', 'Something is missing', 'A rule I should look up', 'Looks fine to me']).map((g) => button(g, () => { input.value = g; s = S.setPredict(s, id, g); save(s); gate(); }, 'file'))),
-        input,
-        h('p', { class: 'quiet' }, 'Tap one or write your own. It doesn\'t change the result, and you\'ll see it again next to it.')),
+      hand ? s.finished === 0 && !s.replaying && bullets(['**Read the files.** Each takes 1 minute to open.']) : h('fieldset', { class: 'judge' },
+        h('legend', {}, "What do you think of Polly's answer?"),
+        s.finished === 0 && !s.replaying && bullets(["**Compare** it with your files. Each takes 1 minute to open.", "**Think** about what Polly couldn't know."]),
+        ...(Object.keys(PICKS) as Pick[]).map((p) => h('label', { class: 'pick' }, h('input', { type: 'radio', name: 'judge', value: p, checked: j.check === p, onchange: () => { s = S.setCheck(s, id, p); save(s); gate(); } }), h('span', {}, h('strong', {}, PICKS[p].label), h('span', { class: 'quiet' }, `: ${PICKS[p].hint}`))))),
       h('div', { class: 'options' }, h('h2', {}, hand ? 'What do you do?' : 'What do you do with it?'), S.canUnlock(s, id) && h('p', { class: 'quiet' }, 'There may be more choices. Look at the files you haven\'t opened, on the shelf too.'), hint, ...buttons),
     ];
   }
@@ -295,16 +293,19 @@ export function mountApp(root: HTMLElement): void {
   const tag = (v: Verdict): HTMLElement => h('span', { class: `verdict ${v}` }, VERDICTS[v]);
   const isNew = (e: WeekEvent): boolean => s.replays > 0 && !s.before.includes(`${e.job}: ${e.title}: ${e.text}`);
   function eventCard(e: WeekEvent, quoted: Set<JobId>): HTMLElement {
-    const wrote = s.jobs[e.job].predict.trim();
-    const quote = wrote && s.jobs[e.job].out !== null && !quoted.has(e.job);
-    if (quote) quoted.add(e.job);
+    const said = quoted.has(e.job) ? null : S.judged(s, e.job);
+    if (said) quoted.add(e.job);
     const changed = isNew(e);
     return h('article', { class: `event${e.trouble ? ' trouble' : ''}` },
       h('p', { class: 'tags' }, tag(verdictOf(e)), changed && h('span', { class: 'tag' }, 'Changed by your replay')),
       h('h3', {}, e.title), h('p', {}, h('strong', {}, e.why)), h('p', {}, e.text),
-      quote && h('p', { class: 'wrote' }, `Your check on ${d.day}: `, h('q', {}, wrote)),
+      said && h('p', { class: 'wrote' }, ...checkLine(said)),
       e.trouble && h('p', { class: 'clue' }, h('strong', {}, 'What you missed: '), e.clue!));
   }
+
+  /** What they said about Polly's answer, and what it was. */
+  const checkLine = (c: NonNullable<ReturnType<typeof S.judged>>): (Node | string)[] =>
+    rich(`You said about Polly's answer: **${PICKS[c.pick].label}.** ${c.right ? 'You were right.' : `It was: **${PICKS[c.truth.is].label}.**`} ${c.truth.note}`);
 
   function weekView(): HTMLElement {
     const events = week(s);
@@ -332,17 +333,18 @@ export function mountApp(root: HTMLElement): void {
     const count = (v: Verdict): number => all.filter((x) => x === v).length;
     const tally = (['good', 'mixed', 'bad'] as Verdict[]).filter(count).map((v) => `${count(v)} ${VERDICTS[v].toLowerCase()}`).join(', ');
     const spare = S.left(s);
+    const checks = d.jobIds.map((id) => S.judged(s, id)).filter((c) => c !== null);
     return h('main', { class: 'page wide' },
       title('How your afternoon went'),
-      h('p', { class: 'lead' }, ...rich(`**${tally}.** Do any of them again, differently, and see what changes.`)),
+      h('p', { class: 'lead' }, ...rich(`**${tally}.**${checks.length ? ` You judged ${checks.filter((c) => c.right).length} of ${checks.length} of Polly's answers right.` : ''} Do any of them again, differently, and see what changes.`)),
       h('ul', { class: 'review' }, ...d.jobIds.map((id) => {
-        const j = s.jobs[id];
+        const said = S.judged(s, id);
         const c = cameBack(s, id);
         return h('li', { class: c.trouble ? 'trouble' : '' },
           h('h2', {}, d.jobs[id].title),
           h('dl', {},
             h('dt', {}, 'Who did it'), h('dd', {}, S.doneBy(s, id)),
-            h('dt', {}, 'Your check'), h('dd', {}, j.predict.trim() || '(none)'),
+            said && h('dt', {}, 'Your check'), said && h('dd', {}, ...rich(`**${PICKS[said.pick].label}.** ${said.right ? 'Right.' : `It was: **${PICKS[said.truth.is].label}.**`} ${said.truth.note}`)),
             h('dt', {}, 'What you did'), h('dd', {}, sentLabel(id)),
             h('dt', {}, 'Result'), h('dd', { class: 'came' }, tag(c.verdict), ' ', c.text)),
           button('Do this one again', () => { undo = s; go(S.replay(s, id, signature(s))); }, 'plain', { 'aria-label': `Do this one again: ${d.jobs[id].title}` }));
@@ -383,7 +385,7 @@ export function mountApp(root: HTMLElement): void {
   const screens: Record<S.Phase, () => HTMLElement> = { start, example, sort, desk, job, call, week: weekView, review, own };
   function draw(focus: boolean): void {
     const y = window.scrollY;
-    root.replaceChildren(header(), ...(about ? [about === 'paulie' ? aboutPaulie() : aboutBox()] : []), screens[s.phase](), footer());
+    root.replaceChildren(header(), ...(about ? [about === 'polly' ? aboutPolly() : aboutBox()] : []), screens[s.phase](), footer());
     if (focus) { window.scrollTo(0, 0); root.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true }); } else window.scrollTo(0, y);
   }
   draw(false);

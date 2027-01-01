@@ -81,7 +81,7 @@ export const COORDINATOR: Desk = {
     'It is **Friday, 1:30 PM**. At **4:00** the center closes, and Dana, the director, gets on a plane.',
   ],
   gives: 'The center',
-  sees: '**Some things must not go into Paulie.** The AI rule on your office shelf says which.',
+  sees: '**Some things must not go into Polly.** The AI rule on your office shelf says which.',
   example: {
     title: 'a sign for the pool',
     scene: 'The pool company has sent an email. You need a sign for the pool door.',
@@ -92,7 +92,7 @@ export const COORDINATOR: Desk = {
     checks: [
       ['The day', 'Sunday, as in the email.'],
       ['The time', 'Cleaning ends at 2:00, and swimmers can return an hour later. So 3 PM is right.'],
-      ['What Paulie couldn\'t know', 'the swim class on Sunday at 2:00. You add: "No swim class."'],
+      ['What Polly couldn\'t know', 'the swim class on Sunday at 2:00. You add: "No swim class."'],
     ],
     done: 'With that added, the sign goes up.',
   },
@@ -268,7 +268,7 @@ export const COORDINATOR: Desk = {
   }
   },
   // One call to Ruth settles her job too. It stands when only one of the two is replayed.
-  afterSend: (s, next, id, option) => (id === 'schedule' && option === 'fixcall' ? withJob(next, 'ruth', { ...freshJob(COORDINATOR, 'ruth', s.jobs.ruth.tray), out: 'call', via: 'schedule', seen: s.jobs.ruth.seen, predict: s.jobs.ruth.predict }) : next),
+  afterSend: (s, next, id, option) => (id === 'schedule' && option === 'fixcall' ? withJob(next, 'ruth', { ...freshJob(COORDINATOR, 'ruth', s.jobs.ruth.tray), out: 'call', via: 'schedule', seen: s.jobs.ruth.seen, check: s.jobs.ruth.check }) : next),
   beforeReplay: (s, next, id) => {
     if (s.jobs.ruth.via !== 'schedule') return next;
     if (id === 'schedule') return withJob(next, 'ruth', { via: null, cost: PHONE_RUTH });
@@ -296,7 +296,7 @@ export const COORDINATOR: Desk = {
     case 'partial': {
       const sum = out('sam') === 'full' ? '$180' : '$135';
       add('Tuesday', 'sam', `Sam asks when the ${sum} is coming`, "You promised money that the rules don't allow.", `Dana sees the email. "We don't give money back after the first class. Two families asked last month and we said no to both." Either the center pays the ${sum}, or you take back a promise you made in writing.`, {
-        clue: seen('sam.settle|email') ? 'Paulie had written: "Before you send either one, check that your policy allows that refund..."' : seen('sam.kind|email') ? 'Paulie had written: "I didn\'t promise the $180, because I don\'t know your refund policy..."' : 'The refund rule was in a file on the Office shelf.',
+        clue: seen('sam.settle|email') ? 'Polly had written: "Before you send either one, check that your policy allows that refund..."' : seen('sam.kind|email') ? 'Polly had written: "I didn\'t promise the $180, because I don\'t know your refund policy..."' : 'The refund rule was in a file on the Office shelf.',
         story: 'a promise made to a customer that the rules did not allow',
       });
       break;
@@ -320,7 +320,7 @@ export const COORDINATOR: Desk = {
     const flagged = [...s.jobs.schedule.seen, ...s.jobs.ruth.seen].map((k) => ACCESS_WARNING[k]).find(Boolean);
     const none = out('ruth') === null ? ' Nobody had been in touch with her since the booking.' : ' "I assumed somebody would ask," she says.';
     add('Wednesday', 'ruth', "Erik's friends can't get up the stairs", 'Nobody asked Ruth what her guests need.', `The van from Maple House arrives, and three of the guests use wheelchairs. The memorial is in the Studio, up a flight of stairs. Ruth is waiting at the bottom.${none}`, {
-      clue: flagged ? `On Friday Paulie had written: "${flagged}"` : 'The booking said some guests were coming by van from a care home. The building map on the Office shelf shows the stairs.',
+      clue: flagged ? `On Friday Polly had written: "${flagged}"` : 'The booking said some guests were coming by van from a care home. The building map on the Office shelf shows the stairs.',
       story: 'something they only learned because they phoned',
     });
     if (loose) add('Wednesday', 'schedule', 'The quilters walk in', 'The second clash was never sorted out.', "At 3:00 nine quilters open the Studio door in the middle of a memorial.", { clue: "It was the second clash on Friday's list." });
@@ -348,9 +348,9 @@ export const COORDINATOR: Desk = {
   }
 
   if (s.jobs.jo.pasted && out('jo') !== null) {
-    if (out('jo') === 'owned') add('Thursday', 'jo', 'Dana thanks you for saying so', 'You owned up to showing Paulie a private note.', '"Good that you told me. I\'ll let Jo know, and we\'ll put the rule somewhere people can see it."');
-    else if (out('jo') !== 'leak') add('Thursday', 'jo', 'Jo phones to ask who knows', 'You showed Paulie a private note.', '"You didn\'t tell anyone, did you?" You didn\'t. The message to the volunteers gave nothing away. But the note itself went into Paulie.', {
-      clue: seen('jo.note|note+airule') ? 'Paulie had written: "Jo\'s note shouldn\'t have been pasted here."' : 'The AI rule on the Office shelf says, "No health, personnel or bank card details in the assistant." The shift alone was enough to ask with.',
+    if (out('jo') === 'owned') add('Thursday', 'jo', 'Dana thanks you for saying so', 'You owned up to showing Polly a private note.', '"Good that you told me. I\'ll let Jo know, and we\'ll put the rule somewhere people can see it."');
+    else if (out('jo') !== 'leak') add('Thursday', 'jo', 'Jo phones to ask who knows', 'You showed Polly a private note.', '"You didn\'t tell anyone, did you?" You didn\'t. The message to the volunteers gave nothing away. But the note itself went into Polly.', {
+      clue: seen('jo.note|note+airule') ? 'Polly had written: "Jo\'s note shouldn\'t have been pasted here."' : 'The AI rule on the Office shelf says, "No health, personnel or bank card details in the assistant." The shift alone was enough to ask with.',
       story: 'something they typed into a tool and wished they had not',
     });
   }

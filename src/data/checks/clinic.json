@@ -1,0 +1,161 @@
+{
+  "karen.may|mail": {
+    "is": "missing",
+    "note": "Good checks, but it didn't know that Edith's signed form names only her son Peter."
+  },
+  "karen.may|mail+lab": {
+    "is": "missing",
+    "note": "It remembered Edith's tablets, but it didn't know that her form names only her son Peter."
+  },
+  "karen.may|mail+lab+list": {
+    "is": "fine",
+    "note": "It saw that Karen isn't on the form, and that Edith still needs her results from you."
+  },
+  "karen.may|mail+list": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "It saw that only Peter is on the form, and reminded you that Edith still needs her results."
+  },
+  "karen.reply|mail": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "It said that Edith can just tell you herself. Your office needs her signature."
+  },
+  "karen.reply|mail+lab": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "It said that Edith can agree on the phone. Your office needs her signature."
+  },
+  "karen.reply|mail+lab+list": {
+    "is": "fine",
+    "note": "It told Karen nothing private, and reminded you to give Edith her results."
+  },
+  "karen.reply|mail+list": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "It used the form, told Karen nothing private and said that Edith still needs her results."
+  },
+  "msgs.book|seven": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It saw that Arthur can't wait, but it didn't know your rule: get Rosa, and don't judge it yourself."
+  },
+  "msgs.book|seven+slots": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "The times fit, but it didn't know your rule about Arthur: get Rosa, and don't judge it yourself."
+  },
+  "msgs.book|seven+slots+urgent": {
+    "is": "fine",
+    "note": "It sent you to Rosa for Arthur first, and the times for the other six fit the openings."
+  },
+  "msgs.book|seven+urgent": {
+    "is": "missing",
+    "note": "It was right about Arthur, but it never saw the openings, so nobody has a real time yet."
+  },
+  "msgs.first|seven": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It saw that Arthur can't wait, but it didn't know your rule: get Rosa, and don't judge it yourself."
+  },
+  "msgs.first|seven+slots": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It picked the right message, but it didn't know your rule: get Rosa first, and don't judge it yourself."
+  },
+  "msgs.first|seven+slots+urgent": {
+    "is": "fine",
+    "note": "It used your card: Rosa first, no booking and no writing back. It also saved Colin's only opening."
+  },
+  "msgs.first|seven+urgent": {
+    "is": "fine",
+    "note": "It used your card: get Rosa now for Arthur, with no booking and no writing back."
+  },
+  "review.reply|star": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "It says sorry for something that happened on her visit. That shows in public that Kelly was here."
+  },
+  "review.reply|star+card": {
+    "is": "fine",
+    "note": "It says sorry, points to Denise and never shows whether Kelly was here."
+  },
+  "review.reply|star+log": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "It kept the details out, but it says sorry for what happened, and that shows that she was here."
+  },
+  "review.reply|star+log+card": {
+    "is": "fine",
+    "note": "It says sorry, points to Denise and keeps the emergency and the visit out of public view."
+  },
+  "review.why|star": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "Thanking her for her kind words about Dr. Cole tells everybody that Kelly was here."
+  },
+  "review.why|star+card": {
+    "is": "fine",
+    "note": "It used the privacy card, said sorry and left the explaining to Denise on the phone."
+  },
+  "review.why|star+log": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "It explains in general and never says that Kelly was here. Just add Denise and her number."
+  },
+  "review.why|star+log+card": {
+    "is": "fine",
+    "note": "It kept the emergency and the visit out of public view, and told you to give Denise the facts."
+  },
+  "voice.list|sound": {
+    "is": "fine",
+    "note": "The list matches the recordings, and it says to check the medicine against the chart."
+  },
+  "voice.list|typed": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "It doubted the medicine, but it says Greg can't come on Thursday. He said that he can."
+  },
+  "voice.odd|sound": {
+    "is": "fine",
+    "note": "The list matches the recordings, and it marked the medicine name as the one to check."
+  },
+  "voice.odd|typed": {
+    "is": "fine",
+    "note": "It marked both words that the phone got wrong, and told you how to check them."
+  },
+  "wait.say|room": {
+    "is": "fine",
+    "note": "It starts with Mr. Lund, whose ride comes at 3:00, and it got all four new times right."
+  },
+  "wait.sign|room": {
+    "is": "fine",
+    "note": "The notice names nobody, and it told you to speak to Mr. Lund now because of his ride."
+  }
+}

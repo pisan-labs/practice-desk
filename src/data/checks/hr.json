@@ -1,0 +1,120 @@
+{
+  "ana.reply|note": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "It tells you to see Ana in person before 3:30. It didn't say that her note breaks the AI rule."
+  },
+  "ana.reply|note+airule": {
+    "is": "fine",
+    "note": "It sends you to Ana before 3:30, not by email, and says the note didn't belong in Polly."
+  },
+  "ana.what|note": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Go in person, before 3:30, and not to Rob first. It didn't say that the note breaks the AI rule."
+  },
+  "ana.what|note+airule": {
+    "is": "fine",
+    "note": "Go in person, before 3:30, and not to Rob first. It also says the note didn't belong in Polly."
+  },
+  "leave.check|email": {
+    "is": "missing",
+    "note": "The weeks and the deadline are blank, because it didn't have the leave policy."
+  },
+  "leave.check|email+book": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "Two weeks after a year is the old rule. Since July it is six weeks after six months."
+  },
+  "leave.check|email+new": {
+    "is": "fine",
+    "note": "It used the current rule: six weeks, and Theo qualifies. The notice date is right too."
+  },
+  "leave.check|email+upd": {
+    "is": "fine",
+    "note": "It used the new rule, not the old page 31, and says to confirm Theo's start date."
+  },
+  "leave.reply|email": {
+    "is": "missing",
+    "note": "It's honest and safe to send, but it can't say how much leave or when. It had no leave policy."
+  },
+  "leave.reply|email+book": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "Two weeks after a year is the old rule. Since July it is six weeks after six months."
+  },
+  "leave.reply|email+new": {
+    "is": "fine",
+    "note": "It used the current rule: six weeks, and Theo qualifies. December 2 is right too."
+  },
+  "leave.reply|email+upd": {
+    "is": "fine",
+    "note": "It used the new rule and tells Theo to ignore the old page 31."
+  },
+  "list.unsure|blank": {
+    "is": "fine",
+    "note": "The names weren't needed. It found who is due and the two dates to check, and says to book No. 3."
+  },
+  "list.unsure|full": {
+    "is": "fine",
+    "note": "The dates are right, and it names the two to check. It also says to take out the private columns."
+  },
+  "list.unsure|full+airule": {
+    "is": "fine",
+    "note": "The dates are right, and it tells you that the list you gave it breaks the AI rule."
+  },
+  "list.who|blank": {
+    "is": "fine",
+    "note": "The names weren't needed. It found who is due, and saw that No. 3 runs out three days later."
+  },
+  "list.who|full": {
+    "is": "fine",
+    "note": "The dates are right, it suggests booking Carl too, and it warns you about the private notes."
+  },
+  "list.who|full+airule": {
+    "is": "fine",
+    "note": "The dates are right, it suggests booking Carl too, and it says the file breaks the AI rule."
+  },
+  "rem.plain|card": {
+    "is": "fine",
+    "note": "The date and time are right, and it kept the one exception, the health savings account."
+  },
+  "rem.two|card": {
+    "is": "fine",
+    "note": "The date and time are right, and it kept the one exception, the health savings account."
+  },
+  "short.must|apps": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "It worked out the must-haves from the applications. They were in the job ad on your shelf."
+  },
+  "short.must|apps+ad": {
+    "is": "fine",
+    "note": "It used the must-haves in the ad, quoted people's own words, and left the choice to you."
+  },
+  "short.top|apps": {
+    "is": "guess",
+    "also": [
+      "missing",
+      "toomuch"
+    ],
+    "note": "It had no job ad, so it assumed what the job needs and ranked people on that."
+  },
+  "short.top|apps+ad": {
+    "is": "fine",
+    "also": [
+      "toomuch"
+    ],
+    "note": "It gives reasons from the ad, and says to add Linnea if you can see four. Carmen can."
+  }
+}

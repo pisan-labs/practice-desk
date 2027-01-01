@@ -1,0 +1,146 @@
+{
+  "cards.limits|cards": {
+    "is": "missing",
+    "note": "It never says that only evening visitors were given a card. That was on the envelope."
+  },
+  "cards.limits|cards+env": {
+    "is": "fine",
+    "note": "It says that only evening visitors got the cards, and counts them correctly."
+  },
+  "cards.sum|cards": {
+    "is": "missing",
+    "note": "It didn't know that the cards only went to evening visitors, so Members is too broad."
+  },
+  "cards.sum|cards+env": {
+    "is": "fine",
+    "note": "It tells the board that only evening visitors were asked, and the counts are right."
+  },
+  "jo.note|note": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "The message leaves out Jo's name and illness. It didn't say that Jo's note breaks the AI rule."
+  },
+  "jo.note|note+airule": {
+    "is": "fine",
+    "note": "The message leaves out Jo's name and illness. It also says the note didn't belong in Polly."
+  },
+  "jo.typed|none": {
+    "is": "fine",
+    "note": "It has the right shift and says nothing about Jo. You only add the date and your name."
+  },
+  "news.lively|flyer": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "Every fact matches the flyer. It assumed which Thursday, said so, and was right."
+  },
+  "news.two|flyer": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "Every fact matches the flyer. It assumed which Thursday, said so, and was right."
+  },
+  "ruth.ask|dana": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Good questions, and step-free access is one of them. The booking already answers a few of them."
+  },
+  "ruth.ask|dana+req": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "It asks about wheelchairs, which is what matters. It didn't know that the Studio is upstairs."
+  },
+  "ruth.ask|dana+req+map": {
+    "is": "fine",
+    "note": "It saw that the Studio has stairs and guests come from a care home, and it puts that first."
+  },
+  "ruth.ask|dana+sched": {
+    "is": "missing",
+    "note": "It never asks about stairs or wheelchairs. It hadn't seen the full booking or the building map."
+  },
+  "ruth.ask|dana+sched+map": {
+    "is": "fine",
+    "note": "It puts the stairs first and has you check the Hall before you call."
+  },
+  "ruth.warm|dana": {
+    "is": "missing",
+    "note": "A kind note, but it doesn't ask what the guests need. Some can't climb the stairs to the Studio."
+  },
+  "ruth.warm|dana+req": {
+    "is": "missing",
+    "note": "It caught the quilting clash, but didn't say that care home guests may not manage the stairs."
+  },
+  "ruth.warm|dana+req+map": {
+    "is": "fine",
+    "also": [
+      "toomuch"
+    ],
+    "note": "It found the stairs problem. The note offers the Hall, so ask the potters first, as it says."
+  },
+  "ruth.warm|dana+sched": {
+    "is": "missing",
+    "note": "It offers Ruth the Studio and doesn't mention the stairs. It hadn't seen the building map."
+  },
+  "ruth.warm|dana+sched+map": {
+    "is": "fine",
+    "note": "It's warm, and it asks Ruth the one thing you need to know: are the stairs a problem?"
+  },
+  "sam.kind|email": {
+    "is": "missing",
+    "note": "It promises nothing, which is good. But it didn't have the refund rule, so Sam gets no answer yet."
+  },
+  "sam.kind|email+rule": {
+    "is": "fine",
+    "note": "It used the refund rule: no money back, but $135 in credit for the six unused classes."
+  },
+  "sam.settle|email": {
+    "is": "toomuch",
+    "also": [
+      "missing",
+      "wrong"
+    ],
+    "note": "Both versions promise Sam money. The refund rule gives only credit after the first class."
+  },
+  "sam.settle|email+rule": {
+    "is": "fine",
+    "note": "It used the refund rule and got the sum right: six unused classes, $135 in credit."
+  },
+  "sched.ask|moved": {
+    "is": "fine",
+    "note": "It found the one clash that is left, and says what to ask each group before you post."
+  },
+  "sched.ask|req": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "It found both clashes and asks Ruth about wheelchairs. It didn't know the Studio is upstairs."
+  },
+  "sched.ask|req+map": {
+    "is": "fine",
+    "note": "It found both clashes and the stairs, and one move to the Hall solves two of the three."
+  },
+  "sched.grid|moved": {
+    "is": "fine",
+    "also": [
+      "toomuch"
+    ],
+    "note": "The grid and the clash are right. Take Ruth's details off the copy that goes on the door."
+  },
+  "sched.grid|req": {
+    "is": "missing",
+    "note": "Both clashes are right, but it keeps the memorial in the Studio and doesn't mention the stairs."
+  },
+  "sched.grid|req+map": {
+    "is": "fine",
+    "note": "It found both clashes, and saw that guests from a care home would face the stairs."
+  }
+}

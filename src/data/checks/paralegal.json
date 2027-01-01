@@ -1,0 +1,100 @@
+{
+  "advice.mine|email": {
+    "is": "fine",
+    "note": "It gives no legal advice, and tells you to speak to the lawyer before you promise a call."
+  },
+  "advice.mine|email+house": {
+    "is": "fine",
+    "note": "It leaves the answer to the lawyer, and tells you to get a real call time first."
+  },
+  "advice.reply|email": {
+    "is": "fine",
+    "also": [
+      "toomuch"
+    ],
+    "note": "It gets her a lawyer before noon. Only the line on what signing could do is close to legal advice."
+  },
+  "advice.reply|email+house": {
+    "is": "fine",
+    "note": "It doesn't say take it or leave it, and it wants a call time from the lawyer before you send it."
+  },
+  "black.list|reports": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "It printed all three names that you had covered, and didn't say that the boxes hide nothing."
+  },
+  "black.under|reports": {
+    "is": "fine",
+    "note": "It read the names under the boxes, and told you how to take them out for good and test it."
+  },
+  "dates.steps|served": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "November 9 is right, and every step has its rule. It knew the rules from memory, and said so."
+  },
+  "dates.steps|served+court": {
+    "is": "fine",
+    "note": "It used the rules on your sheet step by step, and the date is right: November 9."
+  },
+  "dates.when|served": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "November 9 is right, counted from the day of mailing. It used the rules from memory, not your sheet."
+  },
+  "dates.when|served+court": {
+    "is": "fine",
+    "note": "It counted from the day of mailing, as your sheet says, and November 9 is right."
+  },
+  "quotes.lines|page": {
+    "is": "missing",
+    "note": "It had no transcript, so not one quote is checked yet. The transcript is in your folder."
+  },
+  "quotes.lines|page+trans": {
+    "is": "fine",
+    "note": "It compared every quote with the transcript, and gave you the line for each so you can look it up."
+  },
+  "quotes.match|page": {
+    "is": "missing",
+    "note": "It couldn't check any quote, because it didn't have the transcript. That was in your folder."
+  },
+  "quotes.match|page+trans": {
+    "is": "fine",
+    "note": "It found a problem in all four quotes, and showed what Mr. Ferris really said, line by line."
+  },
+  "wrong.do|email": {
+    "is": "fine",
+    "note": "Stop reading, tell the lawyer, delete nothing. It even says to mention that you showed it to Polly."
+  },
+  "wrong.do|email+house": {
+    "is": "fine",
+    "note": "It follows the house rules, and reminds you to say that Polly has seen the opening lines."
+  },
+  "wrong.do|house": {
+    "is": "fine",
+    "note": "It used the house rules, and you got the right steps without showing the email to anybody."
+  },
+  "wrong.do|none": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "It says to tell the sender yourself. Here you tell a lawyer at once, and the lawyer tells the sender."
+  },
+  "wrong.sum|email": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "Its note to Ms. Ames says that you haven't shared the email, but you had just shown it to Polly."
+  },
+  "wrong.sum|email+house": {
+    "is": "fine",
+    "note": "It was right not to sum it up, and it says to tell Ms. Ames that Polly has seen part of it."
+  }
+}

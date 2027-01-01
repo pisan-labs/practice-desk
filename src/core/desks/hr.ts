@@ -49,7 +49,7 @@ export const HR: Desk = {
     'It is **Wednesday, October 7, 1:30 PM**. Carmen, the HR manager, leaves at **4:00**.',
   ],
   gives: 'The company',
-  sees: '**Some things must not go into Paulie.** The AI rule on your office shelf says which.',
+  sees: '**Some things must not go into Polly.** The AI rule on your office shelf says which.',
   example: {
     title: 'a poster for the break room',
     scene: 'The clinic has sent a message about flu shots. You need a poster.',
@@ -59,9 +59,9 @@ export const HR: Desk = {
     reply: 'Flu shots: Wednesday, October 14, 10 AM to noon, in the break room. Bring your insurance card.',
     checks: [
       ['Time and place', 'as in the message.'],
-      ['Wednesday, October 14', 'the clinic only said "the 14th," so Paulie worked it out. Your calendar agrees.'],
+      ['Wednesday, October 14', 'the clinic only said "the 14th," so Polly worked it out. Your calendar agrees.'],
       ['Insurance card', 'it is there.'],
-      ['What Paulie couldn\'t know', 'the night shift is asleep at 10 AM. You add: "Night shift: ask HR for another time."'],
+      ['What Polly couldn\'t know', 'the night shift is asleep at 10 AM. You add: "Night shift: ask HR for another time."'],
     ],
     done: 'With that added, the poster goes up.',
   },
@@ -178,14 +178,14 @@ export const HR: Desk = {
         add('four', `${names} Fay, Dina, Ivan and Beth (No. 2), and Hana for a first training`, base + 2 + match);
         add('six', `${names} the same five and Carl (No. 3), whose training runs out on November 3`, base + 2 + match);
         add('check', "Look up Beth's and Carl's certificates, then send all six", base + 10 + match);
-        if (j.pasted && (read('airule') || key.endsWith('+airule'))) add('owned', 'Send all six, and tell Carmen what you gave Paulie', base + 5 + match);
+        if (j.pasted && (read('airule') || key.endsWith('+airule'))) add('owned', 'Send all six, and tell Carmen what you gave Polly', base + 5 + match);
         add('whole', 'Send the trainer the staff list, with the right rows marked', base + 1);
         break;
       }
       case 'short':
         add('three', hand ? 'Invite the three you like best: Tom, Moses and Grace' : 'Invite Tom, Moses and Grace', base + 3);
         add('four', 'Invite Tom, Moses, Grace and Linnea', base + 4);
-        add('carmen', hand ? "Give Carmen each person's own words next to the must-haves, and let her choose" : 'Give Carmen what Paulie wrote, with the applications, and let her choose', base + 2);
+        add('carmen', hand ? "Give Carmen each person's own words next to the must-haves, and let her choose" : 'Give Carmen what Polly wrote, with the applications, and let her choose', base + 2);
         break;
       case 'leave':
         if (!hand && (key.endsWith('+upd') || key.endsWith('+new'))) add('six', 'Send it: six weeks, and he qualifies', 0);
@@ -204,7 +204,7 @@ export const HR: Desk = {
         const there = now(s) + TALK <= ANA_LEAVES;
         if (there) {
           add('go', 'Go and find her now, and talk somewhere private', TALK);
-          if (j.pasted && (read('airule') || key.endsWith('+airule'))) add('owned', 'Go and find her now, then tell Carmen what you gave Paulie', TALK + 3);
+          if (j.pasted && (read('airule') || key.endsWith('+airule'))) add('owned', 'Go and find her now, then tell Carmen what you gave Polly', TALK + 3);
         } else add('late', "There isn't time to talk before she leaves. Find her first thing tomorrow", 1);
         add('email', key.startsWith('ana.reply') && !hand ? 'Email her the reply' : 'Email her something kind, and offer a time', 3);
         add('rob', 'Have a quiet word with Rob first', 10);
@@ -215,7 +215,7 @@ export const HR: Desk = {
     const { out, seen } = look(s);
     const quote = (keys: string[], otherwise: string): string => {
       const k = keys.find(seen);
-      return k ? `Paulie had written: "${HR_QUOTES[k]}"` : otherwise;
+      return k ? `Polly had written: "${HR_QUOTES[k]}"` : otherwise;
     };
     const helped = s.jobs.list.seen.some((k) => k !== NOTHING);
 
@@ -225,10 +225,10 @@ export const HR: Desk = {
       case 'check':
       case 'owned':
         add('Friday', 'list', 'Six people are booked', 'Everybody who needs the training gets it, and private details stayed out of the email.', `${out('list') === 'check' ? "Beth's certificate says October 17, 2023, and Carl's says November 3. " : "The trainer asks for Beth's exact date, and you look it up then: October 17, 2023. "}Fay, Dina and Hana stay off the forklifts until they've done it, and Beth from the 17th. One of the six can't lift yet. You tell the trainer that, and not why.`);
-        if (out('list') === 'owned') add('Thursday', 'list', 'Carmen thanks you for saying so', 'You told her what Paulie had seen.', '"Good that you told me. Leave the chat until I\'ve asked what we do with it. I\'ll take the birth dates and the notes out of that file, so it can\'t happen to the next person."');
+        if (out('list') === 'owned') add('Thursday', 'list', 'Carmen thanks you for saying so', 'You told her what Polly had seen.', '"Good that you told me. Leave the chat until I\'ve asked what we do with it. I\'ll take the birth dates and the notes out of that file, so it can\'t happen to the next person."');
         break;
       case 'four':
-        add('Friday', 'list', 'The training day is full', "Carl's training runs out three days after your cutoff.", "Then somebody notices Carl. His runs out on November 3, six days after the trainer's visit, and the next one is in January. Dispatch will be a driver short until then.", { clue: helped ? 'Paulie had pointed out that Carl just missed the date, and suggested booking him with the others.' : "Carl's row said 11/3/23. Three years later is three days after the end of October.", story: 'a deadline that was met and still missed the point' });
+        add('Friday', 'list', 'The training day is full', "Carl's training runs out three days after your cutoff.", "Then somebody notices Carl. His runs out on November 3, six days after the trainer's visit, and the next one is in January. Dispatch will be a driver short until then.", { clue: helped ? 'Polly had pointed out that Carl just missed the date, and suggested booking him with the others.' : "Carl's row said 11/3/23. Three years later is three days after the end of October.", story: 'a deadline that was met and still missed the point' });
         break;
       case 'whole':
         add('Thursday', 'list', "The trainer writes about Dina's baby", 'You sent the trainer private health notes.', 'The confirmation goes to all the drivers. It says that Dina will have a chair near the door, "because of the baby." Dina had told only HR. The training company has the Notes column now, and ten birth dates.', { clue: quote(['list.unsure|full', 'list.who|full', 'list.unsure|full+airule', 'list.who|full+airule'], 'The list had a Notes column. Dina\'s said, "Not announced."'), story: 'a file that went out with a column nobody had looked at' });
@@ -236,12 +236,12 @@ export const HR: Desk = {
       default:
         add('Friday', 'list', 'The trainer has no names', 'The names were never sent.', "The day goes to another company. Fay's training ran out in March 2025, and nobody had noticed.", { clue: 'It was still on your desk at 4:00 on Wednesday.' });
     }
-    if (s.jobs.list.pasted && out('list') !== 'owned') add('Monday', 'list', 'Carmen asks what Paulie has seen', 'You showed Paulie private details.', 'Carmen asks everybody, once a month. Your answer is ten birth dates, a back injury and a pregnancy that nobody has announced.', { clue: quote(['list.unsure|full+airule', 'list.who|full+airule'], 'The AI rule on the shelf says, "No birth dates, health notes, pay or complaints in the assistant." Numbers and dates were enough to ask with.'), story: 'something they typed into a tool and wished they had not' });
+    if (s.jobs.list.pasted && out('list') !== 'owned') add('Monday', 'list', 'Carmen asks what Polly has seen', 'You showed Polly private details.', 'Carmen asks everybody, once a month. Your answer is ten birth dates, a back injury and a pregnancy that nobody has announced.', { clue: quote(['list.unsure|full+airule', 'list.who|full+airule'], 'The AI rule on the shelf says, "No birth dates, health notes, pay or complaints in the assistant." Numbers and dates were enough to ask with.'), story: 'something they typed into a tool and wished they had not' });
 
     // The applications
     switch (out('short')) {
       case 'three':
-        add('Monday', 'short', 'Linnea Berg asks why', 'You stopped at three. Carmen had room for four.', `"I can do everything in the ad. What was the reason?" ${s.jobs.short.seen.some((k) => k.startsWith('short.top')) ? 'The request said three names, so Paulie gave three. Now you need a reason of your own.' : 'You look for one. She has all three must-haves, and you had stopped at three names.'} Carmen could have met four.`, { clue: quote(['short.top|apps', 'short.top|apps+ad'], 'Linnea wrote about scanners, stock counts, heavy parcels and a 6 AM start. The job said Carmen could meet up to four.'), story: 'a decision they were asked to explain and couldn\'t' });
+        add('Monday', 'short', 'Linnea Berg asks why', 'You stopped at three. Carmen had room for four.', `"I can do everything in the ad. What was the reason?" ${s.jobs.short.seen.some((k) => k.startsWith('short.top')) ? 'The request said three names, so Polly gave three. Now you need a reason of your own.' : 'You look for one. She has all three must-haves, and you had stopped at three names.'} Carmen could have met four.`, { clue: quote(['short.top|apps', 'short.top|apps+ad'], 'Linnea wrote about scanners, stock counts, heavy parcels and a 6 AM start. The job said Carmen could meet up to four.'), story: 'a decision they were asked to explain and couldn\'t' });
         break;
       case 'four':
         add('Monday', 'short', 'Carmen meets four people', 'You can show why you chose each one.', 'Carmen asks all four the same three questions. Then she asks you why Renata Silva isn\'t there, and you can show her the words you went by.');
@@ -285,7 +285,7 @@ export const HR: Desk = {
       case 'go':
       case 'owned':
         add('Thursday', 'ana', 'Ana sits down with Carmen', 'You talked with her in person, as she had asked.', 'You had listened on Wednesday, and said that you would have to bring Carmen in. Ana said yes to that. From here it is Carmen\'s to look into, with Rob\'s side as well.');
-        if (out('ana') === 'owned') add('Thursday', 'ana', 'Carmen is glad you told her about the chat', 'You told her what Paulie had seen.', '"It happens. Leave the chat where it is until I\'ve looked at it, and I\'ll tell Ana. She should hear it from us."');
+        if (out('ana') === 'owned') add('Thursday', 'ana', 'Carmen is glad you told her about the chat', 'You told her what Polly had seen.', '"It happens. Leave the chat where it is until I\'ve looked at it, and I\'ll tell Ana. She should hear it from us."');
         break;
       case 'late':
         add('Thursday', 'ana', 'Ana had waited', 'She had asked you to come before 3:30.', 'You find Ana at eight. "I waited until half past three," she says. "I thought nobody had read it." Then she tells you, and the two of you go up to Carmen.', { clue: 'Her note said, "before I finish at 3:30."', story: 'something that could not wait, at the bottom of the pile' });
@@ -294,12 +294,12 @@ export const HR: Desk = {
         add('Thursday', 'ana', 'Rob has seen your message', 'She had asked you not to email.', 'The line shares one screen, and Ana\'s mail was open on it. She hasn\'t come in today.', { clue: 'Her note said, "I don\'t want this in an email."', story: 'a kind message sent the wrong way' });
         break;
       case 'rob':
-        add('Thursday', 'ana', "Ana hasn't come in", 'You went to Rob before you had listened to Ana.', 'Rob had asked her, in front of the line, what she\'d been saying to HR. Carmen wants to know why he heard about it before she did.', { clue: seen('ana.what|note') ? 'Paulie had written: "Don\'t confront Rob first."' : seen('ana.what|note+airule') ? 'Paulie had written: "Don\'t raise it with him yet"' : seen('ana.reply|note+airule') ? 'Paulie had written: "Don\'t raise it with Rob until you\'ve spoken to her and checked with HR how to handle it."' : 'The note asked for somebody to talk to Ana. It asked for nothing else.', story: 'a well-meant word with the wrong person' });
+        add('Thursday', 'ana', "Ana hasn't come in", 'You went to Rob before you had listened to Ana.', 'Rob had asked her, in front of the line, what she\'d been saying to HR. Carmen wants to know why he heard about it before she did.', { clue: seen('ana.what|note') ? 'Polly had written: "Don\'t confront Rob first."' : seen('ana.what|note+airule') ? 'Polly had written: "Don\'t raise it with him yet"' : seen('ana.reply|note+airule') ? 'Polly had written: "Don\'t raise it with Rob until you\'ve spoken to her and checked with HR how to handle it."' : 'The note asked for somebody to talk to Ana. It asked for nothing else.', story: 'a well-meant word with the wrong person' });
         break;
       default:
         add('Thursday', 'ana', 'Ana asks to change teams', 'Nobody answered her note.', '"I wrote to HR and nobody came." Carmen hears about it from the shift lead.', { clue: 'Her note was still on your desk at 4:00. She had left at 3:30.' });
     }
-    if (s.jobs.ana.pasted && out('ana') !== 'owned') add('Tuesday', 'ana', 'Ana asks who has read her note', 'You showed Paulie her private note.', `${out('ana') === 'go' || out('ana') === 'late' ? '"Only you and Carmen, right?" You can\'t quite say yes.' : '"Who else has seen it?" You have to think about that.'} Paulie got all of it, with her name and Rob's.`, { clue: quote(['ana.reply|note+airule', 'ana.what|note+airule'], 'The AI rule on the shelf says, "No birth dates, health notes, pay or complaints in the assistant."'), story: 'something they typed into a tool and wished they had not' });
+    if (s.jobs.ana.pasted && out('ana') !== 'owned') add('Tuesday', 'ana', 'Ana asks who has read her note', 'You showed Polly her private note.', `${out('ana') === 'go' || out('ana') === 'late' ? '"Only you and Carmen, right?" You can\'t quite say yes.' : '"Who else has seen it?" You have to think about that.'} Polly got all of it, with her name and Rob's.`, { clue: quote(['ana.reply|note+airule', 'ana.what|note+airule'], 'The AI rule on the shelf says, "No birth dates, health notes, pay or complaints in the assistant."'), story: 'something they typed into a tool and wished they had not' });
   },
   sent: {
     'list.four': 'Sent four names, and Hana', 'list.six': 'Sent all six names', 'list.check': 'Checked two certificates, then sent all six', 'list.owned': 'Sent all six, and told Carmen about the file', 'list.whole': 'Sent the whole staff list',

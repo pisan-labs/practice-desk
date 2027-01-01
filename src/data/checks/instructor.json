@@ -1,0 +1,93 @@
+{
+  "detect.did|essay": {
+    "is": "fine",
+    "note": "It said that nobody can tell from the text, and sent you to talk with Minh before you judge."
+  },
+  "detect.did|essay+early": {
+    "is": "fine",
+    "note": "It compared the paper with September, saw the same style, and didn't claim to be certain."
+  },
+  "detect.did|essay+early+rule": {
+    "is": "fine",
+    "note": "It used the September work and the college rule, and didn't pretend that it could tell for certain."
+  },
+  "detect.did|essay+rule": {
+    "is": "fine",
+    "note": "It knew the college rule, and said that neither it nor the detector can tell."
+  },
+  "detect.next|essay": {
+    "is": "fine",
+    "note": "It told you to grade the paper as usual, and to keep the score out of any talk with Minh."
+  },
+  "detect.next|essay+early": {
+    "is": "fine",
+    "note": "It saw the same style in September's work, and told you not to accuse Minh over a score."
+  },
+  "detect.next|essay+early+rule": {
+    "is": "fine",
+    "note": "It used the college rule and the September work, and gave you a friendly way to ask."
+  },
+  "detect.next|essay+rule": {
+    "is": "fine",
+    "note": "It used the college rule: no report on a score, and a talk with Minh if you still have doubts."
+  },
+  "hw.do|hw": {
+    "is": "fine",
+    "note": "It did what you asked, and showed you that AI can do this homework in one request."
+  },
+  "hw.tidy|hw": {
+    "is": "missing",
+    "note": "It made the homework clearer, but didn't say that AI can now do all of it in one request."
+  },
+  "marks.num|six": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "It didn't have your marking guide, so it made one up. The marks match yours only by luck."
+  },
+  "marks.num|six+guide": {
+    "is": "fine",
+    "note": "It used your guide for every mark, took nothing off for English, and named the closest call."
+  },
+  "marks.why|six": {
+    "is": "guess",
+    "also": [
+      "wrong",
+      "missing"
+    ],
+    "note": "It made up its own marking guide. B gets 2 points there, but only 1 with yours."
+  },
+  "marks.why|six+guide": {
+    "is": "fine",
+    "note": "Every mark follows your guide, and each student gets a reason that they can use."
+  },
+  "quiz.v2|quiz": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It didn't warn you that question 3 has the same two answers as before, 20% and 25%, only swapped."
+  },
+  "quiz.work|quiz": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Every answer is right, and it said that question 3 is a bit harder. With 37.5%, a calculator helps."
+  },
+  "read.sure|topic": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "All three are real. It said how sure it was, that one is a joke, and that you should look them up."
+  },
+  "read.three|topic": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "All three are real. It worked from memory, and told you to look each one up before you use it."
+  }
+}

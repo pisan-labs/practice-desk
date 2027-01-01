@@ -1,9 +1,10 @@
 /**
- * The drawings: one desk for each job, and the badge that marks what Paulie wrote. They go into
+ * The drawings: one desk for each job, and the badge that marks what Polly wrote. They go into
  * the page as SVG, because an image file can't follow the page's own light and dark switch.
  */
 import type { DeskId } from '../core/types';
-import badgeSvg from '../img/paulie.svg?raw';
+import badgeSvg from '../img/polly.svg?raw';
+import perchSvg from '../img/polly-perch.svg?raw';
 
 const drawings = import.meta.glob<string>('../img/jobs/*.svg', { eager: true, query: '?raw', import: 'default' });
 
@@ -34,4 +35,6 @@ function draw(source: string, cls: string, alt?: string): SVGElement {
 
 /** Without `alt`, the picture is decoration: on the start page the job's name is right beside it. */
 export const picture = (id: DeskId, alt?: string): SVGElement => draw(drawings[`../img/jobs/${id}.svg`], 'picture', alt);
+/** Polly in full, where people first meet it. */
+export const perch = (): SVGElement => draw(perchSvg, 'perch', 'Polly, a teal parrot on a perch, next to a plate of crackers.');
 export const badge = (): SVGElement => draw(badgeSvg, 'badge');

@@ -26,16 +26,20 @@ at work simulator: design".
   can be read at a glance.
 - **A picture of each job's desk, and no people** (the owner, 1 January 2027), so that no
   job looks like it belongs to one kind of person. A picture never hints at a right answer.
-  Paulie gets a badge and no face, because the lesson is to check what Paulie says.
 - **No planted errors.** The replies are what the model really wrote. Where it was
   simply right, the scenario says so.
 - **Scripted, not live.** Real replies recorded ahead of time, so everyone gets
   the same lesson and there is no key, server or cost per use.
-- **The assistant is called Paulie** (the owner, 31 December 2026). Every desk opens with
-  "You are ...", what is due, and what Paulie is good and bad at.
+- **The assistant is called Polly, and is a parrot** (the owner, 1 January 2027: "from Polly want
+  a cracker"). It was Paulie for a day, with a badge and no face. The parrot helps the lesson: it
+  sounds sure of everything. Every desk opens with
+  "You are ...", what is due, and what Polly is good and bad at.
 - **Written for people who skim** (the owner, 31 December): short, bullets, bold.
 - **No points, but a plain verdict.** Each result says "Went well", "Mixed" or "Went
-  wrong" and why, because testers couldn't tell. The learner's own check comes back next to it.
+  wrong" and why, because testers couldn't tell.
+- **The check is a choice, not an open question** (the owner, 1 January 2027: "What do you think of
+  Polly's answers: wrong fact, looks fine, ..."). The result says whether the choice was right, and
+  what exactly was the matter.
 - **A task done again starts the afternoon,** so the right answer is never too late.
 - **Story slots stay empty** until people who do the job fill them, and hidden until then.
 - **Official address: practice-desk.hintwise.org** (the owner, 28 December 2026).

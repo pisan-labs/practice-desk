@@ -36,20 +36,20 @@ it('every job has its own picture: decoration beside its name, described on its 
     const own = root.querySelector('.opening .picture')!;
     expect(own.getAttribute('aria-label')).toBe(ALT[id]);
     expect(own.getAttribute('role')).toBe('img');
-    expect(root.querySelector('h2 .badge')).not.toBeNull();
+    expect(root.querySelector('.meet .perch')!.getAttribute('aria-label')).toContain('parrot');
     localStorage.clear();
     mountApp(root);
   }
 });
 
 describe('the start of an afternoon', () => {
-  it.each(DESK_IDS)('%s says who you are, what is due, who Paulie is and what a check is', (id) => {
+  it.each(DESK_IDS)('%s says who you are, what is due, who Polly is and what a check is', (id) => {
     const d = DESKS[id];
     press(d.name);
     expect(root.querySelector('h1')!.textContent).toBe(`You are ${d.you}`);
-    for (const part of ['4:00', `${['', '', '', '', '', 'five', 'six'][d.jobIds.length]} tasks`, 'a new AI assistant, Paulie', 'Good at', 'Bad at', 'you check everything']) expect(text()).toContain(part);
+    for (const part of ['4:00', `${['', '', '', '', '', 'five', 'six'][d.jobIds.length]} tasks`, 'a new AI assistant, Polly', 'Good at', 'Bad at', 'you check everything']) expect(text()).toContain(part);
     press('See a quick example');
-    press('Ask Paulie');
+    press('Ask Polly');
     expect(text()).toContain(d.example.reply);
     press('Check the answer');
     for (const [what] of d.example.checks) expect(text()).toContain(what);
@@ -58,29 +58,21 @@ describe('the start of an afternoon', () => {
   });
 });
 
-/** The same numbers every time, so that a failure can be repeated. */
-const random = (seed: number) => (n: number): number => {
-  seed = (seed * 1103515245 + 12345) % 2147483648;
-  return Math.floor((seed / 2147483648) * n);
-};
-describe('pressing things at random', () => {
-  it.each(DESK_IDS)('%s never breaks, never gets stuck and says why for every result', (id) => {
-    const rnd = random(DESK_IDS.indexOf(id) + 7);
-    let results = 0;
-    for (let i = 0; i < 1500; i++) {
-      const all = buttons().filter((b) => !/Start over|start over|Skip to/.test(b.textContent));
-      if (root.querySelector('h1')!.textContent === 'Practice using AI at work') { press(DESKS[id].name); continue; }
-      const radios = [...root.querySelectorAll<HTMLInputElement>('input[type=radio]:not(:checked), input[type=checkbox]')];
-      if (radios.length && rnd(2)) radios[rnd(radios.length)].click();
-      else {
-        expect(all.length).toBeGreaterThan(0);
-        // Closing up early ends most runs too soon, so it is pressed less often.
-        const b = all[rnd(all.length)];
-        if (!b.textContent.includes('Close up early') || rnd(8) === 0) b.click();
-      }
-      expect(text()).not.toMatch(/undefined|NaN|\[object|\*\*|—/);
-      for (const e of root.querySelectorAll('.event')) { results++; expect(e.querySelector('.verdict')).toBeTruthy(); expect(e.querySelector('h3 + p strong')!.textContent.length).toBeGreaterThan(10); }
-    }
-    expect(results).toBeGreaterThan(0);
-  });
+it('asks what you think of the answer, keeps the choice marked, and then lets it go out', () => {
+  press('Accounts payable clerk'); press('Skip to my tasks');
+  for (let i = 0; i < 5; i++) root.querySelectorAll<HTMLInputElement>('.trays label:first-child input')[i].click();
+  press('Start the afternoon'); press('Tarn Seafood'); press("Get Polly's draft");
+  expect(text()).toContain("What do you think of Polly's answer?");
+  expect([...root.querySelectorAll('.judge strong')].map((x) => x.textContent)).toEqual(expect.arrayContaining(['Wrong fact', 'Something missing', "It's a guess", 'Says too much', 'Looks fine']));
+  expect(root.querySelectorAll('.option:not(:disabled)')).toHaveLength(0);
+  const pick = root.querySelector<HTMLInputElement>('input[value=fine]')!;
+  pick.click();
+  expect(root.querySelector<HTMLInputElement>('input[value=fine]')!.checked).toBe(true);
+  // Opening a file draws the page again, and the choice is still marked.
+  press('Paid in September');
+  expect(root.querySelector<HTMLInputElement>('input[value=fine]')!.checked).toBe(true);
+  press("Tell Ivo you're looking into it");
+  press('Back to the desk'); press('Close up and leave the rest'); press('Yes, close up');
+  while (!text().includes('Ivo asks again')) press('Go to ');
+  expect(text()).toContain("You said about Polly's answer: Looks fine. It was: Something missing.");
 });

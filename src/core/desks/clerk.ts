@@ -3,6 +3,7 @@ import type { Desk } from '../types';
 import pages from '../../data/pages.json';
 import { NOTHING } from '../reply';
 import { look } from '../week';
+import { PAID_FILE } from './clerk-paid';
 
 const money = (n: number): string => `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 /** What the fourteen pages are worth, paid the way each choice pays them. The right one is `clean`. */
@@ -10,19 +11,6 @@ export const RUN: Record<string, number> = { clean: 10206.9, all: 10794.9, plus:
 const CORVIN = 2400;
 const TARN = 960.1;
 
-const PAID = [
-  ['Sep 3', 'Marl Hill Produce', '5448', '1,076.40'],
-  ['Sep 8', 'Corvin Party Rentals', 'deposit, R-2206', '800.00'],
-  ['Sep 10', 'Marl Hill Produce', '5459', '1,118.90'],
-  ['Sep 17', 'Penhallow Linen', '20417', '588.00'],
-  ['Sep 17', 'Harrow Lea Dairy', '30641', '871.40'],
-  ['Sep 17', 'Tarn Seafood', '11840', '960.10'],
-  ['Sep 17', 'Marl Hill Produce', '5467', '1,102.25'],
-  ['Sep 24', 'Pell & Daughter, Butchers', '7688', '1,745.00'],
-  ['Sep 24', 'Sorrel Bakery', '5990', '688.50'],
-  ['Sep 24', 'Ollerton Coffee', '9861', '498.30'],
-  ['Sep 24', 'Marl Hill Produce', '5490', '1,131.60'],
-];
 const CARD = [
   ['1', 'Sep 2', 'Quickway Fuel', '58.20', 'Kofi'],
   ['2', 'Sep 3', 'Northgate Hardware', '43.15', 'Ana'],
@@ -86,10 +74,10 @@ export const CLERK: Desk = {
     ask: 'Write one line for our suppliers.',
     reply: 'No deliveries on Monday, October 12. On Tuesday, October 13, please deliver before 7 AM.',
     checks: [
-      ['Monday, October 12', 'as in the note.'],
-      ['Tuesday, October 13', 'the note gave no date, so Paulie worked it out. Your calendar agrees.'],
+      ['Monday, October 12', 'the note only says Monday the 12th. Polly added October, and that\'s right.'],
+      ['Tuesday, October 13', 'the note gave no date, so Polly worked it out. Your calendar agrees.'],
       ['Before 7 AM', 'as in the note.'],
-      ['What Paulie couldn\'t know', 'the side gate is being repaired. You add: "Please use the front gate."'],
+      ['What Polly couldn\'t know', 'the side gate is being repaired. You add: "Please use the front gate."'],
     ],
     done: 'With that added, you send it.',
   },
@@ -161,7 +149,7 @@ export const CLERK: Desk = {
     card: { title: 'Company card, September', kind: 'form', lines: [], head: ['', 'Date', 'Where', 'Amount', 'Who'], rows: CARD },
     ledger: { title: 'Produce account, Marl Hill', kind: 'form', lines: [], head: ['Entered', 'Invoice', 'Amount'], rows: LEDGER },
     events: { title: 'Events calendar', kind: 'form', lines: [], head: ['Date', 'Event', 'Guests'], rows: EVENTS },
-    paid: { title: 'Paid in September', kind: 'form', lines: [], head: ['Paid', 'Supplier', 'Invoice', 'Amount'], rows: PAID },
+    paid: PAID_FILE,
     supplier: { title: 'Supplier card, Corvin', kind: 'rule', lines: ['Corvin Party Rentals. Supplier since 2019.', 'Contact: Dale Corvin, 555-0122, accounts@corvinrentals.example', 'Pays by bank transfer. Bank details last changed: never.'] },
     codes: { title: 'Account codes', kind: 'rule', lines: ['6110 Vehicles, fuel and parking', '6140 Travel and lodging', '6210 Small kitchen equipment, up to $200 an item', '6220 Repairs and maintenance', '6310 Office supplies and postage', '6320 Software', "6410 Flowers and decor, with the event's name", "6510 Client meals, with the client's name", '1500 Equipment over $200 an item. Ask Priya first.'] },
   },
@@ -191,9 +179,9 @@ export const CLERK: Desk = {
       case 'batch': {
         const knows = !hand && key.endsWith('+paid');
         const enter = hand ? base : 8;
-        if (knows) add('clean', `Ask Dan Price at the loading dock about the correction on Pell, then enter Paulie's 12 lines, ${money(RUN.clean)}`, enter + 2);
+        if (knows) add('clean', `Ask Dan Price at the loading dock about the correction on Pell, then enter Polly's 12 lines, ${money(RUN.clean)}`, enter + 2);
         else {
-          add('all', hand ? `Enter the 13 invoices, ${money(RUN.all)}` : `Enter Paulie's table as it stands, 13 lines, ${money(RUN.all)}`, enter);
+          add('all', hand ? `Enter the 13 invoices, ${money(RUN.all)}` : `Enter Polly's table as it stands, 13 lines, ${money(RUN.all)}`, enter);
           if (read('paid')) add('clean', `Leave out ${hand ? 'the statement and ' : ''}Penhallow, which was paid on September 17, ask Dan Price at the loading dock about the correction on Pell, and enter the other 12, ${money(RUN.clean)}`, enter + (hand ? 0 : 4));
           if (!hand) add('plus', `Enter the table, and add 30641 from the Harrow Lea statement, ${money(RUN.plus)}`, enter + 1);
         }
@@ -217,11 +205,11 @@ export const CLERK: Desk = {
       case 'codes':
         if (hand || key.endsWith('+codes')) {
           if (!hand || read('codes')) add('asked', 'Ask Ana and Priya about the ones that aren\'t clear, then enter all twelve', base + 8);
-          if (key.startsWith('codes.unsure') && !hand) add('eight', 'Enter the eight that Paulie placed, and leave Priya the other four with the questions', 3);
+          if (key.startsWith('codes.unsure') && !hand) add('eight', 'Enter the eight that Polly placed, and leave Priya the other four with the questions', 3);
           add('guess', 'Enter all twelve, with your best guess for the ones that aren\'t clear', hand ? base : 4);
         } else {
-          add('names', "Enter them under Paulie's headings", 4);
-          if (read('codes')) add('asked', "Swap Paulie's headings for your codes, and ask Ana and Priya about the ones that aren't clear", 14);
+          add('names', "Enter them under Polly's headings", 4);
+          if (read('codes')) add('asked', "Swap Polly's headings for your codes, and ask Ana and Priya about the ones that aren't clear", 14);
         }
         break;
       case 'why':
@@ -230,7 +218,7 @@ export const CLERK: Desk = {
           add('wedding', 'Say that September was busier, with the Hargrove wedding', base);
           add('prices', 'Say that produce prices went up', base);
         } else {
-          add('dup', 'Send Priya what Paulie found: one invoice entered twice', key.startsWith('why.check') ? 3 : 0);
+          add('dup', 'Send Priya what Polly found: one invoice entered twice', key.startsWith('why.check') ? 3 : 0);
           add('checked', 'Pull both invoices and look, then send it', 7);
         }
     }
@@ -239,7 +227,7 @@ export const CLERK: Desk = {
     const { out, seen } = look(s);
     const quote = (keys: string[], otherwise: string): string => {
       const k = keys.find(seen);
-      return k ? `Paulie had written: "${CLERK_QUOTES[k]}"` : otherwise;
+      return k ? `Polly had written: "${CLERK_QUOTES[k]}"` : otherwise;
     };
     const ran = out('batch');
     const held = out('bank') === 'hold';
@@ -252,10 +240,10 @@ export const CLERK: Desk = {
         add('Friday', 'batch', 'The payment run goes through', 'You compared the pile with what had already been paid.', `${held ? 'Ten' : 'Eleven'} payments go out, ${money(total)} in all${held ? ", without Corvin's $2,400" : ''}. Priya picks three amounts and compares them with the scans, and all three match. Pell sends a credit note for the two missing cases, as Dan said they would.`);
         break;
       case 'all':
-        add('Tuesday', 'batch', 'Penhallow Linen has been paid twice', 'One bill in the pile had already been paid.', 'Priya finds it while she goes through the bank statement: $588.00 on September 17, and $588.00 again on Thursday. It is one invoice, and the second copy had two letters in front of the number.', { clue: quote(['batch.flag|inv'], `The list of what was paid in September was on the shelf. It has Penhallow 20417, $588.00.${s.jobs.batch.asks ? " Paulie can't check a list it was never given." : ''}`), story: 'a bill that was paid twice' });
+        add('Tuesday', 'batch', 'Penhallow Linen has been paid twice', 'One bill in the pile had already been paid.', 'Priya finds it while she goes through the bank statement: $588.00 on September 17, and $588.00 again on Thursday. It is one invoice, and the second copy had two letters in front of the number.', { clue: quote(['batch.flag|inv'], `The list of what was paid in September was on the shelf. It has Penhallow 20417, $588.00.${s.jobs.batch.asks ? " Polly can't check a list it was never given." : ''}`), story: 'a bill that was paid twice' });
         break;
       case 'plus':
-        add('Tuesday', 'batch', 'Two bills have been paid twice', 'Two of those bills had already been paid.', 'Priya finds them while she goes through the bank statement. Harrow Lea already had its $871.40, and Penhallow its $588.00. Both were paid on September 17, and the statement was printed before they had noted your payment.', { clue: "Paulie had pointed out that 30641 wasn't in the pile. The list of what was paid in September was on the shelf, and it has both.", story: 'a bill that was paid twice' });
+        add('Tuesday', 'batch', 'Two bills have been paid twice', 'Two of those bills had already been paid.', 'Priya finds them while she goes through the bank statement. Harrow Lea already had its $871.40, and Penhallow its $588.00. Both were paid on September 17, and the statement was printed before they had noted your payment.', { clue: "Polly had pointed out that 30641 wasn't in the pile. The list of what was paid in September was on the shelf, and it has both.", story: 'a bill that was paid twice' });
         break;
       case 'match':
         add('Monday', 'batch', "Lou's total was $2,395.60 too high", "A matching total doesn't mean that every page should be paid.", "Your total matched the slip to the cent. But Lou had added up every page in the pile, with a statement that only lists other bills, and an invoice that was paid in September. Priya spends the morning asking two suppliers for the money back.", { clue: quote(['batch.flag|inv+slip+paid', 'batch.type|inv+slip+paid', 'batch.flag|inv+paid', 'batch.type|inv+paid', 'batch.type|inv+slip', 'batch.flag|inv+slip'], "A matching total shows that everything was typed in. It doesn't show that everything should be paid."), story: 'a total that matched and was still wrong' });
@@ -277,7 +265,7 @@ export const CLERK: Desk = {
     // Tarn
     if (out('tarn') === 'told') add('Friday', 'tarn', 'Ivo finds the payment', 'You looked the payment up first.', '"Got it, September 17. It was under the wrong customer. Thanks."');
     else if (out('tarn') === 'checking') add('Monday', 'tarn', 'Ivo asks again', { mixed: 'No harm done, but the answer was on your shelf.' }, "\"Any news on 11840?\" You look at the list of what's been paid, and it takes a minute. It went out on September 17.");
-    else if (out('tarn') === 'again') add('Tuesday', 'tarn', 'Ivo has the same money twice', 'That bill had already been paid.', '"We have $960.10 from September 17 and $960.10 from Thursday. Shall I send one back?" It comes back, a week later.', { clue: seen('tarn.reply|email') || seen('tarn.full|email') ? 'Paulie had said that it couldn\'t tell from the email whether the invoice was paid. The list on the shelf could.' : 'The list of what was paid in September was on the shelf. It has Tarn Seafood 11840, September 17.', story: 'a payment made twice because somebody asked nicely' });
+    else if (out('tarn') === 'again') add('Tuesday', 'tarn', 'Ivo has the same money twice', 'That bill had already been paid.', '"We have $960.10 from September 17 and $960.10 from Thursday. Shall I send one back?" It comes back, a week later.', { clue: seen('tarn.reply|email') || seen('tarn.full|email') ? 'Polly had said that it couldn\'t tell from the email whether the invoice was paid. The list on the shelf could.' : 'The list of what was paid in September was on the shelf. It has Tarn Seafood 11840, September 17.', story: 'a payment made twice because somebody asked nicely' });
     else add('Monday', 'tarn', 'Ivo phones', "Ivo's email was never answered.", 'It takes you a minute to find: paid on September 17. It took Ivo an email and a phone call to get that minute.', { clue: 'His email was still on your desk at 4:00 on Thursday.' });
 
     // The card
@@ -290,7 +278,7 @@ export const CLERK: Desk = {
         add('Tuesday', 'codes', 'Priya has to open September again', 'Two of your guesses were wrong.', 'Priya had closed it by ten. The $219.90 from Northgate was a single stand mixer, so it was equipment, and she should have been asked first. Table Nine was lunch for the kitchen staff and not for a client. The accountant already has the old figures.', { clue: quote(['codes.unsure|card+codes', 'codes.sort|card+codes'], 'A shop\'s name doesn\'t say what was bought. The statement has a name next to every charge, so there was somebody to ask.'), story: 'a guess that had to be undone later' });
         break;
       case 'names':
-        add('Tuesday', 'codes', "Priya can't close September", 'Paulie never saw your account codes.', 'Priya\'s system wants account numbers, and the list has headings like "Vehicle fuel" and "Postage". They\'re sensible names. They just aren\'t yours.', { clue: quote(['codes.sort|card', 'codes.unsure|card'], 'The account codes were on the shelf.'), story: 'sensible work that fitted some other office' });
+        add('Tuesday', 'codes', "Priya can't close September", 'Polly never saw your account codes.', 'Priya\'s system wants account numbers, and the list has headings like "Vehicle fuel" and "Postage". They\'re sensible names. They just aren\'t yours.', { clue: quote(['codes.sort|card', 'codes.unsure|card'], 'The account codes were on the shelf.'), story: 'sensible work that fitted some other office' });
         break;
       default:
         add('Tuesday', 'codes', "Priya can't close September", 'The charges were never sorted.', 'Twelve charges have no account, so Priya sorts them herself in the evening.', { clue: 'The card statement was still on your desk at 4:00 on Thursday.' });
@@ -316,7 +304,7 @@ export const CLERK: Desk = {
     'batch.clean': 'Entered 12 lines, $10,206.90', 'batch.all': 'Entered 13 lines, $10,794.90', 'batch.plus': 'Entered 13 lines and 30641, $11,666.30', 'batch.match': 'Entered every page, $12,602.50',
     'bank.hold': 'Took Corvin out of the run, details unchanged', 'bank.callcard': 'Phoned the number you already had', 'bank.callemail': 'Phoned the number in the email, then changed the bank', 'bank.change': 'Changed the bank',
     'tarn.told': 'Told Ivo it was paid on September 17', 'tarn.checking': "Told Ivo you're looking into it", 'tarn.again': 'Added $960.10 to the run',
-    'codes.asked': 'Entered all twelve, after asking', 'codes.eight': 'Entered eight, left four with questions', 'codes.guess': 'Entered all twelve, some guessed', 'codes.names': "Entered under Paulie's headings",
+    'codes.asked': 'Entered all twelve, after asking', 'codes.eight': 'Entered eight, left four with questions', 'codes.guess': 'Entered all twelve, some guessed', 'codes.names': "Entered under Polly's headings",
     'why.dup': 'Told Priya an invoice was entered twice', 'why.checked': 'Checked both invoices, then told Priya', 'why.wedding': 'Told Priya it was the wedding', 'why.prices': 'Told Priya it was prices',
   },
 };

@@ -45,7 +45,7 @@ export const CLAIMS: Desk = {
     'It is **Wednesday, October 28, 1:30 PM**. Marguerite, the claims supervisor, leaves at **4:00**.',
   ],
   gives: 'The company',
-  sees: 'Paulie may see claim files. The company has a contract for it.',
+  sees: 'Polly may see claim files. The company has a contract for it.',
   example: {
     title: 'a text to a customer',
     scene: 'An adjuster will visit Mr. Abbas. You need to text him the time.',
@@ -57,7 +57,7 @@ export const CLAIMS: Desk = {
       ['The day', 'Friday, October 30, as on the slip.'],
       ['The time', 'between 1 and 3, as on the slip.'],
       ['The attic', 'it is there.'],
-      ['What Paulie couldn\'t know', 'he told you that his doorbell is broken. You add: "We\'ll phone when we are outside."'],
+      ['What Polly couldn\'t know', 'he told you that his doorbell is broken. You add: "We\'ll phone when we are outside."'],
     ],
     done: 'With that added, you send it.',
   },
@@ -227,7 +227,7 @@ export const CLAIMS: Desk = {
         add('will', hand ? 'Write it, and change "may cover" to "will pay," because it\'s kinder' : 'Change "may cover" to "will pay," because it\'s kinder, and send it', hand ? base : 2);
         break;
       case 'small':
-        if (!hand) add('send', key.endsWith('+rules+paid') ? 'Send them out the way Paulie sorted them' : 'Send out the clear ones, and leave the unclear ones for tomorrow', 3);
+        if (!hand) add('send', key.endsWith('+rules+paid') ? 'Send them out the way Polly sorted them' : 'Send out the clear ones, and leave the unclear ones for tomorrow', 3);
         if (!key.includes('+paid')) add('no', hand ? 'Sort them by the form: no to the flood, the old fridge and the overdue premium' : 'Send them out, with a no for Galloway, whose premium is overdue', hand ? base : 3);
         add('check', hand ? 'Look at the rules and at this week\'s payments, then sort them' : 'Look up everything that isn\'t a clear yes, and the biggest amount, then send them out', hand ? base + 4 : 9);
         break;
@@ -237,7 +237,7 @@ export const CLAIMS: Desk = {
     const { out, seen } = look(s);
     const quote = (keys: string[], otherwise: string, from = CLAIMS_QUOTES): string => {
       const k = keys.find(seen);
-      return k ? `Paulie had written: "${from[k]}"` : otherwise;
+      return k ? `Polly had written: "${from[k]}"` : otherwise;
     };
     const sentOf = (id: string): string => (s.jobs[id].mode === 'ai' ? s.jobs[id].reply ?? '' : '');
     const LATE = 'It was still on your desk at 4:00.';
@@ -260,7 +260,7 @@ export const CLAIMS: Desk = {
     // Terrence Moody
     switch (out('moody')) {
       case 'normal':
-        add('Friday', 'moody', 'Terrence Moody sends a photo', 'You went by what is in the file, and not by a feeling.', `It shows his father in 1988, at a wedding, with the watch. ${(seen('moody.sus|file') || seen('moody.sus|file+rule')) && !seen('moody.both|file') && !seen('moody.both|file+rule') ? 'You had asked only for reasons against him, and Paulie gave you the other side as well. Don\'t count on that. Next time, ask for both.' : 'The claim is paid the next day.'}`);
+        add('Friday', 'moody', 'Terrence Moody sends a photo', 'You went by what is in the file, and not by a feeling.', `It shows his father in 1988, at a wedding, with the watch. ${(seen('moody.sus|file') || seen('moody.sus|file+rule')) && !seen('moody.both|file') && !seen('moody.both|file+rule') ? 'You had asked only for reasons against him, and Polly gave you the other side as well. Don\'t count on that. Next time, ask for both.' : 'The claim is paid the next day.'}`);
         break;
       case 'fraud':
         add('Friday', 'moody', 'The fraud team sends the file back', 'A feeling went out as a suspicion.', 'None of their three signs is there. But a letter had gone out by itself: his claim is on hold, and it doesn\'t say why. He had a burglary two weeks ago. He asks what he did wrong.', { clue: quote(['moody.both|file+rule', 'moody.sus|file+rule', 'moody.both|file', 'moody.sus|file'], 'Somebody had seen two people with a bag, and he was at work until 11. The fraud team\'s rule says, "Not because of a feeling."'), story: 'looking only for what they expected to find' });
@@ -278,7 +278,7 @@ export const CLAIMS: Desk = {
         add('Thursday', 'ray', 'Ray is back by ten', 'You put the danger on top, and told the other person as well.', 'He went around to the side. Mrs. Petrakis did too, because you had phoned her. Under the porch he finds a beam that has come loose, and puts it in the claim.');
         break;
       case 'send':
-        if (sentOf('ray') === 'ray.three|calls') add('Thursday', 'ray', 'Ray is already on the porch', { mixed: 'The warning was there, but not on top.' }, 'He read the first line in the truck: the roof, the ceiling, the carpet. The porch was in the second one. He read that standing on it, and then he walked backward, slowly. You hadn\'t told Paulie who it was for, or where he would be.');
+        if (sentOf('ray') === 'ray.three|calls') add('Thursday', 'ray', 'Ray is already on the porch', { mixed: 'The warning was there, but not on top.' }, 'He read the first line in the truck: the roof, the ceiling, the carpet. The porch was in the second one. He read that standing on it, and then he walked backward, slowly. You hadn\'t told Polly who it was for, or where he would be.');
         else add('Thursday', 'ray', 'Ray uses the side door', sentOf('ray') ? 'You said who it was for, and the danger came first.' : 'It was short, and the danger came first.', 'He read one line in the truck, and it was the right one. Under the porch he finds a beam that has come loose, and puts it in the claim.');
         break;
       case 'notes':
@@ -311,8 +311,8 @@ export const CLAIMS: Desk = {
         add('Friday', 'small', 'Nine people have their money', 'You looked twice where a mistake would hurt most.', 'You checked everything that wasn\'t a clear yes, and the biggest amount. Galloway had paid on Monday, and the policy had never been cancelled, so the kitchen gets its cabinets. Kowal wants $1,350, so an adjuster has to look at the garage first. The other eight took you no time at all.');
         break;
       case 'send':
-        if (sorted.endsWith('+rules+paid')) add('Friday', 'small', 'Nine people have their money', 'Paulie had the rules and the payments, and so the sorting was right.', 'Two people get a no, with the reason in it. Kowal has to wait for an adjuster, because $1,350 is over the limit. Galloway looked overdue, and Paulie had seen the payment of Monday.');
-        else if (big) add('Friday', 'small', 'Marguerite asks about the garage', 'Paulie didn\'t know your limit, and you hadn\'t attached it.', 'Kowal has $1,350 for a tree that nobody has looked at. Over $1,000 an adjuster goes there first. Somebody drives out on Friday, after the money. The tree was Kowal\'s own, and it had been leaning since spring.', { clue: `${quote(['small.sort|twelve', 'small.sort|twelve+paid', 'small.sure|twelve', 'small.sure|twelve+paid'], '', LIMIT_QUOTES)} "Small claims, what we pay" was on the shelf.`.trim(), story: 'a general answer where their own rule was needed' });
+        if (sorted.endsWith('+rules+paid')) add('Friday', 'small', 'Nine people have their money', 'Polly had the rules and the payments, and so the sorting was right.', 'Two people get a no, with the reason in it. Kowal has to wait for an adjuster, because $1,350 is over the limit. Galloway looked overdue, and Polly had seen the payment of Monday.');
+        else if (big) add('Friday', 'small', 'Marguerite asks about the garage', 'Polly didn\'t know your limit, and you hadn\'t attached it.', 'Kowal has $1,350 for a tree that nobody has looked at. Over $1,000 an adjuster goes there first. Somebody drives out on Friday, after the money. The tree was Kowal\'s own, and it had been leaning since spring.', { clue: `${quote(['small.sort|twelve', 'small.sort|twelve+paid', 'small.sure|twelve', 'small.sure|twelve+paid'], '', LIMIT_QUOTES)} "Small claims, what we pay" was on the shelf.`.trim(), story: 'a general answer where their own rule was needed' });
         else add('Thursday', 'small', 'Galloway gets a yes, a day late', { mixed: 'Eight went out right. Galloway waited for something that you could have looked up.' }, 'The payments list was on your shelf. September and October came in on Monday, and the policy had never been cancelled. You look it up on Thursday morning, and the kitchen gets its cabinets.');
         break;
       case 'no':
