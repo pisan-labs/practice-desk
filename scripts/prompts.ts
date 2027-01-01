@@ -1,6 +1,6 @@
 /** Writes the prompt for each recording of a desk's later days: npx vite-node scripts/prompts.ts <desk> <folder> [new]. With `new`, only what has no recording yet. */
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { DESKS } from '../src/core/desks';
+import { DESKS, loadDesk } from '../src/core/desks';
 import { PAID_FILE } from '../src/core/desks/clerk-paid';
 import { WEEK_FILES, WEEK_JOBS } from '../src/core/desks/clerk-files';
 import { recordings, type Week } from '../src/core/later';
@@ -20,6 +20,7 @@ const CLERK_KEYS: Record<string, readonly (readonly [string, readonly string[]])
 };
 const [desk, out, only] = process.argv.slice(-3).includes('new') ? process.argv.slice(-3) : [...process.argv.slice(-2), ''];
 mkdirSync(out, { recursive: true });
+await loadDesk(desk as DeskId);
 let n = 0;
 const write = (key: string, files: readonly DeskFile[], text: string): void => {
   if (only && REPLIES[key]) return;

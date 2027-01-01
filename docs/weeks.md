@@ -4,6 +4,10 @@ Each job has its own first afternoon (`src/core/desks/<desk>.ts`). This is how t
 its week are written, in one file of data per job: `src/core/weeks/<desk>.ts`. The clerk's week was
 written first, by hand, in `src/core/desks/clerk-week.ts` and `clerk-files.ts`. Read it for the tone.
 
+The jobs of 2 January 2027 and later are data from the first day on: who you are is in
+`src/core/desks/<desk>.ts` (`fiveDays`), and all five days are in `src/core/weeks/<desk>.ts`, with no
+`first`. Their first day is 150 minutes, with five tasks, and everything below holds for it too.
+
 ## What a week is
 
 - **Five working days in a row, starting on the day the job already has.** HR starts on a Wednesday,
@@ -85,7 +89,7 @@ difficulty comes from the work and never from a planted error in a reply.
 - Nobody is hurt badly, nobody is fired. Things go wrong the way they do at work.
 - Ids: small letters only, and each task id and file id starts with the two letters of its desk,
   because the recordings of all desks lie in one folder: co, hr, su, cl, in, pa, cm (claims), or, pl
-  (paralegal), pr, sa.
+  (paralegal), pr, sa, mb (biller), lo (loans), di (dispatch), sc (school), pe (permits), mk (marketing).
 - `leftOnDesk(day)` from `src/core/words.ts` is the clue for a task that nobody did. Import nothing
   that runs from `later.ts`: it isn't loaded yet.
 
@@ -224,3 +228,96 @@ Templates, tags, patterns, and what Polly may answer alone.
 - Monday: the forecast. "Approved for food." A talk in five pages. A customer who wants to leave.
 - Tuesday: why you lost one. A discount, and who may give it. A thank-you. What you would do
   differently.
+
+### biller, Monday to Friday: bill what happened, and not what gets paid
+A small practice of bone and joint doctors. Polly is good at reading codes, lists and long letters. But
+the answer that gets a claim paid isn't always the true one, and only the doctor can change what the
+chart says.
+- Monday: a claim that came back, and what the code on it really asks for. "Why do I owe this?" in plain
+  words. The visit that the note supports, and the one that pays more. Which unpaid claim runs out of
+  time first. A patient who wants another word on the bill, so that the insurer pays.
+- Tuesday: what the insurer paid, next to what the contract says. A child with two insurances. The tone
+  of a third reminder. Something done on both sides.
+- Wednesday: an appeal, and what the letter may not invent. A patient who has paid twice. A price for
+  somebody without insurance. An injury at work.
+- Thursday: one cause behind many refusals. A note that nobody has signed. Who mustn't go to the
+  collection agency. How much of a chart an insurer may see.
+- Friday: approval before an operation. "Just let me off the copay." The week in numbers. A page for
+  whoever sits here next.
+
+### loans, Tuesday to Monday: every number needs a page behind it, and a gap is a question
+Home loans at a credit union. Polly adds up and compares well, and it fills a hole so smoothly that
+nobody sees it. An underwriter has to find a paper for each number.
+- Tuesday: what is missing in a file, and what has got too old. A monthly income from pay every two
+  weeks. The letter that asks for papers. The days before a closing. A deposit that nobody explained.
+- Wednesday: overtime, and if it counts. Two spellings of a name. A gift from an aunt. "Am I approved?"
+- Thursday: two years of a small business. What an applicant wrote that we may not use. A student loan
+  with a payment of zero. A month without a job.
+- Friday: the payoff of the old loan, and the day it is good until. Fees that went up. An appraisal of
+  the house next door. The reasons in a letter that says no.
+- Monday: an agent who asks how the file is going. What the underwriter still wants, in an order that
+  works. An insurance that starts a day late. What you hand over.
+
+### dispatch, Wednesday to Tuesday: a plan is only as new as what it was made from
+Eleven trucks in the north, in December. Polly plans well from what it is given, and it can't see the
+road, the clock or how somebody sounds on the phone. The driver has the last word on safety.
+- Wednesday: who can still drive tomorrow's loads, by their hours. An appointment in another time zone. A
+  truck that has broken down, and what the customer hears. A route with a low bridge. What a paper for a
+  load says about waiting.
+- Thursday: snow on the pass. What a load weighs, and on which axle. Three texts from a driver, full of
+  short words. A count on the delivery paper that is two short.
+- Friday: a load that pays too well. Empty miles, and what a load really brings in. A driver who promised
+  to be home. A trailer that got warm.
+- Monday: somebody who says "I can make it." Miles by state. A small accident, and what to write down.
+  Waiting time on a bill.
+- Tuesday: "on time: 96%". The plan for the holidays. A customer who wants the truck's position all day.
+  The board for the night dispatcher.
+
+### school, Thursday to Wednesday: who is asking, and what may they have?
+The front office of an elementary school in September. Polly answers the question in front of it, and it
+can't see who wrote it. The same sentence is right for a mother and wrong for a stranger.
+- Thursday: a note that says somebody else picks up a child today. The day's absences, and which one needs
+  a call now. A letter to all families, and what a family reads at night on a phone. An allergy list that
+  is a year old. A father who wants a school report, and a paper in the file.
+- Friday: a change of bus, and who may ask for it. Field trip money that doesn't add up. A new pupil whose
+  papers aren't complete, and who starts all the same. A question from another parent about "the boy who
+  bites".
+- Monday: late for the ninth time, and what is behind it. A photo for the newsletter, and who said no to
+  photos. A substitute teacher, and what that person has to know about each child. A message that a family
+  can't read.
+- Tuesday: a call from "the insurance". The fire drill list, and who is in the building. Words for a
+  letter about head lice. A doctor's note with times for a medicine.
+- Wednesday: a records request from the next school. A teacher asks for a class list with phone numbers
+  for a party. Attendance for the district. What the substitute at your own desk needs on one page.
+
+### permits, Friday to Thursday: the same answer for everybody, and anybody may read it
+The counter of a city's building department in May. Ask Polly the same thing twice, and you can get two
+answers. It also knows the rules of everywhere, and not the ones of this city. What a clerk writes is
+public, and the next neighbor will quote it.
+- Friday: how high a fence may be, and where the rule stands. An application that isn't complete. A
+  neighbor who wants to know what is being built. Two people with the same question and two drafts. The
+  date by which the city has to answer.
+- Monday: a fee that is worked out from a table. A deck that is already there. Plain words for a stop
+  notice. Which paper counts when the rule changed in April.
+- Tuesday: "Can you just tell me if it will hold?" A request for public records, and what gets covered. A
+  sketch and a form that give two sizes. An inspection that failed, and the list of what to fix.
+- Wednesday: comments for the hearing, in short, and all of them fairly. A food truck at a school fair. A
+  builder who knows the mayor. A paper in another language.
+- Thursday: the month in numbers. A permit that runs out. A page of common questions for the website. What
+  the next clerk has to know about an open case.
+
+### marketing, Tuesday to Monday: Polly's first idea is everybody's first idea
+A small maker of outdoor bags, in June. Polly writes ten lines in a second, and they could stand under any
+other company's picture. Somebody has to pick, cut, and know these customers. And a number that went up
+says nothing about why.
+- Tuesday: ten slogans, and the one that only you could use. A newsletter that is too long. What went up
+  after the post, and what else happened that week. A photo that belongs to somebody. The text for a
+  button.
+- Wednesday: a product text from a list of facts. An answer to a comment that is half a joke. Who should
+  get which email. A date for the launch that is a bad day.
+- Thursday: a voice guide of one page. Two versions of a subject line, and when a test is over. Words
+  under a picture for somebody who can't see it. What an influencer has to say about being paid.
+- Friday: a slogan in another language. A plan for posts for the whole summer, and what a small team can
+  do. A survey with a question that gives away the answer. A competitor's page that sounds like yours.
+- Monday: the report for the boss, in three numbers. A picture made by an AI. A story from a customer, and
+  what the customer agreed to. What you would do again.

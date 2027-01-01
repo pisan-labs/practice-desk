@@ -51,3 +51,7 @@
 2027-01-01 [note] Online (third batch): whole weeks for the insurance claims processor, the order entry clerk and the support rep.
 2027-01-01 [note] Online (last batch): whole weeks for the paralegal and the sales rep. All twelve jobs have one, and the start page, README and BRIEFING say so.
 2027-01-01 [scope] The owner asks to "add a picture of polly to front page", and for "6 more professions". Polly on the perch now stands beside the heading on a phone, and right of the intro on a computer.
+2027-01-02 [code] The page loads a job only when somebody sits down at it: 131 KB instead of 841 KB for the first visit. A saved week loads its own job first.
+2027-01-02 [code] Three new jobs, each a whole week of 21 tasks: medical biller, loan processor, truck dispatcher. 210 recorded replies, by helpers, one try each.
+2027-01-02 [note] Facts of the three checked against public pages (about 150, 19 corrected). Another model played each week carefully and carelessly, and what it found is fixed.
+2027-01-02 [code] Numbered lists go on with Polly's own numbers after a heading, and a file that lies in the folder and on the shelf is listed once.

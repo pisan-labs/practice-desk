@@ -4,7 +4,8 @@ An afternoon or a whole week at somebody else's desk, with a pile of work and an
 called Polly. You decide what to hand over, what to check and what to do yourself. Then you see
 what happens in the days after, and it depends on what you did.
 
-Twelve desks, in three groups on the start page. Each has a whole week. This is what the first day teaches:
+Fifteen desks, in three groups on the start page. Each has a whole week. This is what the first day teaches,
+and for the last three the whole week:
 
 - **Office coordinator:** six jobs at a community center. It can only use what you
   give it, and you have to know what to give.
@@ -35,6 +36,12 @@ Twelve desks, in three groups on the start page. Each has a whole week. This is 
   a complaint, your city's rule and not the general one, and one line in a long letter.
 - **Sales rep:** five jobs. A maybe isn't a yes, a stronger sentence is a bigger promise,
   and a hard talk can be rehearsed.
+- **Medical biller:** twenty-one jobs. Bill what happened, and not what gets paid. Only the doctor
+  can change what the chart says.
+- **Loan processor:** twenty-one jobs at a credit union. Every number needs a page behind it, and
+  Polly fills a gap so smoothly that nobody sees it.
+- **Truck dispatcher:** twenty-one jobs for eleven trucks in December. A plan is only as new as what
+  it was made from, and the driver has the last word on safety.
 
 Live at https://practice-desk.hintwise.org. The reasoning is in the design document
 "AI at work simulator: design".
@@ -67,7 +74,8 @@ Every desk has one. `docs/weeks.md` says what each one teaches and how a week is
   who played. Somebody who knows how can store any score. Don't use it as proof of anything.
 
 Each day of a week is one entry in `plan`: the clerk's in `src/core/desks/clerk-week.ts`, the others'
-made by `src/core/later.ts` from the data in `src/core/weeks/`.
+made by `src/core/later.ts` from the data in `src/core/weeks/`. The newest jobs are data from the
+first day on.
 
 ## Online
 
@@ -98,8 +106,8 @@ Supabase project, schema `app_practice_desk`. Its public address and key are in 
   1 January 2027 (payroll, claims, orders, paralegal, property and sales), and 57 the same day for
   the clerk's Tuesday to Friday. Those 57 came from helpers that each answered 7 or 8 unrelated
   requests in one sitting. The later days of the other weeks came the same way, with about 25
-  requests from several jobs in one sitting, and no variant of the same task next to another where
-  that could be helped. Polly sometimes guesses "he" or "she" from a name there, and that stays as
+  requests from several jobs in one sitting, and no variant of the same task next to another where that could be helped. So did all 210 replies for the biller, the loan processor and the
+  dispatcher, on 1 and 2 January. Polly sometimes guesses "he" or "she" from a name there, and that stays as
   it was written. The date on the Sorrel Bakery bill was changed afterwards, in the scan and in the
   8 replies that list it (October 6 became October 2). `recordings/`
   holds each prompt with its reply, and a test compares them with what the page shows.
@@ -153,12 +161,16 @@ Supabase project, schema `app_practice_desk`. Its public address and key are in 
   number, and latex allergy. Paralegal: names read from under black boxes in a court filing
   (2019), telling the sender about mail sent by mistake, only lawyers giving advice, and
   Rules 5, 6 and 12 on counting days. Property: fair housing rules for ads, and cities that
-  ask for more notice than their state. Sales: taking interest for a yes, claims needing
+  ask for more notice than their state. Biller: codes, bundled services, filing limits, appeals, what an
+  insurer may see of a chart and when a copay may be waived. Loans: how monthly income is worked out,
+  gift letters, credit decisions and their reasons, and the days before a closing. Dispatch: hours of
+  service, axle limits, low bridges, chains, waiting time and temperature claims. Sales: taking interest for a yes, claims needing
   proof, and models knowing little about small companies.
 - **Real:** the articles in the instructor's reading lists were looked up and exist. So are
   the Social Security limits for 2026 and 2027, from ssa.gov.
-- **Not found in any source:** that claims offices check every no first, and how often a
-  property manager gets a letter written by AI. Both are our own sense of it.
+- **Not found in any source:** what the dispatcher's loads pay and how far apart the towns are by truck,
+  whether the biller's prices are usual, that claims offices check every no first, and how often a
+  property manager gets a letter written by AI. These are our own sense of it.
 - **Only true here:** the refund rule, the leave policy, the account codes, the
   kettle, the marking guide, the college's honesty rule, what the
   insurer pays, the city's 90 days, the law firm's house rules and the rules about AI.
@@ -184,9 +196,11 @@ Node 22.18 or later.
 
 `src/core/` is the scenarios and their rules, with no page code. `desks/` holds one
 file for each desk: its jobs, files, choices, which recording is shown and what
-comes back. `desks/index.ts` also has the three groups of the start page. `types.ts` says what a desk is made of, `state.ts` is the clock and the
+comes back. `desks/index.ts` has the cards and the three groups of the start page. Each job is a pack (`packs/`)
+that is loaded when somebody sits down at it, so the first visit downloads about 130 KB and not all
+the replies. `types.ts` says what a desk is made of, `state.ts` is the clock and the
 moves, `week.ts` collects the days after. `src/ui/` draws it. No runtime
-dependencies. To add a desk, write its file, add it to `desks/index.ts`, record
+dependencies. To add a desk, write its file and its pack, add it to `desks/index.ts`, record
 its replies and draw its picture: the tests list what is missing.
 
 The pictures are SVG files in `src/img/jobs`, 160 by 120, in the `--pic-` colors of
@@ -194,7 +208,7 @@ The pictures are SVG files in `src/img/jobs`, 160 by 120, in the `--pic-` colors
 their descriptions.
 
 To record a reply again, give a model the prompt in the matching file in
-`recordings/`, replace the reply there and in `src/data/replies.json` (later days:
+`recordings/`, replace the reply there and in `src/data/replies/` (later days:
 `src/data/week-replies/`, by `scripts/take-in.ts`), and read
 the desk's file: it quotes some replies.
 
@@ -222,7 +236,9 @@ newer one broke the first Netlify build of another app.
   phone width. One formula ran over the edge of a phone, and was fixed. The start page was
   looked at from 320 to 1280 wide.
 - They were read once more for contradictions as well, by a model: 46 points, fixed.
-- The five scenarios before them were read once more for contradictions, by a model and not
+- The biller, the loan processor and the dispatcher (1 and 2 January 2027): a different model played
+  each week once with care and once without, its findings were fixed, and the writer played each again.
+- The five scenarios before the six of January were read once more for contradictions, by a model and not
   by a person. The faults it found (20 in the first two, about 25 in the last three)
   were fixed.
 

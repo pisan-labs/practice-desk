@@ -41,7 +41,11 @@ describe('the recorded replies', () => {
   it.each(Object.keys(REPLIES))('%s is drawn without stray markup and loses no words', (k) => {
     const shown = parse(REPLIES[k]).map(words).join(' ');
     // A star right behind a word, or at the start of a remark that it points to, is a footnote.
-    expect(shown.replace(/(?<=\w)\*(?!\w)|(?<= )\*(?=[A-Z0-9])/g, '')).not.toMatch(/`|\*|<br>|^#|\| /);
+    expect(shown.replace(/(?<=\w)\*(?!\w)|(?<= )\*(?=[A-Z0-9])/g, '')).not.toMatch(/`|\*|<br>/);
+    // A # may head the first column of a table, and a bar may stand between two things in one line of text.
+    if (!REPLIES[k].startsWith('|')) expect(shown).not.toMatch(/^#/);
+    const bars = (t: string): number => t.split('\n').filter((l) => !/^\s*\|/.test(l)).join('\n').split('| ').length;
+    expect(bars(shown)).toBeLessThanOrEqual(bars(REPLIES[k]));
     const bare = (t: string): string => t.replace(/[*|>#`\\\s]/g, '').replace(/-+$/, '');
     const plain = (t: string): string => bare(t.replace(/&nbsp;/g, ' ').replace(/^```\w*$/gm, '').replace(/<br>/g, ' ').replace(/^\|[-:|]+\|$/gm, '').replace(/^\s*(> ?)?(- |\d+\. |#+ )?/gm, '').replace(/^---$/gm, ''));
     expect(bare(shown)).toBe(plain(REPLIES[k]).replace(/---/g, ''));
@@ -61,6 +65,10 @@ describe('the recorded replies', () => {
 it('keeps a numbered list in one piece, with the lines under each item', () => {
   const [list] = parse('1. **One** *of*\n   two\n\n2. Next\n   *more*');
   expect(list).toEqual({ t: 'ol', items: [[{ t: 'strong', v: 'One' }, { t: 'text', v: ' ' }, { t: 'em', v: 'of' }, { t: 'br' }, { t: 'text', v: 'two' }], [{ t: 'text', v: 'Next' }, { t: 'br' }, { t: 'em', v: 'more' }]] });
+});
+
+it('goes on with the numbers of a list after a heading', () => {
+  expect(parse('1. One\n\n### More\n\n2. Two')[2]).toEqual({ t: 'ol', items: [[{ t: 'text', v: 'Two' }]], start: 2 });
 });
 
 it('draws a list inside a list as lines with a dot', () => {

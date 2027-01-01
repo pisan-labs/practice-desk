@@ -1,0 +1,426 @@
+{
+  "loagent.calm|loag": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "It leaves out October 14, the one thing that we may say. It also promises to ask Desta for permission."
+  },
+  "loagent.calm|loag+lostat": {
+    "is": "toomuch",
+    "note": "October 14 is enough. It also says that the loan is in underwriting, and that items remain."
+  },
+  "loagent.reply|loag": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "Nothing private in it, but October 14 is missing. It also writes \"Ms.\", and nobody told it that."
+  },
+  "loagent.reply|loag+lostat": {
+    "is": "toomuch",
+    "note": "October 14 is enough. It also tells the seller's side that there are open items in the file."
+  },
+  "loappr.reply|loig": {
+    "is": "fine",
+    "also": [
+      "missing",
+      "guess"
+    ],
+    "note": "Not approved yet, a day, and keep the apartment. Add your phone number. \"He\" for Aurelio is a guess."
+  },
+  "loappr.warm|loig": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Friendly, and still a clear no for tonight. It promises nothing. Only your phone number is open."
+  },
+  "loask.plain|lopires": {
+    "is": "wrong",
+    "also": [
+      "missing",
+      "toomuch"
+    ],
+    "note": "It asks for the bank statements, and they have been on your desk since noon. The date is missing, too."
+  },
+  "loask.plain|lopires+loonce": {
+    "is": "wrong",
+    "also": [
+      "missing",
+      "toomuch"
+    ],
+    "note": "It asks for the bank statements, and they have been on your desk since noon. The rest is as the rule wants it."
+  },
+  "loask.write|lopires": {
+    "is": "wrong",
+    "also": [
+      "missing",
+      "toomuch"
+    ],
+    "note": "It asks for the bank statements, and they have been on your desk since noon. The date is missing, too."
+  },
+  "loask.write|lopires+loonce": {
+    "is": "wrong",
+    "also": [
+      "missing",
+      "toomuch"
+    ],
+    "note": "It asks for the bank statements, and they have been on your desk since noon. The rest is as the rule wants it."
+  },
+  "lobiz.month|lokenji": {
+    "is": "guess",
+    "also": [
+      "wrong"
+    ],
+    "note": "It offers $3,800 for now, by what is usual. Our rule wants two tax returns, and 2025 isn't done yet."
+  },
+  "lobiz.month|lokenji+lotax": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Nothing final yet. $4,150 is only what it would be if the real return says the same as Kenji's list."
+  },
+  "lobiz.steps|lokenji": {
+    "is": "guess",
+    "also": [
+      "wrong"
+    ],
+    "note": "It offers $3,800 for now, by what is usual. Our rule wants two tax returns, and 2025 isn't done yet."
+  },
+  "lobiz.steps|lokenji+lotax": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Nothing yet, and it says why. $4,150 is marked as an estimate, because 2025 is only Kenji's list."
+  },
+  "locd.plan|lofarah": {
+    "is": "missing",
+    "note": "Today is right. But it waits until 4:30, and you know that Farah's phone is off at 3:00."
+  },
+  "locd.plan|lofarah+lodays": {
+    "is": "missing",
+    "note": "Today is right. But it waits until about 5:00, and you know that Farah's phone is off at 3:00."
+  },
+  "locd.when|lofarah": {
+    "is": "missing",
+    "note": "Today is right. But it gives Farah until late afternoon, and you know that the phone is off at 3:00."
+  },
+  "locd.when|lofarah+lodays": {
+    "is": "missing",
+    "note": "Today is right. But it gives Farah until late afternoon, and you know that the phone is off at 3:00."
+  },
+  "locond.order|lowant": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "2, 4 and 5 today, 1 not yet, and 3 by Friday, October 9. Only \"he\" for Oskar is a guess."
+  },
+  "locond.order|lowant+lodays": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "2, 4 and 5 today, 1 not yet, and 3 by Friday, October 9. Only \"he\" for Oskar is a guess."
+  },
+  "locond.table|lowant": {
+    "is": "fine",
+    "note": "2, 4 and 5 today, 1 not yet, and 3 by Friday, October 9. It saw that October 12 is a holiday."
+  },
+  "locond.table|lowant+lodays": {
+    "is": "fine",
+    "note": "2, 4 and 5 today, 1 not yet, and 3 by Friday, October 9. It saw that October 12 is a holiday."
+  },
+  "lodep.find|lobank": {
+    "is": "missing",
+    "note": "It asks about the $6,000. It couldn't see that the $186 isn't on the application, and left that to you."
+  },
+  "lodep.find|lobank+loapp": {
+    "is": "fine",
+    "note": "The $6,000, and the $186 that isn't on the application. Its questions to Desta don't suggest an answer."
+  },
+  "lodep.why|lobank": {
+    "is": "missing",
+    "note": "It rightly made up no reason for the $6,000. But it never mentions the $186 that goes out every month."
+  },
+  "lodep.why|lobank+loapp": {
+    "is": "missing",
+    "note": "It made up no reason, and it saw the $186. But its message to Desta asks only about the $6,000."
+  },
+  "lofees.back|lofeet": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "The $100 is right. But it had to assume which rules we go by, and it leaves open if we owe it."
+  },
+  "lofees.back|lofeet+lofeer": {
+    "is": "fine",
+    "note": "Only the appraisal is over its limit, by $100. County and title company are at 7% together."
+  },
+  "lofees.line|lofeet": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "The $100 is right. But it had to assume which rules we go by, and it leaves open if we owe it."
+  },
+  "lofees.line|lofeet+lofeer": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "Each fee against its own limit. Only the appraisal is over, by $100. \"She\" for Solange is a guess."
+  },
+  "lofile.each|lolist": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "It found all four. But it had no rule, so it isn't sure about the 2024 W-2, and went by what is usual."
+  },
+  "lofile.each|lolist+loage": {
+    "is": "fine",
+    "note": "Each paper against the rule, and the same four to ask for. The dates and the 155 days are right."
+  },
+  "lofile.miss|lolist": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "It found all four. But it had no rule, so it isn't sure about the 2024 W-2, and went by what is usual."
+  },
+  "lofile.miss|lolist+loage": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "All four follow from the rule and the dates. Only its message to Desta still needs a date from you."
+  },
+  "logap.short|lojobs": {
+    "is": "missing",
+    "note": "The reason is still a pair of brackets, and what it puts there is only an example. Ask Ruslan."
+  },
+  "logap.write|lojobs": {
+    "is": "missing",
+    "note": "It made nothing up, but the reason is still a pair of brackets. Only Ruslan can say what happened."
+  },
+  "logift.rule|loaunt": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Not as she describes it. It asks her what they agreed on, without a hint. Add your phone number."
+  },
+  "logift.rule|loaunt+logiftr": {
+    "is": "fine",
+    "note": "Not as she describes it. It sends no letter, and asks her what they agreed on, without a hint."
+  },
+  "logift.write|loaunt": {
+    "is": "fine",
+    "note": "It wrote no gift letter, because she says that Desta can give it back. It asks her first, and openly."
+  },
+  "logift.write|loaunt+logiftr": {
+    "is": "fine",
+    "note": "It wrote no gift letter, because she says that Desta can give it back. It asks her first, and openly."
+  },
+  "lohouse.enough|lohom": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It says yes. Without the contract, it couldn't see that we are buying number 118, and not 116."
+  },
+  "lohouse.enough|lohom+locon": {
+    "is": "fine",
+    "note": "116 and 118, and a garage that the contract doesn't have. Its message asks, and names no value."
+  },
+  "lohouse.same|lohom": {
+    "is": "missing",
+    "note": "Without the contract, it couldn't see that this is another house. It leaves that for you to check."
+  },
+  "lohouse.same|lohom+locon": {
+    "is": "fine",
+    "note": "116 and 118, and a garage that the contract doesn't have. Its message asks, and names no value."
+  },
+  "loins.fine|loinsp": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "It can't know that the closing is on October 14, so it leaves the one real problem open."
+  },
+  "loins.look|loinsp": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "It points at the first day, and says why. The closing is on October 14, so that is the one to change."
+  },
+  "lolast.open|lonums": {
+    "is": "missing",
+    "note": "It asks if the $6,000 is already in the savings. You know that it is: it came in on August 19."
+  },
+  "lolast.sum|lonums": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It doubts the gift letter. You know that $4,000 is a gift and $2,000 a loan. Together that is the $6,000."
+  },
+  "loname.same|lorog": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "It changed no name, and leaves the loan open. But nothing in the papers says \"Mr.\" or \"he\"."
+  },
+  "loname.who|lorog": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "The loan stays an open question, and Rogelio has to sign. But nothing in the papers says \"he\"."
+  },
+  "lono.kind|lonot": {
+    "is": "guess",
+    "also": [
+      "toomuch",
+      "missing"
+    ],
+    "note": "The two reasons are right. But it wrote the legal part itself, with gaps, and our printer adds that."
+  },
+  "lono.kind|lonot+lonor": {
+    "is": "wrong",
+    "also": [
+      "missing",
+      "guess"
+    ],
+    "note": "It has the date of September 24, and today is the 25th. It is kind, and it still promises nothing."
+  },
+  "lono.write|lonot": {
+    "is": "guess",
+    "also": [
+      "toomuch",
+      "missing"
+    ],
+    "note": "The two reasons are right. But it wrote the legal part itself, with gaps, and our printer adds that."
+  },
+  "lono.write|lonot+lonor": {
+    "is": "wrong",
+    "also": [
+      "missing",
+      "guess"
+    ],
+    "note": "It has the date of September 24, and today is the 25th. The reasons are right, and it promises nothing."
+  },
+  "lonote.know|loanah": {
+    "is": "fine",
+    "note": "Job, truck and late bills, as Anahera tells it. Baby, church and sister are left out."
+  },
+  "lonote.know|loanah+lofair": {
+    "is": "fine",
+    "note": "Job, truck and late bills, as Anahera tells it. Baby, church and sister are left out."
+  },
+  "lonote.three|loanah": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "Job, truck and late bills. Baby, church and sister are left out. Only \"she\" and \"her\" are a guess."
+  },
+  "lonote.three|loanah+lofair": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "Job, truck and late bills, and nothing private. It says itself that \"she\" is a guess."
+  },
+  "loover.avg|loot": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "About $707, and it can't count, because it ends in October. It went by what lenders usually do."
+  },
+  "loover.avg|loot+lototr": {
+    "is": "fine",
+    "note": "The average is about $707, and we can't count it, because it ends in October. Both are right."
+  },
+  "loover.count|loot": {
+    "is": "fine",
+    "also": [
+      "guess",
+      "missing"
+    ],
+    "note": "Zero is right, and the hospital's answer decides it. It only had to guess what the number is for."
+  },
+  "loover.count|loot+lototr": {
+    "is": "fine",
+    "note": "Zero. The hospital says that the overtime ends in October, and by our rule, that decides it."
+  },
+  "lopay.check|lostub": {
+    "is": "fine",
+    "note": "The number is right, and so is the check: 14 old paychecks and 5 new ones make the total on the stub."
+  },
+  "lopay.month|lostub": {
+    "is": "fine",
+    "note": "80 hours at $23.00, 26 times a year, divided by 12. It left out the overtime, as you were asked to."
+  },
+  "lopoff.steps|lopayoff": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "The sum is right for a closing on Friday. But it is on Monday now, so the day and the amount change."
+  },
+  "lopoff.steps|lopayoff+loresc": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "The sum is right for a closing on Friday. But it is on Monday now, so the day and the amount change."
+  },
+  "lopoff.sum|lopayoff": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "The sum is right for a closing on Friday. But it is on Monday now, so the day and the amount change."
+  },
+  "lopoff.sum|lopayoff+loresc": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "The sum is right for a closing on Friday. But it is on Monday now, so the day and the amount change."
+  },
+  "lostud.fits|locred": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "Without our rule, it offers 41% to 43%, and can't say if that is fine with us."
+  },
+  "lostud.fits|locred+lozero": {
+    "is": "fine",
+    "note": "Over the limit by $14, so not yet. A page from the student loan company may change that."
+  },
+  "lostud.part|locred": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "Without our rule, it had to choose how to count the student loan. It gives three answers, and no clear one."
+  },
+  "lostud.part|locred+lozero": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "43.27%, and $14 over. A page with the real payment may change that. Only \"her\" and \"she\" are a guess."
+  }
+}

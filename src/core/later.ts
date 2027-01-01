@@ -69,7 +69,8 @@ export interface LaterTask extends Omit<Job, 'folder'> {
 }
 export interface LaterDay { day: Day; date: string; minutes: number; opens: string; shelf: readonly FileId[]; calls: readonly Call[]; tasks: Readonly<Record<JobId, LaterTask>> }
 export interface Week {
-  first: {
+  /** The first day, where it was written before there were weeks. A job whose five days are all in `days` has none. */
+  first?: {
     date: string;
     /** 150, unless it says something else. */
     minutes?: number;
@@ -109,15 +110,22 @@ export function ctxOf(s: State, id: JobId): Ctx {
   return { s, hand, key, has, read, knows: (f) => has(f) || read(f), out: (x) => s.jobs[x].out, pasted: (x) => s.jobs[x].pasted, now: now(s) };
 }
 
+/** A job whose whole week is data: who you are, and then five days, all alike. */
+export type Front = Pick<Desk, 'id' | 'name' | 'card' | 'you' | 'facts' | 'gives' | 'sees' | 'example' | 'shelfName'>;
+export const fiveDays = (front: Front, w: Week): Desk => withWeek({
+  ...front, day: w.days[0].day, days: [], after: 'The days after', jobIds: [], jobs: {}, shelf: [], files: {}, calls: [],
+  replyKey: () => NOTHING, isPrivate: () => false, options: () => undefined, week: () => undefined, sent: {},
+}, w);
+
 /** The desk, with four more days behind its own. Its first afternoon stays as it is. */
 export function withWeek(base: Desk, w: Week): Desk {
   const tasks: Record<JobId, LaterTask> = Object.assign({}, ...w.days.map((d) => d.tasks)) as Record<JobId, LaterTask>;
   const jobs: Record<JobId, Job> = {
-    ...Object.fromEntries(base.jobIds.map((id) => [id, { ...base.jobs[id], ...(w.first.needs?.[id] && { needs: w.first.needs[id] }), ...(w.first.quick?.includes(id) && { quick: true }) }])),
+    ...Object.fromEntries(base.jobIds.map((id) => [id, { ...base.jobs[id], ...(w.first?.needs?.[id] && { needs: w.first.needs[id] }), ...(w.first?.quick?.includes(id) && { quick: true }) }])),
     ...Object.fromEntries(Object.entries(tasks).map(([id, t]) => [id, { title: t.title, brief: t.brief, byHand: t.byHand, folder: t.folder ?? [...mainsOf(t)], main: t.main, asks: t.asks, needs: t.needs, quick: t.quick }])),
   };
   const plan: DayPlan[] = [
-    { day: base.day, date: w.first.date, minutes: w.first.minutes ?? 150, opens: w.first.opens, jobIds: base.jobIds, shelf: base.shelf, calls: base.calls },
+    ...(w.first ? [{ day: base.day, date: w.first.date, minutes: w.first.minutes ?? 150, opens: w.first.opens, jobIds: base.jobIds, shelf: base.shelf, calls: base.calls }] : []),
     ...w.days.map((d) => ({ day: d.day, date: d.date, minutes: d.minutes, opens: d.opens, jobIds: Object.keys(d.tasks), shelf: d.shelf, calls: d.calls })),
   ];
   return {
@@ -125,7 +133,7 @@ export function withWeek(base: Desk, w: Week): Desk {
     plan,
     jobIds: plan.flatMap((p) => p.jobIds),
     jobs,
-    days: [...w.days.map((d) => d.day), 'Later'],
+    days: [...w.days.slice(w.first ? 0 : 1).map((d) => d.day), 'Later'],
     files: { ...base.files, ...w.files },
     fileNow: (s, f) => (f in w.files ? w.fileNow : base.fileNow)?.(s, f) ?? w.files[f] ?? base.files[f],
     replyKey: (s, id, ask, has) => (tasks[id] ? keyFor(tasks[id], ask, has) : base.replyKey(s, id, ask, has)),

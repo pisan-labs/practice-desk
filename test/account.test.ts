@@ -122,6 +122,17 @@ describe('whose week it is', () => {
     press('Go on with Thursday');
     expect(heading()).toBe('Thursday, October 8');
   });
+  it('writes nothing over an account that could not be read, and asks once it can be', async () => {
+    const f = open(monday());
+    f.kept.a.weeks.set('clerk', { ...monday(), dayN: 3, phase: 'morning', closed: false });
+    f.offline(true);
+    await f.sign(ANA);
+    await settle(600);
+    f.offline(false);
+    press('Go on to Tuesday');
+    await settle(600);
+    expect(f.kept.a.weeks.get('clerk')!.dayN).toBe(3);
+  });
   it('takes the newer copy of the same week', async () => {
     localStorage.setItem('practice-desk-owner', 'a');
     const f = open(monday());

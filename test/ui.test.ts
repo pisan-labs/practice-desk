@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { DESKS, DESK_IDS, GROUPS } from '../src/core/desks';
+import { CARDS, DESKS, DESK_IDS, GROUPS } from '../src/core/desks';
+import * as S from '../src/core/state';
+import { load, readySaved, save } from '../src/core/store';
 import { mountApp } from '../src/ui/app';
 import { ALT } from '../src/ui/pictures';
 
@@ -21,9 +23,37 @@ beforeEach(() => {
   mountApp(root);
 });
 
-it('the start page shows every job once, in three groups of four', () => {
-  expect(GROUPS.map((g) => g.ids.length)).toEqual([4, 4, 4]);
+it('the start page shows every job once, in three groups', () => {
+  expect(GROUPS.map((g) => g.ids.length)).toEqual([6, 5, 4]);
   expect([...root.querySelectorAll('.profession > strong')].map((x) => x.textContent).sort()).toEqual(DESK_IDS.map((id) => DESKS[id].name).sort());
+});
+
+describe('a job that is loaded when somebody sits down', () => {
+  const wait = (): Promise<void> => new Promise((r) => { setTimeout(r, 20); });
+  it('has the same name and the same line on its card', () => {
+    for (const id of DESK_IDS) expect(CARDS[id], id).toEqual({ name: DESKS[id].name, card: DESKS[id].card });
+  });
+  it('says "One moment", and then opens', async () => {
+    delete (DESKS as Partial<typeof DESKS>).payroll;
+    press('Payroll clerk');
+    expect(text()).toContain('One moment.');
+    await wait();
+    expect(root.querySelector('h1')!.textContent).toBe('You are a payroll clerk');
+  });
+  it('opens the one that was pressed last', async () => {
+    delete (DESKS as Partial<typeof DESKS>).payroll;
+    press('Payroll clerk');
+    press('Sales rep');
+    await wait();
+    expect(root.querySelector('h1')!.textContent).toBe('You are a sales rep');
+  });
+  it('is there before a saved week is read, and what is saved is never lost', async () => {
+    save({ ...S.newState('payroll'), phase: 'sort', mode: 'live' });
+    delete (DESKS as Partial<typeof DESKS>).payroll;
+    expect(load()).toBeNull();
+    await readySaved();
+    expect(load()).toMatchObject({ desk: 'payroll', phase: 'sort', mode: 'live' });
+  });
 });
 
 it('the front page shows Polly once, with words for somebody who can\'t see the picture', () => {

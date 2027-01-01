@@ -1,5 +1,5 @@
 /** A pretended sign-in for the copy in a single file, which has no server. Everything stays in this browser. */
-import { asCertificate, asWeek, forAccount, type Account, type Person, type Records } from '../core/account';
+import { asCertificate, asWeeks, forAccount, type Account, type Person, type Records } from '../core/account';
 import type { Certificate } from '../core/score';
 import { h } from '../ui/dom';
 
@@ -20,7 +20,7 @@ export function demoAccount(): Account {
       : h('button', { type: 'button', class: 'plain', onclick: () => set(true) }, 'Pretend to sign in'));
   };
   const records: Records = {
-    weeks: async () => Object.values(read().weeks).map(asWeek).filter((s) => s !== null),
+    weeks: () => asWeeks(Object.values(read().weeks)),
     saveWeek: async (s) => { const k = read(); write({ ...k, weeks: { ...k.weeks, [s.desk]: forAccount(s) } }); },
     dropWeek: async (desk) => { const k = read(); const weeks = { ...k.weeks }; delete weeks[desk]; write({ ...k, weeks }); },
     certificates: async () => read().certificates.map(asCertificate).filter((c) => c !== null),

@@ -14,7 +14,7 @@ function block(b: Block): HTMLElement {
       return h('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Table' },
         h('table', {}, h('thead', {}, h('tr', {}, ...b.head.map((c) => h('th', { scope: 'col' }, ...inline(c))))),
           h('tbody', {}, ...b.rows.map((r) => h('tr', {}, ...r.map((c, i) => (i ? h('td', {}, ...inline(c)) : h('th', { scope: 'row' }, ...inline(c)))))))));
-    default: return h(b.t, {}, ...b.items.map((i) => h('li', {}, ...inline(i))));
+    default: return h(b.t, b.t === 'ol' && b.start ? { start: String(b.start) } : {}, ...b.items.map((i) => h('li', {}, ...inline(i))));
   }
 }
 export const renderMd = (text: string): HTMLElement[] => parse(text).map(block);
