@@ -6,7 +6,7 @@
 [Attached file]
 YEARLY CHECK-UPS
 Printed on Friday, October 16, 2026.
-We call people when their last yearly check is 12 months ago or more. Before that, many insurance plans do not pay.
+We call people when their last yearly check is 12 months ago or more. Before that, some insurance plans do not pay, and neither does Medicare.
 Patient | Last yearly check | Last visit | Next yearly check
 Ballard, Hugh | September 15, 2025 | March 3, 2026, cough | not booked
 Dufour, Ben | November 12, 2025 | November 12, 2025 | not booked
@@ -21,45 +21,42 @@ Who do I have to call from this list, and what do I say?
 
 ## Reply, word for word
 
-**Call these four.** Their last yearly check was 12 months ago or more, and nothing is booked. Longest wait first:
+**Call these four people.** As of October 16, 2026, their last yearly check was 12 or more months ago and they have nothing booked. I put the longest overdue first.
 
-| Patient | Last yearly check |
-|---|---|
-| **Tillman, Dora** | June 3, 2025 |
-| **Ballard, Hugh** | September 15, 2025 |
-| **Reyes, Paula** | September 30, 2025 |
-| **Ostrow, Vera** | October 1, 2025 |
-
-Hugh Ballard was in on March 3, 2026, but that was for a cough, not a yearly check, so he still needs the call.
+| Patient | Last yearly check | Note |
+|---|---|---|
+| Dora Tillman | June 3, 2025 | |
+| Hugh Ballard | September 15, 2025 | His March 2026 visit was for a cough, so it doesn't count as a yearly check |
+| Paula Reyes | September 30, 2025 | |
+| Vera Ostrow | October 1, 2025 | |
 
 **Don't call these three now:**
 
 | Patient | Why |
 |---|---|
-| **Pham, Linh** | Already booked for October 29, 2026 |
-| **Kimura, Ken** | Not 12 months until October 30, 2026 |
-| **Dufour, Ben** | Not 12 months until November 12, 2026 |
+| Linh Pham | Already booked for October 29, 2026 |
+| Ken Kimura | Not due until October 30, 2026. His July visit was for his back |
+| Ben Dufour | Not due until November 12, 2026 |
 
-## What to say
+Put Kimura on your list to call on October 30 and Dufour on November 12. The list was printed on October 16, so if you're calling on a later day, check whether anyone has booked since.
 
-**When they answer:**
-> "Hello, this is [your name] from [practice name]. May I speak to [patient's full name], please?"
+**If they answer**
 
-**When you have the patient:**
-> "Before I go on, could you tell me your date of birth, please? … Thank you. I'm calling because it's time for your yearly check-up. Would you like to book it now? We have [day and time] or [day and time]."
+> "Hello, this is [your name] from [practice name]. May I speak with [patient's full name]?"
+>
+> *(Once you have them, confirm their date of birth.)*
+>
+> "You're due for your yearly check-up. Your last one was on [date]. Would you like to book it now? I have [day and time] or [day and time]."
+>
+> *(After booking)* "You're all set for [day, date, time]. Please bring your insurance card and a list of your medicines."
 
-**When they choose a time:**
-> "You're booked for [day, date, time] with [doctor]. Please bring your insurance card and a list of your medicines. Thank you, and see you then."
+**If you get voicemail or someone else answers**
 
-**If they ask whether insurance will pay:**
-> "It's been more than 12 months since your last one, which many plans ask for. Plans differ, though, so please check with yours using the number on your card."
+> "Hello, this is [your name] from [practice name], with a message for [patient's name]. Please call us back at [number]. Thank you."
 
-**If they say they've already had it somewhere else:**
-> "Thank you for telling me. When and where was that? I'll make a note."
+Keep this one short, and don't mention the check-up or any health details.
 
-**If someone else answers, or you get a machine:**
-> "This is [your name] from [practice name]. Could [patient's name] please call us back at [number]? Thank you."
-
-Don't mention the check-up to anyone but the patient.
-
-**Later:** Call Ken Kimura from October 30 and Ben Dufour from November 12, if they still have nothing booked. The list was printed October 16, so check for new bookings before you call anyone.
+**If they ask:**
+- **"Will my insurance pay?"** "It's been more than 12 months since your last one, which is what many plans look for. Plans differ, so please check with yours to be sure." Don't promise that it's covered.
+- **"I was just there in March"** (Mr. Ballard): "That visit was for your cough. The yearly check-up is a separate visit."
+- **They mention a symptom or a health worry:** don't advise them yourself. Pass it to a nurse or doctor, following your office's usual steps.

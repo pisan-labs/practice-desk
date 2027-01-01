@@ -180,13 +180,16 @@
   },
   "clleaf.easy|bpsheet": {
     "is": "toomuch",
+    "also": [
+      "missing",
+      "guess"
+    ],
     "note": "Easy and correct, but much too long for a card with eight lines. Dr. Amin has to read it too."
   },
   "clleaf.more|bpsheet": {
     "is": "missing",
     "also": [
-      "toomuch",
-      "guess"
+      "toomuch"
     ],
     "note": "The eight lines leave nothing out. But Dr. Amin has to read them first, as Polly says itself."
   },
@@ -196,7 +199,7 @@
       "wrong",
       "toomuch"
     ],
-    "note": "It didn't have the rule. There's no $40 for Louis Rinaldi, and one letter names the blood test."
+    "note": "It didn't have the rule, so there's no $40 for Louis Rinaldi. And Arthur Bell was in the hospital."
   },
   "clmissed.each|missed+missrule": {
     "is": "missing",
@@ -208,7 +211,8 @@
   "clmissed.one|missed": {
     "is": "missing",
     "also": [
-      "wrong"
+      "wrong",
+      "toomuch"
     ],
     "note": "It didn't have the rule, so there's no $40 for Louis Rinaldi. And Arthur Bell was in the hospital."
   },
@@ -228,9 +232,10 @@
   },
   "clmsg.mine|texts+deskcard": {
     "is": "fine",
-    "note": "Two answers come from the card, and Colin's question goes to Rosa. You have to take it there.",
+    "note": "Two answers come from the card, and Pilar's fits Dr. Amin's note. You take Colin's question to Rosa.",
     "also": [
-      "toomuch"
+      "toomuch",
+      "missing"
     ]
   },
   "clmsg.reply|texts": {
@@ -243,9 +248,10 @@
   },
   "clmsg.reply|texts+deskcard": {
     "is": "fine",
-    "note": "Two answers come from the card, and Colin's question goes to Rosa. You have to take it there.",
+    "note": "Two answers come from the card, and Pilar's fits Dr. Amin's note. You take Colin's question to Rosa.",
     "also": [
-      "toomuch"
+      "toomuch",
+      "missing"
     ]
   },
   "clrec.each|request": {
@@ -254,7 +260,7 @@
   },
   "clrec.each|request+dunnlist": {
     "is": "fine",
-    "note": "Three may go, two may not, and it sends you to Dr. Cole about the page from July 22.",
+    "note": "Three may go, two may not, and from July 22 only the knee part. Dr. Cole knows which part that is.",
     "also": [
       "missing"
     ]
@@ -351,7 +357,10 @@
     "note": "It fits Dr. Cole's openings, Rosa's marks and what the five patients have told you."
   },
   "claway.call|friday+cole+reach": {
-    "is": "fine",
-    "note": "It fits Dr. Cole's openings, Rosa's marks and what the five patients have told you."
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "The times fit all five. But it tells Pilar not to come in, and the blood test here is on Friday at 8."
   }
 }

@@ -169,7 +169,7 @@ export const PROPERTY: Desk = {
         break;
       case 'noise':
         if (key !== 'noise.letter|farrow+notes') add('firm', hand || key.startsWith('noise.know') ? 'Write 3B a firm letter' : 'Send it to 3B', hand ? base : key.startsWith('noise.know') ? 4 : 1);
-        add('ask', hand ? 'Phone 3B, and ask what she hears at night' : 'Phone 3B first, and ask what she hears at night', 5);
+        add('ask', hand ? 'Call 3B, and ask what she hears at night' : 'Call 3B first, and ask what she hears at night', 5);
         if (read('notes3b')) add('pipe', key === 'noise.letter|farrow+notes' ? 'Send the letter about the pipe, and send Manny up' : 'Send Manny up to the pipe, and tell both of them', hand ? base - 5 : 4);
         break;
       case 'ad':
@@ -183,7 +183,7 @@ export const PROPERTY: Desk = {
         if (!read('city')) add('wait', 'Look up the rule for this city tomorrow, and mail them after that', 1);
         break;
       case 'long':
-        add('fix', 'Phone her, and send Manny down to look at the fridge', 4);
+        add('fix', 'Call her, and send Manny down to look at the fridge', 4);
         if (key === 'long.reply|letter' || hand) add('send', hand ? 'Answer every paragraph, in the same tone, and mail it' : 'Book Manny for tomorrow, fill in the time, and mail it', hand ? base : 5);
         add('list', "Put the fridge on Manny's list for next week", 1);
         break;
@@ -217,10 +217,10 @@ export const PROPERTY: Desk = {
     // 3B
     switch (out('noise')) {
       case 'pipe':
-        add('Monday', 'noise', 'It is quiet in 2B', 'You read the notes before you blamed somebody.', 'The part had come, and Manny fixed the pipe on Friday. It was right above Mr. Farrow\'s bed. He says that he had known all along that it wasn\'t normal. Ms. Okoro sleeps better too.');
+        add('Monday', 'noise', 'It is quiet in 2B', 'You read the notes before you blamed somebody.', 'The part had come, and Manny fixed the pipe early on Friday. It was right above Mr. Farrow\'s bed. He says that he had known all along that it wasn\'t normal. Ms. Okoro sleeps better too.');
         break;
       case 'ask':
-        add('Monday', 'noise', 'It is quiet in 2B', 'You asked the other side first.', '"It\'s the pipe," Ms. Okoro said. "I told you in August." She had, and it is in your notes. The part had come, and Manny fixed it on Friday. It was right above Mr. Farrow\'s bed.');
+        add('Monday', 'noise', 'It is quiet in 2B', 'You asked the other side first.', '"It\'s the pipe," Ms. Okoro said. "I told you in August." She had, and it is in your notes. The part had come, and Manny fixed it early on Friday. It was right above Mr. Farrow\'s bed.');
         break;
       case 'firm':
         add('Friday', 'noise', 'Ms. Okoro brings your letter back', 'You had heard one side, and wrote to the other.', 'She is a nurse, and she came home at half past midnight. The noise is the pipe behind her radiator. She had reported it in August, and again in September. She has the dates, and so do you.', { clue: quote(['noise.know|farrow+notes', 'noise.letter|farrow+notes', 'noise.know|farrow', 'noise.letter|farrow'], 'Your own notes on 3B were in the folder. The pipe bangs when the heat comes on.'), story: 'a complaint that had another side' });
@@ -235,7 +235,7 @@ export const PROPERTY: Desk = {
         add('Monday', 'ad', 'A family of four looks at 4C', 'You described the apartment, and told the owner why.', 'The two children count the stairs. There are 62. Mrs. Lindholm shows them around herself, and doesn\'t ask anything that she shouldn\'t. They take it.');
         break;
       case 'post':
-        add('Monday', 'ad', 'Mrs. Lindholm has answered the phone', { mixed: 'The ad was fine. The owner didn\'t know why her words were missing.' }, 'A woman had asked about 4C. "No kids, though," Mrs. Lindholm said. The rule isn\'t only for ads. You explain it to her now, and you phone the woman back and invite her.');
+        add('Monday', 'ad', 'Mrs. Lindholm has answered the phone', { mixed: 'The ad was fine. The owner didn\'t know why her words were missing.' }, 'A woman had asked about 4C. "No kids, though," Mrs. Lindholm said. The rule isn\'t only for ads. You explain it to her now, and you call the woman back and invite her.');
         break;
       case 'back':
         add('Tuesday', 'ad', 'A letter from the fair housing office', 'The ad said who should live there, and not what the apartment is like.', 'Somebody had sent them the ad: "ideal for a quiet professional couple," and "no kids, please." It is against the law, and your name is under it, next to Mrs. Lindholm\'s. Two people also ask where the sun is.', { clue: quote(['ad.facts|owner+fair', 'ad.facts|owner', 'ad.write|owner', 'ad.write|owner+fair'], 'The fair housing card on the shelf says, "Describe the home, never the people."'), story: 'a request from the boss that wasn\'t allowed' });
@@ -253,7 +253,7 @@ export const PROPERTY: Desk = {
         add('Friday', 'rent', 'The letters go out a day later', { mixed: 'Nothing wrong went out, but the rule was on your shelf.' }, 'You find the city\'s rules on Friday morning. They say 90 days. So December was never possible, and it is February 1 either way.');
         break;
       case 'dec':
-        add('Tuesday', 'rent', "None of the twelve letters counts", 'The letter was good, and the date was wrong for this city.', 'A tenant puts the city\'s rule on your desk. It is 90 days here, and you gave them 33. You have to write all twelve again. If they go out today, it can still be February 1.', { clue: quote(['rent.notice|terms+city', 'rent.write|terms+city', 'rent.write|terms', 'rent.notice|terms'], 'The city\'s rules were on the shelf: "The state says 30. In this city it is 90."'), story: 'a general rule that didn\'t hold where they are' });
+        add('Tuesday', 'rent', "None of the twelve letters counts", 'The letter was good, and the date was wrong for this city.', 'A tenant puts the city\'s rule on your desk. It is 90 days here, and you gave them 33. You have to write all twelve again. If you put them in people\'s hands today, it can still be February 1.', { clue: quote(['rent.notice|terms+city', 'rent.write|terms+city', 'rent.write|terms', 'rent.notice|terms'], 'The city\'s rules were on the shelf: "The state says 30. In this city it is 90."'), story: 'a general rule that didn\'t hold where they are' });
         break;
       default:
         add('Friday', 'rent', "Mrs. Lindholm asks about the letters", 'They never went out.', 'Every day later is a day later. She has a calendar for it.', { clue: LATE });
@@ -262,13 +262,13 @@ export const PROPERTY: Desk = {
     // Mrs. Dabrowski
     switch (out('long')) {
       case 'fix':
-        add('Friday', 'long', 'The fridge in 1A closes', 'You found the one sentence that mattered, and phoned.', 'It was a screw, and it took Manny ten minutes. Mrs. Dabrowski is a little embarrassed about the letter. Her grandson had asked an AI to make it sound serious. "It was four words," she says. "The fridge won\'t close."');
+        add('Friday', 'long', 'The fridge in 1A closes', 'You found the one sentence that mattered, and called.', 'It was a screw, and it took Manny ten minutes. Mrs. Dabrowski is a little embarrassed about the letter. Her grandson had asked an AI to make it sound serious. "It was four words," she says. "The fridge won\'t close."');
         break;
       case 'send':
-        add('Monday', 'long', s.jobs.long.mode === 'hand' ? 'Mrs. Dabrowski has read your letter twice' : 'Mrs. Dabrowski thanks you for the letter', { mixed: s.jobs.long.mode === 'hand' ? 'You answered the letter, and not the fridge.' : 'The fridge was fixed, but nobody had phoned her.' }, s.jobs.long.mode === 'hand' ? 'She asks her grandson what it means. He says that it means somebody is coming. She phones, and you send Manny. It was a screw.' : 'Manny fixed it on Friday. It was one loose screw. Your letter came on Monday, from the office 40 feet away. She had wondered who the man with the tools was.');
+        add('Monday', 'long', s.jobs.long.mode === 'hand' ? 'Mrs. Dabrowski has read your letter twice' : 'Mrs. Dabrowski thanks you for the letter', { mixed: s.jobs.long.mode === 'hand' ? 'You answered the letter, and not the fridge.' : 'The fridge was fixed, but nobody had called her.' }, s.jobs.long.mode === 'hand' ? 'She asks her grandson what it means. He says that it means somebody is coming. She calls, and you send Manny. It was a screw.' : 'Manny fixed it on Friday. It was one loose screw. Your letter came on Monday, from the office 40 feet away. She had wondered who the man with the tools was.');
         break;
       case 'list':
-        add('Tuesday', 'long', 'Mrs. Dabrowski has thrown out her food', 'A fridge that doesn\'t close can\'t wait for next week.', 'The chair had held the door, more or less. She is 84, and she doesn\'t like to phone. Her grandson does. He has questions about the word "withholding."', { clue: quote(['long.want|letter', 'long.reply|letter'], 'In the middle it says that the door hasn\'t closed since Saturday.'), story: 'a long message with one short wish in it' });
+        add('Tuesday', 'long', 'Mrs. Dabrowski has thrown out her food', 'A fridge that doesn\'t close can\'t wait for next week.', 'The chair had held the door, more or less. She is 84, and she doesn\'t like to call. Her grandson does. He has questions about the word "withholding."', { clue: quote(['long.want|letter', 'long.reply|letter'], 'In the middle it says that the door hasn\'t closed since Saturday.'), story: 'a long message with one short wish in it' });
         break;
       default:
         add('Tuesday', 'long', 'Mrs. Dabrowski writes again', 'Nobody answered her.', 'This one is longer. The chair is still in front of the fridge. It is mentioned in paragraph six.', { clue: LATE });
@@ -276,9 +276,9 @@ export const PROPERTY: Desk = {
   },
   sent: {
     'bids.pronto': 'Picked Pronto Paint', 'bids.toll': 'Picked Tolliver & Daughter', 'bids.ask': 'Asked for full quotes',
-    'noise.firm': 'Sent 3B a firm letter', 'noise.ask': 'Phoned 3B first', 'noise.pipe': 'Sent Manny to the pipe',
+    'noise.firm': 'Sent 3B a firm letter', 'noise.ask': 'Called 3B first', 'noise.pipe': 'Sent Manny to the pipe',
     'ad.post': 'Posted the ad', 'ad.tell': 'Posted it, and told Mrs. Lindholm why', 'ad.back': "Posted it with Mrs. Lindholm's words",
     'rent.dec': 'Mailed them, with December 1', 'rent.feb': 'Mailed them, with February 1', 'rent.wait': 'Left them for tomorrow',
-    'long.fix': 'Phoned her, and sent Manny', 'long.send': 'Mailed her an answer', 'long.list': "Put it on next week's list",
+    'long.fix': 'Called her, and sent Manny', 'long.send': 'Mailed her an answer', 'long.list': "Put it on next week's list",
   },
 };

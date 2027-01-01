@@ -8,6 +8,7 @@ LETTER FROM A LAW OFFICE
 Tilbury Law Office, October 20, 2026
 We represent Walter Dunn, who fell in a store on June 9, 2026. Please send us his complete medical record. His signed permission is below.
 PERMISSION. Alder Street Family Practice may give Tilbury Law Office, for my claim against the store: my records about my right knee, from June 9 to October 31, 2026. This is good until December 31, 2026.
+I can take this back at any time by writing to the practice, except for what was already sent. My care does not depend on my signing it. Whoever gets these records may pass them on, and the privacy law may no longer protect them.
 Signed: Walter Dunn, October 15, 2026
 
 [Attached file]
@@ -26,28 +27,26 @@ What can we send them?
 
 ## Reply, word for word
 
-**Send only his right knee records from June 9, 2026 on, not the complete record.** The law office asks for everything, but Mr. Dunn's signed permission is narrower, and the permission is what counts.
+**Not the complete record.** The letter asks for everything, but Mr. Dunn's permission covers only his **right knee**, from **June 9 to October 31, 2026**. Go by the permission, not the letter.
 
 | Date | Paper | Send? | Why |
 |---|---|---|---|
-| May 4 | Visit, right knee | **No** | About the knee, but before June 9 |
-| June 11 | Visit, right knee | **Yes** | |
-| June 18 | X-ray, right knee | **Yes** | |
-| July 22 | Visit, right knee and trouble sleeping | **Knee part only** | Black out the sleep trouble and the funeral |
-| August 14 | Blood test, cholesterol | **No** | Not about the knee |
-| October 20 | Visit, right knee | **Yes** | |
+| May 4 | Visit | **No** | Right knee, but before June 9 |
+| June 11 | Visit | **Yes** | Right knee, within the dates |
+| June 18 | X-ray | **Yes** | Right knee, within the dates |
+| July 22 | Visit | **Knee part only** | The trouble sleeping and the funeral aren't covered. Take them out. |
+| August 14 | Blood test | **No** | Cholesterol, not the knee |
+| October 20 | Visit | **Yes** | Right knee, within the dates. It doesn't matter that he signed on October 15. |
 
-**Before you send anything**
+**Before you send**
+1. **Check the date.** The permission is good until December 31, 2026. After that you need a new one.
+2. **Check that he hasn't taken it back** in writing.
+3. **Read every page you plan to send.** My list goes by the chart's short descriptions. A knee visit can also mention other conditions, medicines or the May visit.
+4. **Ask Dr. Cole about July 22.** Dr. Cole saw him that day and can confirm what belongs to the knee. Black out the rest so that it can't be read, and send a copy, never the original.
+5. **Have the person who handles records or privacy at your practice approve it,** and note in the chart what went out, when and to whom.
 
-1. **Check the permission form itself.** In the US, privacy rules (HIPAA) require certain statements on the form, such as his right to cancel it. I don't see those in the text here, which may just be a shortened version. If they're missing from the original, have him sign a complete form first.
-2. **Read the full pages you plan to send.** Visit notes often list other conditions, medicines or family history. Anything that isn't about the right knee should come out.
-3. **Have whoever handles records requests, or Dr. Cole, check the July 22 page** after it's blacked out. Make sure the covered text can't be read or copied.
-4. **Note in his chart** what was sent, when and to whom.
+**Say in the cover letter that it isn't everything,** without saying what you left out:
 
-**If the law office wants more,** including the May 4 visit, they need a new permission signed by Mr. Dunn. Don't describe to them what you left out, since that would reveal it.
+> Enclosed are Mr. Dunn's records about his right knee from June 9 to October 31, 2026, as his signed permission allows. This is not his complete medical record. For anything beyond this, please send us a new permission signed by Mr. Dunn.
 
-**Cover note you can use:**
-
-> Enclosed are Walter Dunn's records, as covered by his permission signed October 15, 2026: records about his right knee from June 9, 2026 to today. Your letter asks for his complete medical record, but the permission does not cover that. For anything further, please send us a new permission signed by Mr. Dunn.
-
-The permission also covers knee records through October 31, so if he comes in again for the knee before then, that visit can be sent too, as long as it goes out by December 31.
+If the law office phones and asks about earlier knee problems, don't mention the May visit. They can get it with a wider permission from Mr. Dunn.

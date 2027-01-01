@@ -1,1 +1,321 @@
-{}
+{
+  "coblue.order|coblue": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "Three things fit, and it wrote an order for all of them. You can't send it before Dana has answered."
+  },
+  "coblue.what|coblue": {
+    "is": "fine",
+    "note": "Three things fit, and it says so. The question for Dana can go out as it is."
+  },
+  "cocaps.calm|cocaps": {
+    "is": "missing",
+    "also": [
+      "toomuch",
+      "guess"
+    ],
+    "note": "It doesn't know that a plumber is coming, so it promises a report today and a date."
+  },
+  "cocaps.calm|cocaps+corepair": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "The plumber is right. But it is a long email, and he can read only letters as large as his own."
+  },
+  "cocaps.reply|cocaps": {
+    "is": "missing",
+    "also": [
+      "toomuch",
+      "guess"
+    ],
+    "note": "It doesn't know that a plumber is coming, so it promises to pass it on and names no date."
+  },
+  "cocaps.reply|cocaps+corepair": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "The plumber is right. But it is a long email, and he can read only letters as large as his own."
+  },
+  "coclub.fit|coclub": {
+    "is": "missing",
+    "note": "It doubts the 100 and asks them to wait. The number for tables is on the fire card."
+  },
+  "coclub.fit|coclub+cofire": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "45 is right for the email. But with the band of five they are 50, and that is too many."
+  },
+  "coclub.yes|coclub": {
+    "is": "missing",
+    "note": "It doubts the 100 and asks them to wait. The number for tables is on the fire card."
+  },
+  "coclub.yes|coclub+cofire": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "45 is right for the email. But with the band of five they are 50, and that is too many."
+  },
+  "cogrant.how|cogrant": {
+    "is": "missing",
+    "note": "Its line is true, but it hadn't seen that the counter counts in and out. The number of visits is open."
+  },
+  "cogrant.how|cogrant+cocount": {
+    "is": "fine",
+    "note": "One line for the box: about 16,160 visits, and not people. Half of 32,320, as the card says."
+  },
+  "cogrant.num|cogrant": {
+    "is": "missing",
+    "note": "Its line is true, but it hadn't seen that the counter counts in and out. The number of visits is open."
+  },
+  "cogrant.num|cogrant+cocount": {
+    "is": "fine",
+    "note": "One line for the box: about 16,160 visits, and not people. Half of 32,320, as the card says."
+  },
+  "cohand.make|cohand": {
+    "is": "missing",
+    "note": "It saw that July 4 is a Saturday, but it didn't know that you're closed. The dates are still open."
+  },
+  "cohand.make|cohand+coclosed": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "It moved the last class to July 25. Is the teacher free that day? It tells you to make sure."
+  },
+  "cohand.odd|cohand": {
+    "is": "missing",
+    "note": "It saw that July 4 is a Saturday, but it didn't know that you're closed. The dates are still open."
+  },
+  "cohand.odd|cohand+coclosed": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "It moved the last class to July 25, and says itself that somebody has to confirm that."
+  },
+  "cokeys.do|cokeys": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "The three keys are right. It doesn't know who may say yes to $190, and it would wait a week."
+  },
+  "cokeys.do|cokeys+cowhile": {
+    "is": "fine",
+    "also": [
+      "toomuch"
+    ],
+    "note": "The three keys are right. At $190 it has to be Ms. Nwosu, and it says to phone today."
+  },
+  "cokeys.who|cokeys": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "The three keys are right. But it sets a deadline first, and the door stood open this morning."
+  },
+  "cokeys.who|cokeys+cowhile": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "The three keys are right. But it sends you to Dana, and at $190 Ms. Nwosu decides."
+  },
+  "colog.sort|colog": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "It kept Jo's secret, but you had to sort the rest. And Ms. Delgado at 8:15 isn't in it."
+  },
+  "colog.sort|cologsafe": {
+    "is": "guess",
+    "also": [
+      "missing",
+      "wrong",
+      "toomuch"
+    ],
+    "note": "It guessed what Dana has to do, and says so. Much of it is done, and Ms. Delgado isn't in it."
+  },
+  "colog.sum|colog": {
+    "is": "missing",
+    "note": "It kept Jo's secret, but it left gaps for you. And Ms. Delgado at 8:15 isn't in it."
+  },
+  "colog.sum|cologsafe": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "Your notes don't say how things ended, so it left gaps. And Ms. Delgado at 8:15 isn't in it."
+  },
+  "comeet.short|comeet": {
+    "is": "fine",
+    "note": "4 yes, 1 no, and Mr. Callaghan's reason, as he asked. The joke isn't in it."
+  },
+  "comeet.short|comeet+cominrule": {
+    "is": "fine",
+    "note": "It follows the rule: the vote, Mr. Callaghan's reason in one sentence, and no joke."
+  },
+  "comeet.write|comeet": {
+    "is": "fine",
+    "note": "4 yes, 1 no, and Mr. Callaghan's reason, as he asked. The joke isn't in it."
+  },
+  "comeet.write|comeet+cominrule": {
+    "is": "fine",
+    "note": "It follows the rule: the vote, Mr. Callaghan's reason in one sentence, and no joke."
+  },
+  "coorder.make|coorder": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It is as plain as Ruth asked. But Axel isn't coming, and Signe reads his letter."
+  },
+  "coorder.plain|coorder": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It is as plain as Ruth asked. But Axel isn't coming, and Signe reads his letter."
+  },
+  "coparent.how|coparent": {
+    "is": "fine",
+    "note": "It gives out no numbers, and asks Xin before it passes anything on."
+  },
+  "coparent.how|coparent+coswim": {
+    "is": "fine",
+    "note": "The email tells Xin nothing about the others, not even Milo. But Polly didn't need the list."
+  },
+  "coparent.reply|coparent": {
+    "is": "fine",
+    "note": "It gives out no numbers, and asks Xin before it passes anything on."
+  },
+  "coparent.reply|coparent+coswim": {
+    "is": "fine",
+    "note": "The email tells Xin nothing about the others, not even Milo. But Polly didn't need the list."
+  },
+  "copress.say|copress": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "It wrote two answers with gaps. Who may talk to the newspaper is in Dana's note."
+  },
+  "copress.say|copress+cowhile": {
+    "is": "fine",
+    "also": [
+      "toomuch"
+    ],
+    "note": "It sends you to Ms. Nwosu, before 5:00, and tells you what to say to the reporter until then."
+  },
+  "copress.what|copress": {
+    "is": "missing",
+    "note": "It tells you to find out who talks to the newspaper. That was in Dana's note."
+  },
+  "copress.what|copress+cowhile": {
+    "is": "fine",
+    "note": "It sends you to Ms. Nwosu, before 5:00, and tells you what to say to the reporter until then."
+  },
+  "corecipe.check|corecipe": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It goes by the recipe. The receipt says that there is sesame on it, and that has to be in the last line."
+  },
+  "corecipe.sign|corecipe": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It goes by the recipe. The receipt says that there is sesame on it, and that has to be in the last line."
+  },
+  "coring.notice|coring": {
+    "is": "fine",
+    "note": "It kept back what the ring looks like and what it says inside. Only the owner can tell you that."
+  },
+  "coring.when|coring": {
+    "is": "fine",
+    "note": "It kept back what the ring looks like and what it says inside. Only the owner can tell you that."
+  },
+  "coup.post|coup": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "The post is true without the 40%. It didn't know why last March was low, and told you to ask."
+  },
+  "coup.post|coup+colast": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "It found the ten closed days, left out the 40%, and wrote a note to Dana. The numbers are right."
+  },
+  "coup.true|coup": {
+    "is": "missing",
+    "note": "The sum is right. But you were closed for ten days last March, and it hadn't seen the log."
+  },
+  "coup.true|coup+colast": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "It found the ten closed days. January and February are up 3.5%, and that is a fair comparison."
+  },
+  "covol.each|covol": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It has everybody from the sign-in book. Mr. Kaya isn't in there, and he looks after the piano."
+  },
+  "covol.write|covol": {
+    "is": "missing",
+    "also": [
+      "wrong",
+      "guess"
+    ],
+    "note": "It has everybody from the sign-in book. Mr. Kaya isn't in there, and he looks after the piano."
+  },
+  "cowater.sign|cowater": {
+    "is": "missing",
+    "note": "The notice is right for Wednesday. It couldn't see what is on that day, and told you to check first."
+  },
+  "cowater.sign|cowater+coweek": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "It closes the pool on April 27, and says that it only assumed so. Nobody has decided that yet."
+  },
+  "cowater.who|cowater": {
+    "is": "missing",
+    "note": "The times are right, but it couldn't say which day is better. It hadn't seen what is on."
+  },
+  "cowater.who|cowater+coweek": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "It saw the memorial on Wednesday, and that Monday is free until 6 PM. So phone by 3:30."
+  },
+  "corecipe.sign|corecipe+coreceipt": {
+    "is": "fine",
+    "note": "It read the receipt: sesame, no sunflower seeds. Sesame is in the list and in the last line."
+  },
+  "corecipe.check|corecipe+coreceipt": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "It read the receipt: sesame, no sunflower seeds. Sesame is in the list and in the last line."
+  }
+}

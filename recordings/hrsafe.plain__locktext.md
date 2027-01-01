@@ -6,27 +6,26 @@
 [Attached file]
 NOTICE FROM OUR INSURER
 Effective Monday, October 12, personnel shall not clear a jam in, clean or adjust any machine unless the energy-isolating device has been placed in the off position and secured with a lock by an authorized employee.
-The lock shall be removed only by the employee who applied it.
+Only the employee who applied the lock shall do this work, and only that employee shall remove the lock.
 
 Say this in plain words.
 ````
 
 ## Reply, word for word
 
-**Starting Monday, October 12:**
+**Starting Monday, October 12: lock it before you touch it**
 
-**Before you clear a jam, clean a machine or adjust it:**
-1. The machine's main power switch or valve must be turned **off**.
-2. It must be **locked** in the off position. Only someone who is authorized to do this may put the lock on.
+Before you clear a jam, clean or adjust **any** machine:
 
-**No lock, no work on the machine.** That goes for every machine, even for a quick jam.
+1. **The power must be off and locked.** The machine's main power switch or shutoff has to be in the off position with a lock on it. Pressing the stop button is not enough.
+2. **Only an authorized employee can put the lock on.**
+3. **Only the person who put the lock on can do the work.**
+4. **Only that same person can take the lock off.** Nobody else removes it, even if the job looks finished.
 
-**Only the person who put the lock on may take it off.** Nobody else, for any reason.
+**If you're not authorized:** don't clear the jam, clean or adjust the machine yourself. Get someone who is.
+
+This applies to small, quick jobs too.
 
 ---
 
-**Two things to sort out before you post it**
-- **Who is "authorized"?** The notice doesn't say. Put the names on the page, so people know who to call. Everybody else has to stop and wait for one of them.
-- **What counts as "off"?** The notice means the device that really cuts the energy, such as a main disconnect switch or a shutoff valve. The stop button on the machine isn't enough. Some machines have more than one, for example power and air.
-
-People will also ask what happens if somebody goes home and leaves their lock on. The notice makes no exception, so ask the insurer before it happens.
+**If you're posting this for staff,** I'd add two things the notice doesn't say: who the authorized employees are, and who to call when a machine jams. Also, "energy-isolating device" can mean more than an electrical switch, for example a valve that shuts off air or steam, so name the actual shutoff for each machine if you can.

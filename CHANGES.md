@@ -43,3 +43,7 @@
 2027-01-01 [decision] Each week starts on the weekday its job already had, so that the first afternoons stay as they are. Later days are data, read by one engine (src/core/later.ts).
 2027-01-01 [decision] Expert was too easy: now 90 points, three in four checks right, a real week. Checking counts 35, handing over 15, and a file that the task doesn't need costs the point.
 2027-01-01 [scope] The owner says "Keep putting them online as they are finished, 2-3 at a time".
+
+2027-01-01 [note] Online (PR 6): whole weeks for the instructor, the HR assistant and the receptionist, and the new scoring for the clerk too. Checked on the live site up to the sign-in, not behind it.
+2027-01-01 [note] Facts of seven jobs checked against public pages (305): eight were wrong and are corrected, among them when to call 911, who may clear a locked machine, and a heater left on at night.
+2027-01-01 [note] Online (second batch): whole weeks for the payroll clerk, the office coordinator and the property manager, with those corrections.

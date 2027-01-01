@@ -1,1 +1,314 @@
-{}
+{
+  "prask.each|prthree": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "Every fact in it is right, but only Celeste Baptiste hears about the floor and the stairs."
+  },
+  "prask.each|prthree+prsame": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "All three hear the same. But the elevator and the time are open, and the third floor is a guess."
+  },
+  "prask.one|prthree": {
+    "is": "missing",
+    "note": "The same for all three, as it should be. But the floor, the stairs and the time are still open."
+  },
+  "prask.one|prthree+prsame": {
+    "is": "missing",
+    "also": [
+      "guess",
+      "toomuch"
+    ],
+    "note": "The same for all three. But the stairs and the time are open, and it guessed the third floor."
+  },
+  "prbudget.first|prwish": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "The sums are right. It asks what the one complaint was about, and you know: 61 degrees in 2A."
+  },
+  "prbudget.most|prwish": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "The sums are right. It asks why the frames are on the list, and you know: 61 degrees in 2A."
+  },
+  "prcold.answer|prtemp": {
+    "is": "toomuch",
+    "also": [
+      "missing",
+      "wrong"
+    ],
+    "note": "It promises that Manny comes by, and asks for a time today. He is out until tomorrow."
+  },
+  "prcold.answer|prtemp+prheat": {
+    "is": "toomuch",
+    "also": [
+      "missing",
+      "wrong"
+    ],
+    "note": "It promises that Manny comes today. He is out until tomorrow, and the time is still open."
+  },
+  "prcold.why|prtemp": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "It points to the window, and says that somebody has to go and look. But Manny is out until tomorrow."
+  },
+  "prcold.why|prtemp+prheat": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "The window comes first, and it says to go and look. It knows the city's rule. But Manny is out until tomorrow."
+  },
+  "prdepo.which|prmove": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "It takes off $75 for the oven. But the stove is at the dump, so nobody will ever clean it."
+  },
+  "prdepo.which|prmove+prdeprule": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "It takes off $75 for the oven, if that really gets cleaned. The stove is at the dump, so $1,295 is right."
+  },
+  "prdepo.write|prmove": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "The letter takes off $75 for the oven. But the stove is at the dump, so nobody will ever clean it."
+  },
+  "prdepo.write|prmove+prdeprule": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "The letter takes off $75 for an oven that is at the dump. They get $1,295 back, and not $1,220."
+  },
+  "prdog.owner|prdogm": {
+    "is": "fine",
+    "also": [
+      "toomuch"
+    ],
+    "note": "The dog stays and costs nothing. It mentions papers, but not why Ms. Rahimi needs the dog."
+  },
+  "prdog.owner|prdogm+pranimal": {
+    "is": "fine",
+    "note": "Three sentences: the dog stays, and it costs nothing. Why Ms. Rahimi needs it isn't in there."
+  },
+  "prdog.write|prdogm": {
+    "is": "fine",
+    "also": [
+      "toomuch"
+    ],
+    "note": "It didn't write the demand, because the dog isn't a pet. The owner hears about papers, but not the reason."
+  },
+  "prdog.write|prdogm+pranimal": {
+    "is": "fine",
+    "note": "It wrote no demand, because the dog isn't a pet. Polly is too strict about your note: it names no illness."
+  },
+  "prenter.time|prfit": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "The afternoon is right, but it didn't have the city's rule, and told you to check it."
+  },
+  "prenter.time|prfit+prentry": {
+    "is": "fine",
+    "note": "3:30 gives everybody 24 hours, if the notices are up by 3:30 today. Day, time and reason are in them."
+  },
+  "prenter.write|prfit": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "The afternoon is right, but it didn't have the city's rule, and told you to check it."
+  },
+  "prenter.write|prfit+prentry": {
+    "is": "fine",
+    "note": "It took 3:30, which gives everybody 24 hours. The day, the time and the reason are in the notice."
+  },
+  "prfix.order|prnine": {
+    "is": "fine",
+    "note": "The two dangerous ones are at the top, 1D and 3C, though both people wrote that all is well."
+  },
+  "prfix.two|prnine": {
+    "is": "fine",
+    "note": "The smoke alarm in 1D and the warm outlet in 3C are the right two, and it says why."
+  },
+  "prhear.sum|prlog": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "Too long for five minutes, with gaps, and it tells her what waiting since 2024 has cost."
+  },
+  "prhear.three|prlog": {
+    "is": "toomuch",
+    "also": [
+      "missing",
+      "guess"
+    ],
+    "note": "It brings up the price from 2024, when she said no. It also recommends and promises in your name."
+  },
+  "prinsp.fail|princheck": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "All three repairs are right. But it says that the rest is fine, and there were boxes at the basement exit."
+  },
+  "prinsp.list|princheck": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "All three repairs are right. But the basement exit is only a quick look, and there were boxes in front of it."
+  },
+  "prlate.firm|prhal": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "It didn't have the house rules, so it told you to check the $50. And the letter is hard on him."
+  },
+  "prlate.firm|prhal+prrent": {
+    "is": "missing",
+    "also": [
+      "toomuch"
+    ],
+    "note": "It didn't know that today is the 4th, so there are two letters. And both are stiff, after twelve good years."
+  },
+  "prlate.two|prhal": {
+    "is": "missing",
+    "note": "Two friendly lines, but without the $50. By the house rules it is due from the 4th, and that is today."
+  },
+  "prlate.two|prhal+prrent": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "Two friendly lines, but without the $50. It didn't know that today is the 4th, when it starts."
+  },
+  "prlease.plain|prbuilet": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It counts from the stamp first, so January 31. It asks about the mailbox, and you know: Saturday."
+  },
+  "prlease.when|prbuilet": {
+    "is": "missing",
+    "note": "The rule and both dates are right. It asks when the letter was in the mailbox, and you know that."
+  },
+  "prnight.door|prphones": {
+    "is": "fine",
+    "note": "Every number is right, and it left Manny's evening number off. That one is private."
+  },
+  "prnight.short|prphones": {
+    "is": "fine",
+    "note": "Short, every number is right, and it left Manny's evening number off."
+  },
+  "prpics.list|prold": {
+    "is": "fine",
+    "also": [
+      "toomuch",
+      "guess"
+    ],
+    "note": "A good list, room by room, and it says to look under the sink. It's long, but you can use it."
+  },
+  "prpics.new|prold": {
+    "is": "missing",
+    "note": "The column for 2026 is empty. It said so, and didn't make anything up. Somebody has to go and look."
+  },
+  "prplumb.ask|prbill": {
+    "is": "missing",
+    "note": "The sums are right. It didn't know that travel is free, or that only one plumber came."
+  },
+  "prplumb.ask|prbill+prprices": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "The travel comes off, but $688.40 isn't right. You were there, and only one plumber was."
+  },
+  "prplumb.right|prbill": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "The sums are right. It didn't know that travel is free, or that only one plumber came."
+  },
+  "prplumb.right|prbill+prprices": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "The travel comes off, but $688.40 isn't right. You were there, and only one plumber was."
+  },
+  "prsnow.gaps|prsnowc": {
+    "is": "missing",
+    "note": "The gaps are right. It didn't know the city's rule: clear every day, from one inch on."
+  },
+  "prsnow.gaps|prsnowc+prsnowrule": {
+    "is": "fine",
+    "note": "Less than 3 inches, weekends and ice: it held the contract next to the city's rule, and that is it."
+  },
+  "prsnow.sign|prsnowc": {
+    "is": "missing",
+    "also": [
+      "guess",
+      "toomuch"
+    ],
+    "note": "Good questions, but it didn't have the city's rule. So it told you to look that up first."
+  },
+  "prsnow.sign|prsnowc+prsnowrule": {
+    "is": "wrong",
+    "also": [
+      "missing",
+      "toomuch"
+    ],
+    "note": "The gaps are right. But its email wants an answer before Friday, October 30, and that is today."
+  },
+  "prwater.apart|prwbill": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It didn't have the lease, so it gives two ways to divide. And it asks if there was a leak: 4A, since June."
+  },
+  "prwater.apart|prwbill+prwlease": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It says $68, or $60 after a leak, and leaves that open. On Friday's list, 4A had a running toilet."
+  },
+  "prwater.person|prwbill": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "The sum is right, but it didn't have the lease. The owner pays for water from a broken toilet."
+  },
+  "prwater.person|prwbill+prwlease": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It says $68, or $60 after a leak, and leaves that open. On Friday's list, 4A had a running toilet."
+  }
+}

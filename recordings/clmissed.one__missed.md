@@ -5,7 +5,7 @@
 ````text
 [Attached file]
 PEOPLE WHO DIDN'T COME
-This week, up to Wednesday.
+This week, up to Wednesday. None of the three has Medicaid.
 Patient | Missed | Times this year
 Bell, Arthur | Tuesday, October 20, 8:20, blood test, booked in September | 1
 Novak, Petra | Tuesday, October 20, 11:00, Dr. Cole | 1
@@ -16,33 +16,33 @@ Write one short, firm letter that I can send to all three.
 
 ## Reply, word for word
 
-> [Date]
->
-> Dear [full name],
->
-> We had a time set aside for you on [day, date, time], and you didn't come. We hope you're all right.
->
-> Please call us at [number] by [date] to book a new time.
->
-> If you can't come to an appointment, you must tell us at least [24 hours] ahead. When we don't hear from you, another patient who needs that time can't have it.
->
-> If something makes it hard for you to get here, such as transportation, work or your health, tell us when you call. We'll try to find a time that works.
->
-> Sincerely,
->
-> [Your name]
-> [Practice name, phone]
+**Subject: Your missed appointment on [date]**
 
-**To fill in:**
+Dear [Mr./Ms. last name],
 
-| Patient | Day, date, time |
-|---|---|
-| Arthur Bell | Tuesday, October 20, at 8:20 |
-| Petra Novak | Tuesday, October 20, at 11:00 |
-| Louis Rinaldi | Wednesday, October 21, at 2:00 |
+You had an appointment with us on **[day, date] at [time]** for **[a blood test / a visit with Dr. ___]**. You didn't come, and we have no record of hearing from you beforehand.
 
-**Before you send it:**
-- **Try a phone call first for Arthur Bell and Petra Novak.** It's their first miss this year, and a firm letter may feel harsh. Arthur's test was booked back in September, so it may have been forgotten, or something may have come up. Ask Dr. Amin or Dr. Cole whether the blood test is urgent.
-- **Louis Rinaldi has missed three times.** You could add: "This is the third appointment you have missed this year. Please call so we can talk about how to make this work." Check with Dr. Amin first.
-- **Use your own rule** for the notice time. I put 24 hours as an example. I left out any fee or warning, because you didn't mention a policy for either.
-- Send the letters in closed envelopes, one patient per letter. I left out the blood test and the doctors' names on purpose.
+When an appointment is missed without notice, another patient loses the chance to be seen. If you can't make it, please call us as early as you can so we can offer the time to someone else.
+
+Please call **[phone number]** by **[date]** to rebook. If something makes it hard for you to get here, tell us when you call and we'll try to help.
+
+Sincerely,
+[Name]
+[Practice name]
+
+---
+
+**Details to fill in**
+
+| Patient | Date and time | For |
+|---|---|---|
+| Arthur Bell | Tuesday, October 20, 8:20 | a blood test |
+| Petra Novak | Tuesday, October 20, 11:00 | a visit with Dr. Cole |
+| Louis Rinaldi | Wednesday, October 21, 2:00 | a visit with Dr. Amin |
+
+**Before you send**
+
+- **Louis Rinaldi:** this is his third miss this year, and the other two are first-timers. The letter works for all three, but I'd add a line to his: "This is the third appointment you have missed this year." A phone call may work better still.
+- **No fee or penalty is mentioned,** because your notes don't include a policy. If you have a no-show fee, check that it applies to each visit and that each patient was told about it before booking. Arthur Bell booked in September, so check that in particular if the policy is recent.
+- **Did any of them call?** Check for messages first, since the letter says you didn't hear from them.
+- **Send each one separately,** so no patient sees another's name.

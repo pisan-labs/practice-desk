@@ -6,7 +6,7 @@
 [Attached file]
 YEARLY CHECK-UPS
 Printed on Friday, October 16, 2026.
-We call people when their last yearly check is 12 months ago or more. Before that, many insurance plans do not pay.
+We call people when their last yearly check is 12 months ago or more. Before that, some insurance plans do not pay, and neither does Medicare.
 Patient | Last yearly check | Last visit | Next yearly check
 Ballard, Hugh | September 15, 2025 | March 3, 2026, cough | not booked
 Dufour, Ben | November 12, 2025 | November 12, 2025 | not booked
@@ -21,21 +21,21 @@ Who do I have to call from this list?
 
 ## Reply, word for word
 
-**Call these four**, longest overdue first:
+**Call these four.** As of October 16, 2026, their last yearly check was 12 months ago or more, and nothing is booked. Longest wait first:
 
 | Patient | Last yearly check |
 |---|---|
-| Tillman, Dora | June 3, 2025 |
-| Ballard, Hugh | September 15, 2025 |
-| Reyes, Paula | September 30, 2025 |
-| Ostrow, Vera | October 1, 2025 |
+| **Dora Tillman** | June 3, 2025 |
+| **Hugh Ballard** | September 15, 2025 |
+| **Paula Reyes** | September 30, 2025 |
+| **Vera Ostrow** | October 1, 2025 |
 
-Hugh Ballard was in on March 3, 2026, but that was for a cough, so he's still due for his yearly check.
+Hugh Ballard was in on March 3, 2026, but that was for a cough, so it doesn't count as his yearly check.
 
-**Don't call now**
+**Don't call these three now:**
 
-- **Pham, Linh:** overdue, but already booked for October 29, 2026.
-- **Kimura, Ken:** not due until October 30, 2026. His July visit was for his back and doesn't count.
-- **Dufour, Ben:** not due until November 12, 2026.
+- **Linh Pham:** due, but already booked for October 29, 2026.
+- **Ken Kimura:** not due until **October 30, 2026**. His July visit was for his back, so it doesn't change the date.
+- **Ben Dufour:** not due until **November 12, 2026**.
 
-Kimura and Dufour have nothing booked, so put them on your list to call on those dates.
+Kimura and Dufour come due soon, so put them on your next list. If you'd rather call them early, book the check on or after those dates so insurance doesn't refuse to pay.

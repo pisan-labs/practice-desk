@@ -101,7 +101,7 @@ export function weekPages(c: Ctx) {
   /** Shown on the page that somebody comes back to after fixing something. */
   function fixedLine(s: S.State): Child {
     const id = s.fixed[s.fixed.length - 1];
-    return s.replays > 0 && s.before.length > 0 && Boolean(id) && h('p', { class: 'note-box', role: 'status' }, ...rich(`**Changed: ${c.d().jobs[id].title}.** Now: ${c.sentLabel(id)}.`));
+    return s.replays > 0 && s.before.length > 0 && Boolean(id) && h('p', { class: 'note-box', role: 'status' }, ...rich(`**Changed: ${c.d().jobs[id].title.replace(/([^?])$/, '$1.')}** Now: ${c.sentLabel(id)}.`));
   }
 
   function morning(): HTMLElement {
@@ -115,7 +115,7 @@ export function weekPages(c: Ctx) {
       fixedLine(s),
       h('h2', {}, events.length ? 'What came back' : 'Nothing came back'),
       h('section', { class: 'day' }, ...events.map((e) => c.eventCard(e, quoted, fixButton(e)))),
-      lost > 0 && h('p', {}, ...rich(`**Sorting ${events.filter((e) => e.trouble).length === 1 ? 'this' : 'these'} out takes ${lost} minutes** of your afternoon.${s.mode === 'fix' ? ' Go back and fix it, and you get the minutes back.' : ''}`)),
+      lost > 0 && h('p', {}, ...rich(`**Sorting ${events.filter((e) => e.trouble).length === 1 ? 'this' : 'these'} out takes ${lost} minutes** of your afternoon.${s.mode === 'fix' ? (events.filter((e) => e.trouble).length === 1 ? ' Go back and fix it, and you get the minutes back.' : ' Fix them all, and you get all the minutes back.') : ''}`)),
       button(`Start ${day(s)}`, () => c.go(S.startDay(s, lost)), 'go'));
   }
 

@@ -43,7 +43,7 @@ describe('the recorded replies', () => {
     // A star right behind a word, or at the start of a remark that it points to, is a footnote.
     expect(shown.replace(/(?<=\w)\*(?!\w)|(?<= )\*(?=[A-Z0-9])/g, '')).not.toMatch(/`|\*|<br>|^#|\| /);
     const bare = (t: string): string => t.replace(/[*|>#`\\\s]/g, '').replace(/-+$/, '');
-    const plain = (t: string): string => bare(t.replace(/^```\w*$/gm, '').replace(/<br>/g, ' ').replace(/^\|[-:|]+\|$/gm, '').replace(/^\s*(> ?)?(- |\d+\. |#+ )?/gm, '').replace(/^---$/gm, ''));
+    const plain = (t: string): string => bare(t.replace(/&nbsp;/g, ' ').replace(/^```\w*$/gm, '').replace(/<br>/g, ' ').replace(/^\|[-:|]+\|$/gm, '').replace(/^\s*(> ?)?(- |\d+\. |#+ )?/gm, '').replace(/^---$/gm, ''));
     expect(bare(shown)).toBe(plain(REPLIES[k]).replace(/---/g, ''));
   });
   it('contain every warning that the week quotes', () => {
