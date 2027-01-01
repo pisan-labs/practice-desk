@@ -217,7 +217,7 @@ export const CLAIMS: Desk = {
         break;
       case 'ray':
         add('send', hand ? 'Write him a few lines, with the porch on top, and send them' : 'Send it to Ray', hand ? base : 1);
-        if (!hand) add('both', 'Send it with the porch on top, and phone Mrs. Petrakis about the porch as well', 5);
+        if (!hand) add('both', key === 'ray.visit|calls' ? 'Send it, and phone Mrs. Petrakis about the porch as well' : 'Send it with the porch on top, and phone Mrs. Petrakis about the porch as well', 5);
         else add('both', 'Write it, send it, and phone Mrs. Petrakis about the porch as well', base + 3);
         add('notes', 'Send him the call notes, since everything is in there', 1);
         break;

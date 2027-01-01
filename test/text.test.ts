@@ -10,7 +10,7 @@ import { INSTRUCTOR_QUOTES, SCORE_QUOTES } from '../src/core/desks/instructor';
 import { PAYROLL_QUOTES } from '../src/core/desks/payroll';
 import { CLAIMS_QUOTES, LIMIT_QUOTES, MAY_QUOTES } from '../src/core/desks/claims';
 import { ORDERS_QUOTES, TEXT_QUOTES } from '../src/core/desks/orders';
-import { DELETE_QUOTES, PARALEGAL_QUOTES } from '../src/core/desks/paralegal';
+import { ADVICE_QUOTES, DELETE_QUOTES, PARALEGAL_QUOTES } from '../src/core/desks/paralegal';
 import { PROPERTY_QUOTES } from '../src/core/desks/property';
 import { SALES_QUOTES } from '../src/core/desks/sales';
 import { parse, type Block, type Span } from '../src/core/md';
@@ -21,6 +21,7 @@ const words = (b: Block): string => {
   const line = (l: Span[]): string => l.map((s) => (s.t === 'br' ? ' ' : s.v)).join('');
   switch (b.t) {
     case 'hr': return '';
+    case 'pre': return b.v;
     case 'quote': return b.blocks.map(words).join(' ');
     case 'table': return [b.head, ...b.rows].flat().map(line).join(' ');
     case 'ul': case 'ol': return b.items.map(line).join(' ');
@@ -39,13 +40,13 @@ describe('the recorded replies', () => {
   });
   it.each(Object.keys(REPLIES))('%s is drawn without stray markup and loses no words', (k) => {
     const shown = parse(REPLIES[k]).map(words).join(' ');
-    expect(shown).not.toMatch(/\*|<br>|^#|\| /);
-    const plain = (t: string): string => t.replace(/<br>/g, ' ').replace(/^\|[-:|]+\|$/gm, '').replace(/^\s*(> ?)?(- |\d+\. |#+ )?/gm, '').replace(/^---$/gm, '').replace(/[*|>#\s]/g, '').replace(/-+$/, '');
+    expect(shown).not.toMatch(/`|\*|<br>|^#|\| /);
+    const plain = (t: string): string => t.replace(/^```\w*$/gm, '').replace(/`/g, '').replace(/<br>/g, ' ').replace(/^\|[-:|]+\|$/gm, '').replace(/^\s*(> ?)?(- |\d+\. |#+ )?/gm, '').replace(/^---$/gm, '').replace(/[*|>#\s]/g, '').replace(/-+$/, '');
     expect(plain(shown)).toBe(plain(REPLIES[k]).replace(/---/g, ''));
   });
   it('contain every warning that the week quotes', () => {
     const flat = (t: string): string => t.replace(/\*\*/g, '');
-    for (const quotes of [ACCESS_WARNING, CLERK_QUOTES, HR_QUOTES, SUPPORT_QUOTES, CLINIC_QUOTES, KAREN_QUOTES, INSTRUCTOR_QUOTES, SCORE_QUOTES, PAYROLL_QUOTES, CLAIMS_QUOTES, ORDERS_QUOTES, PARALEGAL_QUOTES, PROPERTY_QUOTES, SALES_QUOTES, MAY_QUOTES, LIMIT_QUOTES, DELETE_QUOTES, TEXT_QUOTES]) for (const [k, line] of Object.entries(quotes)) expect(flat(replyText(k)), k).toContain(line);
+    for (const quotes of [ACCESS_WARNING, CLERK_QUOTES, HR_QUOTES, SUPPORT_QUOTES, CLINIC_QUOTES, KAREN_QUOTES, INSTRUCTOR_QUOTES, SCORE_QUOTES, PAYROLL_QUOTES, CLAIMS_QUOTES, ORDERS_QUOTES, PARALEGAL_QUOTES, PROPERTY_QUOTES, SALES_QUOTES, MAY_QUOTES, LIMIT_QUOTES, DELETE_QUOTES, TEXT_QUOTES, ADVICE_QUOTES]) for (const [k, line] of Object.entries(quotes)) expect(flat(replyText(k)), k).toContain(line);
     expect(flat(replyText('ana.what|note+airule'))).toContain("Don't raise it with him yet");
     expect(flat(replyText('ana.what|note'))).toContain("Don't confront Rob first.");
     expect(flat(replyText('ana.reply|note+airule'))).toContain("Don't raise it with Rob until you've spoken to her and checked with HR how to handle it.");
@@ -62,6 +63,10 @@ it('keeps a numbered list in one piece, with the lines under each item', () => {
 
 it('draws a list inside a list as lines with a dot', () => {
   expect(parse('- One\n  - a\n- Two')).toEqual([{ t: 'ul', items: [[{ t: 'text', v: 'One' }, { t: 'br', dot: true }, { t: 'text', v: 'a' }], [{ t: 'text', v: 'Two' }]] }]);
+});
+
+it('draws something to copy as it is, and code in a line without its marks', () => {
+  expect(parse('Use `B2`:\n\n```\n=IF(B2<C2,"ORDER","")\n```\nDone')).toEqual([{ t: 'p', spans: [{ t: 'text', v: 'Use ' }, { t: 'code', v: 'B2' }, { t: 'text', v: ':' }] }, { t: 'pre', v: '=IF(B2<C2,"ORDER","")' }, { t: 'p', spans: [{ t: 'text', v: 'Done' }] }]);
 });
 
 it('builds the request from what the learner typed and leaves the rest in brackets', () => {

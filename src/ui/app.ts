@@ -98,7 +98,7 @@ export function mountApp(root: HTMLElement): void {
       h('h2', { id: 'about-h', tabindex: '-1' }, 'What is real here, and what is a guess'),
       h('ul', {},
         h('li', {}, h('strong', {}, 'Paulie: '), 'a made-up name for the assistant. Some files on the desks just say "the assistant."'),
-        h('li', {}, h('strong', {}, 'Recorded: '), "Paulie's long replies. They are word for word what a Claude model wrote in December 2026 and January 2027, one try for each combination of files and request."),
+        h('li', {}, h('strong', {}, 'Recorded: '), "Paulie's long replies. They are word for word what a Claude model wrote in December 2026 and January 2027, one try for each combination of files and request. A file that has nothing to do with the request doesn't change the reply."),
         h('li', {}, h('strong', {}, 'Drawn: '), 'the fourteen scans on the accounts payable desk. Paulie was given the same pictures, and read all of them.'),
         h('li', {}, h('strong', {}, 'Put there on purpose: '), 'the words that the clinic\'s phone misheard, the white line in Craig\'s email, and the names under the paralegal\'s black boxes. Paulie\'s own replies have no planted mistakes.'),
         h('li', {}, h('strong', {}, 'Real: '), 'the articles on the instructor\'s reading list. Each was looked up afterwards, and they all exist. The Social Security limits on the payroll desk are real too, and so are the court days that the paralegal counts.'),

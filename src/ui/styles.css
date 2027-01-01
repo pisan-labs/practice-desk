@@ -274,3 +274,7 @@ footer .link { font-size: 15px; }
 .paper.form:has(.requests) { padding: 14px; }
 .paper.form .scroll { margin-bottom: 0; }
 .paper.form .requests :is(th, td) { padding-right: 8px; }
+
+/* Something to copy, in a reply: a formula or a small table */
+pre.code { overflow-x: auto; margin: 0 0 12px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; font-size: 15px; tab-size: 8; }
+code { overflow-wrap: anywhere; }

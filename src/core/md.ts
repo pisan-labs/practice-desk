@@ -1,16 +1,18 @@
 /** The small part of Markdown the recorded replies use, as plain data. */
-export type Span = { t: 'text' | 'strong' | 'em'; v: string } | { t: 'br'; dot?: true };
+export type Span = { t: 'text' | 'strong' | 'em' | 'code'; v: string } | { t: 'br'; dot?: true };
 export type Block =
   | { t: 'h'; level: number; spans: Span[] }
   | { t: 'p'; spans: Span[] }
   | { t: 'ul' | 'ol'; items: Span[][] }
   | { t: 'quote'; blocks: Block[] }
   | { t: 'table'; head: Span[][]; rows: Span[][][] }
+  | { t: 'pre'; v: string }
   | { t: 'hr' };
 
 export function spans(text: string): Span[] {
-  return text.split(/(\*\*.+?\*\*(?!\*)|\*[^*\s][^*]*\*|<br>)/).filter(Boolean).map((v): Span => {
+  return text.split(/(`[^`]+`|\*\*.+?\*\*(?!\*)|\*[^*\s][^*]*\*|<br>)/).filter(Boolean).map((v): Span => {
     if (v === '<br>') return { t: 'br' };
+    if (/^`[^`]+`$/.test(v)) return { t: 'code', v: v.slice(1, -1) };
     // Italics inside bold are drawn as bold.
     if (/^\*\*.+\*\*$/.test(v)) return { t: 'strong', v: v.slice(2, -2).replace(/\*/g, '') };
     return /^\*[^*]+\*$/.test(v) ? { t: 'em', v: v.slice(1, -1) } : { t: 'text', v };
@@ -29,6 +31,7 @@ export function parse(md: string): Block[] {
     const line = lines[i];
     if (!line.trim()) { i++; continue; }
     if (/^---+$/.test(line)) { out.push({ t: 'hr' }); i++; continue; }
+    if (/^```/.test(line)) { const j = take(/^(?!```)/, i + 1); out.push({ t: 'pre', v: lines.slice(i + 1, j).join('\n') }); i = j + 1; continue; }
     const h = line.match(/^(#{1,4}) (.*)/);
     if (h) { out.push({ t: 'h', level: h[1].length, spans: spans(h[2]) }); i++; continue; }
     if (/^>/.test(line)) { const j = take(/^>/, i); out.push({ t: 'quote', blocks: parse(lines.slice(i, j).map((l) => l.replace(/^> ?/, '')).join('\n')) }); i = j; continue; }
@@ -49,7 +52,7 @@ export function parse(md: string): Block[] {
       for (; i < lines.length && /^(- | {2,}\S)/.test(lines[i]); i++) { if (lines[i].startsWith('- ')) items.push(spans(lines[i].slice(2))); else items[items.length - 1].push(...under(lines[i])); }
       out.push({ t: 'ul', items }); continue;
     }
-    const j = Math.max(i + 1, take(/^(?!>|\||- |\d+\. |#|---)\S/, i));
+    const j = Math.max(i + 1, take(/^(?!>|\||- |\d+\. |#|---|```)\S/, i));
     out.push({ t: 'p', spans: lines.slice(i, j).flatMap((l, n): Span[] => (n ? [{ t: 'br' }, ...spans(l)] : spans(l))) });
     i = j;
   }

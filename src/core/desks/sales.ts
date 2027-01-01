@@ -32,21 +32,21 @@ export const SALES: Desk = {
   you: 'a sales rep',
   facts: [
     'You sell boxes for **Halden Packaging**. Your customers are bakeries and small food companies.',
-    'It is **Wednesday, November 4, 1:30 PM**. Imani, the sales manager, adds up the month at **4:00**.',
+    'It is **Wednesday, November 4, 1:30 PM**. Imani, the sales manager, makes her forecast for November at **4:00**.',
   ],
   gives: 'The company',
   example: {
     title: 'a line about a delivery',
     scene: 'A customer wants to know when the boxes will come.',
     attaches: 'the delivery slip',
-    file: 'Castle Bakery, 800 pcs, leaves Thu 11/5, 2 days on the road.',
+    file: 'Castle Bakery, 800 pcs, leaves Fri 11/6, 2 days on the road.',
     ask: 'Write one line to the customer.',
-    reply: 'Your 800 boxes leave us on Thursday, November 5, and should be with you on Saturday, November 7.',
+    reply: 'Your 800 boxes leave us on Friday, November 6, and should be with you on Sunday, November 8.',
     checks: [
       ['How many', '800, as on the slip.'],
-      ['Thursday, November 5', 'as on the slip.'],
-      ['Saturday, November 7', 'Paulie added two days. The sum is right.'],
-      ['What Paulie couldn\'t know', 'the truck doesn\'t run on weekends. You change it to Monday, November 9.'],
+      ['Friday, November 6', 'as on the slip.'],
+      ['Sunday, November 8', 'Paulie added two days. The sum is right.'],
+      ['What Paulie couldn\'t know', 'the truck doesn\'t run on weekends. You change it to Tuesday, November 10.'],
     ],
     done: 'With that changed, you send it.',
   },
@@ -163,8 +163,8 @@ export const SALES: Desk = {
     switch (id) {
       case 'notes':
         add('count', 'Count her for $24,000 this month. She said that it sounds good', hand ? base : 1);
-        add('maybe', 'Put her down for January, and send the sample and the price for 10,000', hand ? base + 2 : 5);
-        add('wait', 'Put her down for January, and wait for her to call', hand ? base : 2);
+        add('maybe', 'Put her down as "maybe, January," and send the sample and the price for 10,000', hand ? base + 2 : 5);
+        add('wait', 'Put her down as "maybe, January," and wait for her to call', hand ? base : 2);
         break;
       case 'fair':
         add('same', hand ? 'Write one friendly message, and send it to all six' : key === 'fair.gap|cards' ? 'Leave the gap out, and send the same message to all six' : 'Make it one message, and send it to all six', hand ? 10 : 3);
@@ -202,7 +202,7 @@ export const SALES: Desk = {
     // Colette
     switch (out('notes')) {
       case 'maybe':
-        add('Monday', 'notes', "Colette's brother phones", 'You wrote down what she said, and not what you had hoped.', 'The sample came on Friday, and he likes the blue one too. They want 10,000, in January. That is half of it, and it is a real order. Nobody has to take anything back.');
+        add('Monday', 'notes', "Colette's brother phones", 'You wrote down what she said, and not what you had hoped.', 'The sample came on Friday, and he likes the blue one too. They want 10,000, in January. That is half of it, and it is a real order. Imani had it down as a maybe, so nobody has to take anything back.');
         break;
       case 'wait':
         add('Tuesday', 'notes', 'Colette hasn\'t called', { mixed: 'The number was honest, but she had asked you for two things.' }, 'She is waiting for a sample of the blue one, and for a price. You are waiting for her call. It takes until Tuesday before one of you notices.');
@@ -220,7 +220,7 @@ export const SALES: Desk = {
         add('Friday', 'fair', 'Leila has ordered her 500 boxes', 'You phoned the one who was in a hurry, and wrote like yourself to the others.', 'They go out next week, well before Christmas. Joe sends the photo of the jars. Stan writes back that he is still happy with his supplier, and that he would like one of the pens.');
         break;
       case 'send':
-        add('Friday', 'fair', 'Leila has bought her boxes from somebody else', { mixed: 'Good messages went out. The one in a hurry needed a phone call.' }, 'Joe and Bianca write back, and so does Graham, about the puppy. Leila had answered you within the hour, with the size. By the time you saw it, somebody else had phoned her. It was only 500 boxes. Next year it will be 5,000.');
+        add('Friday', 'fair', 'Leila has bought her boxes from somebody else', { mixed: 'Good messages went out. The one in a hurry needed a phone call.' }, 'Joe and Bianca write back, and so does Graham, about the puppy. But somebody else had phoned Leila at two o\'clock. "They were quicker," she writes. It was only 500 boxes. Next year it will be 5,000.');
         break;
       case 'same':
         add('Friday', 'fair', 'Graham and Deepa put their phones next to each other', 'Six people got the same personal message.', 'They work at the same company, two desks apart. "It was good to meet you, and thanks for stopping to talk," it says, twice. Stan had told you that he was happy with his supplier, and now he knows that you weren\'t listening. Leila has bought from somebody else.', { clue: quote(['fair.gap|cards', 'fair.each|cards'], 'You had written something about each of them on the back of the cards.'), story: 'a personal message that wasn\'t' });

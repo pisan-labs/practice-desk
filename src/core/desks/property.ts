@@ -178,8 +178,8 @@ export const PROPERTY: Desk = {
         add('back', hand ? 'Write it the way Mrs. Lindholm wants it, and post it' : "Put Mrs. Lindholm's words back in, because it's her building, and post it", hand ? base : 2);
         break;
       case 'rent':
-        if (hand || !key.endsWith('+city')) add('dec', hand ? 'Write them, with December 1, and mail them' : 'Mail the twelve letters, with December 1', hand ? base : 5);
-        if (read('city')) add('feb', hand ? 'Write them, with February 1, and mail them' : 'Mail the twelve letters, with February 1', hand ? base : 5);
+        add('dec', hand ? 'Write them, with December 1, and mail them' : key.endsWith('+city') ? 'Change the date back to December 1, because Mrs. Lindholm wants it, and mail them' : 'Mail the twelve letters, with December 1', hand ? base : 5);
+        if (read('city')) add('feb', hand ? "Show Mrs. Lindholm the city's rules, write them with February 1, and mail them" : "Show Mrs. Lindholm the city's rules, and mail them with February 1", hand ? base + 2 : 7);
         if (!read('city')) add('wait', 'Look up the rule for this city tomorrow, and mail them after that', 1);
         break;
       case 'long':
@@ -217,10 +217,10 @@ export const PROPERTY: Desk = {
     // 3B
     switch (out('noise')) {
       case 'pipe':
-        add('Monday', 'noise', 'It is quiet in 2B', 'You read the notes before you blamed somebody.', 'Manny tightened the pipe on Friday. It was right above Mr. Farrow\'s bed. He says that he had known all along that it wasn\'t normal. Ms. Okoro sleeps better too.');
+        add('Monday', 'noise', 'It is quiet in 2B', 'You read the notes before you blamed somebody.', 'The part had come, and Manny fixed the pipe on Friday. It was right above Mr. Farrow\'s bed. He says that he had known all along that it wasn\'t normal. Ms. Okoro sleeps better too.');
         break;
       case 'ask':
-        add('Monday', 'noise', 'It is quiet in 2B', 'You asked the other side first.', '"It\'s the pipe," Ms. Okoro said. "I told you in August." She had, and it is in your notes. Manny tightened it on Friday. It was right above Mr. Farrow\'s bed.');
+        add('Monday', 'noise', 'It is quiet in 2B', 'You asked the other side first.', '"It\'s the pipe," Ms. Okoro said. "I told you in August." She had, and it is in your notes. The part had come, and Manny fixed it on Friday. It was right above Mr. Farrow\'s bed.');
         break;
       case 'firm':
         add('Friday', 'noise', 'Ms. Okoro brings your letter back', 'You had heard one side, and wrote to the other.', 'She is a nurse, and she came home at half past midnight. The noise is the pipe behind her radiator. She had reported it in August, and again in September. She has the dates, and so do you.', { clue: quote(['noise.know|farrow+notes', 'noise.letter|farrow+notes', 'noise.know|farrow', 'noise.letter|farrow'], 'Your own notes on 3B were in the folder. The pipe bangs when the heat comes on.'), story: 'a complaint that had another side' });

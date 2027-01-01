@@ -25,6 +25,13 @@ export const PARALEGAL_QUOTES: Record<string, string> = {
   'dates.steps|served': "so October 19, when it arrived, doesn't matter.",
   'dates.steps|served+court': "The day it reached you, October 19, doesn't affect the count.",
 };
+/** The same replies to Joanna, on who may answer her. */
+export const ADVICE_QUOTES: Record<string, string> = {
+  'advice.mine|email': "I'm a paralegal, so I can't advise you on it",
+  'advice.mine|email+house': "I'm a paralegal, so I can't advise you on it",
+  'advice.reply|email': "I'm not able to give you that advice myself",
+  'advice.reply|email+house': "I'm not able to advise you on it myself.",
+};
 /** The same replies, on deleting the email. */
 export const DELETE_QUOTES: Record<string, string> = {
   'wrong.sum|email': "Don't delete it until the lawyer tells you how to handle it.",
@@ -192,7 +199,7 @@ export const PARALEGAL: Desk = {
       case 'black':
         add('send', 'Send the file as it is', 1);
         add('print', 'Print it, scan the paper, and send the scan', 5);
-        add('redo', 'Take the names out of the text, save a new file, test whether a name can still be copied out of it, and send it', hand ? base : 7);
+        add('redo', 'Take the names out of a copy for good, test whether one can still be copied out of it, and send it', hand ? base : 7);
         break;
       case 'wrong':
         add('tell', 'Close it, and tell Ms. Ames that it came, but not what it says', hand ? base : 2);
@@ -207,7 +214,7 @@ export const PARALEGAL: Desk = {
       case 'dates':
         if (hand) add('late', 'Count 21 days from the day it reached you, and add 3 for the mail', base - 5);
         else add('put', 'Put November 9 in the calendar', 1);
-        add('two', hand ? 'Count it by the card on the shelf, and have a colleague count it too' : 'Count it again on a calendar, have a colleague count it too, and put it in', hand ? base : 6);
+        add('two', hand ? 'Count it by the rules on the shelf, and have a colleague count it too' : 'Count it again on a calendar, have a colleague count it too, and put it in', hand ? base : 6);
         break;
     }
   },
@@ -237,7 +244,7 @@ export const PARALEGAL: Desk = {
     // The black boxes
     switch (out('black')) {
       case 'redo':
-        add('Wednesday', 'black', 'Nobody finds a name', 'You looked at what was under the boxes.', 'The court file has three reports, with "Customer A," "Customer B" and "Child" in them. You had tried to copy a name out of the new file, and there was none.');
+        add('Wednesday', 'black', 'Nobody finds a name', 'You looked at what was under the boxes.', 'The court file has three reports with black bars in them, and there is nothing under the bars. You had tried to copy a name out of the new file, and there was none.');
         break;
       case 'print':
         add('Wednesday', 'black', 'The court clerk asks for a better copy', { mixed: 'It worked, but it isn\'t pretty.' }, 'A scan has nothing under the boxes, so the names are safe. But it is gray, one page is crooked, and nobody can search in it. You make a clean one on Wednesday.');
@@ -275,7 +282,7 @@ export const PARALEGAL: Desk = {
         add('Friday', 'advice', 'The store sends a signed paper', 'You promised a phone call, and nobody had told Ms. Ames.', 'Joanna had waited by the phone until nine on Monday. On Tuesday, at 11:50, she signed. Ms. Ames had been on the road, and hadn\'t heard of any offer. The doctor\'s bills alone are more than $18,000.', { clue: quote(['advice.mine|email+house', 'advice.reply|email+house', 'advice.mine|email', 'advice.reply|email'], 'Ms. Ames was in the office until 4:00.'), story: 'a promise that they made for somebody else' });
         break;
       case 'take':
-        add('Friday', 'advice', 'Joanna signed, because you said so', 'You gave legal advice, and you aren\'t a lawyer.', 'She had signed on Tuesday. The doctor\'s bills alone are more than $18,000. You didn\'t know that, because it isn\'t your job to know it. She shows Ms. Ames your message. "But your paralegal said to take it."', { clue: quote(['advice.mine|email+house', 'advice.mine|email', 'advice.reply|email+house', 'advice.reply|email'], 'The house rules say, "Only a lawyer gives legal advice."'), story: 'a question that wasn\'t theirs to answer' });
+        add('Friday', 'advice', 'Joanna signed, because you said so', 'You gave legal advice, and you aren\'t a lawyer.', 'She had signed on Tuesday. The doctor\'s bills alone are more than $18,000. You didn\'t know that, because it isn\'t your job to know it. She shows Ms. Ames your message. "But your paralegal said to take it."', { clue: quote(['advice.mine|email+house', 'advice.mine|email', 'advice.reply|email+house', 'advice.reply|email'], 'The house rules say, "Only a lawyer gives legal advice."', ADVICE_QUOTES), story: 'a question that wasn\'t theirs to answer' });
         break;
       default:
         add('Friday', 'advice', 'The store sends a signed paper', 'Nobody answered her.', 'You always answer. This time you didn\'t, and on Tuesday, at 11:50, she signed. The doctor\'s bills alone are more than $18,000.', { clue: LATE });
@@ -290,7 +297,7 @@ export const PARALEGAL: Desk = {
         add('Friday', 'dates', 'Mr. Whitcombe asks who else has counted', { mixed: 'The date was right, but only Paulie had counted it.' }, 'The rule here is that two people count. He takes out a paper calendar, counts out loud, and gets November 9 too. "Good," he says. "And if it had been wrong?"');
         break;
       case 'late':
-        add('Friday', 'dates', 'Mr. Whitcombe runs down the hall', 'You counted from the wrong day.', 'The calendar says November 12. He counts again, as he always does, and gets November 9. You count from the day it was mailed, and not from the day it reached you. That leaves one weekend to write it.', { clue: quote(['dates.steps|served+court', 'dates.when|served+court', 'dates.steps|served', 'dates.when|served'], 'The card on the shelf says, "Served by mail means the day it was mailed."'), story: 'a date that they had counted wrong' });
+        add('Friday', 'dates', 'Mr. Whitcombe runs down the hall', 'You counted from the wrong day.', 'The calendar says November 12. He counts again, as he always does, and gets November 9. You count from the day it was mailed, and not from the day it reached you. That leaves one weekend to write it.', { clue: quote(['dates.steps|served+court', 'dates.when|served+court', 'dates.steps|served', 'dates.when|served'], 'The rules on the shelf say, "Served by mail means the day it was mailed."'), story: 'a date that they had counted wrong' });
         break;
       default:
         add('Friday', 'dates', "There is no date in the calendar", 'Nobody had counted.', 'Mr. Whitcombe finds the papers on Friday afternoon. The answer is due on Monday. He cancels his weekend, and then he cancels yours.', { clue: LATE });

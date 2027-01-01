@@ -4,7 +4,7 @@ One afternoon at somebody else's desk, with a pile of work and an AI assistant
 called Paulie. You decide what to hand over, what to check and what to do yourself. Then you see
 what happens in the days after, and it depends on what you did.
 
-Six desks:
+Twelve desks, in three groups on the start page:
 
 - **Office coordinator:** six jobs at a community center. It can only use what you
   give it, and you have to know what to give.
@@ -21,6 +21,19 @@ Six desks:
 - **College instructor:** five jobs before class. Marks need your guide and your
   reading, no tool can say who wrote a paper, and it pays to try your own homework on
   the assistant first.
+- **Payroll clerk:** five jobs before the pay file leaves. A right answer to the wrong
+  question, a yearly number to look up at its source, and an estimate that isn't a record.
+- **Insurance claims processor:** five jobs. A date that doesn't fit the sentence next to
+  it, a file to read from both sides, a warning that belongs on top, plain words that
+  promise too much, and a no that needs a second look.
+- **Order entry and inventory clerk:** five jobs before the truck leaves. Five of what, why
+  a number is off, and what a spreadsheet does to an answer that was right.
+- **Paralegal:** five jobs. Quotes need their source, a black box hides nothing, some mail
+  mustn't be read or pasted, and some questions are for the lawyer.
+- **Property manager:** five jobs. Three prices for three different jobs, the other side of
+  a complaint, your city's rule and not the general one, and one line in a long letter.
+- **Sales rep:** five jobs. A maybe isn't a yes, a stronger sentence is a bigger promise,
+  and a hard talk can be rehearsed.
 
 Live at https://practice-desk.hintwise.org. The reasoning is in the design document
 "AI at work simulator: design".
@@ -51,8 +64,10 @@ runs on Netlify alone, with neither Render nor Supabase.
 - **Recorded:** the assistant's replies. Each is word for word what a current
   Claude model wrote, one try for each combination of request and files that
   matters: 29 on 26 December 2026 (coordinator), 46 on 29 December (clerk and HR) and
-  74 on 31 December (support, medical office, instructor and two for HR). `recordings/` holds each prompt with its reply, and a test compares them
-  with what the page shows. The model reworded two of the HR replies
+  74 on 31 December (support, medical office, instructor and two for HR), and 116 on
+  1 January 2027 (payroll, claims, orders, paralegal, property and sales). `recordings/`
+  holds each prompt with its reply, and a test compares them with what the page shows.
+  Seventeen of the last 116 replaced a first recording, because a file had changed. The model reworded two of the HR replies
   (`list.who|full`, `short.top|apps`) before it finished, to take out pronouns it had
   guessed from names. Three Spanish replies with the staff list attached
   (`span.*|lucia*+team`) and two for Theo (`leave.*|email+new`) lost a line about nothing
@@ -62,7 +77,8 @@ runs on Netlify alone, with neither Render nor Supabase.
   assistant wasn't given and what the person does with a right answer.
 - **Put there on purpose:** two words that the phone misheard in the voicemail list
   (medical office), and a hidden white line in a customer's email that speaks to the
-  assistant (support). Both are in what the assistant was given, not in its replies.
+  assistant (support), and three names under the paralegal's black boxes. All are in what
+  the assistant was given, not in its replies.
 - **Edited after recording:** "my son" was added to Sam's email, because one reply
   assumed it. Two Marl Hill lines were added to the clerk's list of paid bills, to
   match the produce account. The staff list has a new title.
@@ -92,10 +108,23 @@ runs on Netlify alone, with neither Render nor Supabase.
   be told, and transcription that invents words. Instructor: AI detectors wrong about
   people writing in a second language, a university switching its detector off, AI
   marking short answers more kindly than people do, and trying an assignment in an AI
-  tool first.
-- **Real:** the articles in the instructor's reading lists were looked up and exist.
+  tool first. Payroll: overtime week by week, the bank holiday of 11 November 2026, the
+  Social Security limits, estimates for a missing timesheet, and missed deductions taken
+  twice. Claims: leading questions tilting an answer, summaries dropping limits, and plain
+  words changing what a contract says. Orders: units of measure as a source of wrong orders,
+  spreadsheets dropping leading zeros and making dates, text counting as more than any
+  number, and latex allergy. Paralegal: names read from under black boxes in a court filing
+  (2019), telling the sender about mail sent by mistake, only lawyers giving advice, and
+  Rules 5, 6 and 12 on counting days. Property: fair housing rules for ads, and cities that
+  ask for more notice than their state. Sales: taking interest for a yes, claims needing
+  proof, and models knowing little about small companies.
+- **Real:** the articles in the instructor's reading lists were looked up and exist. So are
+  the Social Security limits for 2026 and 2027, from ssa.gov.
+- **Not found in any source:** that claims offices check every no first, and how often a
+  property manager gets a letter written by AI. Both are our own sense of it.
 - **Only true here:** the refund rule, the leave policy, the account codes, the
-  kettle, the marking guide, the college's honesty rule and the rules about AI.
+  kettle, the marking guide, the college's honesty rule, what the
+  insurer pays, the city's 90 days, the law firm's house rules and the rules about AI.
 - **Empty on purpose:** the story slots. They wait for people who do the job, and the
   page doesn't show them until then.
 
@@ -108,12 +137,12 @@ Node 22.18 or later.
 
     npm ci
     npm run dev         # local server
-    npm run check       # lint, 218 tests, types and the build: before every commit
+    npm run check       # lint, 370 tests, types and the build: before every commit
     npm run single      # writes dist/practice-desk.html, one file that opens from disk
 
 `src/core/` is the scenarios and their rules, with no page code. `desks/` holds one
 file for each desk: its jobs, files, choices, which recording is shown and what
-comes back. `types.ts` says what a desk is made of, `state.ts` is the clock and the
+comes back. `desks/index.ts` also has the three groups of the start page. `types.ts` says what a desk is made of, `state.ts` is the clock and the
 moves, `week.ts` collects the days after. `src/ui/` draws it. No runtime
 dependencies. To add a desk, write its file, add it to `desks/index.ts`, and record
 its replies: the tests list what is missing.
@@ -128,11 +157,12 @@ newer one broke the first Netlify build of another app.
 
 ## Tested
 
-- 218 automated tests, including 1,000 random afternoons at each desk that all end by
+- 370 automated tests, including 1,000 random afternoons at each desk that all end by
   4:00 with a complete set of days after, and that between them reach every choice, and
   1,500 random presses on the drawn page at each desk.
-- A different model than the one that wrote it played all six desks as somebody who skims
-  (31 December, three rounds), through a text view of the page. That is not a person.
+- A different model than the one that wrote it played the first six desks as somebody who skims
+  (31 December, three rounds) and the newer six as a skimmer and as a careful player
+  (1 January 2027, two rounds, every task again with other choices), through a text view of the page. That is not a person.
 - After it went live on 31 December, a model played all six desks on the live site in
   Chromium: support and receptionist at 500 by 900, the other four at 1280 by 900, the
   instructor in dark mode. About 20 small faults, fixed the same day.
@@ -140,7 +170,12 @@ newer one broke the first Netlify build of another app.
   800 (light) and 390 by 844 (dark, touch), all handed over and all by hand at the
   newer five, and about 12,000 random presses across the six (20,600 earlier on the
   first three). No script errors, no dead ends, nothing wider than the screen.
-- The five newer scenarios were read once more for contradictions, by a model and not
+- The six desks of January 2027, in headless Chromium: each played through at 1280 by 800
+  (light) and 390 by 844 (dark, touch), every file opened, and about 9,000 random presses at
+  phone width. One formula ran over the edge of a phone, and was fixed. The start page was
+  looked at from 320 to 1280 wide.
+- They were read once more for contradictions as well, by a model: 46 points, fixed.
+- The five scenarios before them were read once more for contradictions, by a model and not
   by a person. The faults it found (20 in the first two, about 25 in the last three)
   were fixed.
 

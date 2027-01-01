@@ -22,6 +22,7 @@ export const PAYROLL_QUOTES: Record<string, string> = {
   'owen.guess|curtis': 'an estimate would miss any overtime or time off this period.',
   'owen.guess|curtis+rules': 'Ask Owen first.',
   'owen.do|curtis': "Don't enter 80 on Curtis's word alone.",
+  'owen.do|rules': 'Try to reach Owen now, by call or text as well as email',
   'owen.do|curtis+rules': "Don't enter 80 just because Curtis said so.",
 };
 
@@ -152,7 +153,7 @@ export const PAYROLL: Desk = {
       case 'raise': return has('rates') ? `${ask}|rates` : NOTHING;
       // A plain question, so it gets an answer with nothing attached as well.
       case 'base': return has('ssa') ? `${ask}|ssa` : has('setup') ? `${ask}|sheet` : `${ask}|none`;
-      case 'owen': return has('curtis') ? `${ask}|curtis${has('rules') ? '+rules' : ''}` : NOTHING;
+      case 'owen': return has('curtis') ? `${ask}|curtis${has('rules') ? '+rules' : ''}` : has('rules') && ask === 'owen.do' ? `${ask}|rules` : NOTHING;
     }
     return NOTHING;
   },
@@ -176,7 +177,7 @@ export const PAYROLL: Desk = {
         else if (!key.includes('+plan')) add('hold', key.startsWith('slip.why') ? 'Send it' : "Write to her that you'll look into it", key.startsWith('slip.why') ? 1 : 3);
         if (read('plan')) {
           add('plan', hand ? 'Write to her about the missed payment and the double one' : key.startsWith('slip.why') && key.includes('+plan') ? 'Send it' : 'Write to her about the missed payment and the double one', hand ? base : key.startsWith('slip.why') && key.includes('+plan') ? 1 : 4);
-          add('twelve', 'Do that, and write the same to the other eleven', (hand ? base : 4) + 4);
+          add('twelve', 'Write to her about the missed payment and the double one, and write the same to the other eleven', (hand ? base : 4) + 4);
         }
         break;
       case 'raise':
@@ -276,7 +277,7 @@ export const PAYROLL: Desk = {
         add('Friday', 'owen', 'Owen writes back: it was 83.5', { mixed: 'The rules allow an estimate, but only if you can\'t reach him. Nobody had phoned.' }, 'He had worked 44 hours in the first week, and he missed your message on Tuesday. But the file says "estimate," so he gets the rest on the next payday, and nobody has to argue.');
         break;
       case 'eighty':
-        add('Friday', 'owen', 'Owen is four hours of overtime short', 'You entered a guess as if it were a fact.', 'He had worked 44 hours in the first week. The file says 80, with no note and no timesheet. Now it looks as if somebody had written down hours that nobody had counted, and that is what happened.', { clue: quote(['owen.do|curtis', 'owen.do|curtis+rules', 'owen.guess|curtis+rules', 'owen.guess|curtis'], 'Owen had a phone in the truck. One of his last four timesheets wasn\'t 80 either.'), story: 'a guess that was written down as a fact' });
+        add('Friday', 'owen', "Owen's overtime is missing", 'You entered a guess as if it were a fact.', 'He had worked 44 hours in the first week. The file says 80, with no note and no timesheet. Now there are hours in it that nobody has counted.', { clue: quote(['owen.do|curtis', 'owen.do|curtis+rules', 'owen.guess|curtis+rules', 'owen.guess|curtis', 'owen.do|rules'], 'Owen had a phone in the truck. One of his last four timesheets wasn\'t 80 either.'), story: 'a guess that was written down as a fact' });
         break;
       default:
         add('Friday', 'owen', 'Owen gets no pay', 'He was left out of the pay file.', 'He finds out at a gas station. Lorna pays him by hand on Friday afternoon, and his manager says that he had told you the number.', { clue: 'The message from Curtis was still on your desk at 4:00.' });

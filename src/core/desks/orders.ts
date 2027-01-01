@@ -157,7 +157,7 @@ export const ORDERS: Desk = {
     switch (id) {
       case 'orders':
         add('enter', hand ? 'Type in the numbers that the customers wrote' : 'Enter the numbers from the table', hand ? base - 10 : 3);
-        if (hand || !key.endsWith('+packs+past')) add('fix', hand ? 'Type them in, with the product list and the October orders next to you' : 'Go through the table with the product list and the October orders, then enter it', hand ? base : 10);
+        add('fix', hand ? 'Type them in, with the product list and the October orders next to you' : 'Go through the table with the product list and the October orders, then enter it', hand ? base : 10);
         break;
       case 'count':
         add('set', 'Change the system to 142', 1);
@@ -232,7 +232,7 @@ export const ORDERS: Desk = {
         add('Monday', 'low', 'Everything that was low is on its way', { mixed: 'It was right, and it took you an hour.' }, 'You found the two cases of bleach, because you read all 600 rows. On Friday Dominic asks whether you could do it every week.');
         break;
       case 'fill':
-        add('Tuesday', 'low', 'There is no bleach', 'The formula said CHECK, and nobody checked.', 'Dominic ordered everything that said ORDER. Eleven rows said CHECK, and he took that for "checked." One of them was bleach.', { clue: quote(['low.make|stock', 'low.wrong|stock'], 'Bleach had "2 cs" where a number should be.'), story: 'a warning that the next person didn\'t understand' });
+        add('Tuesday', 'low', 'Dominic asks what CHECK means', { mixed: 'The formula found the odd rows, and nobody had looked at them.' }, `Dominic ordered everything that said ORDER. Eleven rows said CHECK, and one of them was bleach. It comes two days late. ${quote(['low.make|stock', 'low.wrong|stock'], '')}`.trim());
         break;
       case 'simple':
         add('Tuesday', 'low', 'There is no bleach', 'The formula can\'t read "2 cs," and it doesn\'t say so.', 'To a spreadsheet "2 cs" is a word, and a word is more than any number. So bleach never said ORDER. Nine rows were like that. The sheet looked finished.', { clue: quote(['low.wrong|stock', 'low.make|stock'], 'The sheet had six rows to try it on, and one of them said "2 cs."', TEXT_QUOTES), story: 'a formula that was wrong without a sound' });

@@ -8,6 +8,7 @@ function block(b: Block): HTMLElement {
     case 'h': return h('p', { class: 'md-h' }, ...inline(b.spans));
     case 'p': return h('p', {}, ...inline(b.spans));
     case 'hr': return h('hr');
+    case 'pre': return h('pre', { class: 'code', tabindex: '0', role: 'region', 'aria-label': 'To copy' }, b.v);
     case 'quote': return h('blockquote', {}, ...b.blocks.map(block));
     case 'table':
       return h('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Table' },
