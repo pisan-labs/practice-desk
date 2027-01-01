@@ -38,3 +38,4 @@
 2027-01-01 [note] The 57 new replies were recorded through helpers that answered 7 or 8 unrelated requests in one sitting, and not one by one like the others.
 2027-01-01 [note] Another model played the week in both modes, 50 findings. Afternoons are shorter now, and a task done again has its own day's shelf.
 2027-01-01 [decision] The owner says "Put Polly online now", and a minute later "Put the whole week o line as well" (online).
+2027-01-01 [code] Polly and the five choices are online (#4). The tables are made, the sign-in and the account deletion know Practice Desk, and the clerk's whole week goes online with #5.
