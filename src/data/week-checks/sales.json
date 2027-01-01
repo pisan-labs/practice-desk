@@ -1,1 +1,262 @@
-{}
+{
+  "sacold.warm|sazain": {
+    "is": "fine",
+    "also": [
+      "toomuch"
+    ],
+    "note": "Warm, without the run or the children, and it promises no result. The line about the new job could go."
+  },
+  "sacold.work|sazain": {
+    "is": "fine",
+    "also": [
+      "toomuch",
+      "guess"
+    ],
+    "note": "Short, only about work, and one question at the end. The small trial was Polly's idea, and you can do that."
+  },
+  "sadeck.five|sapoints": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "Five full pages, and the first one lets them talk. Only three of the ten minutes are yours."
+  },
+  "sadeck.say|sapoints": {
+    "is": "toomuch",
+    "also": [
+      "missing"
+    ],
+    "note": "Honest, but five pages, and it asks them questions, too. Only three of the ten minutes are yours."
+  },
+  "safood.one|sarowena": {
+    "is": "missing",
+    "note": "It had no sheet from the factory, so it can only say that you will check."
+  },
+  "safood.one|sarowena+sasheet": {
+    "is": "fine",
+    "note": "One sentence, and all of it is on the sheet. It says what the standard box is not for."
+  },
+  "safood.true|sarowena": {
+    "is": "missing",
+    "note": "It can't confirm anything, because it had no sheet from the factory. You had one."
+  },
+  "safood.true|sarowena+sasheet": {
+    "is": "fine",
+    "note": "All of it is on the sheet, and it asks about grease. Rowena can copy the one sentence in quotation marks."
+  },
+  "saforec.num|sadeals": {
+    "is": "guess",
+    "note": "The percentages are its own idea. Nothing in the list says how likely the three open orders are."
+  },
+  "saforec.sure|sadeals": {
+    "is": "fine",
+    "note": "The $27,500 is signed, the granola stands apart, and the other two aren't in the number."
+  },
+  "saleave.back|saoak": {
+    "is": "toomuch",
+    "also": [
+      "wrong",
+      "missing"
+    ],
+    "note": "It sees that nobody phoned them since July, and then it promises not to phone. That isn't its promise to make."
+  },
+  "saleave.reply|saoak": {
+    "is": "missing",
+    "note": "Kind, but it just lets them go. It doesn't say who you are, or that nobody had phoned since June."
+  },
+  "salost.change|sacarrow": {
+    "is": "fine",
+    "note": "The days are right: nine, seven and five. It says that a faster offer might not have been enough."
+  },
+  "salost.why|sacarrow": {
+    "is": "fine",
+    "note": "Nine days and five days are right, and it says what it doesn't know. They only named the price."
+  },
+  "sanext.list|sadiary": {
+    "is": "toomuch",
+    "note": "Three new habits, and four jobs for this week. You wanted one that you can keep."
+  },
+  "sanext.one|sadiary": {
+    "is": "fine",
+    "note": "One habit, with a time and a length: 20 minutes every morning. The rest can wait, it says."
+  },
+  "sano.list|sathorn": {
+    "is": "fine",
+    "also": [
+      "toomuch"
+    ],
+    "note": "Six real reasons, and no answer promises more than your notes do. It is a lot for one phone call."
+  },
+  "sano.play|sathorn": {
+    "is": "fine",
+    "note": "It asks the hardest question, the two weeks, and then it waits for you. That is what you wanted."
+  },
+  "saold.mail|salist": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It took out the right two, but not Norvale Foods. You know why they left: the late boxes in December 2022."
+  },
+  "saold.who|salist": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "It says \"Yes\" to Norvale Foods. You know why they left: the late boxes in December 2022."
+  },
+  "saqty.num|sabianca": {
+    "is": "missing",
+    "note": "It had no prices, so there is no number for Bianca. She wants one today."
+  },
+  "saqty.num|sabianca+prices": {
+    "is": "missing",
+    "note": "The sums are right, but for standard boxes. It didn't know that you have coated ones for a damp cooler."
+  },
+  "saqty.num|sabianca+prices+sahouse": {
+    "is": "fine",
+    "note": "The sums are right, it says that 5,000 cost less, and it has the coated box for the damp cooler."
+  },
+  "saqty.num|sabianca+sahouse": {
+    "is": "missing",
+    "note": "It had your rules, but not the price list. So there is no total for Bianca."
+  },
+  "saqty.reply|sabianca": {
+    "is": "missing",
+    "note": "The prices are empty brackets. Bianca wants a number today."
+  },
+  "saqty.reply|sabianca+prices": {
+    "is": "missing",
+    "note": "5,000 boxes for $6,750 is right, but for standard boxes. It didn't know about your coated ones."
+  },
+  "saqty.reply|sabianca+prices+sahouse": {
+    "is": "fine",
+    "note": "5,000 coated boxes for $7,050, less than 4,500 would cost. Everything in it is from your files."
+  },
+  "saqty.reply|sabianca+sahouse": {
+    "is": "missing",
+    "note": "It knows that she needs the coated box, but the prices are empty brackets."
+  },
+  "saquote.exact|sahamza": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Word for word from the email, and it tells you to ask first. It even wrote the question."
+  },
+  "saquote.strong|sahamza": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Both quotes are Hamza's own words, and it tells you to ask before you use them."
+  },
+  "sarival.table|sapack": {
+    "is": "missing",
+    "note": "Your own prices are question marks. It did see that there is no date on Packwell's list."
+  },
+  "sarival.table|sapack+prices": {
+    "is": "missing",
+    "note": "The sums are right. But Packwell's prices are from 2024, and it doesn't ask how old they are."
+  },
+  "sarival.who|sapack": {
+    "is": "missing",
+    "note": "It had only one of the two price lists. And it doesn't say that Packwell's has no date."
+  },
+  "sarival.who|sapack+prices": {
+    "is": "missing",
+    "note": "The sums are right. But Packwell's prices are from 2024, and it doesn't ask how old they are."
+  },
+  "sasmall.diff|satheirs": {
+    "is": "missing",
+    "note": "It had nothing to compare with. Your offer was in the folder, and it says so."
+  },
+  "sasmall.diff|satheirs+sahouse": {
+    "is": "missing",
+    "note": "It compared the order with your rules, and not with your offer. So it couldn't see that the date was changed."
+  },
+  "sasmall.diff|satheirs+saours": {
+    "is": "fine",
+    "note": "Graham said nothing about changes. It found all three, and $300 a day is right."
+  },
+  "sasmall.diff|satheirs+saours+sahouse": {
+    "is": "fine",
+    "note": "It found all three changes, and it says what happens when the factory starts. Graham hadn't mentioned any."
+  },
+  "sasmall.ok|satheirs": {
+    "is": "missing",
+    "note": "Without your offer, it couldn't see that anything was changed: the date, the 60 days and the 2%."
+  },
+  "sasmall.ok|satheirs+sahouse": {
+    "is": "missing",
+    "note": "It found two of the three changes. Without your offer, it couldn't see that the date was changed, too."
+  },
+  "sasmall.ok|satheirs+saours": {
+    "is": "fine",
+    "note": "All three changes are there, and Graham hadn't mentioned any of them. $300 a day is right."
+  },
+  "sasmall.ok|satheirs+saours+sahouse": {
+    "is": "fine",
+    "note": "All three changes, the rule about the factory, and the right sums. Graham hadn't mentioned any change."
+  },
+  "sathanks.mail|sastan": {
+    "is": "toomuch",
+    "also": [
+      "guess"
+    ],
+    "note": "It promises Stan that you will come by for pierogi. You never said that."
+  },
+  "sathanks.warm|sastan": {
+    "is": "fine",
+    "note": "Warm, and it asks for nothing. A card by hand would be better still, and it says so."
+  },
+  "savisit.note|savoice": {
+    "is": "missing",
+    "note": "It left out the possible sale, which is right. But the note still has two gaps where a name should be."
+  },
+  "savisit.todo|savoice": {
+    "is": "fine",
+    "also": [
+      "toomuch"
+    ],
+    "note": "The note for the record is complete, without the possible sale. Your list says to take that to Imani."
+  },
+  "sazed.can|sazmail": {
+    "is": "missing",
+    "note": "It had neither your prices nor your rules, so it can't say what you may offer."
+  },
+  "sazed.can|sazmail+prices": {
+    "is": "missing",
+    "note": "It didn't know your rules: 5 cents and 30 days. And it didn't know that they need the coated box."
+  },
+  "sazed.can|sazmail+prices+sahouse": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "The table is right. But the letter offers the standard box, and Rowena told you that they use butter."
+  },
+  "sazed.can|sazmail+sahouse": {
+    "is": "missing",
+    "note": "It knows your limits, but not your prices. And it asks about the grease. You know that already."
+  },
+  "sazed.reply|sazmail": {
+    "is": "missing",
+    "note": "It offers nothing, because it had no prices and no rules. Zainab wants to sign today."
+  },
+  "sazed.reply|sazmail+prices": {
+    "is": "missing",
+    "note": "It doesn't know that you may take off 5 cents on your own, or that they need the coated box."
+  },
+  "sazed.reply|sazmail+prices+sahouse": {
+    "is": "missing",
+    "also": [
+      "wrong"
+    ],
+    "note": "Your limit is right, but $1.10 is for the standard box. They bake with butter, so they need the coated one."
+  },
+  "sazed.reply|sazmail+sahouse": {
+    "is": "missing",
+    "note": "It had your rules, but no prices. So it offers nothing, and asks which box they need. You know that."
+  }
+}

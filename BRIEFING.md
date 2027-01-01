@@ -3,7 +3,7 @@
 ## What it is
 
 A simulation for people who can't see how AI would fit their job. The learner
-takes one afternoon at one of twelve desks (accounts payable clerk, payroll clerk,
+takes an afternoon or a whole week at one of twelve desks (accounts payable clerk, payroll clerk,
 insurance claims processor, order entry and inventory clerk; office coordinator, HR
 assistant, medical office receptionist, property manager; customer support rep, sales
 rep, paralegal, college instructor), decides which jobs to hand to an AI assistant, and then lives

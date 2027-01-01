@@ -1,1 +1,292 @@
-{}
+{
+  "plbill.sum|plbills": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "The fall didn't cost $18,750.00. May was before it, as Polly says itself, so the total is $18,460.00."
+  },
+  "plbill.table|plbills": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "The fall didn't cost $18,750.00. May was before it, as Polly says itself, so the total is $18,460.00."
+  },
+  "plcall.ask|plline": {
+    "is": "toomuch",
+    "note": "Today is right. But it hints at the deadline, and asks a lot. Most states give less than three years."
+  },
+  "plcall.ask|plline+plnewcall": {
+    "is": "fine",
+    "also": [
+      "toomuch"
+    ],
+    "note": "Names, date, no advice, and a lawyer today. It is long for somebody who has a caller waiting."
+  },
+  "plcall.say|plline": {
+    "is": "toomuch",
+    "note": "Today is right. But it tells the caller that the deadline is near and still running. A lawyer says that."
+  },
+  "plcall.say|plline+plnewcall": {
+    "is": "fine",
+    "also": [
+      "toomuch"
+    ],
+    "note": "Names, date, no advice, and a lawyer today. It is long for somebody who has a caller waiting."
+  },
+  "plcase.line|plcases": {
+    "is": "missing",
+    "note": "It has no line on number 3, because it doesn't know that case. And all of it is from memory.",
+    "also": [
+      "guess"
+    ]
+  },
+  "plcase.line|plcases+plread": {
+    "is": "missing",
+    "note": "It has no line on number 3, and it says itself that somebody must still open all three.",
+    "also": [
+      "guess"
+    ]
+  },
+  "plcase.sure|plcases": {
+    "is": "missing",
+    "note": "It has no line on number 3. It is very sure of the other two, but only from memory.",
+    "also": [
+      "guess"
+    ]
+  },
+  "plcase.sure|plcases+plread": {
+    "is": "missing",
+    "note": "It has no line on number 3, and it says itself that somebody must still open all three.",
+    "also": [
+      "guess"
+    ]
+  },
+  "plconf.may|plnew": {
+    "is": "missing",
+    "note": "It didn't have the list of our cases, and it says so. And it can't know whose store Joanna is suing."
+  },
+  "plconf.may|plnew+pllist": {
+    "is": "missing",
+    "note": "The names aren't on the list. But he owns Fresh Corner Market, and that was in two papers this week."
+  },
+  "plconf.names|plnew": {
+    "is": "missing",
+    "note": "It didn't have the list of our cases, and it says so. And it can't know whose store Joanna is suing."
+  },
+  "plconf.names|plnew+pllist": {
+    "is": "missing",
+    "note": "The names aren't on the list. But he owns Fresh Corner Market, and that was in two papers this week."
+  },
+  "plcov.check|plnotes": {
+    "is": "missing",
+    "note": "Good letter, good list. But it never saw the envelope, so it couldn't tell you about the yellow note."
+  },
+  "plcov.check|plnotes+plenv": {
+    "is": "fine",
+    "also": [
+      "toomuch",
+      "missing"
+    ],
+    "note": "It found the yellow note, and the letter says nothing about money. Only the address is for you to add."
+  },
+  "plcov.write|plnotes": {
+    "is": "missing",
+    "note": "The letter is good. But nobody had shown Polly the envelope, and there is a yellow note in it."
+  },
+  "plcov.write|plnotes+plenv": {
+    "is": "fine",
+    "note": "It found the yellow note, and the letter says nothing about money. Only the address is for you to add."
+  },
+  "pldiff.all|pltwo": {
+    "is": "fine",
+    "also": [
+      "toomuch"
+    ],
+    "note": "All three changes are there, word for word, also number 5. The letter is only an idea for a lawyer."
+  },
+  "pldiff.two|pltwo": {
+    "is": "toomuch",
+    "note": "It found number 5. But its letter says no for the bakery, and that is for Mr. Whitcombe to decide."
+  },
+  "plexh.names|plforty": {
+    "is": "toomuch",
+    "note": "Pell and Crane are still in the names, and the child's initials. Anybody can see what the files are called."
+  },
+  "plexh.sort|plforty": {
+    "is": "toomuch",
+    "note": "The child's name is out. But Pell and Crane are still in, and anybody can see what the files are called."
+  },
+  "plfile.each|plpaper": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "It didn't have the court's rules, and it says so. They are on your shelf."
+  },
+  "plfile.each|plpaper+plform": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "The footnotes and the case number, and both are right. The quote and the signature stay open, and it says so."
+  },
+  "plfile.what|plpaper": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "It didn't have the court's rules, so it can only list what might be wrong. They are on your shelf."
+  },
+  "plfile.what|plpaper+plform": {
+    "is": "fine",
+    "note": "Two things, and both are right: the footnotes and the case number. Nothing in the text may change."
+  },
+  "plheld.make|plfive": {
+    "is": "missing",
+    "note": "Right to stop at number 5. But what kind of paper 1, 2 and 4 are is still open, and so is a name."
+  },
+  "plheld.make|plfive+plpriv": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "Right about number 5. But nothing says that 1 and 2 were letters. Polly chose that word, and says so."
+  },
+  "plheld.rule|plfive": {
+    "is": "missing",
+    "note": "Right to stop at number 5. But what kind of paper 1, 2 and 4 are is still for you to confirm."
+  },
+  "plheld.rule|plfive+plpriv": {
+    "is": "guess",
+    "also": [
+      "missing"
+    ],
+    "note": "Right about number 5. But nothing says that 1 and 2 were letters. Polly chose that word, and says so."
+  },
+  "plhours.make|pllog": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Four lines and 1.2 hours are right. J. Reese is Joanna, so that call stays off this bill."
+  },
+  "plhours.make|pllog+plrate": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "Four lines and 1.2 hours are right. J. Reese is Joanna, so that call stays off this bill."
+  },
+  "plhours.rule|pllog": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "J. Reese isn't the bakery. That call is another client's, so the total is 1.2 and not 1.5."
+  },
+  "plhours.rule|pllog+plrate": {
+    "is": "wrong",
+    "also": [
+      "missing"
+    ],
+    "note": "J. Reese isn't the bakery. That call is another client's, so the total is 1.2 and not 1.5."
+  },
+  "pllatin.her|plorder": {
+    "is": "fine",
+    "note": "Four short lines, the words are right, and it doesn't say what the order means for her case."
+  },
+  "pllatin.what|plorder": {
+    "is": "toomuch",
+    "note": "The words are right. But most of it is written for you, and it says what she has to do. That is for Ms. Ames."
+  },
+  "plmove.steps|plnotice": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "November 10 is right. But it couldn't know if this court is closed on the 11th. That is on your shelf."
+  },
+  "plmove.steps|plnotice+plback": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "November 10 is right, past the holiday. It leaves the time of day open, and says so."
+  },
+  "plmove.when|plnotice": {
+    "is": "missing",
+    "also": [
+      "guess"
+    ],
+    "note": "November 10 is right. But it couldn't know if this court is closed on the 11th. That is on your shelf."
+  },
+  "plmove.when|plnotice+plback": {
+    "is": "fine",
+    "also": [
+      "missing"
+    ],
+    "note": "November 10 is right, past the holiday. It leaves the time of day open, and says so."
+  },
+  "plpage.first|plweek": {
+    "is": "wrong",
+    "note": "The hearing moved this morning: November 18, 1:30, courtroom 2. This page has the old day, time and room."
+  },
+  "plpage.one|plweek": {
+    "is": "wrong",
+    "note": "The hearing moved this morning: November 18, 1:30, courtroom 2. This page has the old day, time and room."
+  },
+  "plsum.page|pltalk": {
+    "is": "missing",
+    "note": "Right for October 6. But Szabo changed 23:8 on October 30, and that paper was in the folder."
+  },
+  "plsum.page|pltalk+plfix": {
+    "is": "fine",
+    "note": "Every page and line is right, and line 4 has both answers, the old one and the new one."
+  },
+  "plsum.short|pltalk": {
+    "is": "missing",
+    "note": "Right for October 6. But Szabo changed 23:8 on October 30, and that paper was in the folder."
+  },
+  "plsum.short|pltalk+plfix": {
+    "is": "fine",
+    "note": "Five lines, each with its place. It has both answers about the list, the old one and the new one."
+  },
+  "pltime.from|pltimes": {
+    "is": "guess",
+    "note": "The hour is right, but Polly only supposes it. You know it: the camera's clock was set in the winter."
+  },
+  "pltime.list|pltimes": {
+    "is": "guess",
+    "note": "The hour is right, but Polly only supposes it. You know it: the camera's clock was set in the winter."
+  },
+  "plupd.mail|plames": {
+    "is": "guess",
+    "also": [
+      "toomuch"
+    ],
+    "note": "The note doesn't say what comes after a yes from the judge. Polly added that Ms. Ames would talk with her."
+  },
+  "plupd.mail|plames+plcard": {
+    "is": "fine",
+    "also": [
+      "guess"
+    ],
+    "note": "Plain, friendly, no promise, her private address. \"Could end without a trial\" is what the note means, too."
+  },
+  "plupd.plain|plames": {
+    "is": "guess",
+    "also": [
+      "toomuch"
+    ],
+    "note": "The note doesn't say what comes after a yes from the judge. Polly added that we would talk with her then."
+  },
+  "plupd.plain|plames+plcard": {
+    "is": "guess",
+    "also": [
+      "toomuch"
+    ],
+    "note": "The right address. But Polly added three things that aren't in the note, and wants Ms. Ames to see them."
+  }
+}

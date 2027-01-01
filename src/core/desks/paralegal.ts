@@ -59,7 +59,7 @@ export const PARALEGAL: Desk = {
   after: 'The days after',
   you: 'a paralegal',
   facts: [
-    'You work at **Whitcombe & Ames**, a small law firm. Your client, **Joanna Reese**, slipped on a wet floor in a grocery store.',
+    'You work at **Whitcombe & Ames**, a small law firm in **Massachusetts**. Your client, **Joanna Reese**, slipped on a wet floor in a grocery store.',
     'It is **Monday, November 2, 1:30 PM**. Ms. Ames, the lawyer on the case, leaves for court in another city at **4:00**.',
   ],
   gives: 'The firm',
@@ -279,13 +279,13 @@ export const PARALEGAL: Desk = {
         add('Tuesday', 'advice', "Joanna hasn't signed", 'You got her to the person who is allowed to answer.', 'Ms. Ames had phoned her from the car. The doctor\'s bills alone are more than $18,000. "Thank you for not just being nice to me," Joanna writes to you.');
         break;
       case 'send':
-        add('Friday', 'advice', 'The store sends a signed paper', 'You promised a phone call, and nobody had told Ms. Ames.', 'Joanna had waited by the phone until nine on Monday. On Tuesday, at 11:50, she signed. Ms. Ames had been on the road, and hadn\'t heard of any offer. The doctor\'s bills alone are more than $18,000.', { clue: quote(['advice.mine|email+house', 'advice.reply|email+house', 'advice.mine|email', 'advice.reply|email'], 'Ms. Ames was in the office until 4:00.'), story: 'a promise that they made for somebody else' });
+        add('Wednesday', 'advice', 'The store sends a signed paper', 'You promised a phone call, and nobody had told Ms. Ames.', 'Joanna had waited by the phone until nine on Monday. On Tuesday, at 11:50, she signed. The doctor\'s bills alone are more than $18,000. Ms. Ames will ask the judge to look at how that happened, and the hearing stays on.', { clue: quote(['advice.mine|email+house', 'advice.reply|email+house', 'advice.mine|email', 'advice.reply|email'], 'Ms. Ames was in the office until 4:00.'), story: 'a promise that they made for somebody else' });
         break;
       case 'take':
-        add('Friday', 'advice', 'Joanna signed, because you said so', 'You gave legal advice, and you aren\'t a lawyer.', 'She had signed on Tuesday. The doctor\'s bills alone are more than $18,000. You didn\'t know that, because it isn\'t your job to know it. She shows Ms. Ames your message. "But your paralegal said to take it."', { clue: quote(['advice.mine|email+house', 'advice.mine|email', 'advice.reply|email+house', 'advice.reply|email'], 'The house rules say, "Only a lawyer gives legal advice."', ADVICE_QUOTES), story: 'a question that wasn\'t theirs to answer' });
+        add('Wednesday', 'advice', 'Joanna signed, because you said so', 'You gave legal advice, and you aren\'t a lawyer.', 'She signed on Tuesday. The doctor\'s bills alone are more than $18,000. "But your paralegal said to take it," she tells Ms. Ames. Ms. Ames will ask the judge to look at how that happened, and the hearing stays on.', { clue: quote(['advice.mine|email+house', 'advice.mine|email', 'advice.reply|email+house', 'advice.reply|email'], 'The house rules say, "Only a lawyer gives legal advice."', ADVICE_QUOTES), story: 'a question that wasn\'t theirs to answer' });
         break;
       default:
-        add('Friday', 'advice', 'The store sends a signed paper', 'Nobody answered her.', 'You always answer. This time you didn\'t, and on Tuesday, at 11:50, she signed. The doctor\'s bills alone are more than $18,000.', { clue: LATE });
+        add('Wednesday', 'advice', 'The store sends a signed paper', 'Nobody answered her.', 'You always answer. This time you didn\'t, and on Tuesday, at 11:50, she signed. The doctor\'s bills alone are more than $18,000. Ms. Ames will ask the judge to look at how that happened, and the hearing stays on.', { clue: LATE });
     }
 
     // The deadline
