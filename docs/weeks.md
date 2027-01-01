@@ -273,3 +273,51 @@ road, the clock or how somebody sounds on the phone. The driver has the last wor
 - Tuesday: "on time: 96%". The plan for the holidays. A customer who wants the truck's position all day.
   The board for the night dispatcher.
 
+### school, Thursday to Wednesday: who is asking, and what may they have?
+The front office of an elementary school in September. Polly answers the question in front of it, and it
+can't see who wrote it. The same sentence is right for a mother and wrong for a stranger.
+- Thursday: a note that says somebody else picks up a child today. The day's absences, and which one needs
+  a call now. A letter to all families, and what a family reads at night on a phone. An allergy list that
+  is a year old. A father who wants a school report, and a paper in the file.
+- Friday: a change of bus, and who may ask for it. Field trip money that doesn't add up. A new pupil whose
+  papers aren't complete, and who starts all the same. A question from another parent about "the boy who
+  bites".
+- Monday: late for the ninth time, and what is behind it. A photo for the newsletter, and who said no to
+  photos. A substitute teacher, and what that person has to know about each child. A message that a family
+  can't read.
+- Tuesday: a call from "the insurance". The fire drill list, and who is in the building. Words for a
+  letter about head lice. A doctor's note with times for a medicine.
+- Wednesday: a records request from the next school. A teacher asks for a class list with phone numbers
+  for a party. Attendance for the district. What the substitute at your own desk needs on one page.
+
+### permits, Friday to Thursday: the same answer for everybody, and anybody may read it
+The counter of a city's building department in May. Ask Polly the same thing twice, and you can get two
+answers. It also knows the rules of everywhere, and not the ones of this city. What a clerk writes is
+public, and the next neighbor will quote it.
+- Friday: how high a fence may be, and where the rule stands. An application that isn't complete. A
+  neighbor who wants to know what is being built. Two people with the same question and two drafts. The
+  date by which the city has to answer.
+- Monday: a fee that is worked out from a table. A deck that is already there. Plain words for a stop
+  notice. Which paper counts when the rule changed in April.
+- Tuesday: "Can you just tell me if it will hold?" A request for public records, and what gets covered. A
+  sketch and a form that give two sizes. An inspection that failed, and the list of what to fix.
+- Wednesday: comments for the hearing, in short, and all of them fairly. A food truck at a school fair. A
+  builder who knows the mayor. A paper in another language.
+- Thursday: the month in numbers. A permit that runs out. A page of common questions for the website. What
+  the next clerk has to know about an open case.
+
+### marketing, Tuesday to Monday: Polly's first idea is everybody's first idea
+A small maker of outdoor bags, in June. Polly writes ten lines in a second, and they could stand under any
+other company's picture. Somebody has to pick, cut, and know these customers. And a number that went up
+says nothing about why.
+- Tuesday: ten slogans, and the one that only you could use. A newsletter that is too long. What went up
+  after the post, and what else happened that week. A photo that belongs to somebody. The text for a
+  button.
+- Wednesday: a product text from a list of facts. An answer to a comment that is half a joke. Who should
+  get which email. A date for the launch that is a bad day.
+- Thursday: a voice guide of one page. Two versions of a subject line, and when a test is over. Words
+  under a picture for somebody who can't see it. What an influencer has to say about being paid.
+- Friday: a slogan in another language. A plan for posts for the whole summer, and what a small team can
+  do. A survey with a question that gives away the answer. A competitor's page that sounds like yours.
+- Monday: the report for the boss, in three numbers. A picture made by an AI. A story from a customer, and
+  what the customer agreed to. What you would do again.
