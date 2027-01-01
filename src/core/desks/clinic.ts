@@ -51,7 +51,7 @@ export const KAREN_QUOTES: Record<string, string> = {
 export const CLINIC: Desk = {
   id: 'clinic',
   name: 'Medical office receptionist',
-  card: 'Messages from patients, voicemails typed by the phone, a one-star review and a full waiting room. Five tasks, about 20 minutes to play.',
+  card: 'Messages from patients, and voicemails typed by a phone',
   day: 'Monday',
   days: ['Tuesday', 'Wednesday', 'Thursday', 'Friday'],
   after: 'The days after',

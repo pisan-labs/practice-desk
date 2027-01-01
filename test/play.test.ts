@@ -320,6 +320,46 @@ describe('the replies', () => {
   });
 });
 
+/** One good afternoon at each of the six desks added in January 2027, with the recordings that lead there. */
+const RIGHT: Partial<Record<DeskId, [JobId, string[], string, string][]>> = {
+  payroll: [['hours', ['sheets', 'rules'], 'hours.week', 'fiona'], ['slip', ['noor', 'slips', 'plan'], 'slip.why', 'twelve'], ['raise', ['rates'], 'raise.clear', 'ask'], ['base', ['setup'], 'base.where', 'look'], ['owen', ['curtis', 'rules'], 'owen.do', 'phone']],
+  claims: [['forms', ['seven'], 'forms.odd', 'call'], ['moody', ['moodyfile', 'fraud'], 'moody.both', 'normal'], ['ray', ['calls'], 'ray.visit', 'both'], ['letter', ['old'], 'letter.same', 'check'], ['small', ['twelve', 'limits', 'paid'], 'small.sure', 'send']],
+  orders: [['orders', ['mails', 'packs', 'past'], 'orders.ask', 'enter'], ['count', ['sanitizer'], 'count.list', 'slip'], ['low', ['stock'], 'low.wrong', 'check'], ['swap', ['gloves', 'customers'], 'swap.before', 'call'], ['web', ['ten'], 'web.keep', 'text']],
+  paralegal: [['quotes', ['page', 'trans'], 'quotes.lines', 'fix'], ['black', ['reports'], 'black.under', 'redo'], ['wrong', [], '', 'tell'], ['advice', ['reese', 'house'], 'advice.mine', 'ames'], ['dates', ['served', 'court'], 'dates.steps', 'two']],
+  property: [['bids', ['three', 'stairs'], 'bids.same', 'toll'], ['noise', ['farrow', 'notes3b'], 'noise.know', 'pipe'], ['ad', ['owner', 'fair'], 'ad.facts', 'tell'], ['rent', ['terms', 'city'], 'rent.notice', 'feb'], ['long', ['dab'], 'long.want', 'fix']],
+  sales: [['notes', ['colette'], 'notes.said', 'maybe'], ['fair', ['cards'], 'fair.gap', 'own'], ['offer', ['para'], 'offer.true', 'number'], ['pryor', ['pryornotes'], 'pryor.play', 'aloud'], ['norvale', ['record'], 'norvale.find', 'sorry']],
+};
+describe.each(Object.keys(RIGHT) as DeskId[])('a good afternoon: %s', (desk) => {
+  it('goes right, all of it, before 4:00', () => {
+    let s = begin({}, 'together', desk);
+    for (const [id, files, a, o] of RIGHT[desk]!) s = out(a ? draft(s, id, files, a) : byHand(s, id), id, o);
+    s = S.closeUp(s);
+    expect(week(s).filter((e) => e.trouble || e.mixed).map((e) => e.title)).toEqual([]);
+    expect(S.used(s)).toBeLessThanOrEqual(S.DAY);
+  });
+  it("doesn't fit when everything is done by hand", () => {
+    const d = DESKS[desk];
+    expect(d.jobIds.reduce((n, id) => n + d.jobs[id].byHand, S.SORT_COST + d.calls.reduce((n, c) => n + c.minutes, 0))).toBeGreaterThan(60);
+  });
+});
+
+describe("the numbers on the new desks' files", () => {
+  const sum = (t: string): number => t.split(', ').map(Number).reduce((a, b) => a + b, 0);
+  it('the timesheets: three people over 40 in a week, one over 80 in two', () => {
+    const rows = DESKS.payroll.files.sheets.rows!.map(([name, a, b]) => [name, sum(a), sum(b)] as const);
+    expect(rows.filter(([, a, b]) => a > 40 || b > 40).map(([n, a]) => [n, a - 40])).toEqual([['Bridget Shaw', 6], ['Emeka Obi', 5], ['Hugh Lamb', 2.5]]);
+    expect(rows.filter(([, a, b]) => a + b > 80).map(([n, a, b]) => [n, a + b - 80])).toEqual([['Emeka Obi', 3]]);
+  });
+  it('the three quotes, with everything in', () => {
+    expect(5100 + 20 * 60 + 950 + 180).toBe(7430);
+    expect(6200 + 20 * 45 + 950 + 180).toBe(8230);
+  });
+  it('the deadline: 21 days from the mailing, 3 for the mail, and past the weekend', () => {
+    const d = new Date(Date.UTC(2026, 9, 14 + 24));
+    expect([d.getUTCMonth() + 1, d.getUTCDate(), d.getUTCDay()]).toEqual([11, 7, 6]);
+  });
+});
+
 /** Every choice offered at a desk must be reached by some random afternoon. */
 const ENDS: Record<DeskId, string[]> = {
   coordinator: ['Dana thanks you for saying so', 'Sam writes again', 'Ruth answers your question', 'Two people cover the desk, and everyone knows', 'Sam turns up in person'],
@@ -328,6 +368,12 @@ const ENDS: Record<DeskId, string[]> = {
   support: ['Amira hears about the kettles from a customer', 'Order 5520 has gone to the old address', 'Lucía is still waiting for your call', 'You phone Lucía', 'George is still waiting for a person', 'George has his answer', 'Nina finds four more', 'The night team has paid Craig', 'Nina says no to Craig', 'Sixty-one people have a question'],
   clinic: ['Joan Bell brings a cake', 'Joan Bell had already called 911', 'Rosa wants a word', 'Rosa has listened to them', "Dr. Amin can't find any Celexa", 'Greg Olsen is at the window at ten', 'Denise takes your answer down', 'Denise changes one line of your answer', 'A letter about privacy', 'Edith has stopped taking her tablets', 'Mr. Lund missed his ride'],
   instructor: ['Two students compare their marks', "C's student has read the guide", 'The form comes back', "Minh isn't in class", 'Nineteen of them wrote about Tylenol', 'A student asks how much chocolate to eat', 'Two of the four are very quick with question 3'],
+  payroll: ['Bridget asks about her overtime', 'Fiona is a day short', 'Noor wants to cancel her health plan', 'You look at the payslips after all', 'Eleven people ask what Noor asked', "Vera's raise is smaller than she was told", 'Lorna stops at $184,500', 'Owen is four hours of overtime short', 'Owen writes back: it was 83.5'],
+  claims: ['The system turns Anneke de Vries down', 'The fraud team sends the file back', "Ray's foot goes through the porch", 'Ray reads the second line on the porch', 'A second letter has to go out', 'Mrs. Ruiz has hired a roofer', 'Marguerite asks about the garage', 'Galloway had paid', 'Galloway gets a yes, a day late'],
+  orders: ['Riverside Day Care has 144 rolls of paper towels', "Dr. Fenn's office didn't get anything", 'The supplier has been paid for 300 bottles', 'There is no bleach', 'A hygienist is at the doctor', 'Four boxes come back', 'The mop handle is called March 10'],
+  paralegal: ['Mr. Pruitt has read the transcript', 'Ms. Ames finds out at the last minute', "Mr. Pruitt's office phones", 'Ms. Ames has one more question', 'Mr. Pruitt says thank you', 'Mr. Pruitt asks the judge to take the case away from you', 'Joanna signed at 11:50', 'Joanna signed, because you said so', 'Mr. Whitcombe runs down the hall', 'Mr. Whitcombe asks who else has counted'],
+  property: ['Pronto asks who takes out the carpet', 'Mrs. Lindholm asks how you know', 'Ms. Okoro brings your letter back', 'A letter from the fair housing office', 'Mrs. Lindholm has answered the phone', 'None of the twelve letters counts', 'Mrs. Dabrowski has thrown out her food', 'Mrs. Dabrowski thanks you for the letter', 'Mrs. Dabrowski has read your letter twice'],
+  sales: ['Imani takes $24,000 out again', "Colette hasn't called", 'Graham and Deepa put their phones next to each other', 'Leila has bought her boxes from somebody else', 'Dunmore Jams would like the guarantee in writing', 'Mr. Pryor asks for $1.02', 'Mr. Pryor pays $1.08', 'Ingrid Solheim remembers you'],
 };
 describe.each(DESK_IDS)('a thousand random afternoons: %s', (desk) => {
   const d = DESKS[desk];

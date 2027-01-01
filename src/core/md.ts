@@ -1,5 +1,5 @@
 /** The small part of Markdown the recorded replies use, as plain data. */
-export type Span = { t: 'text' | 'strong' | 'em'; v: string } | { t: 'br' };
+export type Span = { t: 'text' | 'strong' | 'em'; v: string } | { t: 'br'; dot?: true };
 export type Block =
   | { t: 'h'; level: number; spans: Span[] }
   | { t: 'p'; spans: Span[] }
@@ -17,6 +17,8 @@ export function spans(text: string): Span[] {
   });
 }
 
+/** A line under an item. A list inside a list is drawn as lines with a dot. */
+const under = (line: string): Span[] => (/^\s+- /.test(line) ? [{ t: 'br', dot: true }, ...spans(line.trim().slice(2))] : [{ t: 'br' }, ...spans(line.trim())]);
 const cells = (line: string): Span[][] => line.trim().replace(/^\||\|$/g, '').split('|').map((c) => spans(c.trim()));
 
 export function parse(md: string): Block[] {
@@ -36,13 +38,17 @@ export function parse(md: string): Block[] {
       const items: Span[][] = [];
       while (i < lines.length) {
         if (/^\d+\. /.test(lines[i])) items.push(spans(lines[i].replace(/^\d+\. /, '')));
-        else if (/^ {2,}\S/.test(lines[i])) items[items.length - 1].push({ t: 'br' }, ...spans(lines[i].trim()));
+        else if (/^ {2,}\S/.test(lines[i])) items[items.length - 1].push(...under(lines[i]));
         else if (lines[i].trim() || !/^\d+\. /.test(lines[i + 1] ?? '')) break;
         i++;
       }
       out.push({ t: 'ol', items }); continue;
     }
-    if (/^- /.test(line)) { const j = take(/^- /, i); out.push({ t: 'ul', items: lines.slice(i, j).map((l) => spans(l.slice(2))) }); i = j; continue; }
+    if (/^- /.test(line)) {
+      const items: Span[][] = [];
+      for (; i < lines.length && /^(- | {2,}\S)/.test(lines[i]); i++) { if (lines[i].startsWith('- ')) items.push(spans(lines[i].slice(2))); else items[items.length - 1].push(...under(lines[i])); }
+      out.push({ t: 'ul', items }); continue;
+    }
     const j = Math.max(i + 1, take(/^(?!>|\||- |\d+\. |#|---)\S/, i));
     out.push({ t: 'p', spans: lines.slice(i, j).flatMap((l, n): Span[] => (n ? [{ t: 'br' }, ...spans(l)] : spans(l))) });
     i = j;

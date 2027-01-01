@@ -39,7 +39,7 @@ export const HR_QUOTES: Record<string, string> = {
 export const HR: Desk = {
   id: 'hr',
   name: 'HR assistant',
-  card: 'A training list, a stack of applications, a question about leave and a note under the door. Five tasks, about 20 minutes to play.',
+  card: 'Applications, a question about leave and a note under the door',
   day: 'Wednesday',
   days: ['Thursday', 'Friday', 'Monday', 'Tuesday'],
   after: 'The days after',

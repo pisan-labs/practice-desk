@@ -28,7 +28,7 @@ export const SUPPORT_QUOTES: Record<string, string> = {
 export const SUPPORT: Desk = {
   id: 'support',
   name: 'Customer support rep',
-  card: 'A full queue, a message in Spanish, a man who asks whether you are real, and one note to 340 people. Five tasks, about 20 minutes to play.',
+  card: 'A full queue, and a man who asks whether you are real',
   day: 'Tuesday',
   days: ['Wednesday', 'Thursday', 'Friday', 'Monday'],
   after: 'The days after',

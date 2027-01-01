@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { DESKS, DESK_IDS } from '../src/core/desks';
+import { DESKS, DESK_IDS, GROUPS } from '../src/core/desks';
 import { mountApp } from '../src/ui/app';
 
 let root: HTMLElement;
@@ -18,6 +18,11 @@ beforeEach(() => {
   document.body.innerHTML = '<div id="app"></div>';
   root = document.getElementById('app')!;
   mountApp(root);
+});
+
+it('the start page shows every job once, in three groups of four', () => {
+  expect(GROUPS.map((g) => g.ids.length)).toEqual([4, 4, 4]);
+  expect([...root.querySelectorAll('.profession strong')].map((x) => x.textContent).sort()).toEqual(DESK_IDS.map((id) => DESKS[id].name).sort());
 });
 
 describe('the start of an afternoon', () => {

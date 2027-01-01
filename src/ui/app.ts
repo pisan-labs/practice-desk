@@ -1,7 +1,7 @@
 import { h } from './dom';
 import { drawFile } from './file';
 import { renderMd, rich } from './md';
-import { DESKS, DESK_IDS } from '../core/desks';
+import { DESKS, GROUPS } from '../core/desks';
 import { TRAYS, type Desk, type DeskId, type FileId, type JobId, type Tray, type WeekEvent } from '../core/types';
 import { NOTHING, replyText } from '../core/reply';
 import * as S from '../core/state';
@@ -98,13 +98,13 @@ export function mountApp(root: HTMLElement): void {
       h('h2', { id: 'about-h', tabindex: '-1' }, 'What is real here, and what is a guess'),
       h('ul', {},
         h('li', {}, h('strong', {}, 'Paulie: '), 'a made-up name for the assistant. Some files on the desks just say "the assistant."'),
-        h('li', {}, h('strong', {}, 'Recorded: '), "Paulie's long replies. They are word for word what a Claude model wrote in December 2026, one try for each combination of files and request."),
+        h('li', {}, h('strong', {}, 'Recorded: '), "Paulie's long replies. They are word for word what a Claude model wrote in December 2026 and January 2027, one try for each combination of files and request."),
         h('li', {}, h('strong', {}, 'Drawn: '), 'the fourteen scans on the clerk\'s desk. Paulie was given the same pictures, and read all of them.'),
-        h('li', {}, h('strong', {}, 'Put there on purpose: '), 'the words that the clinic\'s phone misheard, and the white line in Craig\'s email. Paulie\'s own replies have no planted mistakes.'),
-        h('li', {}, h('strong', {}, 'Real: '), 'the articles on the instructor\'s reading list. Each was looked up afterwards, and they all exist.'),
+        h('li', {}, h('strong', {}, 'Put there on purpose: '), 'the words that the clinic\'s phone misheard, the white line in Craig\'s email, and the names under the paralegal\'s black boxes. Paulie\'s own replies have no planted mistakes.'),
+        h('li', {}, h('strong', {}, 'Real: '), 'the articles on the instructor\'s reading list. Each was looked up afterwards, and they all exist. The Social Security limits on the payroll desk are real too, and so are the court days that the paralegal counts.'),
         h('li', {}, h('strong', {}, 'Written for this page: '), 'the people and the companies, the short example at the start, the one-line answer when you attach nothing, and everything that happens in the days after.'),
         h('li', {}, h('strong', {}, 'Guessed: '), 'how long each task takes by hand. Nobody who does any of these jobs has checked them yet. Public sources back up the kinds of mistakes, but not the minutes.'),
-        h('li', {}, h('strong', {}, 'Only true here: '), 'the refund rules, the leave policy, the clinic\'s cards, the marking guide and the rules about AI. Yours will be different.'),
+        h('li', {}, h('strong', {}, 'Only true here: '), 'the refund rules, the leave policy, the clinic\'s cards, the marking guide, the city\'s 90 days, what the insurer pays and the rules about AI. Yours will be different.'),
         h('li', {}, h('strong', {}, 'Not judged: '), 'anything you type. It stays in this browser and nothing reads it. Visits are counted, without cookies.')),
       button('Close', () => { about = null; draw(false); }, 'plain'));
   }
@@ -128,9 +128,10 @@ export function mountApp(root: HTMLElement): void {
         h('li', {}, ...rich('**Pick a job.** You get one afternoon of its work, and an AI assistant called Paulie.')),
         h('li', {}, ...rich('**Decide** what Paulie does, what you check and what you do yourself.')),
         h('li', {}, ...rich('**See what happens** in the days after.'))),
-      h('div', { class: 'professions' }, ...DESK_IDS.map((id) =>
+      h('p', {}, 'Each job takes about 20 minutes to play. Start with the one closest to yours.'),
+      h('div', { class: 'professions' }, ...GROUPS.map((g) => h('section', {}, h('h2', {}, g.title), ...g.ids.map((id) =>
         h('button', { type: 'button', class: 'profession', onclick: () => go({ ...S.newState(id, s.own), phase: 'example' }) },
-          h('strong', {}, DESKS[id].name), h('span', {}, DESKS[id].card), h('span', { class: 'go-word' }, 'Start')))));
+          h('strong', {}, DESKS[id].name), h('span', {}, DESKS[id].card)))))));
   }
 
   const NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];

@@ -31,7 +31,7 @@ export const SCORE_QUOTES: Record<string, string> = {
 export const INSTRUCTOR: Desk = {
   id: 'instructor',
   name: 'College instructor',
-  card: 'Six answers to mark, an essay that a detector calls AI, a reading list and next week\'s homework. Five tasks, about 20 minutes to play.',
+  card: 'Answers to mark, and an essay that a detector calls AI',
   day: 'Thursday',
   days: ['Friday', 'Monday', 'Tuesday', 'Wednesday'],
   after: 'The days after',
